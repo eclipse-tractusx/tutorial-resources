@@ -1,0 +1,225 @@
+#################################################################################
+#  Copyright (c) 2026 Catena-X Automotive Network e.V.
+#  Copyright (c) 2026 Contributors to the Eclipse Foundation
+#
+#  See the NOTICE file(s) distributed with this work for additional
+#  information regarding copyright ownership.
+#
+#  This program and the accompanying materials are made available under the
+#  terms of the Apache License, Version 2.0 which is available at
+#  https://www.apache.org/licenses/LICENSE-2.0.
+#
+#  Unless required by applicable law or agreed to in writing, software
+#  distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+#  WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
+#  License for the specific language governing permissions and limitations
+#  under the License.
+#
+#  AI Disclosure: This file was entirely AI-generated.
+#  The AI-generated portions are made available under CC0-1.0 and not subject
+#  to the project's license. The human contributor has reviewed and verified
+#  that the code is correct.
+#
+#  SPDX-License-Identifier: Apache-2.0 AND CC0-1.0
+#  Assisted-By: Claude Code (claude-opus-5-5)
+
+# The speed demo: the Go connector and Tractus-X EDC side by side, in one
+# Catena-X dataspace, with a dashboard that races them live.
+#
+#   docker compose up --build   (from this folder)
+#
+# then open http://localhost:8800. Four participants share one IssuerService,
+# one IdentityHub (all four wallets) and one BDRS:
+#
+#   alice         Go connector, provider      BPNL000000000001  localhost:8080
+#   bob           Go connector, consumer      BPNL000000000002  localhost:9080
+#   edc-provider  Tractus-X EDC, provider     BPNL00000000E001  localhost:11193 (management)
+#   edc-consumer  Tractus-X EDC, consumer     BPNL00000000E002  localhost:12193 (management)
+#
+# The dashboard runs the four pairings (Go → Go, Go consumer → Tractus-X EDC
+# provider, Tractus-X EDC consumer → Go provider, Tractus-X EDC → Tractus-X
+# EDC), times the cold start and the provisioning of offers, and shows the
+# CPU and memory Docker reports for each connector.
+#
+# EDC_TUNED=true docker compose ... up lowers EDC's state machine wait from
+# 1000 ms to 10 ms (as bench-cross -edc-tuned does). docker compose ... down -v
+# removes everything; start again from there, as the wallets live in memory.
+#
+# Every container shares one network namespace (the "network" service), as in
+# deploy/alice-bob, so localhost means the same in each of them.
+# Development settings only: plain HTTP, fixed keys, a Vault in dev mode, and
+# a dashboard that may use the Docker socket (see README.md).
+#
+# Each program runs as a user of its own (user: below). The dashboard shows
+# the calls between the programs, and since all of them call from localhost,
+# the owner of a connection is what tells who sent a call
+# (dashboard/lib/programs.mjs holds the same numbers).
+name: speed-demo
+
+x-images:
+  # The Tractus-X images of the DCP interoperability checks (bench/archbench).
+  issuer: &issuer docker.io/tractusx/issuerservice:0.4.1@sha256:4fc515d6f7b31a04dabe31120cd0b7a8ae39f6b942eb17049dd5c99ca57f7d3e
+  wallet: &wallet docker.io/tractusx/identityhub-memory:0.4.1@sha256:9da1a406e6c47870f7b1d3ca12a620751ab1834caa84fcbc38c394fe2a887286
+  bdrs: &bdrs docker.io/tractusx/bdrs-server-memory:0.6.0@sha256:157696da8d5365e675c3e994f4b52e32ef5cbb392ae1b7ccd0c0ee57331601fe
+
+x-demo-keys:
+  # The issuer's super-user key: base64("super-user") "." anything.
+  issuer: &issuer-key c3VwZXItdXNlcg==.speed-demo-issuer-key
+  wallet: &wallet-key c3VwZXItdXNlcg==.speed-demo-wallet-key
+  bdrs: &bdrs-key speed-demo-bdrs-key
+
+x-connector: &connector
+  # The Go connector's published image. GO_CONNECTOR_IMAGE picks another
+  # one, such as an image you built from the connector's own repository.
+  image: ${GO_CONNECTOR_IMAGE:-ghcr.io/matbmoser/tractusx-go-connector/connector-catenax:v0.1.0}
+  network_mode: service:network
+  depends_on: {seed: {condition: service_completed_successfully}}
+  environment: &connector-env
+    CONNECTOR_CONFIG: /config.yaml
+    CONNECTOR_DEV: "true"   # plain API keys and HTTP DIDs in a configuration file: development only
+    VAULT_TOKEN: dev-token
+
+x-edc: &edc
+  pull_policy: never   # built by edc-provider: two builds of one tag at once fail
+  image: tractusx-edc-bench-cx:demo
+  network_mode: service:network
+  depends_on: {seed: {condition: service_completed_successfully}}
+  volumes: ["edc-config:/edc-config:ro"]
+
+x-dashboard: &dashboard
+  pull_policy: never   # built by seed: two builds of one tag at once fail
+  image: speed-demo-dashboard:demo
+  network_mode: service:network
+
+services:
+  # Holds the shared network namespace and the ports you reach from your
+  # machine: the dashboard, the two Go connectors, the two EDC management
+  # APIs and the DID documents of the wallets.
+  network:
+    image: docker.io/library/alpine:3.22
+    command: ["sleep", "infinity"]
+    init: true
+    # On this machine only: the dashboard can stop and start containers, and
+    # the EDC management APIs have no API key in this demo.
+    ports:
+      - "127.0.0.1:8800:8800"     # the dashboard
+      - "127.0.0.1:8080:8080"     # alice
+      - "127.0.0.1:9080:9080"     # bob
+      - "127.0.0.1:11193:11193"   # edc-provider management
+      - "127.0.0.1:12193:12193"   # edc-consumer management
+      - "127.0.0.1:18180:18180"   # the wallets' DID documents
+
+  postgres:   # the IssuerService's database
+    image: docker.io/library/postgres:18@sha256:e3d24f6906d0760bf4da0dae872415391ededefad23fd471c47dc53b0ddf3c42
+    network_mode: service:network
+    environment: {POSTGRES_HOST_AUTH_METHOD: trust, POSTGRES_DB: issuerservice, PGPORT: "25432"}
+    volumes: ["./issuer-db.sql:/docker-entrypoint-initdb.d/issuer-db.sql:ro"]
+    healthcheck: {test: ["CMD", "pg_isready", "-U", "postgres", "-p", "25432", "-q"], interval: 2s, retries: 30}
+
+  vault:      # keys of the issuer, the wallets' STS secrets, the connectors' secrets
+    image: docker.io/hashicorp/vault:1.17@sha256:74a4ab138ab5d64725e89cd9a9c73f7040c7fe49e98b71697b275ca9a69919df
+    network_mode: service:network
+    cap_add: [IPC_LOCK]
+    environment: {VAULT_DEV_ROOT_TOKEN_ID: dev-token, VAULT_DEV_LISTEN_ADDRESS: "127.0.0.1:28200", VAULT_ADDR: "http://127.0.0.1:28200"}
+    healthcheck: {test: ["CMD", "vault", "status"], interval: 2s, retries: 30}
+
+  issuer:     # the Tractus-X IssuerService: issues the Catena-X credentials
+    image: *issuer
+    user: "10022:10022"
+    network_mode: service:network
+    volumes: ["./identityhub/issuer.properties:/app/configuration.properties:ro"]
+    environment: {EDC_IH_API_SUPERUSER_KEY: *issuer-key}
+    depends_on: {postgres: {condition: service_healthy}, vault: {condition: service_healthy}}
+
+  identityhub: # the one Tractus-X IdentityHub: the wallets of all four participants
+    image: *wallet
+    user: "10021:10021"
+    network_mode: service:network
+    volumes: ["./identityhub/wallet.properties:/app/configuration.properties:ro"]
+    environment: {EDC_IH_API_SUPERUSER_KEY: *wallet-key}
+    depends_on: [network]
+
+  bdrs:       # the Tractus-X BPN-DID resolution service
+    image: *bdrs
+    user: "10023:10023"
+    network_mode: service:network
+    environment:
+      JAVA_TOOL_OPTIONS: >-
+        -Dedc.participant.id=BDRS -Dedc.hostname=localhost
+        -Dweb.http.port=18270 -Dweb.http.path=/api
+        -Dweb.http.directory.port=18271 -Dweb.http.directory.path=/api/directory
+        -Dweb.http.management.port=18272 -Dweb.http.management.path=/api/management
+        -Dweb.http.management.auth.type=tokenbased -Dweb.http.management.auth.key=speed-demo-bdrs-key
+        -Dedc.iam.issuer.id=required-but-not-used -Dedc.iam.trusted-issuer.0-issuer.id=did:web:localhost%3A18190:issuer
+        -Dedc.iam.did.web.use.https=false -Dedc.http.client.https.enforce=false
+        -Dedc.iam.credential.revocation.mimetype=*/* -Dedc.iam.credential.revocation.cache.validity=1000
+        -Dedc.jsonld.http.enabled=false -Dedc.jsonld.https.enabled=false
+    depends_on: [network]
+
+  # Once: the issuer's credential types; a wallet, credentials and a BDRS
+  # entry for each participant; the wallets' STS secrets into the Vault; the
+  # EDC runtimes' settings into the edc-config volume.
+  seed:
+    <<: *dashboard
+    build: {context: ./dashboard}
+    command: ["node", "seed.mjs"]
+    user: "0:0"   # a fresh volume belongs to root
+    volumes: ["edc-config:/edc-config"]
+    environment:
+      ISSUER_KEY: *issuer-key
+      WALLET_KEY: *wallet-key
+      BDRS_KEY: *bdrs-key
+      VAULT_TOKEN: dev-token
+      EDC_TUNED: ${EDC_TUNED:-false}
+    depends_on: [issuer, identityhub, bdrs]
+
+  alice:      # Go connector, the provider; configuration in connectors/alice.yaml
+    <<: *connector
+    user: "10001:10001"
+    volumes: ["./connectors/alice.yaml:/config.yaml:ro"]
+    environment:
+      <<: *connector-env
+      CONNECTOR_INTERNAL_SECRET: alice-demo-internal-secret-of-32-characters
+      CONNECTOR_GATEWAY_KEY_SEED: YWxpY2UtZGVtby1nYXRld2F5LWtleS1zZWVkLTMyYnk=
+
+  bob:        # Go connector, the consumer
+    <<: *connector
+    user: "10002:10002"
+    volumes: ["./connectors/bob.yaml:/config.yaml:ro"]
+    environment:
+      <<: *connector-env
+      CONNECTOR_INTERNAL_SECRET: bob-demo-internal-secret-of-32-characters!!
+      CONNECTOR_GATEWAY_KEY_SEED: Ym9iLWRlbW8tZ2F0ZXdheS1rZXktc2VlZC1vZi0zMmI=
+
+  edc-provider: # Tractus-X EDC, the provider: one JVM, ports 1119x and 11291
+    <<: *edc
+    build: {context: ./edc}
+    user: "10011:10011"
+    environment: {EDC_NAME: provider}
+
+  edc-consumer: # Tractus-X EDC, the consumer: one JVM, ports 1219x and 12291
+    <<: *edc
+    user: "10012:10012"
+    environment: {EDC_NAME: consumer}
+
+  # The dashboard on localhost:8800, and each provider's backend
+  # (127.0.0.1:18090 and :18091). It reads the calls between the
+  # programs off the loopback interface (tshark). It reads the CPU and memory
+  # of the four connectors and restarts them for the cold start race through
+  # the Docker socket, limited to this project's connector services.
+  dashboard:
+    <<: *dashboard
+    user: "0:0"   # the Docker socket belongs to root; see README.md
+    cap_add: [NET_RAW, NET_ADMIN]   # to read the calls between the programs off localhost
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./images:/assets/images:ro   # the official logo
+    environment:
+      VAULT_TOKEN: dev-token
+      DASHBOARD_HOST: 0.0.0.0   # inside the shared namespace; published on 127.0.0.1 only
+      IMAGES_DIR: /assets/images
+      COMPOSE_PROJECT: speed-demo
+    depends_on: [alice, bob, edc-provider, edc-consumer]
+
+volumes:
+  edc-config:   # the EDC runtimes' properties, written by the seed job

@@ -17,6 +17,7 @@ Tractus-X release.
 | **Minimum Tractus-X Dataspace (MXD)** · ⚠️ deprecated | ★★☆ Intermediate | Deploy your own Tractus-X connectors, or a whole small dataspace, on a local Kubernetes cluster. Follow-up guides cover access policies, file transfers and EDR transfers | [Site](https://eclipse-tractusx.github.io/tutorial-resources/mxd/) · [Source](mxd/README.md) |
 | **Digital Product Passport** · ⚠️ deprecated | ★★☆ Intermediate | Create a passport for your part and read it over the dataspace (Tractus-X Community Days workstream) | [Site](https://eclipse-tractusx.github.io/tutorial-resources/dpp-tutorial/) · [Source](dpp-tutorial/README.md) |
 | **IRS frontend challenge with GenAI** | ★★☆ Intermediate | Build a frontend for the Item Relationship Service with an AI assistant, in three phases | [Site](https://eclipse-tractusx.github.io/tutorial-resources/icc-irs-challenges/) · [Source](icc-irs-challenges/README.md) |
+| **Tractus-X Go Connector Speed Demo** · 🚧 draft | ★★☆ Intermediate | Run a Catena-X dataspace on your laptop with Docker Compose and race the Tractus-X Go connector against Tractus-X EDC, live, in every pairing | [Site](https://eclipse-tractusx.github.io/tutorial-resources/tractusx-go-connector-speed-demo/) · [Source](tractusx-go-connector-speed-demo/README.md) |
 | **Migration guides** | ★★★ Advanced | Move the PostgreSQL and Keycloak of a deployment from the Bitnami Helm charts to the CloudPirates charts | [Site](https://eclipse-tractusx.github.io/tutorial-resources/migration-guides/) · [PostgreSQL](migration-guides/GENERIC_POSTGRESQL_MIGRATION_GUIDE.md) · [Keycloak](migration-guides/GENERIC_BITNAMI_TO_CLOUDPIRATES_KEYCLOAK_MIGRATION_GUIDE.md) |
 
 ## What is in this repository
@@ -29,6 +30,7 @@ Tractus-X release.
 | [`dpp-tutorial/`](dpp-tutorial/) | The Digital Product Passport workstream |
 | [`icc-irs-challenges/`](icc-irs-challenges/) | The IRS frontend challenge and its AI assistant |
 | [`migration-guides/`](migration-guides/) | Helm chart migration guides |
+| [`tractusx-go-connector-speed-demo/`](tractusx-go-connector-speed-demo/) | The Tractus-X Go Connector Speed Demo: tutorial pages, screenshots, and the Docker Compose dataspace with its dashboard |
 | [`pages/`](pages/) | The home page of the website |
 
 ## The website
@@ -126,6 +128,7 @@ the tutorial is rebuilt. Change it on the tutorial's card in
 | IRS frontend challenge with GenAI | 1.0 | 1.0 (Dec 2024): the Community Days challenge, with fixes since |
 | Migration guides | 1.2 | 1.0 (Jan 2026): PostgreSQL guide · 1.1 (Feb 2026): Keycloak guide · 1.2 (Apr 2026): PostgreSQL guide reworked |
 | Minimum Tractus-X Dataspace (MXD) | 2.2 | 1.0 (Aug 2023): first published · 2.0 (Nov 2024): IdentityHub and STS replace MIW and Keycloak · 2.1 (Jan 2025): IdentityHub upgrade · 2.2 (Mar 2025): DCP issuance, Tractus-X EDC 0.9 |
+| Tractus-X Go Connector Speed Demo | 0.1 | 0.1 (Dec 2026): draft |
 | Digital Product Passport | 1.0 | 1.0 (Dec 2024): the Community Days workstream |
 
 ## Contributing

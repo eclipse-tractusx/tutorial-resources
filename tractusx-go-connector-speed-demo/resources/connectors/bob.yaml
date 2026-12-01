@@ -1,0 +1,52 @@
+#################################################################################
+#  Copyright (c) 2026 Catena-X Automotive Network e.V.
+#  Copyright (c) 2026 Contributors to the Eclipse Foundation
+#
+#  See the NOTICE file(s) distributed with this work for additional
+#  information regarding copyright ownership.
+#
+#  This program and the accompanying materials are made available under the
+#  terms of the Apache License, Version 2.0 which is available at
+#  https://www.apache.org/licenses/LICENSE-2.0.
+#
+#  Unless required by applicable law or agreed to in writing, software
+#  distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+#  WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
+#  License for the specific language governing permissions and limitations
+#  under the License.
+#
+#  AI Disclosure: This file was entirely AI-generated.
+#  The AI-generated portions are made available under CC0-1.0 and not subject
+#  to the project's license. The human contributor has reviewed and verified
+#  that the code is correct.
+#
+#  SPDX-License-Identifier: Apache-2.0 AND CC0-1.0
+
+# Bob, the consumer: it gets Alice's data. Its connector listens on localhost:9080; its wallet is
+# in the IdentityHub that deploy/alice-bob/compose.yaml starts, and its
+# credentials come from the IssuerService there. Development settings only.
+listen: ":9080"
+publicUrl: http://localhost:9080
+adminKey: admin-key
+network: {allowPrivate: true}            # the wallet, the issuer and the partner are on localhost
+dev: {httpDids: true}
+store: {driver: memory}
+# The development Vault of the compose file. The seed job put the wallet's
+# STS secret there; the connector keeps its own secrets (tokens, backend
+# credentials) there too, under its own prefix.
+vault:
+  type: hashicorp
+  prefix: bob
+  hashicorp: {address: "http://127.0.0.1:28200", mount: secret}   # token: VAULT_TOKEN
+extensions: [edc-management-v3, mcp]
+dataspaces:
+  catena-x:
+    trustedIssuers: ["did:web:localhost%3A18190:issuer"]        # the Tractus-X IssuerService
+    bdrs: {url: "http://localhost:18271/api/directory"}          # BPNL -> DID
+tenants:
+  - id: bob
+    name: Bob
+    did: did:web:localhost%3A18180:bob
+    apiKeys: [bob-key]
+    memberships: [{dataspace: catena-x, participantId: BPNL000000000002}]
+    wallet: {type: identityhub, tokenUrl: "http://localhost:18182/api/sts/token", clientSecret: "vault:identities/bob/wallet-secret"}

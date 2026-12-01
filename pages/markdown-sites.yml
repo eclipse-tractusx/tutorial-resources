@@ -84,3 +84,10 @@ sites:
       - {version: "1.0", date: Jan 2026, note: PostgreSQL guide.}
       - {version: "1.1", date: Feb 2026, note: Keycloak guide.}
       - {version: "1.2", date: Apr 2026, note: PostgreSQL guide reworked.}
+
+  - folder: tractusx-go-connector-speed-demo
+    title: Tractus-X Go Connector Speed Demo
+    description: Run a Catena-X dataspace on your laptop and race the Tractus-X Go connector against Tractus-X EDC, live.
+    version: "0.1"
+    history:
+      - {version: "0.1", date: Dec 2026, note: Draft.}
