@@ -136,7 +136,7 @@ that architecture together.
 
 | What | Where |
 |---|---|
-| The Tractus-X Go connector | [matbmoser/tractusx-go-connector](https://github.com/matbmoser/tractusx-go-connector), published as `ghcr.io/matbmoser/tractusx-go-connector/connector-catenax` |
+| The Tractus-X Go connector | [matbmoser/tractusx-go-connector](https://github.com/matbmoser/tractusx-go-connector), published on Docker Hub as `matbmoser/tractusx-go-connector-catenax` |
 | Tractus-X EDC | built from Maven Central in [resources/edc](resources/edc): Eclipse EDC 0.17.0 with the Tractus-X EDC 0.13.0 modules |
 | IssuerService, IdentityHub, BDRS | the published `tractusx/*` images on Docker Hub |
 | The dashboard | [resources/dashboard](resources/dashboard): Node.js with no dependencies, plus three.js for the 3D view |

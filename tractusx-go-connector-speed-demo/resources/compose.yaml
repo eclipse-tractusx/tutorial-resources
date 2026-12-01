@@ -71,7 +71,7 @@ x-demo-keys:
 x-connector: &connector
   # The Go connector's published image. GO_CONNECTOR_IMAGE picks another
   # one, such as an image you built from the connector's own repository.
-  image: ${GO_CONNECTOR_IMAGE:-ghcr.io/matbmoser/tractusx-go-connector/connector-catenax:v0.1.0}
+  image: ${GO_CONNECTOR_IMAGE:-docker.io/matbmoser/tractusx-go-connector-catenax:v0.1.0}
   network_mode: service:network
   depends_on: {seed: {condition: service_completed_successfully}}
   environment: &connector-env
