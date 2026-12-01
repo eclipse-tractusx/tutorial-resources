@@ -34,6 +34,7 @@
 import { broughtData, comparison, destinations, endOf, endsOf, linksOf } from './calls.js';
 import { CallList } from './calllist.js';
 import { el, formatMs, prefersLessMotion } from './dom.js';
+import { dataURL } from './recorded.js';
 
 const shortKind = { go: 'Go', edc: 'EDC' };
 // How often the connections are drawn anew while calls come in, and how
@@ -89,7 +90,7 @@ export class SpaceView {
   // askTotals fetches the totals since the dashboard started: the calls
   // themselves are kept for some minutes only.
   async askTotals() {
-    const res = await fetch('/api/calls/totals', { cache: 'no-store' }).catch(() => null);
+    const res = await fetch(dataURL('/api/calls/totals'), { cache: 'no-store' }).catch(() => null);
     if (!res?.ok) return;
     this.ever = await res.json();
     if (this.scope === 'ever') this.draw();

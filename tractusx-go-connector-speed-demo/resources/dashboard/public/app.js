@@ -24,6 +24,8 @@
 
 // The page: live when all four connectors answer, a replay of measured
 // numbers otherwise (or with ?replay=1). ?run=1 starts the race on load.
+// Without a server, on a static host, it shows a recorded run
+// (js/recorded.js) as it looked live, and the buttons play it back.
 //
 // Live, the buttons ask the server to run an act and the page draws the
 // act from the event stream (/api/events); in replay the same parts are
@@ -37,6 +39,7 @@ import { el, formatMiB, formatMs, formatRatio } from './js/dom.js';
 import { Lanes } from './js/lanes.js';
 import { FullView } from './js/fullview.js';
 import { DataspaceMap } from './js/map.js';
+import { dataURL, findRecording, isRecorded, recordingMeta, runOf } from './js/recorded.js';
 import { footprint, footprintKindName, playBoot, playRace, races, replayKindName } from './js/replay.js';
 import { Resources } from './js/resources.js';
 import { SpaceView } from './js/spaceview.js';
@@ -93,6 +96,7 @@ async function startAct(path, body = {}) {
 // walkthroughStep asks the server to run one step (or 'reset', with the
 // track to start over on) and draws the walkthrough as the server then has it.
 async function walkthroughStep(step, body = {}) {
+  if (isRecorded()) return view.walk.problem('This is a recorded run, so it sends no calls. Run the demo on your machine to send them yourself.');
   view.walk.setSending(true, step === 'reset' ? null : step);
   const res = await post(`/api/walkthrough/${encodeURIComponent(step)}`, body);
   const answer = res ? await res.json().catch(() => null) : null;
@@ -106,6 +110,7 @@ async function walkthroughStep(step, body = {}) {
 // plays the measured one back.
 function startRace() {
   if (page.mode === 'replay') return replayRace();
+  if (isRecorded()) return playRecordedRace();
   page.flows = chosenFlows();
   return startAct('/api/race', { flows: page.flows, sequential: $('sequential').checked });
 }
@@ -229,11 +234,16 @@ const connectorRow = (name, value, extra = {}) => {
 const bootRows = (boot) => Object.values(boot).map((b) => connectorRow(b.name, b.ms));
 const provisionRows = (provisioning) => Object.values(provisioning).map((p) => connectorRow(p.name, p.ms, { sub: `${liveKindName[p.kind]}, ${p.count} offers` }));
 
+function modeText(live) {
+  if (isRecorded()) return `Recorded run · ${recordingMeta().date}`;
+  return live ? `Live · ${readyCount()} of 4 ready` : 'Replay · measured numbers';
+}
+
 // chrome: the mode chip, the notices, which controls apply.
 function chrome() {
   const live = page.mode === 'live';
   const running = Boolean(page.busy) || page.playing || page.sending;
-  $('mode').textContent = live ? `Live · ${readyCount()} of 4 ready` : 'Replay · measured numbers';
+  $('mode').textContent = modeText(live);
   $('mode').classList.toggle('mode--live', live);
   // The race starts from the top of the page, from the lanes and from the
   // dataspace view: the same button in three places.
@@ -359,6 +369,28 @@ function replayRace() {
     lanes: stage, pairings: page.setup.pairings, run: replayRun(), sequential: $('sequential').checked,
     onDone: () => { page.playing = false; results(); tables(); chrome(); },
   });
+}
+
+// A recorded run plays back as it ran: its race, then its cold start.
+function playRecordedRace() {
+  const race = page.server.history[0];
+  page.playing = 'race';
+  chrome();
+  view.lanes.reset(null, { replay: true });
+  view.map.clearLinks();
+  results();
+  playRace({
+    lanes: stage, pairings: page.setup.pairings, run: runOf(race), sequential: race.sequential,
+    onDone: () => { page.playing = false; showLive(); chrome(); },
+  });
+}
+
+function playRecordedBoot() {
+  const started = performance.now();
+  const rows = bootRows(page.server.lastBoot).map((row) => ({ ...row, startedAt: started, finalMs: row.value }));
+  page.playing = 'boot';
+  chrome();
+  view.boot.play(rows, () => { page.playing = false; tables(); chrome(); });
 }
 
 function replayBoot() {
@@ -557,7 +589,7 @@ function wire() {
   for (const button of document.querySelectorAll('[data-act="race"]')) button.addEventListener('click', startRace);
   view.walk.wire();
   $('walk-reset').addEventListener('click', () => walkthroughStep('reset'));
-  $('coldstart').addEventListener('click', () => (page.mode === 'replay' ? replayBoot() : startAct('/api/coldstart')));
+  $('coldstart').addEventListener('click', coldStart);
   $('tables-details').addEventListener('toggle', tables);
   $('lanes-view').addEventListener('click', (event) => {
     const button = event.target.closest('[data-view]');
@@ -569,14 +601,29 @@ function wire() {
   $('logo').addEventListener('error', () => { $('logo').hidden = true; $('brand-text').hidden = false; });
 }
 
+function coldStart() {
+  if (page.mode === 'replay') return replayBoot();
+  if (isRecorded()) return page.server.lastBoot ? playRecordedBoot() : null;
+  return startAct('/api/coldstart');
+}
+
+// readState asks the server, and without one looks for a recorded run.
+async function readState() {
+  const res = await fetch('/api/state', { cache: 'no-store' }).catch(() => null);
+  if (res?.ok) return res.json();
+  if (!(await findRecording())) return null;
+  const recorded = await fetch(dataURL('/api/state'), { cache: 'no-store' }).catch(() => null);
+  return recorded?.ok ? recorded.json() : null;
+}
+
 async function main() {
   wire();
-  const res = await fetch('/api/state', { cache: 'no-store' }).catch(() => null);
-  if (!res?.ok) {
+  page.server = await readState();
+  if (!page.server) {
     say('The dashboard\'s server does not answer: start it with node server.mjs.');
     return;
   }
-  page.server = await res.json();
+  if (isRecorded()) say(`A recorded run, not a live one. ${recordingMeta().conditions}`);
   page.busy = page.server.busy;
   view.map.configure(setupFor('live'));
   for (const { name, ms } of Object.values(page.server.lastBoot ?? {})) view.map.setUpTime(name, ms);
@@ -585,14 +632,14 @@ async function main() {
   setMode(wantedMode());
   showRaceView(view.lanes.view);
   showTab(tabInAddress());
-  const walk = await fetch('/api/walkthrough', { cache: 'no-store' }).catch(() => null);
+  const walk = await fetch(dataURL('/api/walkthrough'), { cache: 'no-store' }).catch(() => null);
   if (walk?.ok) {
     view.walk.setBlocked(page.busy);
     view.walk.show(await walk.json());
   }
-  const kept = await fetch('/api/calls', { cache: 'no-store' }).catch(() => null);
+  const kept = await fetch(dataURL('/api/calls'), { cache: 'no-store' }).catch(() => null);
   if (kept?.ok) book.take((await kept.json()).calls);
-  listen();
+  if (!isRecorded()) listen();
   if (params.get('run') === '1') setTimeout(() => $('race').click(), 800);
 }
 

@@ -51,6 +51,7 @@ on:
       - "dpp-tutorial/**"
       - "icc-irs-challenges/**"
       - "migration-guides/**"
+      - "tractusx-go-connector-speed-demo/**"
       - ".github/scripts/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
@@ -122,10 +123,18 @@ jobs:
           npm run build -- --base-href=/tutorial-resources/policy-playground/
           cp -R dist/policy-playground "${GITHUB_WORKSPACE}/_site/policy-playground"
 
+      - name: Tractus-X Go Connector Speed Demo, a recorded run at /tractusx-go-connector-speed-demo/demo/
+        run: |
+          demo=_site/tractusx-go-connector-speed-demo/demo
+          cp -R tractusx-go-connector-speed-demo/resources/dashboard/public "${demo}"
+          mkdir -p "${demo}/images"
+          cp tractusx-go-connector-speed-demo/resources/images/logo_tractus-x.svg "${demo}/images/"
+
       - name: Every page the home page links to is there
         run: |
           for path in e2e-testing/index.html policy-playground/index.html edc-policy-playground/index.html mxd/index.html \
-                      dpp-tutorial/index.html icc-irs-challenges/index.html migration-guides/index.html; do
+                      dpp-tutorial/index.html icc-irs-challenges/index.html migration-guides/index.html \
+                      tractusx-go-connector-speed-demo/index.html tractusx-go-connector-speed-demo/demo/recorded/meta.json; do
             test -f "_site/${path}" || { echo "::error::_site/${path} is missing"; exit 1; }
           done
 
