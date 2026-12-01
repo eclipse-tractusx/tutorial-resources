@@ -114,6 +114,9 @@ services:
     network_mode: service:network
     environment: {POSTGRES_HOST_AUTH_METHOD: trust, POSTGRES_DB: issuerservice, PGPORT: "25432"}
     volumes: ["./issuer-db.sql:/docker-entrypoint-initdb.d/issuer-db.sql:ro"]
+    # In memory, like the Vault, the IdentityHub and BDRS: the image's own
+    # volume would outlive them and keep an issuer whose key is gone.
+    tmpfs: [/var/lib/postgresql]
     healthcheck: {test: ["CMD", "pg_isready", "-U", "postgres", "-p", "25432", "-q"], interval: 2s, retries: 30}
 
   vault:      # keys of the issuer, the wallets' STS secrets, the connectors' secrets

@@ -31,7 +31,7 @@ import { Show, datasetIds, medianFlow } from '../lib/show.mjs';
 
 // fakeDrivers records what the acts ask for; a Go consumer answers at once,
 // an EDC consumer after a few milliseconds.
-function fakeDrivers({ failFor = null } = {}) {
+function fakeDrivers({ failFor = null, hangFor = null } = {}) {
   const log = { published: {}, accessed: [], onboarded: [], ready: [] };
   return {
     log,
@@ -40,6 +40,7 @@ function fakeDrivers({ failFor = null } = {}) {
     async publish(provider, id) { (log.published[provider.name] ??= []).push(id); },
     async access(consumer, provider, dataset, { onPhase }) {
       if (consumer.name === failFor) throw new Error('refused');
+      if (consumer.name === hangFor) await sleep(1_000);
       log.accessed.push(dataset);
       await sleep(consumer.kind === 'edc' ? 4 : 0);
       const catalogAt = performance.now();
@@ -56,7 +57,7 @@ function fakeDrivers({ failFor = null } = {}) {
 function newShow(options = {}) {
   const events = [];
   const drivers = fakeDrivers(options);
-  const show = new Show({ connectors, pairings, drivers, docker: options.docker ?? null, emit: (e) => events.push(e) });
+  const show = new Show({ connectors, pairings, drivers, docker: options.docker ?? null, emit: (e) => events.push(e), flowLimitMs: options.flowLimitMs });
   return { show, drivers, events };
 }
 
@@ -99,6 +100,15 @@ test('a failing pairing reports its error and the others still finish', async ()
   assert.match(byId['edc-edc'].error, /refused/);
   assert.equal(byId['go-go'].error, undefined);
   assert.equal(byId['go-go'].timings.length, 1);
+});
+
+test('a flow that takes longer than the limit fails its lane and says so', async () => {
+  const { show, events } = newShow({ hangFor: 'edc-consumer', flowLimitMs: 50 });
+  const { lanes } = await show.race({ flows: 1 });
+  const byId = Object.fromEntries(lanes.map((l) => [l.pairing, l]));
+  assert.match(byId['edc-edc'].error, /timed out: no data after 0.05 s/);
+  assert.equal(byId['go-go'].error, undefined);
+  assert.ok(events.some((e) => e.type === 'flow' && e.phase === 'failed' && /timed out/.test(e.error)));
 });
 
 test('one pairing after the other runs each lane alone', async () => {

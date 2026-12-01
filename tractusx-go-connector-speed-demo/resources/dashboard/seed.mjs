@@ -165,12 +165,44 @@ async function writeEDCSettings(identities) {
   console.log(`EDC settings written to ${configDir}${tuned ? ' (state machines tuned to 10 ms)' : ''}`);
 }
 
+// earlierSetUp tells what an earlier run of this job left: 'none', a
+// 'complete' dataspace (docker compose up on a running stack starts this job
+// again), or a 'partial' one, when some services kept their data and others
+// started empty.
+async function earlierSetUp() {
+  if (!(await ok(`${services.issuerIdentity}/participants/issuer`, { headers: issuerKey }))) return 'none';
+  for (const name of Object.keys(connectors)) {
+    const held = await call('GET', `${services.walletIdentity}/participants/${name}/credentials`, { headers: walletKey }).catch(() => null);
+    const secret = await ok(`${services.vault}/${name}/identities/${name}/wallet-secret`, { headers: { 'X-Vault-Token': vaultToken } });
+    if ((held?.length ?? 0) < 3 || !secret) return 'partial';
+  }
+  return 'complete';
+}
+
+async function setUpDataspace() {
+  await setUpIssuer();
+  const identities = {};
+  for (const c of Object.values(connectors)) identities[c.name] = await setUpWallet(c);
+  for (const name of Object.keys(connectors)) await waitForCredentials(name);
+  return identities;
+}
+
+// The identities setUpWallet returned the first time: the STS client of a
+// wallet is its DID.
+function earlierIdentities() {
+  return Object.fromEntries(Object.keys(connectors).map((name) => [name, { did: walletDID(name), clientId: walletDID(name) }]));
+}
+
 await waitFor('the IssuerService', `${services.issuerIdentity}/participants`, issuerKey);
 await waitFor('the IdentityHub', `${services.walletIdentity}/participants`, walletKey);
 await waitFor('BDRS', services.bdrsHealth);
-await setUpIssuer();
-const identities = {};
-for (const c of Object.values(connectors)) identities[c.name] = await setUpWallet(c);
-for (const name of Object.keys(connectors)) await waitForCredentials(name);
-await writeEDCSettings(identities);
+const earlier = await earlierSetUp();
+if (earlier === 'partial') {
+  console.error('An earlier run left part of the dataspace behind. Start it afresh:\n'
+    + '  docker compose -f deploy/speed-demo/compose.yaml down -v\n'
+    + '  docker compose -f deploy/speed-demo/compose.yaml up --build');
+  process.exit(1);
+}
+if (earlier === 'complete') console.log('the dataspace is set up already, by an earlier run');
+await writeEDCSettings(earlier === 'complete' ? earlierIdentities() : await setUpDataspace());
 console.log('identities ready: alice, bob, edc-provider and edc-consumer each hold a MembershipCredential, a DataExchangeGovernanceCredential and a BpnCredential');

@@ -58,8 +58,8 @@ export class Show {
   // drivers: {ready(connector), onboard(connector), publish(provider, id),
   //           access(consumer, provider, dataset, {onPhase}), firstByte(grant)};
   // docker: {stop(service), start(service)} or null; emit(event).
-  constructor({ connectors, pairings, drivers, docker = null, emit = () => {} }) {
-    Object.assign(this, { connectors, pairings, drivers, docker, emit });
+  constructor({ connectors, pairings, drivers, docker = null, emit = () => {}, flowLimitMs = flowLimit }) {
+    Object.assign(this, { connectors, pairings, drivers, docker, emit, flowLimitMs });
     this.busy = null;
     // The connectors that were given what they need since their last start.
     this.onboarded = new Set();
@@ -199,7 +199,8 @@ export class Show {
   // first byte, read straight from the provider's data plane.
   runFlow(pairing, consumer, provider, dataset, index) {
     // Every call of this flow says so in a header, for the call log.
-    return flow.run(`${pairing.id}/${index}`, () => this.timeFlow(pairing, consumer, provider, dataset, index));
+    const timed = () => this.timeFlow(pairing, consumer, provider, dataset, index);
+    return flow.run(`${pairing.id}/${index}`, () => withinLimit(timed(), this.flowLimitMs));
   }
 
   async timeFlow(pairing, consumer, provider, dataset, index) {
@@ -218,6 +219,24 @@ export class Show {
     const timing = { provision, catalog: grant.catalogAt - start, negotiation: grant.agreedAt - start, transfer: ready - grant.agreedAt, total: at() };
     say('firstByte', { timing });
     return timing;
+  }
+}
+
+// flowLimit is how long one flow may take before its lane gives up and
+// says so: a demo that waits in silence looks broken. Any connector here
+// gets data within a few seconds; the calls of a flow that gives up still
+// end on their own (drivers.mjs gives each wait a minute).
+export const flowLimit = 50_000;
+
+async function withinLimit(work, limitMs) {
+  let timer;
+  const late = new Promise((_, reject) => {
+    timer = setTimeout(() => reject(new Error(`timed out: no data after ${limitMs / 1000} s`)), limitMs);
+  });
+  try {
+    return await Promise.race([work, late]);
+  } finally {
+    clearTimeout(timer);
   }
 }
 

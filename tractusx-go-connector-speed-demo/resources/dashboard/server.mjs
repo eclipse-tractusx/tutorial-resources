@@ -75,6 +75,9 @@ const names = Object.keys(connectors);
 const state = {
   status: Object.fromEntries(names.map((n) => [n, { ready: false }])),
   samples: Object.fromEntries(names.map((n) => [n, []])), // {at, cpu, memoryMiB}
+  // Every reading since the dashboard started, summed: the page's savings
+  // estimate averages over these, so a reload shows the same figure.
+  sums: Object.fromEntries(names.map((n) => [n, { cpu: 0, memoryMiB: 0, count: 0 }])),
   lastBoot: null,
   history: [],
 };
@@ -108,6 +111,10 @@ async function readStats() {
       const kept = state.samples[name];
       kept.push({ at: s.at, cpu, memoryMiB: s.memoryMiB, cpuNs: s.cpuNs });
       if (kept.length > samplesKept) kept.shift();
+      const sum = state.sums[name];
+      sum.cpu += cpu;
+      sum.memoryMiB += s.memoryMiB;
+      sum.count += 1;
       now[name] = { cpu, memoryMiB: s.memoryMiB, cpuSeconds: s.cpuNs / 1e9 };
     } catch {
       now[name] = null;
@@ -170,6 +177,7 @@ function publicState() {
     capture: { problem: capture.problem },
     callsSince: calls.since, // which run of the dashboard the call ids are from
     samples: state.samples,
+    sums: state.sums,
     lastBoot: state.lastBoot,
     history: state.history,
   };
