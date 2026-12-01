@@ -29,14 +29,16 @@ uses a new dataset, so no contract is reused. The big number on the right is the
 
 On the machine this tutorial was written on, the medians looked like this:
 
-![Time to data per pairing: Go → Go 83 ms, Go → EDC 3.03 s, EDC → Go 5.05 s, EDC → EDC 7.06 s](../assets/charts/time-to-data.svg)
+![Time to data per pairing: Go → Go 63 ms, Go → EDC 2.02 s, EDC → Go 5.04 s, EDC → EDC 6.04 s](../assets/charts/time-to-data.svg)
 
 | Pairing | Time to data |
 |---|---|
-| **Go → Go** | **83 ms** |
-| Go → EDC | 3.03 s |
-| EDC → Go | 5.05 s |
-| EDC → EDC | 7.06 s |
+| **Go → Go** | **63 ms** |
+| Go → EDC | 2.02 s |
+| EDC → Go | 5.04 s |
+| EDC → EDC | 6.04 s |
+
+You can also browse this exact run online: the [recorded demo](https://eclipse-tractusx.github.io/tutorial-resources/tractusx-go-connector-speed-demo/demo/).
 
 Your numbers will differ: everything shares your laptop's CPUs. **Compare the ratios, not
 the absolute times.**

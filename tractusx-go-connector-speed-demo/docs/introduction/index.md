@@ -1,12 +1,14 @@
 # 1 · Introduction
 
-Before you start anything, three short pages on **why** this demo exists.
+Before you start anything, four short pages on **why** this demo exists.
 
 1. [Two companies, one parts list](two-companies.md): the problem a connector solves, and
    why its speed matters.
 2. [A dataspace in two minutes](dataspace.md): who is in a Catena-X dataspace and what
    happens when data changes hands.
 3. [Why a Go connector](why-go.md): what the Tractus-X Go connector does differently.
+4. [Who needs this?](who-needs-this.md): who has the problem, and where to see the demo
+   online without installing anything.
 
 ## The key differences, in one minute
 

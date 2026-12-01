@@ -82,6 +82,7 @@ nav:
       - Two companies, one parts list: introduction/two-companies.md
       - A dataspace in two minutes: introduction/dataspace.md
       - Why a Go connector: introduction/why-go.md
+      - Who needs this?: introduction/who-needs-this.md
   - 2 · Deploy:
       - deploy/index.md
       - Get ready: deploy/01-get-ready.md

@@ -14,7 +14,7 @@ or start here on GitHub: [docs/index.md](docs/index.md).
 
 | Step | Pages |
 |---|---|
-| 1 · Introduction | [Two companies, one parts list](docs/introduction/two-companies.md) · [A dataspace in two minutes](docs/introduction/dataspace.md) · [Why a Go connector](docs/introduction/why-go.md) |
+| 1 · Introduction | [Two companies, one parts list](docs/introduction/two-companies.md) · [A dataspace in two minutes](docs/introduction/dataspace.md) · [Why a Go connector](docs/introduction/why-go.md) · [Who needs this?](docs/introduction/who-needs-this.md) |
 | 2 · Deploy | [Get ready](docs/deploy/01-get-ready.md) · [Start the dataspace](docs/deploy/02-start.md) · [Open the dashboard](docs/deploy/03-open.md) |
 | 3 · Explore | [The four companies](docs/explore/01-who.md) · [The race](docs/explore/02-race.md) · [Behind the scenes](docs/explore/03-behind-the-scenes.md) · [Step by step](docs/explore/04-step-by-step.md) · [Footprint](docs/explore/05-footprint.md) |
 | 4 · Conclusion | [One code base for all of us](docs/conclusion.md) |

@@ -1,0 +1,1 @@
+{"id":3178,"race":2,"at":1796156373553,"from":"bob","how":"socket","to":"vault","fromPlane":"control","toPlane":null,"api":"Secrets","method":"GET","path":"/v1/secret/data/{path}","status":200,"ms":0.376459,"lane":"go-go","flow":4,"request":null,"answer":{"size":2121,"type":"application/json","text":"(a secret in the Vault: (hidden on the page))","cut":false}}

@@ -12,6 +12,10 @@ them race.
 
 ![The dashboard of the speed demo, live with four connectors](assets/screenshots/01-dashboard.png)
 
+> [!TIP]
+> No time to install? Open the [recorded demo online](https://eclipse-tractusx.github.io/tutorial-resources/tractusx-go-connector-speed-demo/demo/),
+> and read [Who needs this?](introduction/who-needs-this.md) to see who it is for.
+
 ## Your path
 
 The tabs at the top lead you from left to right. Follow them in order.

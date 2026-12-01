@@ -1,0 +1,1 @@
+{"id":7526,"race":2,"at":1796156520837,"from":"bdrs","how":"socket","to":"issuer","fromPlane":null,"toPlane":null,"api":"Revocation list","method":"GET","path":"/statuslist/{id}","status":200,"ms":27.528040999999998,"lane":null,"flow":null,"request":null,"answer":{"size":993,"type":"application/vc+jwt","text":"(a signed token, hidden on the page)","cut":false}}

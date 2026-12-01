@@ -34,7 +34,7 @@
 import { broughtData, comparison, destinations, endOf, endsOf, linksOf } from './calls.js';
 import { CallList } from './calllist.js';
 import { el, formatMs, prefersLessMotion } from './dom.js';
-import { dataURL } from './recorded.js';
+import { dataURL, isRecorded } from './recorded.js';
 
 const shortKind = { go: 'Go', edc: 'EDC' };
 // How often the connections are drawn anew while calls come in, and how
@@ -84,7 +84,8 @@ export class SpaceView {
     }
     this.draw();
     this.askTotals();
-    setInterval(() => this.askTotals(), totalsEvery);
+    // A recorded run never changes, so there is nothing to ask for again.
+    if (!isRecorded()) setInterval(() => this.askTotals(), totalsEvery);
   }
 
   // askTotals fetches the totals since the dashboard started: the calls

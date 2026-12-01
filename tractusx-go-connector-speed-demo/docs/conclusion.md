@@ -6,16 +6,16 @@ You ran the race. Here is what it shows.
 
 The same run as in [Run the race](explore/02-race.md), compared with EDC → EDC:
 
-![How many times faster than EDC → EDC: EDC → Go 1.4×, Go → EDC 2.3×, Go → Go 85×](assets/charts/times-faster.svg)
+![How many times faster than EDC → EDC: EDC → Go 1.2×, Go → EDC 3.0×, Go → Go 95×](assets/charts/times-faster.svg)
 
 | Pairing | Time to data | Compared with EDC → EDC |
 |---|---|---|
-| EDC → EDC | 7.06 s | |
-| EDC → Go | 5.05 s | 1.4× faster |
-| Go → EDC | 3.03 s | 2.3× faster |
-| **Go → Go** | **83 ms** | **85× faster** |
+| EDC → EDC | 6.04 s | |
+| EDC → Go | 5.04 s | 1.2× faster |
+| Go → EDC | 2.02 s | 3.0× faster |
+| **Go → Go** | **63 ms** | **95× faster** |
 
-Measured on 2026-11-20 on one laptop, on this demo's stack: Tractus-X EDC 0.13.0, real DCP
+Recorded on 2026-12-01 on one laptop (Apple M3, 8 cores, 24 GB; Docker Desktop with 8 CPUs and 8 GB), on this demo's stack: Tractus-X EDC 0.13.0, real DCP
 through one IdentityHub, 5 flows per pairing, one pairing at a time.
 
 An exchange always involves two connectors, and it waits for the slower one. Replacing the

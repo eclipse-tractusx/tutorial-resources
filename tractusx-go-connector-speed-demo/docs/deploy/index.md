@@ -14,7 +14,7 @@ flowchart LR
 
 ---
 
-[← Why a Go connector](../introduction/why-go.md) · [Home](../index.md) · [Next: Get ready →](01-get-ready.md)
+[← Who needs this?](../introduction/who-needs-this.md) · [Home](../index.md) · [Next: Get ready →](01-get-ready.md)
 
 ## NOTICE
 
