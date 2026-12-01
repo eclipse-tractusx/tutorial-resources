@@ -116,7 +116,10 @@ def _build_panel(config) -> str:
         facts += [("Added", dates[0]), ("Updated", dates[1])]
     rows = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in facts)
 
-    authors = _authors(repository, path)
+    # Authors named in extra.tutorial.authors come first: people who wrote it
+    # without a commit in the folder, or before the first one is merged.
+    named = [(login, f"https://avatars.githubusercontent.com/{login}?v=4") for login in info.get("authors", [])]
+    authors = named + [a for a in _authors(repository, path) if a[0] not in info.get("authors", [])]
     people = ""
     if authors:
         items = "".join(

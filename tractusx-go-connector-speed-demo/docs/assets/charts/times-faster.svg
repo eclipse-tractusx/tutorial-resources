@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: CC-BY-4.0
+     SPDX-FileCopyrightText: 2026 Catena-X Automotive Network e.V.
+     SPDX-FileCopyrightText: 2026 Contributors to the Eclipse Foundation -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 308" width="760" height="308" role="img" aria-label="How many times faster than EDC → EDC" font-family="Manrope, Segoe UI, Helvetica, Arial, sans-serif">
+<title>How many times faster than EDC → EDC</title>
+<text x="0" y="24" fill="#8a8f98" font-size="18" font-weight="700">How many times faster than EDC → EDC</text>
+<text x="106" y="77.0" fill="#8a8f98" font-size="16" text-anchor="end">EDC → EDC</text>
+<rect x="120" y="56" width="5.8" height="30" rx="4" fill="#a78bfa"/>
+<text x="135.8" y="77.0" fill="#8a8f98" font-size="16">1.0×</text>
+<text x="106" y="129.0" fill="#8a8f98" font-size="16" text-anchor="end">EDC → Go</text>
+<rect x="120" y="108" width="8.1" height="30" rx="4" fill="#f5a623"/>
+<text x="138.1" y="129.0" fill="#8a8f98" font-size="16">1.4×</text>
+<text x="106" y="181.0" fill="#8a8f98" font-size="16" text-anchor="end">Go → EDC</text>
+<rect x="120" y="160" width="13.4" height="30" rx="4" fill="#f5a623"/>
+<text x="143.4" y="181.0" fill="#8a8f98" font-size="16">2.3×</text>
+<text x="106" y="233.0" fill="#8a8f98" font-size="16" text-anchor="end" font-weight="700">Go → Go</text>
+<rect x="120" y="212" width="490.0" height="30" rx="4" fill="#8bc34a"/>
+<text x="620.0" y="233.0" fill="#8a8f98" font-size="16" font-weight="700">85×</text>
+<line x1="120" y1="46" x2="120" y2="252" stroke="#8a8f9840" stroke-width="1.5"/>
+<text x="0" y="296" fill="#8a8f98" font-size="13">Median flow · 2026-11-20 · one laptop · real DCP · Tractus-X EDC 0.13.0</text></svg>

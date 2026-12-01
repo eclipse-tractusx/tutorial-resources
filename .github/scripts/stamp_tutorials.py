@@ -105,9 +105,15 @@ def authors_html(card_html: str, path: str) -> str | None:
     except (URLError, OSError, ValueError) as error:
         print(f"authors of {path} not updated: {error}", file=sys.stderr)
         return None
-    if not counts:
+    # data-authors="login login" names authors first: people who wrote the
+    # tutorial without a commit in its folder, or before the first is merged.
+    named = re.search(r'data-authors="([^"]+)"', card_html)
+    named = named.group(1).split() if named else []
+    for login in named:
+        avatars.setdefault(login, f"https://avatars.githubusercontent.com/{login}?v=4")
+    if not counts and not named:
         return None
-    logins = [login for login, _ in counts.most_common()]
+    logins = named + [login for login, _ in counts.most_common() if login not in named]
     items = []
     for login in logins[:SHOWN_AUTHORS]:
         name = html_lib.escape(login)
