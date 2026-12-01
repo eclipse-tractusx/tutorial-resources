@@ -1,0 +1,103 @@
+#################################################################################
+# Copyright (c) 2026 Catena-X Automotive Network e.V.
+# Copyright (c) 2026 Contributors to the Eclipse Foundation
+#
+# See the NOTICE file(s) distributed with this work for additional
+# information regarding copyright ownership.
+#
+# This program and the accompanying materials are made available under the
+# terms of the Apache License, Version 2.0 which is available at
+# https://www.apache.org/licenses/LICENSE-2.0.
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+# WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
+# License for the specific language governing permissions and limitations
+# under the License.
+#
+# AI Disclosure: This file was written with an AI assistant. The AI-generated
+# portions are made available under CC0-1.0. The human contributor has
+# reviewed and verified it.
+#
+# SPDX-License-Identifier: Apache-2.0 AND CC0-1.0
+#################################################################################
+
+# Site configuration for the Tractus-X Go Connector Speed Demo tutorial. The
+# pages under docs/ are plain Markdown and read fine on GitHub; this turns
+# them into a site with one tab per part, read from left to right:
+#
+#   pip install -r ../e2e-testing/requirements.txt
+#   mkdocs serve          # preview on http://localhost:8000
+#   mkdocs build --strict # what the workflow runs
+
+INHERIT: ../pages/theme/mkdocs-base.yml
+
+site_name: Tractus-X Go Connector Speed Demo
+site_description: Run a Catena-X dataspace on your laptop and race the Tractus-X Go connector against Tractus-X EDC, live.
+site_url: https://eclipse-tractusx.github.io/tutorial-resources/tractusx-go-connector-speed-demo/
+edit_uri: edit/main/tractusx-go-connector-speed-demo/docs/
+
+# The header, footer and colours come from pages/theme/mkdocs-base.yml. This
+# site adds tabs: introduction, deploy, explore, conclusion.
+theme:
+  features:
+    - navigation.tabs
+    - navigation.expand
+    - navigation.top
+    - navigation.indexes
+    - content.code.copy
+    - search.highlight
+    - toc.follow
+
+extra_javascript:
+  - assets/javascripts/diagrams.js
+
+hooks:
+  - hooks/page_nav.py
+  - ../pages/theme/hooks/preview.py
+  - ../pages/theme/hooks/about.py
+
+extra:
+  tutorial:
+    version: "0.1"
+    authors: [matbmoser, ThomasObermeyer]
+    history:
+      - version: "0.1"
+        date: Dec 2026
+        note: Draft.
+
+validation:
+  nav:
+    omitted_files: warn
+    not_found: warn
+  links:
+    not_found: warn
+    anchors: warn
+    unrecognized_links: warn
+
+nav:
+  - Home: index.md
+  - 1 · Introduction:
+      - introduction/index.md
+      - Two companies, one parts list: introduction/two-companies.md
+      - A dataspace in two minutes: introduction/dataspace.md
+      - Why a Go connector: introduction/why-go.md
+  - 2 · Deploy:
+      - deploy/index.md
+      - Get ready: deploy/01-get-ready.md
+      - Start the dataspace: deploy/02-start.md
+      - Open the dashboard: deploy/03-open.md
+  - 3 · Explore:
+      - explore/index.md
+      - Meet the four companies: explore/01-who.md
+      - Run the race: explore/02-race.md
+      - Look behind the scenes: explore/03-behind-the-scenes.md
+      - One exchange, step by step: explore/04-step-by-step.md
+      - Start-up and footprint: explore/05-footprint.md
+  - 4 · Conclusion: conclusion.md
+  - Reference:
+      - reference/index.md
+      - Options: reference/options.md
+      - Troubleshooting: reference/troubleshooting.md
+      - Security: reference/security.md
+      - The files: reference/files.md
