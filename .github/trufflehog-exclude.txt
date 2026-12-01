@@ -1,0 +1,18 @@
+# Paths TruffleHog skips (secrets-scan.yml, --exclude-paths): one regular
+# expression per line. Each entry holds example values, not secrets.
+# Copyright (c) 2026 Contributors to the Eclipse Foundation
+# SPDX-License-Identifier: Apache-2.0
+
+# Pull request previews on the pr-previews branch (<number>/...): built
+# copies of the tutorials below.
+^[0-9]+/
+
+# Local database URLs of tutorials (jdbc:postgresql://localhost..., no password).
+^mxd/2_MXD_Setup\.md$
+^mxd/README\.md$
+^mxd/docs/Trudy Connector Tutorial\.md$
+^mxd/backend-service/dataspaceconnector-configuration\.properties$
+^tractusx-go-connector-speed-demo/resources/identityhub/issuer\.properties$
+
+# A self-signed example key of a removed performance-test ingress.
+^mxd/performance-tests/prometheus/prometheus-ingress\.yaml$
