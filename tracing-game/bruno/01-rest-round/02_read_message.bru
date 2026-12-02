@@ -1,0 +1,35 @@
+meta {
+  name: 02_read_message
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{base_url}}/inbox/{{message_id}}
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{company_token}}
+}
+
+docs {
+  The item you were addressed with. Copy notification.trace_token into
+  trace_token and notification.component_code into component_code before you
+  investigate.
+
+  message_id is the integer `id` of the `"current": true` entry from
+  01_open_inbox, not its position in the list. An unknown id answers 404; a
+  spare stack answers 423 inactive.
+
+  The item names a product and its failure, never the defect.
+
+  After you investigate, the item is no longer current. The answer is stored as
+  the next `result` message — read that one if you need the answer's fields
+  again.
+}
+
+settings {
+  encodeUrl: true
+}

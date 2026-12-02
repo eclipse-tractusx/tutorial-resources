@@ -1,0 +1,6 @@
+{
+  "version": "1",
+  "name": "Tracing Game — Player Manual",
+  "type": "collection",
+  "ignore": ["node_modules", ".git"]
+}

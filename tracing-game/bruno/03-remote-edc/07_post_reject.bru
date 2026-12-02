@@ -1,0 +1,42 @@
+meta {
+  name: 07_post_reject
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{edr_endpoint}}
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: {{edr_auth}}
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "trace_token": "{{bounce_trace_token}}",
+    "reason": "We do not produce this part.",
+    "notification": {{bounce_notification}},
+    "bounce_url": "{{bounce_url}}",
+    "bounce_dsp": "{{bounce_dsp}}",
+    "bounce_did": "{{bounce_did}}",
+    "bounce_asset": "{{bounce_asset}}"
+  }
+}
+
+docs {
+  The second half of a reject: the item, straight back into the sender's data
+  plane. Run 01-05 first with peer_dsp = bounce_dsp, peer_did = bounce_did,
+  peer_asset = bounce_asset, all from the report answer. The sender's `reject` route is tokenless, so no ?token= goes
+  on the URL. The body is the report answer, whole: the retry token, the reason
+  and the notification object. Do not rebuild the item.
+
+  A refusal shows as `500`; 502 moved nothing.
+}
+
+settings {
+  encodeUrl: true
+}

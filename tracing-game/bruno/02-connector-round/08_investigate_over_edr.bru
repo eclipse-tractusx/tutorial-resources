@@ -1,0 +1,41 @@
+meta {
+  name: 08_investigate_over_edr
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{edr_endpoint}}?token={{company_token}}
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: {{edr_auth}}
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "company_code": "{{company_code}}",
+    "component_code": "{{component_code}}",
+    "trace_token": "{{trace_token}}"
+  }
+}
+
+docs {
+  The investigation, into your own seat's `investigate` offer. Run 01-05
+  against YOURSELF with provider_asset_id `<seat>-investigate-asset` first;
+  the endpoint and edr_auth are that negotiation's.
+
+  The body is the same as `../01-rest-round/03_investigate`; the company token
+  rides the query as ?token= because the data plane drops the header.
+
+  A refusal arrives at the EDR as `500`; the seat's own status rides in `errors`
+  where it survives (`500 - .` is the current response-model defect,
+  player-backend#36 — re-post against the game host to see the reason).
+}
+
+settings {
+  encodeUrl: true
+}

@@ -1,0 +1,39 @@
+meta {
+  name: 01_catalog_request
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{mgmt_url}}/management/v3/catalog/request
+  body: json
+  auth: none
+}
+
+headers {
+  X-Api-Key: {{mgmt_api_key}}
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "@context": { "@vocab": "https://w3id.org/edc/v0.0.1/ns/" },
+    "@type": "CatalogRequest",
+    "counterPartyId": "{{peer_did}}",
+    "counterPartyAddress": "{{peer_dsp}}",
+    "protocol": "dataspace-protocol-http:2025-1"
+  }
+}
+
+docs {
+  Ask the other company's connector for its catalog. Never your own seat here:
+  fill peer_dsp, peer_did and peer_asset from your investigate answer
+  (next_recall_dsp, next_recall_did, next_recall_asset) for a forward, or from
+  your report answer (bounce_dsp, bounce_did, bounce_asset) for a bounce. Copy
+  the dataset @id into peer_asset and the @id of its hasPolicy offer into
+  offer_id.
+}
+
+settings {
+  encodeUrl: true
+}

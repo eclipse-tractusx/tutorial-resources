@@ -1,0 +1,29 @@
+meta {
+  name: 07_read_own_message
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{edr_endpoint}}/{{message_id}}?token={{company_token}}
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: {{edr_auth}}
+}
+
+docs {
+  One message, on the same EDR and agreement as 06 — the id sits after the
+  endpoint, not after `/inbox`. Copy its `notification.trace_token` into
+  trace_token and its `notification.component_code` into component_code, then
+  investigate.
+
+  A number the seat does not know answers 500 with an empty errors list too;
+  re-read 06 when unsure of the id.
+}
+
+settings {
+  encodeUrl: true
+}
