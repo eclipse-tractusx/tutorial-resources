@@ -1,0 +1,97 @@
+# SPDX-FileCopyrightText: 2026 Contributors to the Eclipse Foundation
+# SPDX-License-Identifier: Apache-2.0
+#
+# E2E test spec. Rendered to docs/specs/dataspace-mgm.md by
+# specs/build_specs.py. Edit this file, not the page.
+
+$schema: ./spec.schema.json
+product: dataspace-mgm
+specVersion: '1.0'
+status: draft
+statusNote: >-
+  Not run yet. The services and their identity provider are not in the workshop environment. Build
+  and compile it in the workshop; run it where the product is deployed. Check each path against
+  the OpenAPI of the release you test.
+inOneSentence: >-
+  A participant's data is read through the dataspace management services, and a caller without
+  a token is refused.
+whatItDoes: >-
+  The Dataspace Management Services are the backend of the new Portal: participant onboarding,
+  membership and the dataspace's own administration.
+journey:
+  yourSide: The dataspace management services
+  partnerSide: The test, acting as a participant's integration
+  moves:
+  - The participant gets a token.
+  - It reads its own participant data.
+  - A request without a token is refused.
+tck:
+  id: dataspace-mgm-e2e
+  folder: tck/e2e
+  standards: []
+  infrastructure:
+    engine: []
+    sut: []
+  runsInWorkshop: false
+  workflow:
+    runInToolbox: false
+    note: >-
+      Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.
+  variables:
+  - id: dsm_url
+    kind: input
+    scope: sut
+    what: Base URL of the services.
+    example: https://dataspace-mgm.example.org/api
+  - id: token_url
+    kind: input
+    scope: sut
+    what: Token endpoint of the identity provider the product trusts.
+    example: https://centralidp.example.org/auth/realms/CX-Central/protocol/openid-connect/token
+  - id: client_id
+    kind: input
+    scope: engine
+    what: The technical user the test calls the product as.
+  - id: client_secret
+    kind: input
+    scope: engine
+    what: Its secret. Supplied when the TCK runs, never written into a file.
+tests:
+- file: own_participant.yaml
+  id: own-participant
+  name: A participant reads its own data
+  kinds:
+  - positive
+  proves: A participant sees what the dataspace knows about it.
+  execution:
+  - do: Get a token with the client credentials.
+    step: security/oauth2/client_credentials
+    check:
+    - An access token is returned.
+  - do: GET the participant's own record, as the OpenAPI document names it.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - The BPN is the token's.
+- file: no_token_is_refused.yaml
+  id: no-token-is-refused
+  name: The services refuses a caller without a token
+  kinds:
+  - negative
+  proves: The data is not open to anyone who finds the address.
+  execution:
+  - do: GET the participant's own record, without an Authorization header.
+    step: http/http_request
+    check:
+    - The answer is 401.
+breakItOnPurpose:
+- test: own_participant.yaml
+  change: Expect another BPN.
+  expect: The check fails.
+notInScope:
+- Onboarding a new participant.
+pitfalls:
+- 'The project is young: read the OpenAPI document of the release, the paths change.'
+sources:
+- label: Dataspace Management Services repository
+  url: https://github.com/eclipse-tractusx/dataspace-mgm-services
