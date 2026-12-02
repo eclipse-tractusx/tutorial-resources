@@ -3095,14 +3095,15 @@ lists what it answers.</p>
 <h2 id="the-product-mocks">The product mocks<a class="headerlink" href="#the-product-mocks" title="Permanent link">&para;</a></h2>
 <p>Teams whose product does not run in the workshop test a WireMock of it. One WireMock serves all
 17 products, each under <code>/mock/&lt;product&gt;/</code>.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># Set your host name in mocks/deploy/kustomization.yaml first.</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># The host is test-suite-mocks-txcd.test.tractus-x.com: change it in mocks/deploy/kustomization.yaml if yours differs.</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>python<span class="w"> </span>e2e-testing/mocks/deploy/build_mappings.py<span class="w">      </span><span class="c1"># collects every product's mappings</span>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>kubectl<span class="w"> </span>create<span class="w"> </span>namespace<span class="w"> </span>e2e-mocks
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>kubectl<span class="w"> </span>apply<span class="w"> </span>-k<span class="w"> </span>e2e-testing/mocks/deploy<span class="w"> </span>-n<span class="w"> </span>e2e-mocks
 </code></pre></div>
 <p>Give it a certificate under the secret <code>e2e-mocks-tls</code>, or remove the <code>tls</code> block of the Ingress.
 Each team's product address is then <code>https://&lt;host&gt;/mock/&lt;product&gt;/…</code> (the prefix of its spec),
-and the Bruno collections need <code>mockAdmin</code> set to <code>https://&lt;host&gt;/__admin</code>.</p>
+and the Bruno collections' <code>workshop</code> environment already points at that host. The handout build
+writes each mocked team's environment with its keys to <code>out/&lt;team&gt;.bruno-workshop.bru</code>.</p>
 <div class="admonition important">
 <p class="admonition-title">Important</p>
 <p>The mocks keep each test's state in memory, and the admin API that resets it is open to anyone
