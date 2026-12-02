@@ -1,0 +1,22 @@
+{
+  "name": "decentral identity",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/mock/portal/api/administration/companydata/decentralidentity/urls"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "decentralIdentityManagementAuthUrl": "http://wallet-stub.local/oauth/token",
+      "decentralIdentityManagementServiceUrl": "http://wallet-stub.local/api",
+      "did": "did:web:wallet-stub.local:BPNL000000000001"
+    },
+    "transformers": [
+      "response-template"
+    ]
+  }
+}

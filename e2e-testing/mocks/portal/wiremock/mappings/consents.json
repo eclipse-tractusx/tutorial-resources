@@ -1,0 +1,21 @@
+{
+  "name": "consents",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/mock/portal/api/registration/application/5e1a0c6e-0000-4000-8000-00000000a991/companyRoleAgreementConsents"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": 1,
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "scenarioName": "app",
+  "requiredScenarioState": "Details",
+  "newScenarioState": "Consented"
+}

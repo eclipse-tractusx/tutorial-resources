@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "managed-simple-data-exchanger mock",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

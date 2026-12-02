@@ -1,0 +1,25 @@
+meta {
+  name: Prepare: stock is Started
+  type: http
+  seq: 1
+}
+
+put {
+  url: {{mockAdmin}}/scenarios/stock/state
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "state": "Started"
+  }
+}
+
+assert {
+  res.status: lt 300
+}
+
+docs {
+  PURIS has not fetched yet. After your TCK's refresh call, run the next request: it is PURIS fetching from TestLab's mock.
+}

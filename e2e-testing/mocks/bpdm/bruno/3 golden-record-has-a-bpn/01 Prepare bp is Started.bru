@@ -1,0 +1,25 @@
+meta {
+  name: Prepare: bp is Started
+  type: http
+  seq: 1
+}
+
+put {
+  url: {{mockAdmin}}/scenarios/bp/state
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "state": "Started"
+  }
+}
+
+assert {
+  res.status: lt 300
+}
+
+docs {
+  Upload E2E-BP-1 and set it ready: the first sharing-state read says Pending, the next Success, then the output has BPN BPNL00000000E2E1.
+}

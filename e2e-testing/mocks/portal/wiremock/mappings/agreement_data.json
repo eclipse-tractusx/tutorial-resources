@@ -1,0 +1,33 @@
+{
+  "name": "agreement data",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/mock/portal/api/registration/companyRoleAgreementData"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "companyRoles": [
+        {
+          "companyRole": "ACTIVE_PARTICIPANT",
+          "agreementIds": [
+            "5e1a0c6e-0000-4000-8000-00000000a6e1"
+          ]
+        }
+      ],
+      "agreements": [
+        {
+          "agreementId": "5e1a0c6e-0000-4000-8000-00000000a6e1",
+          "name": "Terms"
+        }
+      ]
+    },
+    "transformers": [
+      "response-template"
+    ]
+  }
+}

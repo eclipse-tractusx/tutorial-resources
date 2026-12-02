@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "portal mock",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

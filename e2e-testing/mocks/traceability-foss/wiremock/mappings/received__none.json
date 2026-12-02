@@ -1,0 +1,26 @@
+{
+  "name": "received: none",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/mock/traceability-foss/api/notifications/filter"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "page": 0,
+      "pageCount": 0,
+      "pageSize": 10,
+      "totalItems": 0,
+      "content": []
+    },
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "scenarioName": "received",
+  "requiredScenarioState": "Started"
+}

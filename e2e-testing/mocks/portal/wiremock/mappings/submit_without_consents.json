@@ -1,0 +1,23 @@
+{
+  "name": "submit without consents",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/mock/portal/api/registration/application/5e1a0c6e-0000-4000-8000-00000000a991/submitRegistration"
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "title": "consents missing",
+      "status": 400
+    },
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "scenarioName": "app",
+  "requiredScenarioState": "Details"
+}

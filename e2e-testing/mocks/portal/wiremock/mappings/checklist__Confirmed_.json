@@ -1,0 +1,41 @@
+{
+  "name": "checklist (Confirmed)",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/mock/portal/api/administration/registration/applications/5e1a0c6e-0000-4000-8000-00000000a991/checklistDetails"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": [
+      {
+        "typeId": "REGISTRATION_VERIFICATION",
+        "statusId": "DONE"
+      },
+      {
+        "typeId": "BUSINESS_PARTNER_NUMBER",
+        "statusId": "DONE"
+      },
+      {
+        "typeId": "IDENTITY_WALLET",
+        "statusId": "DONE"
+      },
+      {
+        "typeId": "BPNL_CREDENTIAL",
+        "statusId": "DONE"
+      },
+      {
+        "typeId": "MEMBERSHIP_CREDENTIAL",
+        "statusId": "DONE"
+      }
+    ],
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "scenarioName": "app",
+  "requiredScenarioState": "Confirmed"
+}

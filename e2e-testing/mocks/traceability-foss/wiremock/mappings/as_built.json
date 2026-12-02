@@ -1,0 +1,31 @@
+{
+  "name": "as built",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/mock/traceability-foss/api/assets/as-built"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "page": 0,
+      "pageCount": 1,
+      "pageSize": 10,
+      "totalItems": 1,
+      "content": [
+        {
+          "id": "urn:uuid:5e1a0c6e-0000-4000-8000-0000000a55e1",
+          "manufacturerId": "BPNL000000000001",
+          "semanticDataModel": "SERIALPART",
+          "owner": "OWN"
+        }
+      ]
+    },
+    "transformers": [
+      "response-template"
+    ]
+  }
+}

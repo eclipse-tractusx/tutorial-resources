@@ -1,0 +1,26 @@
+{
+  "name": "search offers",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/mock/managed-simple-data-exchanger/api/query-data-offers"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": [
+      {
+        "connectorId": "BPNL000000000002",
+        "assetId": "e2e-partner-serialpart",
+        "manufacturerPartId": "E2E-PARTNER-PART",
+        "offerId": "e2e-offer",
+        "title": "Serial part"
+      }
+    ],
+    "transformers": [
+      "response-template"
+    ]
+  }
+}

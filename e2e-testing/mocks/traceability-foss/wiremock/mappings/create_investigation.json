@@ -1,0 +1,23 @@
+{
+  "name": "create investigation",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/mock/traceability-foss/api/notifications"
+  },
+  "response": {
+    "status": 201,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "id": 7
+    },
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "scenarioName": "sent",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "Created"
+}

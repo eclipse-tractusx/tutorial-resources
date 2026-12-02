@@ -1,0 +1,17 @@
+{
+  "name": "ready to share again",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/mock/bpdm/gate/v6/sharing-state/ready"
+  },
+  "response": {
+    "status": 204,
+    "headers": {
+      "Content-Type": "application/json"
+    }
+  },
+  "scenarioName": "bp",
+  "requiredScenarioState": "Renamed",
+  "newScenarioState": "PendingRenamed"
+}

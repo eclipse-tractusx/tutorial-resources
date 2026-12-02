@@ -1,0 +1,17 @@
+{
+  "name": "delete upload",
+  "priority": 5,
+  "request": {
+    "method": "DELETE",
+    "urlPath": "/mock/managed-simple-data-exchanger/api/serialpart/delete/5e1a0c6e-0000-4000-8000-000000005de1"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    }
+  },
+  "scenarioName": "upload",
+  "requiredScenarioState": "Completed",
+  "newScenarioState": "Deleted"
+}

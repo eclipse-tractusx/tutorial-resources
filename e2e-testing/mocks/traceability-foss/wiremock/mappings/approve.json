@@ -1,0 +1,17 @@
+{
+  "name": "approve",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/mock/traceability-foss/api/notifications/7/approve"
+  },
+  "response": {
+    "status": 204,
+    "headers": {
+      "Content-Type": "application/json"
+    }
+  },
+  "scenarioName": "sent",
+  "requiredScenarioState": "Created",
+  "newScenarioState": "Sent"
+}

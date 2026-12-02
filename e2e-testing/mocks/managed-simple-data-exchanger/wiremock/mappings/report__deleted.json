@@ -1,0 +1,25 @@
+{
+  "name": "report: deleted",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/mock/managed-simple-data-exchanger/api/processing-report/5e1a0c6e-0000-4000-8000-000000005de1"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "processId": "5e1a0c6e-0000-4000-8000-000000005de1",
+      "numberOfItems": 1,
+      "numberOfDeletedItems": 1,
+      "status": "COMPLETED"
+    },
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "scenarioName": "upload",
+  "requiredScenarioState": "Deleted"
+}

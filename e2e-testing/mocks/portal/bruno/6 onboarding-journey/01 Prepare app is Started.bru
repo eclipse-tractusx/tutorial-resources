@@ -1,0 +1,25 @@
+meta {
+  name: Prepare: app is Started
+  type: http
+  seq: 1
+}
+
+put {
+  url: {{mockAdmin}}/scenarios/app/state
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "state": "Started"
+  }
+}
+
+assert {
+  res.status: lt 300
+}
+
+docs {
+  An invited company with an empty application 5e1a0c6e-0000-4000-8000-00000000a991. Details, consents, submit, approve: the mock moves to CONFIRMED with BPN BPNL000000000002.
+}

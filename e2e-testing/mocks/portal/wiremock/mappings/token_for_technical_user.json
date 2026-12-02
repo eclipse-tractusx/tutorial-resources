@@ -1,0 +1,24 @@
+{
+  "name": "token for technical user",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/mock/portal/api/auth/realms/CX-Central/protocol/openid-connect/token"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "access_token": "eyJhbGciOiJub25lIn0.eyJzdWIiOiJzYS1lMmUifQ.",
+      "token_type": "Bearer",
+      "expires_in": 300
+    },
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "scenarioName": "sa",
+  "requiredScenarioState": "Created"
+}

@@ -1,0 +1,19 @@
+meta {
+  name: What did my test call
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{mockAdmin}}/requests
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: lt 300
+}
+
+docs {
+  Every call your TCK made, newest first, with the mapping that answered.
+}

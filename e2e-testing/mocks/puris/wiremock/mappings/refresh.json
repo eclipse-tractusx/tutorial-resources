@@ -1,0 +1,17 @@
+{
+  "name": "refresh",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/mock/puris/catena/stockView/refresh"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    }
+  },
+  "scenarioName": "stock",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "Requested"
+}

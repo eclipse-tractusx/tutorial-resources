@@ -48,6 +48,12 @@ cd industry-core-hub/tck-sample && testlab run index.yaml --yes
 | SSI DIM Wallet Stub | ✓ | ✓ | – |
 | SSI Credential Issuer | ✓ | ✓ | – |
 | Dataspace Management | ✓ | ✓ | – |
+| Portal | ✓ | ✓ | – |
+| BPDM | ✓ | ✓ | – |
+| Traceability FOSS | ✓ | ✓ | – |
+| PURIS | ✓ | ✓ | – |
+| Knowledge Agents | ✓ | ✓ | – |
+| Simple Data Exchanger | ✓ | ✓ | – |
 
 ## NOTICE
 

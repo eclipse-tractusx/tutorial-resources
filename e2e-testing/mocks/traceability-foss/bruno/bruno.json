@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "traceability-foss mock",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

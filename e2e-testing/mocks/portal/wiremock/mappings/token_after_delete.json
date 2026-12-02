@@ -1,0 +1,22 @@
+{
+  "name": "token after delete",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/mock/portal/api/auth/realms/CX-Central/protocol/openid-connect/token"
+  },
+  "response": {
+    "status": 401,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "error": "invalid_client"
+    },
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "scenarioName": "sa",
+  "requiredScenarioState": "Deleted"
+}

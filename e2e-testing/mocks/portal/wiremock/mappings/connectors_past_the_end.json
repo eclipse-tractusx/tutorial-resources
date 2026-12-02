@@ -1,0 +1,26 @@
+{
+  "name": "connectors past the end",
+  "priority": 6,
+  "request": {
+    "method": "GET",
+    "urlPath": "/mock/portal/api/administration/Connectors"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "meta": {
+        "totalElements": 1,
+        "totalPages": 1,
+        "page": 1,
+        "contentSize": 0
+      },
+      "content": []
+    },
+    "transformers": [
+      "response-template"
+    ]
+  }
+}

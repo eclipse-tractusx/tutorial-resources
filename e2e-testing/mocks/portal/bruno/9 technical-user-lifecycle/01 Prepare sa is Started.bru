@@ -1,0 +1,25 @@
+meta {
+  name: Prepare: sa is Started
+  type: http
+  seq: 1
+}
+
+put {
+  url: {{mockAdmin}}/scenarios/sa/state
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "state": "Started"
+  }
+}
+
+assert {
+  res.status: lt 300
+}
+
+docs {
+  No technical user. Create one with role 5e1a0c6e-0000-4000-8000-0000000000e1; its token works until you delete it.
+}
