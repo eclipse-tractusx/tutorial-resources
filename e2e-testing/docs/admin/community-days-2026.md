@@ -49,7 +49,16 @@ runs in the workshop.
 
 ## Teams
 
-Nine teams per session, three people each (Driver, Navigator, Skeptic). The list is
+Nine teams per session, three people each (Driver, Navigator, Skeptic).
+
+Each person takes one role, and the team can swap roles between chapters:
+
+| Role | What they do |
+| --- | --- |
+| Driver | Has the keyboard and writes the test in the IDE. |
+| Navigator | Reads the spec and the handout and tells the Driver what to do next. |
+| Skeptic | Questions every step and checks that the test really proves what the spec says, failure cases included. |
+ The list is
 [`catalog/assignments.community-days-2026.json`](https://github.com/eclipse-tractusx/tutorial-resources/blob/main/e2e-testing/catalog/assignments.community-days-2026.json);
 the handouts were built from it with `--assignments`. Each handout links to the team's spec,
 with a QR code for it in box **A**.
