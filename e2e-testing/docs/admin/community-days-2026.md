@@ -44,7 +44,8 @@ run), for example the Discovery Finder or the Semantic Hub.
 ## Teams
 
 Nine teams per session, three people each (Driver, Navigator, Skeptic). The list is
-[`catalog/assignments.json`](https://github.com/eclipse-tractusx/tutorial-resources/blob/main/e2e-testing/catalog/assignments.json).
+[`catalog/assignments.community-days-2026.json`](https://github.com/eclipse-tractusx/tutorial-resources/blob/main/e2e-testing/catalog/assignments.community-days-2026.json);
+the handouts were built from it with `--assignments`.
 
 | Session | Team | Product | Scenario |
 | --- | --- | --- | --- |
@@ -86,16 +87,19 @@ Ready to print, one A4 page per team, nine per file:
 | Session 2 · Thu 3 Dec, after the coffee break | [Teams 10–18](https://github.com/eclipse-tractusx/tutorial-resources/blob/main/e2e-testing/admin/handouts/community-days-2026/session-2-teams-10-18.pdf) |
 | Session 3 · Fri 4 Dec, 09:30 | [Teams 19–27](https://github.com/eclipse-tractusx/tutorial-resources/blob/main/e2e-testing/admin/handouts/community-days-2026/session-3-teams-19-27.pdf) |
 
-Box **B** says the password is "handed out at the desk": this repository is public, so the
-passwords are not in it. The organisers print them as separate slips, one per team, and put
-each slip with its handout.
+Box **B** holds the team's account and password, so a handout is all a team needs.
+
+> [!WARNING]
+> These passwords are public in this repository, by the organisers' choice: the accounts
+> exist only for the workshop and run nothing but TCKs against the workshop's sandbox. They
+> are deleted after the event (below).
 
 ## Accounts and organizations
 
 | Per team | Value |
 | --- | --- |
 | Organization | `CD26 Team NN`, on the plan with the IDE |
-| Account | One, organization administrator. Its name is in box **B** of the handout; the password is on the team's slip only. |
+| Account | One, organization administrator. Its name and password are in box **B** of the handout. |
 | First sign-in | Accept the privacy policy. No mail is sent, no authenticator app is asked for. |
 | App under test | The team's product, version `workshop` |
 | EDC connector | `AI-Test-Dev-2 (workshop provider)`, registered with its Management API, so the tests create their own offers (option A of [Configure](configure.md#2-tests-that-prepare-their-own-offers)) |
@@ -108,7 +112,7 @@ password file that is never committed. The handouts are built from the same file
 ## After the event
 
 - [ ] Delete the 27 organizations and their accounts.
-- [ ] Shred the password slips.
+- [ ] Delete the accounts before anything else: their passwords are in the handouts here.
 - [ ] Tell the committers of each product how many pull requests are waiting.
 
 ---

@@ -36,7 +36,10 @@ catalog stays stable.
     `productId` is an `id` from `products.json`. Add `"scenario": "..."` when the team
     takes a scenario other than the product's first one.
 
-5. Set `"sample": false` at the top of the file once the real teams are in.
+5. Set `"sample": false` at the top of the file once the real teams are in. To keep the
+   sample as it is, copy it to `catalog/assignments.<event>.json` and edit the copy: the
+   check below covers every `assignments*.json`, and the handouts take it with
+   `--assignments`.
 6. Check the files:
 
     ```bash

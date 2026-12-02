@@ -21,7 +21,8 @@
 
     python admin/handouts/build_handouts.py --inventory admin/handouts/inventory.sample.json
 
-Reads catalog/products.json, catalog/assignments.json and a connector
+Reads catalog/products.json, the assignments (--assignments, by default the
+sample catalog/assignments.json) and a connector
 inventory, and writes out/<team>.html for every team. With a Chrome, Chromium
 or Edge on the machine it also writes out/<team>.pdf (use --browser to name
 the executable, --no-pdf to skip).
@@ -138,13 +139,19 @@ def print_pdf(browser: str, page: Path, pdf: Path) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n", 1)[0])
     parser.add_argument("--inventory", type=Path, required=True, help="connector inventory (JSON)")
+    parser.add_argument(
+        "--assignments",
+        type=Path,
+        default=CATALOG / "assignments.json",
+        help="which team has which product (default: catalog/assignments.json, the sample)",
+    )
     parser.add_argument("--out", type=Path, default=HERE / "out", help="output folder (default: admin/handouts/out)")
     parser.add_argument("--browser", help="Chrome, Chromium or Edge executable used to print the PDFs")
     parser.add_argument("--no-pdf", action="store_true", help="write the HTML pages only")
     args = parser.parse_args()
 
     products = {p["id"]: p for p in load(CATALOG / "products.json", CATALOG / "products.schema.json")["products"]}
-    assignments = load(CATALOG / "assignments.json", CATALOG / "assignments.schema.json")
+    assignments = load(args.assignments, CATALOG / "assignments.schema.json")
     inventory = load(args.inventory, HERE / "inventory.schema.json")
 
     problems = []
@@ -196,7 +203,7 @@ def main() -> None:
         print(f"{entry['team']}: {page.name}" + (f", {entry['team']}.pdf" if browser else ""))
 
     if assignments.get("sample"):
-        print("Note: assignments.json is still marked as a sample.", file=sys.stderr)
+        print(f"Note: {args.assignments.name} is still marked as a sample.", file=sys.stderr)
 
 
 if __name__ == "__main__":

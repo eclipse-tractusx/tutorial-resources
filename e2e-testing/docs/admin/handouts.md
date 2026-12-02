@@ -36,6 +36,9 @@ Edit `admin/handouts/inventory.json`: one entry under `teams` for every team in
 python admin/handouts/build_handouts.py --inventory admin/handouts/inventory.json
 ```
 
+With the team list of an event in its own file, name it:
+`--assignments catalog/assignments.<event>.json`.
+
 ```text
 team-01: team-01.html, team-01.pdf
 team-02: team-02.html, team-02.pdf
