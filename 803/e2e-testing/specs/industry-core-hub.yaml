@@ -69,6 +69,7 @@ tests:
   - positive
   - contract
   proves: One call to the hub is enough for a partner to find the part in the dataspace.
+  side: provider
   execution:
   - do: Mint a manufacturer part id.
     step: util/generate_uuid
@@ -193,6 +194,7 @@ tests:
   - positive
   - negative
   proves: Sharing a single part instance reaches the partner, and unsharing really takes it back.
+  side: provider
   execution:
   - do: Register a catalog part with a partner mapping to engine_bpnl, as in partner_and_mapping.yaml.
     step: http/http_request
@@ -238,6 +240,48 @@ tests:
     check:
     - 'The answer is 200: the twin still exists for the owner.'
     - shares no longer lists engine_bpnl.
+- file: hub_consumes_partner_twin.yaml
+  id: hub-consumes-partner-twin
+  name: The hub finds and reads a twin TestLab offers as a mocked partner
+  kinds:
+  - journey
+  - positive
+  proves: "The hub works as a consumer too: it discovers a partner's twin and gets back exactly the data the partner offered."
+  side: consumer
+  setup:
+  - do: Mint a manufacturer part id and a twin id.
+    step: util/generate_uuid
+  - do: As the mocked partner, create a shell descriptor in the registry on TestLab's side with the part id as manufacturerPartId and one submodel whose data is a known JSON body.
+    step: digital-twin-registry/provider/create_shell_descriptor
+  - do: Add the submodel descriptor, pointing at the known JSON body behind TestLab's data plane.
+    step: digital-twin-registry/provider/create_submodel_descriptor
+  execution:
+  - do: POST /discover/shells with the partner's BPN (engine_bpnl) and the part id as query.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - Exactly one shell is returned, and its id is the minted twin id.
+  - do: POST /discover/shell/submodel for that shell and the submodel's id.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - 'The body is exactly the known JSON the partner offered: every field and value matches.'
+  teardown:
+  - do: Delete the shell descriptor from the registry on TestLab's side.
+    step: digital-twin-registry/provider/delete_shell_descriptor
+- file: hub_misses_unshared_twin.yaml
+  id: hub-misses-unshared-twin
+  name: The hub finds nothing when the partner offers no matching twin
+  kinds:
+  - negative
+  proves: 'The consumer side does not invent data: no offer, no twin.'
+  side: consumer
+  execution:
+  - do: POST /discover/shells with engine_bpnl and a fresh, random part id.
+    step: http/http_request
+    check:
+    - The answer is 200, or 404 as the hub reports an empty search.
+    - No shell is returned.
 breakItOnPurpose:
 - test: register_and_share.yaml
   change: Share with another BPN.

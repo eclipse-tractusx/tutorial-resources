@@ -72,6 +72,7 @@ tests:
   - journey
   - positive
   proves: An upload in the exchanger ends as data a partner can reach.
+  side: provider
   execution:
   - do: Get a token with the client credentials.
     step: security/oauth2/client_credentials
@@ -80,15 +81,20 @@ tests:
   - do: POST the upload for the serial part schema with one row and a fresh part instance id.
     step: http/http_request
     check:
-    - A process id is returned.
+    - The answer is 2XX with a processId.
   - do: GET the process until its status is COMPLETED.
     step: flow/retry
     check:
-    - No row failed.
+    - status is COMPLETED.
+    - numberOfItems is 1, numberOfSucceededItems is 1 and numberOfFailedItems is 0.
   - do: As the partner, look the part instance id up.
     step: digital-twin-registry/consumer/dataplane/lookup_shell
     check:
-    - One twin is found.
+    - Exactly one twin is found.
+  - do: As the partner, negotiate access to the submodel and read it through the SDE's connector.
+    step: connector/consumer/pull_data_filtered
+    check:
+    - The serial part data has the part instance id, manufacturer part id and values of the uploaded row, unchanged.
 - file: wrong_schema_is_refused.yaml
   id: wrong-schema-is-refused
   name: An upload in the wrong shape is refused
@@ -103,7 +109,9 @@ tests:
   - do: POST a row without the required fields.
     step: http/http_request
     check:
-    - The answer is 400, or the process reports the row as failed.
+    - The answer is 400.
+    - The message names the missing required fields.
+    - "No twin is created: the partner's lookup of the row's part instance id is empty."
 - file: submodels_listed.yaml
   id: submodels-listed
   name: The submodels the SDE can upload are listed with their schema
@@ -120,12 +128,13 @@ tests:
     step: http/http_request
     check:
     - The answer is 200.
-    - The serial part submodel is listed.
+    - The serial part submodel is listed with its name and version.
   - do: GET /submodels/{submodelName} for the serial part.
     step: http/http_request
     check:
     - The answer is 200.
-    - The schema names the part instance id as a required field.
+    - The schema marks the part instance id and manufacturer part id as required.
+    - The schema matches the serial part aspect model version the SDE names.
 - file: failed_row_is_reported.yaml
   id: failed-row-is-reported
   name: A row that fails is named in the processing report
@@ -141,14 +150,19 @@ tests:
   - do: POST /{submodel}/manualentry for the serial part with one good row and one row without its part instance id.
     step: http/http_request
     check:
-    - The answer is 2XX with a process id.
+    - The answer is 2XX with a processId.
   - do: GET /processing-report/{id} until the process is no longer in progress, at most 2 minutes.
     step: flow/retry
   - do: GET /processing-report/failure-details/{id}.
     step: http/http_request
     check:
-    - One row is listed as failed.
-    - The reason names the missing field.
+    - Exactly one row is listed as failed.
+    - The reason names the missing part instance id.
+    - The good row is not listed.
+  - do: GET /processing-report/{id}.
+    step: http/http_request
+    check:
+    - numberOfItems is 2, numberOfSucceededItems is 1 and numberOfFailedItems is 1.
 - file: deleted_upload_is_gone.yaml
   id: deleted-upload-is-gone
   name: A deleted upload is no longer found by the partner
@@ -156,6 +170,7 @@ tests:
   - journey
   - negative
   proves: Deleting an upload in the SDE also takes the twin back from the dataspace.
+  side: provider
   execution:
   - do: Get a token with the client credentials.
     step: security/oauth2/client_credentials
@@ -173,6 +188,74 @@ tests:
     step: digital-twin-registry/consumer/dataplane/lookup_shell
     check:
     - The list is empty.
+  - do: GET /processing-report/{id} for the delete.
+    step: http/http_request
+    check:
+    - numberOfDeletedItems is 1.
+- file: sde_consumes_offer.yaml
+  id: sde-consumes-offer
+  name: The SDE finds and downloads data TestLab offers as a mocked partner
+  kinds:
+  - journey
+  - positive
+  proves: "The SDE works as a consumer too: it finds a partner's offer and downloads exactly the data offered."
+  side: consumer
+  setup:
+  - do: Mint a manufacturer part id.
+    step: util/generate_uuid
+  - do: As the mocked partner, create the access and usage policies.
+    step: connector/provider/create_policy
+  - do: Create an asset with the part id and a known serial part body behind TestLab's data plane.
+    step: connector/provider/create_asset
+  - do: Publish the offer.
+    step: connector/provider/create_contract_definition
+  - do: Register a twin for the part id in the registry on TestLab's side.
+    step: digital-twin-registry/provider/create_shell_descriptor
+  execution:
+  - &id001
+    do: Get a token with the client credentials.
+    step: security/oauth2/client_credentials
+    check:
+    - An access token is returned.
+  - do: GET /query-data-offers with manufacturerPartId and bpnNumber of TestLab.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - Exactly one offer is returned, and its assetId is the asset created in setup.
+  - do: POST /subscribe-download-data-offers for that offer.
+    step: http/http_request
+    check:
+    - The answer is 2XX.
+  - do: GET /view-download-history until the download is no longer in progress, at most 2 minutes.
+    step: flow/retry
+  - do: Read the downloaded data.
+    step: http/http_request
+    check:
+    - The download is COMPLETED.
+    - 'The data is exactly the known body TestLab offered: every field and value matches.'
+  teardown:
+  - do: Delete the shell descriptor.
+    step: digital-twin-registry/provider/delete_shell_descriptor
+  - do: Delete the contract definition.
+    step: connector/provider/delete_contract_definition
+  - do: Delete the asset.
+    step: connector/provider/delete_asset
+  - do: Delete both policies.
+    step: connector/provider/delete_policy
+- file: query_without_part_or_bpn_is_refused.yaml
+  id: query-without-part-or-bpn-is-refused
+  name: A search with neither part id nor BPN is refused
+  kinds:
+  - negative
+  proves: The SDE does not search the whole dataspace without a filter.
+  side: consumer
+  execution:
+  - *id001
+  - do: GET /query-data-offers with no manufacturerPartId and no bpnNumber.
+    step: http/http_request
+    check:
+    - The answer is 400.
+    - No offer is returned.
 breakItOnPurpose:
 - test: upload_serial_part.yaml
   change: Look up another part instance id.

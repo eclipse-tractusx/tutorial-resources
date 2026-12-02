@@ -3219,7 +3219,7 @@
 <td>1</td>
 <td>GET the participant's own record, without an Authorization header.</td>
 <td><code>http/http_request</code></td>
-<td>☐ The answer is 401.</td>
+<td>☐ The answer is 401.<br/>☐ No participant data is in the body.</td>
 </tr>
 </tbody>
 </table>
@@ -3247,13 +3247,13 @@
 <td>2</td>
 <td>GET /connectors.</td>
 <td><code>http/http_request</code></td>
-<td>☐ The answer is 200.<br/>☐ The list is an array.</td>
+<td>☐ The answer is 200.<br/>☐ The list is an array, and every entry has an id and a BPN.</td>
 </tr>
 <tr>
 <td>3</td>
 <td>GET /connectors/{connectorId} for the first entry, if there is one.</td>
 <td><code>http/http_request</code></td>
-<td>☐ The answer is 200 and names the same connector.</td>
+<td>☐ The answer is 200.<br/>☐ id and BPN are the ones from the list.</td>
 </tr>
 </tbody>
 </table>
@@ -3281,7 +3281,7 @@
 <td>2</td>
 <td>GET /companies/{company_id}/wallet.</td>
 <td><code>http/http_request</code></td>
-<td>☐ The answer is 200.<br/>☐ A DID is named.</td>
+<td>☐ The answer is 200.<br/>☐ A DID is named, and it resolves to a DID document.</td>
 </tr>
 </tbody>
 </table>
@@ -3309,7 +3309,7 @@
 <td>2</td>
 <td>GET /companies/{company_id}/credentials.</td>
 <td><code>http/http_request</code></td>
-<td>☐ The answer is 200.<br/>☐ A membership credential is listed.</td>
+<td>☐ The answer is 200.<br/>☐ A membership credential is listed.<br/>☐ Every credential names the company's BPN as holder.</td>
 </tr>
 </tbody>
 </table>
@@ -3338,6 +3338,7 @@
 <h2 id="7-not-in-this-spec">7 · Not in this spec<a class="headerlink" href="#7-not-in-this-spec" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Onboarding a new participant.</li>
+<li>Provider and consumer sides: the services exchange no data in the dataspace, so the tests call their API only.</li>
 </ul>
 <h2 id="8-give-it-to-your-assistant">8 · Give it to your assistant<a class="headerlink" href="#8-give-it-to-your-assistant" title="Permanent link">&para;</a></h2>
 <p>Attach or paste <a href="../dataspace-mgm.yaml">the raw spec</a>, then send:</p>

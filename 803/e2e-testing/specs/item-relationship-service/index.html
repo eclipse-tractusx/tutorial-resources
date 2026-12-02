@@ -3221,7 +3221,7 @@
 <h2 id="4-the-tests">4 · The tests<a class="headerlink" href="#4-the-tests" title="Permanent link">&para;</a></h2>
 <p>Every row is one step. Every ☐ is one <code>validate</code> entry. The step names are TestLab's own: look each one up in the IDE's block catalog for its inputs.</p>
 <h3 id="test-1-a-job-for-a-known-part-completes-with-relationships">Test 1 · A job for a known part completes with relationships<a class="headerlink" href="#test-1-a-job-for-a-known-part-completes-with-relationships" title="Permanent link">&para;</a></h3>
-<p><code>tests/job_completes.yaml</code> · id <code>job-completes</code> · <strong>Journey · Positive · Contract</strong></p>
+<p><code>tests/job_completes.yaml</code> · id <code>job-completes</code> · <strong>Journey · Positive · Contract</strong> · <strong>Product as consumer</strong></p>
 <p><strong>Proves:</strong> The IRS can follow a part through the dataspace and give its children back.</p>
 <p><strong>execution</strong></p>
 <table>
@@ -3295,7 +3295,7 @@
 </tbody>
 </table>
 <h3 id="test-3-a-running-job-can-be-cancelled">Test 3 · A running job can be cancelled<a class="headerlink" href="#test-3-a-running-job-can-be-cancelled" title="Permanent link">&para;</a></h3>
-<p><code>tests/job_is_cancelled.yaml</code> · id <code>job-is-cancelled</code> · <strong>Contract · Positive</strong></p>
+<p><code>tests/job_is_cancelled.yaml</code> · id <code>job-is-cancelled</code> · <strong>Contract · Positive</strong> · <strong>Product as consumer</strong></p>
 <p><strong>Proves:</strong> A job that is no longer needed stops and stays stopped.</p>
 <p><strong>execution</strong></p>
 <table>
@@ -3446,6 +3446,7 @@
 <h2 id="7-not-in-this-spec">7 · Not in this spec<a class="headerlink" href="#7-not-in-this-spec" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Batch jobs and ESS investigations.</li>
+<li>A provider side: the IRS only consumes. Its tests run against twins TestLab offers as the mocked partner.</li>
 </ul>
 <h2 id="8-give-it-to-your-assistant">8 · Give it to your assistant<a class="headerlink" href="#8-give-it-to-your-assistant" title="Permanent link">&para;</a></h2>
 <p>Attach or paste <a href="../item-relationship-service.yaml">the raw spec</a>, then send:</p>

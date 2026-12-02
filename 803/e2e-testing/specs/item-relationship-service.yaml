@@ -80,6 +80,7 @@ tests:
   - positive
   - contract
   proves: The IRS can follow a part through the dataspace and give its children back.
+  side: consumer
   execution:
   - do: Get a token with the client credentials.
     step: security/oauth2/client_credentials
@@ -130,6 +131,7 @@ tests:
   - contract
   - positive
   proves: A job that is no longer needed stops and stays stopped.
+  side: consumer
   execution:
   - do: Get a token with the client credentials.
     step: security/oauth2/client_credentials
@@ -215,6 +217,7 @@ breakItOnPurpose:
   expect: relationships is empty and the check fails.
 notInScope:
 - Batch jobs and ESS investigations.
+- 'A provider side: the IRS only consumes. Its tests run against twins TestLab offers as the mocked partner.'
 pitfalls:
 - 'Use flow/retry, never a fixed delay: crawling takes as long as the partners answer.'
 - The test twins must exist on the provider side before the run.

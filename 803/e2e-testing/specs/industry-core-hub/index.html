@@ -1619,6 +1619,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#test-6-the-hub-finds-and-reads-a-twin-testlab-offers-as-a-mocked-partner" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 6 · The hub finds and reads a twin TestLab offers as a mocked partner
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-7-the-hub-finds-nothing-when-the-partner-offers-no-matching-twin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 7 · The hub finds nothing when the partner offers no matching twin
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2929,6 +2951,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#test-6-the-hub-finds-and-reads-a-twin-testlab-offers-as-a-mocked-partner" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 6 · The hub finds and reads a twin TestLab offers as a mocked partner
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-7-the-hub-finds-nothing-when-the-partner-offers-no-matching-twin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 7 · The hub finds nothing when the partner offers no matching twin
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -3079,10 +3123,12 @@
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    ├── unknown_part_is_not_found.yaml
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    ├── catalog_part_round_trip.yaml
 <a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    ├── partner_and_mapping.yaml
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    └── serialized_part_share_and_unshare.yaml
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>.tractusx                     # e2eTest: tck/e2e
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>.github/workflows/e2e-test.yml
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    ├── serialized_part_share_and_unshare.yaml
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    ├── hub_consumes_partner_twin.yaml
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    └── hub_misses_unshared_twin.yaml
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>.tractusx                     # e2eTest: tck/e2e
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>.github/workflows/e2e-test.yml
 </code></pre></div>
 <table>
 <thead>
@@ -3187,7 +3233,7 @@
 <h2 id="4-the-tests">4 · The tests<a class="headerlink" href="#4-the-tests" title="Permanent link">&para;</a></h2>
 <p>Every row is one step. Every ☐ is one <code>validate</code> entry. The step names are TestLab's own: look each one up in the IDE's block catalog for its inputs.</p>
 <h3 id="test-1-a-shared-catalog-part-is-found-and-read-by-the-partner">Test 1 · A shared catalog part is found and read by the partner<a class="headerlink" href="#test-1-a-shared-catalog-part-is-found-and-read-by-the-partner" title="Permanent link">&para;</a></h3>
-<p><code>tests/register_and_share.yaml</code> · id <code>register-and-share</code> · <strong>Journey · Positive · Contract</strong></p>
+<p><code>tests/register_and_share.yaml</code> · id <code>register-and-share</code> · <strong>Journey · Positive · Contract</strong> · <strong>Product as provider</strong></p>
 <p><strong>Proves:</strong> One call to the hub is enough for a partner to find the part in the dataspace.</p>
 <p><strong>execution</strong></p>
 <table>
@@ -3365,7 +3411,7 @@
 </tbody>
 </table>
 <h3 id="test-5-a-shared-serialized-part-is-found-by-the-partner-and-is-gone-once-unshared">Test 5 · A shared serialized part is found by the partner, and is gone once unshared<a class="headerlink" href="#test-5-a-shared-serialized-part-is-found-by-the-partner-and-is-gone-once-unshared" title="Permanent link">&para;</a></h3>
-<p><code>tests/serialized_part_share_and_unshare.yaml</code> · id <code>serialized-part-share-and-unshare</code> · <strong>Journey · Positive · Negative</strong></p>
+<p><code>tests/serialized_part_share_and_unshare.yaml</code> · id <code>serialized-part-share-and-unshare</code> · <strong>Journey · Positive · Negative</strong> · <strong>Product as provider</strong></p>
 <p><strong>Proves:</strong> Sharing a single part instance reaches the partner, and unsharing really takes it back.</p>
 <p><strong>execution</strong></p>
 <table>
@@ -3434,6 +3480,106 @@
 </tr>
 </tbody>
 </table>
+<h3 id="test-6-the-hub-finds-and-reads-a-twin-testlab-offers-as-a-mocked-partner">Test 6 · The hub finds and reads a twin TestLab offers as a mocked partner<a class="headerlink" href="#test-6-the-hub-finds-and-reads-a-twin-testlab-offers-as-a-mocked-partner" title="Permanent link">&para;</a></h3>
+<p><code>tests/hub_consumes_partner_twin.yaml</code> · id <code>hub-consumes-partner-twin</code> · <strong>Journey · Positive</strong> · <strong>Product as consumer</strong></p>
+<p><strong>Proves:</strong> The hub works as a consumer too: it discovers a partner's twin and gets back exactly the data the partner offered.</p>
+<p><strong>setup</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>What happens</th>
+<th>Step</th>
+<th>Must be true</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Mint a manufacturer part id and a twin id.</td>
+<td><code>util/generate_uuid</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td>2</td>
+<td>As the mocked partner, create a shell descriptor in the registry on TestLab's side with the part id as manufacturerPartId and one submodel whose data is a known JSON body.</td>
+<td><code>digital-twin-registry/provider/create_shell_descriptor</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Add the submodel descriptor, pointing at the known JSON body behind TestLab's data plane.</td>
+<td><code>digital-twin-registry/provider/create_submodel_descriptor</code></td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<p><strong>execution</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>What happens</th>
+<th>Step</th>
+<th>Must be true</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>POST /discover/shells with the partner's BPN (engine_bpnl) and the part id as query.</td>
+<td><code>http/http_request</code></td>
+<td>☐ The answer is 200.<br/>☐ Exactly one shell is returned, and its id is the minted twin id.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>POST /discover/shell/submodel for that shell and the submodel's id.</td>
+<td><code>http/http_request</code></td>
+<td>☐ The answer is 200.<br/>☐ The body is exactly the known JSON the partner offered: every field and value matches.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>teardown</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>What happens</th>
+<th>Step</th>
+<th>Must be true</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Delete the shell descriptor from the registry on TestLab's side.</td>
+<td><code>digital-twin-registry/provider/delete_shell_descriptor</code></td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<h3 id="test-7-the-hub-finds-nothing-when-the-partner-offers-no-matching-twin">Test 7 · The hub finds nothing when the partner offers no matching twin<a class="headerlink" href="#test-7-the-hub-finds-nothing-when-the-partner-offers-no-matching-twin" title="Permanent link">&para;</a></h3>
+<p><code>tests/hub_misses_unshared_twin.yaml</code> · id <code>hub-misses-unshared-twin</code> · <strong>Negative</strong> · <strong>Product as consumer</strong></p>
+<p><strong>Proves:</strong> The consumer side does not invent data: no offer, no twin.</p>
+<p><strong>execution</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>What happens</th>
+<th>Step</th>
+<th>Must be true</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>POST /discover/shells with engine_bpnl and a fresh, random part id.</td>
+<td><code>http/http_request</code></td>
+<td>☐ The answer is 200, or 404 as the hub reports an empty search.<br/>☐ No shell is returned.</td>
+</tr>
+</tbody>
+</table>
 <h2 id="5-break-it-on-purpose">5 · Break it on purpose<a class="headerlink" href="#5-break-it-on-purpose" title="Permanent link">&para;</a></h2>
 <p>A check that cannot fail proves nothing. Make each change once, see the test go red for this reason, and change it back.</p>
 <table>
@@ -3471,7 +3617,7 @@
 <p>Attach or paste <a href="../industry-core-hub.yaml">the raw spec</a>, then send:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Build the E2E test project for Industry Core Hub in tck/e2e, exactly as the spec
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>industry-core-hub.yaml describes it. The manifest id is industry-core-hub-e2e; every test
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>file repeats it as namespace. Write the required tests first: register_and_share.yaml, unknown_part_is_not_found.yaml, catalog_part_round_trip.yaml, partner_and_mapping.yaml, serialized_part_share_and_unshare.yaml.
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>file repeats it as namespace. Write the required tests first: register_and_share.yaml, unknown_part_is_not_found.yaml, catalog_part_round_trip.yaml, partner_and_mapping.yaml, serialized_part_share_and_unshare.yaml, hub_consumes_partner_twin.yaml, hub_misses_unshared_twin.yaml.
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>Use only the steps the spec names, and look each one up in the block catalog
 <a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>before you write its inputs. Every check in the spec becomes one validate entry.
 <a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>Addresses, BPNs and secrets are variables, never values in a test.
@@ -3485,6 +3631,8 @@
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/catalog_part_round_trip.yaml</code> is green.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/partner_and_mapping.yaml</code> is green.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/serialized_part_share_and_unshare.yaml</code> is green.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/hub_consumes_partner_twin.yaml</code> is green.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/hub_misses_unshared_twin.yaml</code> is green.</li>
 </ul>
 <h2 id="sources">Sources<a class="headerlink" href="#sources" title="Permanent link">&para;</a></h2>
 <ul>

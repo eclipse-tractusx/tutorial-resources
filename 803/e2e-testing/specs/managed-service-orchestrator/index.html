@@ -3252,13 +3252,13 @@
 <td>2</td>
 <td>POST /autosetup for a test subscription, as in provision_request.yaml.</td>
 <td><code>http/http_request</code></td>
-<td>☐ The answer names an execution id.</td>
+<td>☐ The answer is 2XX.<br/>☐ An execution id is named.</td>
 </tr>
 <tr>
 <td>3</td>
 <td>GET /autosetup/{executionId}.</td>
 <td><code>http/http_request</code></td>
-<td>☐ The answer is 200.<br/>☐ The status is named.</td>
+<td>☐ The answer is 200.<br/>☐ The execution id is the one from the POST.<br/>☐ The status is one of the orchestrator's known states.</td>
 </tr>
 </tbody>
 </table>
@@ -3286,7 +3286,7 @@
 <td>2</td>
 <td>GET /autosetup/{executionId} with a fresh UUID.</td>
 <td><code>http/http_request</code></td>
-<td>☐ The answer is 4XX.</td>
+<td>☐ The answer is 4XX.<br/>☐ No service details are in the body.</td>
 </tr>
 </tbody>
 </table>
@@ -3356,6 +3356,7 @@
 <h2 id="7-not-in-this-spec">7 · Not in this spec<a class="headerlink" href="#7-not-in-this-spec" title="Permanent link">&para;</a></h2>
 <ul>
 <li>The deployed service itself.</li>
+<li>Provider and consumer sides: the orchestrator exchanges no data in the dataspace, so the tests call its API only.</li>
 </ul>
 <h2 id="8-give-it-to-your-assistant">8 · Give it to your assistant<a class="headerlink" href="#8-give-it-to-your-assistant" title="Permanent link">&para;</a></h2>
 <p>Attach or paste <a href="../managed-service-orchestrator.yaml">the raw spec</a>, then send:</p>

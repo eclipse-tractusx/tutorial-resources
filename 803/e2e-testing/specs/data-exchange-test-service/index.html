@@ -3217,7 +3217,7 @@
 <td>2</td>
 <td>POST a test for the SUT connector's DSP address and BPN.</td>
 <td><code>http/http_request</code></td>
-<td>☐ The answer is 2XX.<br/>☐ The result reports success.</td>
+<td>☐ The answer is 200.<br/>☐ message is "Connector is working as a consumer and provider".</td>
 </tr>
 </tbody>
 </table>
@@ -3245,7 +3245,7 @@
 <td>2</td>
 <td>POST a test for an address on a host that does not exist.</td>
 <td><code>http/http_request</code></td>
-<td>☐ The result reports a failure.</td>
+<td>☐ The answer is 500.<br/>☐ message is "Connector is not working properly".<br/>☐ The answer comes back within the service's timeout, not hanging.</td>
 </tr>
 </tbody>
 </table>
@@ -3273,7 +3273,7 @@
 <td>2</td>
 <td>POST /connector-test without connectorId.</td>
 <td><code>http/http_request</code></td>
-<td>☐ The answer is 400.<br/>☐ The message says the connector id is mandatory.</td>
+<td>☐ The answer is 400.<br/>☐ The message says "Connector id is mandatory".<br/>☐ No test is started: the SUT connector's management API shows no new negotiation.</td>
 </tr>
 </tbody>
 </table>
@@ -3301,7 +3301,7 @@
 <td>2</td>
 <td>POST /connector-test for the SUT connector with a wrong apiKeyValue.</td>
 <td><code>http/http_request</code></td>
-<td>☐ The answer is 500.<br/>☐ The message is "Connector is not working properly".</td>
+<td>☐ The answer is 500.<br/>☐ message is "Connector is not working properly".<br/>☐ The SUT connector shows no new contract agreement.</td>
 </tr>
 </tbody>
 </table>
@@ -3329,7 +3329,7 @@
 <td>2</td>
 <td>POST /own-connector-test with the SUT connector as first and the toolbox's second connector as second connector.</td>
 <td><code>http/http_request</code></td>
-<td>☐ The answer is 200.<br/>☐ The message says the connectors work as consumer and provider.</td>
+<td>☐ The answer is 200.<br/>☐ message says the connectors work as consumer and provider.<br/>☐ Each connector's management API shows a finalized contract agreement with the other one.</td>
 </tr>
 </tbody>
 </table>
@@ -3358,6 +3358,7 @@
 <h2 id="7-not-in-this-spec">7 · Not in this spec<a class="headerlink" href="#7-not-in-this-spec" title="Permanent link">&para;</a></h2>
 <ul>
 <li>The Portal's UI around the service.</li>
+<li>Separate provider and consumer tests: one call of the service already checks the connector in both roles.</li>
 </ul>
 <h2 id="8-give-it-to-your-assistant">8 · Give it to your assistant<a class="headerlink" href="#8-give-it-to-your-assistant" title="Permanent link">&para;</a></h2>
 <p>Attach or paste <a href="../data-exchange-test-service.yaml">the raw spec</a>, then send:</p>

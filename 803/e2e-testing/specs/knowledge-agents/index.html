@@ -3177,7 +3177,7 @@
 <h2 id="4-the-tests">4 · The tests<a class="headerlink" href="#4-the-tests" title="Permanent link">&para;</a></h2>
 <p>Every row is one step. Every ☐ is one <code>validate</code> entry. The step names are TestLab's own: look each one up in the IDE's block catalog for its inputs.</p>
 <h3 id="test-1-a-federated-query-is-answered">Test 1 · A federated query is answered<a class="headerlink" href="#test-1-a-federated-query-is-answered" title="Permanent link">&para;</a></h3>
-<p><code>tests/federated_query.yaml</code> · id <code>federated-query</code> · <strong>Journey · Positive · Contract</strong></p>
+<p><code>tests/federated_query.yaml</code> · id <code>federated-query</code> · <strong>Journey · Positive · Contract</strong> · <strong>Product as consumer</strong></p>
 <p><strong>Proves:</strong> A question crosses the dataspace and comes back with the partner's facts.</p>
 <p><strong>execution</strong></p>
 <table>
@@ -3194,7 +3194,7 @@
 <td>1</td>
 <td>POST a SELECT query (application/sparql-query) that asks the provider's graph for one part.</td>
 <td><code>http/http_request</code></td>
-<td>☐ The answer is 200.<br/>☐ results.bindings is not empty.</td>
+<td>☐ The answer is 200 in application/sparql-results+json.<br/>☐ Exactly one binding is returned, and its values are the ones the provider's graph holds for that part.</td>
 </tr>
 </tbody>
 </table>
@@ -3216,12 +3216,12 @@
 <td>1</td>
 <td>POST a query with a syntax error.</td>
 <td><code>http/http_request</code></td>
-<td>☐ The answer is 400.</td>
+<td>☐ The answer is 400.<br/>☐ No result bindings are in the body.</td>
 </tr>
 </tbody>
 </table>
 <h3 id="test-3-a-query-sent-in-the-url-gets-the-same-answer">Test 3 · A query sent in the URL gets the same answer<a class="headerlink" href="#test-3-a-query-sent-in-the-url-gets-the-same-answer" title="Permanent link">&para;</a></h3>
-<p><code>tests/query_by_url.yaml</code> · id <code>query-by-url</code> · <strong>Contract · Positive</strong></p>
+<p><code>tests/query_by_url.yaml</code> · id <code>query-by-url</code> · <strong>Contract · Positive</strong> · <strong>Product as consumer</strong></p>
 <p><strong>Proves:</strong> The agent takes a query both as a request body and as a URL parameter.</p>
 <p><strong>execution</strong></p>
 <table>
@@ -3238,12 +3238,12 @@
 <td>1</td>
 <td>GET the agent with the query of federated_query.yaml as the query URL parameter, and the API key.</td>
 <td><code>http/http_request</code></td>
-<td>☐ The answer is 200.<br/>☐ The bindings are the same as in federated_query.yaml.</td>
+<td>☐ The answer is 200.<br/>☐ The bindings are exactly the same as in federated_query.yaml.</td>
 </tr>
 </tbody>
 </table>
 <h3 id="test-4-an-ask-query-answers-yes-for-a-part-that-exists">Test 4 · An ASK query answers yes for a part that exists<a class="headerlink" href="#test-4-an-ask-query-answers-yes-for-a-part-that-exists" title="Permanent link">&para;</a></h3>
-<p><code>tests/ask_query.yaml</code> · id <code>ask-query</code> · <strong>Contract · Positive</strong></p>
+<p><code>tests/ask_query.yaml</code> · id <code>ask-query</code> · <strong>Contract · Positive</strong> · <strong>Product as consumer</strong></p>
 <p><strong>Proves:</strong> The agent answers yes-or-no questions, not only SELECT queries.</p>
 <p><strong>execution</strong></p>
 <table>
@@ -3282,7 +3282,7 @@
 <td>1</td>
 <td>POST the query of federated_query.yaml for a fresh, random part id.</td>
 <td><code>http/http_request</code></td>
-<td>☐ The answer is 200.<br/>☐ The bindings are empty.</td>
+<td>☐ The answer is 200.<br/>☐ bindings is an empty list, not an error.</td>
 </tr>
 </tbody>
 </table>
@@ -3311,6 +3311,7 @@
 <h2 id="7-not-in-this-spec">7 · Not in this spec<a class="headerlink" href="#7-not-in-this-spec" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Skill registration and the ontology itself.</li>
+<li>The provider side, where the product's own graph is queried by a partner agent: next scenario.</li>
 </ul>
 <h2 id="8-give-it-to-your-assistant">8 · Give it to your assistant<a class="headerlink" href="#8-give-it-to-your-assistant" title="Permanent link">&para;</a></h2>
 <p>Attach or paste <a href="../knowledge-agents.yaml">the raw spec</a>, then send:</p>

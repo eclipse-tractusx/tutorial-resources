@@ -2716,7 +2716,7 @@
 <tr>
 <td><a href="industry-core-hub/">Industry Core Hub</a></td>
 <td>A part registered in the hub and shared with a partner becomes a twin the partner finds and reads through the owner's connector.</td>
-<td>5</td>
+<td>7</td>
 <td>Connector, Wallet, BDRS, Digital Twin Registry, Submodel server</td>
 <td>Build and compile only</td>
 <td>Draft</td>
@@ -2748,7 +2748,7 @@
 <tr>
 <td><a href="managed-simple-data-exchanger/">Managed Simple Data Exchanger (SDE)</a></td>
 <td>Serial part data uploaded to the exchanger becomes a twin and an offer that a partner finds and reads through the connector.</td>
-<td>5</td>
+<td>7</td>
 <td>Connector, Wallet, BDRS, Digital Twin Registry</td>
 <td>Build and compile only</td>
 <td>Draft</td>
@@ -2984,8 +2984,24 @@
 </thead>
 <tbody>
 <tr>
-<td>At least one <strong>positive</strong> test and one <strong>negative</strong> test</td>
-<td>A test that only ever says yes proves nothing</td>
+<td>At least <strong>five tests</strong>, with at least one <strong>positive</strong> and one <strong>negative</strong></td>
+<td>A test that only ever says yes proves nothing, and each person of the team builds at least one</td>
+</tr>
+<tr>
+<td><strong>Both sides</strong> when the product does both: tests as <strong>provider</strong> and tests as <strong>consumer</strong> (<code>side</code>)</td>
+<td>The team can split: one builds the provider side, one the consumer side</td>
+</tr>
+<tr>
+<td><strong>Provider side</strong>: the product offers known data, TestLab takes it as the partner, and the checks compare what arrived with what was offered</td>
+<td>It proves the data really left the product, unchanged</td>
+</tr>
+<tr>
+<td><strong>Consumer side</strong>: TestLab mocks the provider with known data, waits for the product to take it, and the checks confirm the product got exactly that data</td>
+<td>It proves the product really fetched it, not that it only said so</td>
+</tr>
+<tr>
+<td>Checks look at <strong>content, shape and side effects</strong>: the values sent come back, the answer matches the OpenAPI schema, and a refused call leaves nothing behind</td>
+<td>A status code alone proves little</td>
 </tr>
 <tr>
 <td>Each test <strong>file</strong> is listed under <code>tests:</code> in the manifest, and repeats its <code>id</code> as <code>namespace</code></td>
