@@ -51,7 +51,7 @@ runs in the workshop.
 
 Nine teams per session, three people each (Driver, Navigator, Skeptic).
 
-Each person takes one role, and the team can swap roles between chapters:
+The roles apply only to the team's spec work. Everybody does the Hello World part on their own first. For the spec, each person takes one role, and the team can swap roles between chapters:
 
 | Role | What they do |
 | --- | --- |
