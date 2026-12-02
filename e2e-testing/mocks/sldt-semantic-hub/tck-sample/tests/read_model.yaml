@@ -1,0 +1,68 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/eclipse-tractusx/tractusx-testlab/v1-alpha25/src/tractusx_testlab/compiler/schemas/tck_test.schema.json
+#################################################################################
+# Copyright (c) 2026 Contributors to the Eclipse Foundation
+#
+# See the NOTICE file(s) distributed with this work for additional
+# information regarding copyright ownership.
+#
+# This program and the accompanying materials are made available under the
+# terms of the Apache License, Version 2.0 which is available at
+# https://www.apache.org/licenses/LICENSE-2.0.
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+# WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
+# License for the specific language governing permissions and limitations
+# under the License.
+#
+# SPDX-License-Identifier: Apache-2.0
+#################################################################################
+
+kind: test
+syntax: v1-alpha
+
+namespace: sldt-semantic-hub-mock-sample
+id: read-model
+
+metadata:
+  name: "A released model can be read"
+  version: "v0.1.0"
+  description: A test of the sldt-semantic-hub spec, against the mock.
+
+execution:
+  - id: read
+    uses: http/http_request
+    name: Read the serial part model
+    with:
+      url: "${{ env.base_url }}/models/urn%3Asamm%3Aio.catenax.serial_part%3A3.0.0%23SerialPart"
+      method: GET
+      headers:
+        Authorization: "Bearer mock"
+    returns:
+      status_code:
+        type: integer
+      body:
+        type: any
+    validate:
+      - uses: validate/assert
+        with: { input: status_code, operator: equals, value: 200 }
+      - uses: validate/field
+        with: { input: body, path: "status", operator: equals, value: "RELEASED" }
+      - uses: validate/field
+        with: { input: body, path: "version", operator: equals, value: "3.0.0" }
+  - id: unknown
+    uses: http/http_request
+    name: Read an unknown model
+    with:
+      url: "${{ env.base_url }}/models/urn%3Asamm%3Ae2e%3A0.0.0%23Nope"
+      method: GET
+      headers:
+        Authorization: "Bearer mock"
+    returns:
+      status_code:
+        type: integer
+      body:
+        type: any
+    validate:
+      - uses: validate/assert
+        with: { input: status_code, operator: equals, value: 404 }

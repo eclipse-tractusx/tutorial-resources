@@ -38,22 +38,22 @@ cd industry-core-hub/tck-sample && testlab run index.yaml --yes
 | Product | Mock | Bruno | Sample TCK |
 | --- | --- | --- | --- |
 | Industry Core Hub | ✓ | ✓ | ✓ passes |
-| SD Factory | ✓ | ✓ | – |
-| Item Relationship Service | ✓ | ✓ | – |
-| Managed Service Orchestrator | ✓ | ✓ | – |
-| Data Exchange Test Service | ✓ | ✓ | – |
-| Discovery Finder | ✓ | ✓ | – |
-| BPN Discovery | ✓ | ✓ | – |
-| Semantic Hub | ✓ | ✓ | – |
-| SSI DIM Wallet Stub | ✓ | ✓ | – |
-| SSI Credential Issuer | ✓ | ✓ | – |
-| Dataspace Management | ✓ | ✓ | – |
-| Portal | ✓ | ✓ | – |
-| BPDM | ✓ | ✓ | – |
-| Traceability FOSS | ✓ | ✓ | – |
-| PURIS | ✓ | ✓ | – |
-| Knowledge Agents | ✓ | ✓ | – |
-| Simple Data Exchanger | ✓ | ✓ | – |
+| SD Factory | ✓ | ✓ | ✓ passes |
+| Item Relationship Service | ✓ | ✓ | ✓ passes |
+| Managed Service Orchestrator | ✓ | ✓ | ✓ passes |
+| Data Exchange Test Service | ✓ | ✓ | ✓ passes |
+| Discovery Finder | ✓ | ✓ | ✓ passes |
+| BPN Discovery | ✓ | ✓ | ✓ passes |
+| Semantic Hub | ✓ | ✓ | ✓ passes |
+| SSI DIM Wallet Stub | ✓ | ✓ | ✓ passes |
+| SSI Credential Issuer | ✓ | ✓ | ✓ passes |
+| Dataspace Management | ✓ | ✓ | ✓ passes |
+| Portal | ✓ | ✓ | ✓ passes |
+| BPDM | ✓ | ✓ | ✓ passes |
+| Traceability FOSS | ✓ | ✓ | ✓ passes |
+| PURIS | ✓ | ✓ | ✓ passes |
+| Knowledge Agents | ✓ | ✓ | ✓ passes |
+| Simple Data Exchanger | ✓ | ✓ | ✓ passes |
 
 ## NOTICE
 

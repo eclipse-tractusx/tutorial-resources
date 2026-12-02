@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/eclipse-tractusx/tractusx-testlab/v1-alpha25/src/tractusx_testlab/compiler/schemas/tck_index.schema.json
+#################################################################################
+# Copyright (c) 2026 Contributors to the Eclipse Foundation
+#
+# See the NOTICE file(s) distributed with this work for additional
+# information regarding copyright ownership.
+#
+# This program and the accompanying materials are made available under the
+# terms of the Apache License, Version 2.0 which is available at
+# https://www.apache.org/licenses/LICENSE-2.0.
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+# WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
+# License for the specific language governing permissions and limitations
+# under the License.
+#
+# SPDX-License-Identifier: Apache-2.0
+#################################################################################
+
+kind: tck
+syntax: v1-alpha
+
+id: managed-simple-data-exchanger-mock-sample
+
+metadata:
+  name: "managed-simple-data-exchanger: a sample test against the mock"
+  version: "v0.1.0"
+  description: >
+    A small sample TCK that runs one test of the managed-simple-data-exchanger spec against its
+    WireMock. It shows the shape a team's TCK takes.
+  authors:
+    - name: Eclipse Tractus-X contributors
+      company: Eclipse Tractus-X
+  license: Apache-2.0
+  tags:
+    - managed-simple-data-exchanger
+    - mock
+
+env:
+  variables:
+    - id: base_url
+      uses: variable/type/string
+      name: Base URL of the product's API
+      with:
+        source: value
+        value: "http://localhost:8106/mock/managed-simple-data-exchanger/api"
+      returns:
+        value:
+          type: string
+
+tests:
+  - id: query_without_part_or_bpn_is_refused.yaml
+    name: A search with neither part id nor BPN is refused
