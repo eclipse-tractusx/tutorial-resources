@@ -1905,6 +1905,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#test-4-an-investigation-the-supplier-sends-arrives-in-the-product" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 4 · An investigation the supplier sends arrives in the product
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-5-closing-an-investigation-updates-it-on-the-suppliers-side" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 5 · Closing an investigation updates it on the supplier's side
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2885,6 +2907,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#test-4-an-investigation-the-supplier-sends-arrives-in-the-product" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 4 · An investigation the supplier sends arrives in the product
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-5-closing-an-investigation-updates-it-on-the-suppliers-side" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 5 · Closing an investigation updates it on the supplier's side
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -3028,13 +3072,17 @@
 <h2 id="3-the-tck-you-deliver">3 · The TCK you deliver<a class="headerlink" href="#3-the-tck-you-deliver" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>tck/e2e/
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>├── index.yaml                # the manifest
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>└── tests/
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    ├── as_built_parts.yaml
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    ├── investigation_reaches_supplier.yaml   (optional)
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    └── no_token_is_refused.yaml
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>.tractusx                     # e2eTest: tck/e2e
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>.github/workflows/e2e-test.yml
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>├── tests/
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>│   ├── as_built_parts.yaml
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>│   ├── investigation_reaches_supplier.yaml   (optional)
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>│   ├── no_token_is_refused.yaml
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>│   ├── investigation_from_supplier_arrives.yaml
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>│   └── closed_investigation_reaches_supplier.yaml
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>└── schemas/
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    └── shell_descriptor.json
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>.tractusx                     # e2eTest: tck/e2e
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>.github/workflows/e2e-test.yml
 </code></pre></div>
 <table>
 <thead>
@@ -3123,6 +3171,25 @@
 </tr>
 </tbody>
 </table>
+<p><strong>Schemas</strong> (<code>env.schemas</code>)</p>
+<table>
+<thead>
+<tr>
+<th>id</th>
+<th>File</th>
+<th>What it checks</th>
+<th>Copy it from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>shell_descriptor</code></td>
+<td><code>schemas/shell_descriptor.json</code></td>
+<td>The AAS shell descriptor. Every answer that returns a twin is held to it.</td>
+<td><code>schemas/shell_descriptor.json</code></td>
+</tr>
+</tbody>
+</table>
 <p><strong>Runs in the workshop:</strong> No: build, validate and compile today; run where the product is deployed. <strong>Workflow input <code>run-in-toolbox</code>:</strong> <code>false</code>. Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.</p>
 <h3 id="systems-the-run-needs">Systems the run needs<a class="headerlink" href="#systems-the-run-needs" title="Permanent link">&para;</a></h3>
 <p>Next to the product itself, a run needs these systems. The <a href="../../reference/toolbox/">developer toolbox</a> has to provide them.</p>
@@ -3192,7 +3259,7 @@
 </tbody>
 </table>
 <h3 id="test-2-an-investigation-reaches-the-supplier-optional">Test 2 · An investigation reaches the supplier (optional)<a class="headerlink" href="#test-2-an-investigation-reaches-the-supplier-optional" title="Permanent link">&para;</a></h3>
-<p><code>tests/investigation_reaches_supplier.yaml</code> · id <code>investigation-reaches-supplier</code> · <strong>Journey · Positive</strong></p>
+<p><code>tests/investigation_reaches_supplier.yaml</code> · id <code>investigation-reaches-supplier</code> · <strong>Journey · Positive</strong> · <strong>Product as provider</strong></p>
 <p><strong>Proves:</strong> Quality notifications travel through the dataspace, not by e-mail.</p>
 <p><strong>execution</strong></p>
 <table>
@@ -3253,6 +3320,86 @@
 </tr>
 </tbody>
 </table>
+<h3 id="test-4-an-investigation-the-supplier-sends-arrives-in-the-product">Test 4 · An investigation the supplier sends arrives in the product<a class="headerlink" href="#test-4-an-investigation-the-supplier-sends-arrives-in-the-product" title="Permanent link">&para;</a></h3>
+<p><code>tests/investigation_from_supplier_arrives.yaml</code> · id <code>investigation-from-supplier-arrives</code> · <strong>Journey · Positive</strong> · <strong>Product as consumer</strong></p>
+<p><strong>Proves:</strong> Trace-X works as a receiver too: a partner's notification arrives with its content.</p>
+<p><strong>execution</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>What happens</th>
+<th>Step</th>
+<th>Must be true</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Get a token with the client credentials.</td>
+<td><code>security/oauth2/client_credentials</code></td>
+<td>☐ An access token is returned.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>On the supplier's Trace-X, create an investigation on a part the product built, with a known description, and approve it.</td>
+<td><code>http/http_request</code></td>
+<td>☐ The answer is 2XX with an id.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>On the product, list received notifications until it appears, at most 5 minutes.</td>
+<td><code>flow/retry</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Read the received notification.</td>
+<td><code>http/http_request</code></td>
+<td>☐ Its description is the one the supplier sent.<br/>☐ It names the supplier's BPN as sender.<br/>☐ Its status is RECEIVED.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="test-5-closing-an-investigation-updates-it-on-the-suppliers-side">Test 5 · Closing an investigation updates it on the supplier's side<a class="headerlink" href="#test-5-closing-an-investigation-updates-it-on-the-suppliers-side" title="Permanent link">&para;</a></h3>
+<p><code>tests/closed_investigation_reaches_supplier.yaml</code> · id <code>closed-investigation-reaches-supplier</code> · <strong>Journey · Positive</strong> · <strong>Product as provider</strong></p>
+<p><strong>Proves:</strong> Status changes travel both ways, not only the first message.</p>
+<p><strong>execution</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>What happens</th>
+<th>Step</th>
+<th>Must be true</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Get a token with the client credentials.</td>
+<td><code>security/oauth2/client_credentials</code></td>
+<td>☐ An access token is returned.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Send an investigation as in test 2 and wait until the supplier received it.</td>
+<td><code>http/http_request</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td>3</td>
+<td>POST /notifications/{id}/close with a reason.</td>
+<td><code>http/http_request</code></td>
+<td>☐ The answer is 2XX.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>On the supplier's Trace-X, read the notification until its status changes, at most 5 minutes.</td>
+<td><code>flow/retry</code></td>
+<td>☐ The status is CLOSED.<br/>☐ The reason is the one sent.</td>
+</tr>
+</tbody>
+</table>
 <h2 id="5-break-it-on-purpose">5 · Break it on purpose<a class="headerlink" href="#5-break-it-on-purpose" title="Permanent link">&para;</a></h2>
 <p>A check that cannot fail proves nothing. Make each change once, see the test go red for this reason, and change it back.</p>
 <table>
@@ -3284,7 +3431,7 @@
 <p>Attach or paste <a href="../traceability-foss.yaml">the raw spec</a>, then send:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Build the E2E test project for Trace-X (Traceability FOSS) in tck/e2e, exactly as the spec
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>traceability-foss.yaml describes it. The manifest id is traceability-foss-e2e; every test
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>file repeats it as namespace. Write the required tests first: as_built_parts.yaml, no_token_is_refused.yaml.
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>file repeats it as namespace. Write the required tests first: as_built_parts.yaml, no_token_is_refused.yaml, investigation_from_supplier_arrives.yaml, closed_investigation_reaches_supplier.yaml.
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>Use only the steps the spec names, and look each one up in the block catalog
 <a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>before you write its inputs. Every check in the spec becomes one validate entry.
 <a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>Addresses, BPNs and secrets are variables, never values in a test.
@@ -3295,6 +3442,8 @@
 <ul class="task-list">
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/as_built_parts.yaml</code> is green.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/no_token_is_refused.yaml</code> is green.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/investigation_from_supplier_arrives.yaml</code> is green.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/closed_investigation_reaches_supplier.yaml</code> is green.</li>
 </ul>
 <h2 id="sources">Sources<a class="headerlink" href="#sources" title="Permanent link">&para;</a></h2>
 <ul>

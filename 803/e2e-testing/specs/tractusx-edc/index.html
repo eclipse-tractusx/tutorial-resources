@@ -3096,16 +3096,19 @@
 <h2 id="3-the-tck-you-deliver">3 · The TCK you deliver<a class="headerlink" href="#3-the-tck-you-deliver" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>tck/e2e/
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>├── index.yaml                # the manifest
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>└── tests/
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    ├── partner_pulls_data.yaml
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    ├── unknown_offer_is_not_found.yaml
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    ├── no_token_no_data.yaml
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    ├── offer_carries_the_policy.yaml   (optional)
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    ├── product_consumes_from_partner.yaml
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    └── retired_agreement_stops_data.yaml
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>.tractusx                     # e2eTest: tck/e2e
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>.github/workflows/e2e-test.yml
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>├── tests/
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>│   ├── partner_pulls_data.yaml
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>│   ├── unknown_offer_is_not_found.yaml
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>│   ├── no_token_no_data.yaml
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>│   ├── offer_carries_the_policy.yaml   (optional)
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>│   ├── product_consumes_from_partner.yaml
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>│   └── retired_agreement_stops_data.yaml
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>└── schemas/
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    ├── dcat_catalog.json
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    └── edr.json
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>.tractusx                     # e2eTest: tck/e2e
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>.github/workflows/e2e-test.yml
 </code></pre></div>
 <table>
 <thead>
@@ -3184,6 +3187,31 @@
 <td>What the data may be used for: active membership, the framework agreement DataExchangeGovernance:1.0 and the usage purpose cx.core.industrycore:1. Copy it from the template.</td>
 <td>–</td>
 <td>Written in the manifest</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Schemas</strong> (<code>env.schemas</code>)</p>
+<table>
+<thead>
+<tr>
+<th>id</th>
+<th>File</th>
+<th>What it checks</th>
+<th>Copy it from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dcat_catalog</code></td>
+<td><code>schemas/dcat_catalog.json</code></td>
+<td>A connector's DSP catalog: datasets with an id and at least one ODRL offer.</td>
+<td><code>schemas/dcat_catalog.json</code></td>
+</tr>
+<tr>
+<td><code>edr</code></td>
+<td><code>schemas/edr.json</code></td>
+<td>The data address of a started transfer: data plane endpoint and token.</td>
+<td><code>schemas/edr.json</code></td>
 </tr>
 </tbody>
 </table>
@@ -3441,7 +3469,7 @@
 <td>1</td>
 <td>Ask the catalog for the asset by its id.</td>
 <td><code>connector/consumer/query_catalog_by_asset_id</code></td>
-<td>☐ The dataset's asset id is the one created in setup.<br/>☐ The catalog policy is not empty.</td>
+<td>☐ The dataset's asset id is the one created in setup.<br/>☐ The catalog policy is not empty.<br/>☐ The catalog validates against the dcat_catalog schema.</td>
 </tr>
 </tbody>
 </table>
@@ -3507,7 +3535,7 @@
 <td>1</td>
 <td>POST /v3/catalog/request on the system under test's management API (infrastructure.sut.connector), with TestLab's DSP address and BPN, filtered to the mock asset id.</td>
 <td><code>http/http_request</code></td>
-<td>☐ The answer is 200.<br/>☐ Exactly one dataset is returned, with the mock asset id and an offer.</td>
+<td>☐ The answer is 200.<br/>☐ Exactly one dataset is returned, with the mock asset id and an offer.<br/>☐ The catalog validates against the dcat_catalog schema.</td>
 </tr>
 <tr>
 <td>2</td>
@@ -3519,7 +3547,7 @@
 <td>3</td>
 <td>GET the EDR for the asset until it is there, at most 2 minutes.</td>
 <td><code>flow/retry</code></td>
-<td>☐ An EDR with a data plane URL and a token is returned.</td>
+<td>☐ An EDR with a data plane URL and a token is returned.<br/>☐ The EDR validates against the edr schema.</td>
 </tr>
 <tr>
 <td>4</td>

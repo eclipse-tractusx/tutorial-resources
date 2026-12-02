@@ -3072,15 +3072,17 @@
 <h2 id="3-the-tck-you-deliver">3 · The TCK you deliver<a class="headerlink" href="#3-the-tck-you-deliver" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>tck/e2e/
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>├── index.yaml                # the manifest
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>└── tests/
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    ├── bpn_resolves_to_the_provider.yaml
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    ├── catalog_by_bpn.yaml
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    ├── unknown_offer_by_bpn_is_not_found.yaml
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    ├── full_exchange_by_bpn.yaml
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    └── both_directory_entries_resolve.yaml
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>.tractusx                     # e2eTest: tck/e2e
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>.github/workflows/e2e-test.yml
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>├── tests/
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>│   ├── bpn_resolves_to_the_provider.yaml
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>│   ├── catalog_by_bpn.yaml
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>│   ├── unknown_offer_by_bpn_is_not_found.yaml
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>│   ├── full_exchange_by_bpn.yaml
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>│   └── both_directory_entries_resolve.yaml
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>└── schemas/
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    └── dcat_catalog.json
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>.tractusx                     # e2eTest: tck/e2e
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>.github/workflows/e2e-test.yml
 </code></pre></div>
 <table>
 <thead>
@@ -3159,6 +3161,25 @@
 <td>Copy it from the template.</td>
 <td>–</td>
 <td>Written in the manifest</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Schemas</strong> (<code>env.schemas</code>)</p>
+<table>
+<thead>
+<tr>
+<th>id</th>
+<th>File</th>
+<th>What it checks</th>
+<th>Copy it from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dcat_catalog</code></td>
+<td><code>schemas/dcat_catalog.json</code></td>
+<td>A connector's DSP catalog: datasets with an id and at least one ODRL offer.</td>
+<td><code>schemas/dcat_catalog.json</code></td>
 </tr>
 </tbody>
 </table>
@@ -3266,7 +3287,7 @@
 <td>1</td>
 <td>Ask for the catalog by sut_bpnl, filtered to the asset id.</td>
 <td><code>connector/consumer/query_catalog_by_bpnl</code></td>
-<td>☐ The list of datasets has exactly one entry.</td>
+<td>☐ The list of datasets has exactly one entry.<br/>☐ The catalog validates against the dcat_catalog schema.</td>
 </tr>
 </tbody>
 </table>

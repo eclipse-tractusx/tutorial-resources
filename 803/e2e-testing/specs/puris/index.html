@@ -1765,6 +1765,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#test-4-puris-fetches-a-partners-item-stock-from-testlab-and-shows-exactly-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 4 · PURIS fetches a partner's item stock from TestLab and shows exactly it
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-5-a-material-number-the-supplier-never-registered-has-no-twin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 5 · A material number the supplier never registered has no twin
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2885,6 +2907,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#test-4-puris-fetches-a-partners-item-stock-from-testlab-and-shows-exactly-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 4 · PURIS fetches a partner's item stock from TestLab and shows exactly it
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-5-a-material-number-the-supplier-never-registered-has-no-twin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 5 · A material number the supplier never registered has no twin
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -3029,13 +3073,18 @@
 <h2 id="3-the-tck-you-deliver">3 · The TCK you deliver<a class="headerlink" href="#3-the-tck-you-deliver" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>tck/e2e/
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>├── index.yaml                # the manifest
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>└── tests/
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    ├── offers_in_catalog.yaml
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    ├── customer_reads_item_stock.yaml
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    └── puris_backend_needs_key.yaml
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>.tractusx                     # e2eTest: tck/e2e
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>.github/workflows/e2e-test.yml
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>├── tests/
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>│   ├── offers_in_catalog.yaml
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>│   ├── customer_reads_item_stock.yaml
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>│   ├── puris_backend_needs_key.yaml
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>│   ├── puris_pulls_partner_stock.yaml
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>│   └── unknown_material_has_no_stock.yaml
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>└── schemas/
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    ├── dcat_catalog.json
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    └── shell_descriptor.json
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>.tractusx                     # e2eTest: tck/e2e
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>.github/workflows/e2e-test.yml
 </code></pre></div>
 <table>
 <thead>
@@ -3117,6 +3166,31 @@
 </tr>
 </tbody>
 </table>
+<p><strong>Schemas</strong> (<code>env.schemas</code>)</p>
+<table>
+<thead>
+<tr>
+<th>id</th>
+<th>File</th>
+<th>What it checks</th>
+<th>Copy it from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dcat_catalog</code></td>
+<td><code>schemas/dcat_catalog.json</code></td>
+<td>A connector's DSP catalog: datasets with an id and at least one ODRL offer.</td>
+<td><code>schemas/dcat_catalog.json</code></td>
+</tr>
+<tr>
+<td><code>shell_descriptor</code></td>
+<td><code>schemas/shell_descriptor.json</code></td>
+<td>The AAS shell descriptor. Every answer that returns a twin is held to it.</td>
+<td><code>schemas/shell_descriptor.json</code></td>
+</tr>
+</tbody>
+</table>
 <p><strong>Runs in the workshop:</strong> No: build, validate and compile today; run where the product is deployed. <strong>Workflow input <code>run-in-toolbox</code>:</strong> <code>false</code>. Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.</p>
 <h3 id="systems-the-run-needs">Systems the run needs<a class="headerlink" href="#systems-the-run-needs" title="Permanent link">&para;</a></h3>
 <p>Next to the product itself, a run needs these systems. The <a href="../../reference/toolbox/">developer toolbox</a> has to provide them.</p>
@@ -3150,7 +3224,7 @@
 <h2 id="4-the-tests">4 · The tests<a class="headerlink" href="#4-the-tests" title="Permanent link">&para;</a></h2>
 <p>Every row is one step. Every ☐ is one <code>validate</code> entry. The step names are TestLab's own: look each one up in the IDE's block catalog for its inputs.</p>
 <h3 id="test-1-the-suppliers-puris-offers-are-in-its-catalog">Test 1 · The supplier's PURIS offers are in its catalog<a class="headerlink" href="#test-1-the-suppliers-puris-offers-are-in-its-catalog" title="Permanent link">&para;</a></h3>
-<p><code>tests/offers_in_catalog.yaml</code> · id <code>offers-in-catalog</code> · <strong>Positive · Contract</strong></p>
+<p><code>tests/offers_in_catalog.yaml</code> · id <code>offers-in-catalog</code> · <strong>Positive · Contract</strong> · <strong>Product as provider</strong></p>
 <p><strong>Proves:</strong> PURIS publishes its data through the connector, where partners can find it.</p>
 <p><strong>execution</strong></p>
 <table>
@@ -3172,7 +3246,7 @@
 </tbody>
 </table>
 <h3 id="test-2-the-customer-reads-the-suppliers-item-stock">Test 2 · The customer reads the supplier's item stock<a class="headerlink" href="#test-2-the-customer-reads-the-suppliers-item-stock" title="Permanent link">&para;</a></h3>
-<p><code>tests/customer_reads_item_stock.yaml</code> · id <code>customer-reads-item-stock</code> · <strong>Journey · Positive · Contract</strong></p>
+<p><code>tests/customer_reads_item_stock.yaml</code> · id <code>customer-reads-item-stock</code> · <strong>Journey · Positive · Contract</strong> · <strong>Product as provider</strong></p>
 <p><strong>Proves:</strong> The short-term data actually reaches the partner, for the right material.</p>
 <p><strong>execution</strong></p>
 <table>
@@ -3201,7 +3275,7 @@
 <td>3</td>
 <td>Read the twin and find its ItemStock submodel descriptor.</td>
 <td><code>digital-twin-registry/consumer/dataplane/get_shell_descriptor</code></td>
-<td>–</td>
+<td>☐ The twin validates against the shell_descriptor schema.</td>
 </tr>
 <tr>
 <td>4</td>
@@ -3230,6 +3304,118 @@
 <td>GET {puris_url}/stockView/materials without the X-API-KEY header.</td>
 <td><code>http/http_request</code></td>
 <td>☐ The answer is 401 or 403.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="test-4-puris-fetches-a-partners-item-stock-from-testlab-and-shows-exactly-it">Test 4 · PURIS fetches a partner's item stock from TestLab and shows exactly it<a class="headerlink" href="#test-4-puris-fetches-a-partners-item-stock-from-testlab-and-shows-exactly-it" title="Permanent link">&para;</a></h3>
+<p><code>tests/puris_pulls_partner_stock.yaml</code> · id <code>puris-pulls-partner-stock</code> · <strong>Journey · Positive</strong> · <strong>Product as consumer</strong></p>
+<p><strong>Proves:</strong> PURIS works as a customer too: it finds the partner's twin, pulls its ItemStock and shows the quantities the partner offered.</p>
+<p><strong>setup</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>What happens</th>
+<th>Step</th>
+<th>Must be true</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Register a mock registry with a material twin for material_number and an ItemStock submodel.</td>
+<td><code>mock/dtr</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Register a mock that answers the ItemStock submodel with a known quantity.</td>
+<td><code>mock/api</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Offer the registry and the submodel mock on TestLab's connector.</td>
+<td><code>connector/provider/create_mock_asset</code></td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<p><strong>execution</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>What happens</th>
+<th>Step</th>
+<th>Must be true</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Ask PURIS to refresh the partner's stock for material_number, through its API with the X-API-KEY header.</td>
+<td><code>http/http_request</code></td>
+<td>☐ The answer is 2XX.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Wait for PURIS's request for the ItemStock at the mock.</td>
+<td><code>mock/wait/dataplane/http_request</code></td>
+<td>☐ The request arrived through TestLab's data plane.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>GET the partner's stock for material_number from PURIS until it is there, at most 2 minutes.</td>
+<td><code>flow/retry</code></td>
+<td>☐ The quantity and unit are exactly the ones the mock answered.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>teardown</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>What happens</th>
+<th>Step</th>
+<th>Must be true</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Delete the mock assets and their offers.</td>
+<td><code>connector/provider/delete_asset</code></td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<h3 id="test-5-a-material-number-the-supplier-never-registered-has-no-twin">Test 5 · A material number the supplier never registered has no twin<a class="headerlink" href="#test-5-a-material-number-the-supplier-never-registered-has-no-twin" title="Permanent link">&para;</a></h3>
+<p><code>tests/unknown_material_has_no_stock.yaml</code> · id <code>unknown-material-has-no-stock</code> · <strong>Negative</strong> · <strong>Product as provider</strong></p>
+<p><strong>Proves:</strong> PURIS does not publish twins for materials it does not know.</p>
+<p><strong>execution</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>What happens</th>
+<th>Step</th>
+<th>Must be true</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Negotiate access to the supplier's registry.</td>
+<td><code>connector/discover/digital-twin-registry/auth</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Look up a material number that is new in every run.</td>
+<td><code>digital-twin-registry/consumer/dataplane/lookup_shell</code></td>
+<td>☐ The list of shell ids is empty.</td>
 </tr>
 </tbody>
 </table>
@@ -3265,7 +3451,7 @@
 <p>Attach or paste <a href="../puris.yaml">the raw spec</a>, then send:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Build the E2E test project for PURIS in tck/e2e, exactly as the spec
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>puris.yaml describes it. The manifest id is puris-e2e; every test
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>file repeats it as namespace. Write the required tests first: offers_in_catalog.yaml, customer_reads_item_stock.yaml, puris_backend_needs_key.yaml.
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>file repeats it as namespace. Write the required tests first: offers_in_catalog.yaml, customer_reads_item_stock.yaml, puris_backend_needs_key.yaml, puris_pulls_partner_stock.yaml, unknown_material_has_no_stock.yaml.
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>Use only the steps the spec names, and look each one up in the block catalog
 <a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>before you write its inputs. Every check in the spec becomes one validate entry.
 <a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>Addresses, BPNs and secrets are variables, never values in a test.
@@ -3277,6 +3463,8 @@
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/offers_in_catalog.yaml</code> is green.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/customer_reads_item_stock.yaml</code> is green.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/puris_backend_needs_key.yaml</code> is green.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/puris_pulls_partner_stock.yaml</code> is green.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/unknown_material_has_no_stock.yaml</code> is green.</li>
 </ul>
 <h2 id="sources">Sources<a class="headerlink" href="#sources" title="Permanent link">&para;</a></h2>
 <ul>

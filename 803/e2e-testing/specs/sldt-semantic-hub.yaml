@@ -116,12 +116,53 @@ tests:
     step: http/http_request
     check:
     - The answer is 404.
+- file: lookup_by_urn_list.yaml
+  id: lookup-by-urn-list
+  name: A lookup by a list of URNs returns exactly the known models
+  kinds:
+  - positive
+  - contract
+  proves: The lookup returns what exists and leaves out what does not.
+  execution:
+  - &id001
+    do: Get a token with the client credentials.
+    step: security/oauth2/client_credentials
+    check:
+    - An access token is returned.
+  - do: POST /models/lookup with model_urn and a URN that is new in every run.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - Exactly one model is returned, and its urn is model_urn.
+  - do: Check the answer against the hub's OpenAPI.
+    step: labs/validate/api_response
+    check:
+    - The body validates against the documented schema.
+- file: example_payload_fits_schema.yaml
+  id: example-payload-fits-schema
+  name: The model's example payload fits its own JSON schema
+  kinds:
+  - contract
+  - positive
+  proves: The hub's artefacts for one model agree with each other, so a provider who copies the example sends valid data.
+  execution:
+  - *id001
+  - do: GET /models/{model_urn}/json-schema.
+    step: http/http_request
+    check:
+    - The answer is 200.
+  - do: GET /models/{model_urn}/example-payload.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - The payload validates against the JSON schema of the previous step.
 breakItOnPurpose:
 - test: read_model.yaml
   change: Expect status DRAFT.
   expect: The check fails with the real status.
 notInScope:
 - 'Uploading and deleting models: that needs write rights.'
+- 'Provider and consumer sides: the service exchanges no data in the dataspace, so its tests call its API only.'
 pitfalls:
 - 'URL-encode the URN: it holds : and #.'
 sources:

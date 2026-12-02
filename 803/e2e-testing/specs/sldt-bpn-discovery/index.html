@@ -1401,6 +1401,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#test-4-part-ids-registered-in-one-batch-are-all-found" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 4 · Part ids registered in one batch are all found
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-5-the-search-answer-matches-the-services-openapi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 5 · The search answer matches the service's OpenAPI
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2885,6 +2907,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#test-4-part-ids-registered-in-one-batch-are-all-found" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 4 · Part ids registered in one batch are all found
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-5-the-search-answer-matches-the-services-openapi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 5 · The search answer matches the service's OpenAPI
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -3030,10 +3074,12 @@
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>└── tests/
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    ├── register_and_find.yaml
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    ├── removed_id_is_not_found.yaml
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    └── no_token_is_refused.yaml
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>.tractusx                     # e2eTest: tck/e2e
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>.github/workflows/e2e-test.yml
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    ├── no_token_is_refused.yaml
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    ├── batch_register_and_find.yaml
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    └── search_matches_the_api.yaml
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>.tractusx                     # e2eTest: tck/e2e
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>.github/workflows/e2e-test.yml
 </code></pre></div>
 <table>
 <thead>
@@ -3236,6 +3282,99 @@
 </tr>
 </tbody>
 </table>
+<h3 id="test-4-part-ids-registered-in-one-batch-are-all-found">Test 4 · Part ids registered in one batch are all found<a class="headerlink" href="#test-4-part-ids-registered-in-one-batch-are-all-found" title="Permanent link">&para;</a></h3>
+<p><code>tests/batch_register_and_find.yaml</code> · id <code>batch-register-and-find</code> · <strong>Positive · Contract</strong></p>
+<p><strong>Proves:</strong> The batch endpoint stores every entry, not only the first.</p>
+<p><strong>execution</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>What happens</th>
+<th>Step</th>
+<th>Must be true</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Get a token with the client credentials.</td>
+<td><code>security/oauth2/client_credentials</code></td>
+<td>☐ An access token is returned.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Mint three part ids.</td>
+<td><code>util/generate_uuid</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td>3</td>
+<td>POST /administration/connectors/bpnDiscovery/batch with the three ids, type manufacturerPartId.</td>
+<td><code>http/http_request</code></td>
+<td>☐ The answer is 201.<br/>☐ Three entries come back, each with a resourceId.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Look all three ids up.</td>
+<td><code>discovery/bpns_by_identifier</code></td>
+<td>☐ Each id resolves to owner_bpnl, and only to it.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>teardown</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>What happens</th>
+<th>Step</th>
+<th>Must be true</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>DELETE /administration/connectors/bpnDiscovery/{resourceId} for each entry.</td>
+<td><code>http/http_request</code></td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<h3 id="test-5-the-search-answer-matches-the-services-openapi">Test 5 · The search answer matches the service's OpenAPI<a class="headerlink" href="#test-5-the-search-answer-matches-the-services-openapi" title="Permanent link">&para;</a></h3>
+<p><code>tests/search_matches_the_api.yaml</code> · id <code>search-matches-the-api</code> · <strong>Contract</strong></p>
+<p><strong>Proves:</strong> A partner's client can parse the answer as documented.</p>
+<p><strong>execution</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>What happens</th>
+<th>Step</th>
+<th>Must be true</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Get a token with the client credentials.</td>
+<td><code>security/oauth2/client_credentials</code></td>
+<td>☐ An access token is returned.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Register a fresh part id as in test 1, then POST /administration/connectors/bpnDiscovery/search for it.</td>
+<td><code>http/http_request</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Check the answer against the service's OpenAPI.</td>
+<td><code>labs/validate/api_response</code></td>
+<td>☐ The status 200 is documented.<br/>☐ The body validates against the documented schema.<br/>☐ The entry for the id names owner_bpnl.</td>
+</tr>
+</tbody>
+</table>
 <h2 id="5-break-it-on-purpose">5 · Break it on purpose<a class="headerlink" href="#5-break-it-on-purpose" title="Permanent link">&para;</a></h2>
 <p>A check that cannot fail proves nothing. Make each change once, see the test go red for this reason, and change it back.</p>
 <table>
@@ -3263,12 +3402,13 @@
 <ul>
 <li>Batch registration.</li>
 <li>The Discovery Finder that points at this service: see its own spec.</li>
+<li>Provider and consumer sides: the service exchanges no data in the dataspace, so its tests call its API only.</li>
 </ul>
 <h2 id="8-give-it-to-your-assistant">8 · Give it to your assistant<a class="headerlink" href="#8-give-it-to-your-assistant" title="Permanent link">&para;</a></h2>
 <p>Attach or paste <a href="../sldt-bpn-discovery.yaml">the raw spec</a>, then send:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Build the E2E test project for BPN Discovery in tck/e2e, exactly as the spec
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>sldt-bpn-discovery.yaml describes it. The manifest id is bpn-discovery-e2e; every test
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>file repeats it as namespace. Write the required tests first: register_and_find.yaml, removed_id_is_not_found.yaml, no_token_is_refused.yaml.
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>file repeats it as namespace. Write the required tests first: register_and_find.yaml, removed_id_is_not_found.yaml, no_token_is_refused.yaml, batch_register_and_find.yaml, search_matches_the_api.yaml.
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>Use only the steps the spec names, and look each one up in the block catalog
 <a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>before you write its inputs. Every check in the spec becomes one validate entry.
 <a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>Addresses, BPNs and secrets are variables, never values in a test.
@@ -3280,6 +3420,8 @@
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/register_and_find.yaml</code> is green.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/removed_id_is_not_found.yaml</code> is green.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/no_token_is_refused.yaml</code> is green.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/batch_register_and_find.yaml</code> is green.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/search_matches_the_api.yaml</code> is green.</li>
 </ul>
 <h2 id="sources">Sources<a class="headerlink" href="#sources" title="Permanent link">&para;</a></h2>
 <ul>

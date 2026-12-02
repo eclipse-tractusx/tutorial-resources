@@ -1457,6 +1457,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#test-4-every-read-operation-of-the-gate-answers-as-its-openapi-says" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 4 · Every read operation of the Gate answers as its OpenAPI says
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-5-a-change-to-an-uploaded-partner-reaches-the-output" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 5 · A change to an uploaded partner reaches the output
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2885,6 +2907,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#test-4-every-read-operation-of-the-gate-answers-as-its-openapi-says" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 4 · Every read operation of the Gate answers as its OpenAPI says
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-5-a-change-to-an-uploaded-partner-reaches-the-output" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 5 · A change to an uploaded partner reaches the output
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -3032,12 +3076,14 @@
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>├── tests/
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>│   ├── upload_and_read_back.yaml
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>│   ├── no_token_is_refused.yaml
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>│   └── golden_record_has_a_bpn.yaml   (optional)
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>└── apis/
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    └── gate.json
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>.tractusx                     # e2eTest: tck/e2e
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>.github/workflows/e2e-test.yml
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>│   ├── golden_record_has_a_bpn.yaml   (optional)
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>│   ├── gate_reads_match_the_api.yaml
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>│   └── changed_partner_reaches_output.yaml
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>└── apis/
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    └── gate.json
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>.tractusx                     # e2eTest: tck/e2e
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>.github/workflows/e2e-test.yml
 </code></pre></div>
 <table>
 <thead>
@@ -3243,6 +3289,80 @@
 </tr>
 </tbody>
 </table>
+<h3 id="test-4-every-read-operation-of-the-gate-answers-as-its-openapi-says">Test 4 · Every read operation of the Gate answers as its OpenAPI says<a class="headerlink" href="#test-4-every-read-operation-of-the-gate-answers-as-its-openapi-says" title="Permanent link">&para;</a></h3>
+<p><code>tests/gate_reads_match_the_api.yaml</code> · id <code>gate-reads-match-the-api</code> · <strong>Contract</strong></p>
+<p><strong>Proves:</strong> Clients can rely on the documented shape of every Gate read, not only the ones the other tests use.</p>
+<p><strong>execution</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>What happens</th>
+<th>Step</th>
+<th>Must be true</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Get a token with the client credentials.</td>
+<td><code>security/oauth2/client_credentials</code></td>
+<td>☐ An access token is returned.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Sweep the Gate's read operations (GET and the POST searches) from its OpenAPI file, without writes.</td>
+<td><code>labs/http/api_sweep</code></td>
+<td>☐ Every answer has a documented status and content type.<br/>☐ Every body validates against its documented schema.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="test-5-a-change-to-an-uploaded-partner-reaches-the-output">Test 5 · A change to an uploaded partner reaches the output<a class="headerlink" href="#test-5-a-change-to-an-uploaded-partner-reaches-the-output" title="Permanent link">&para;</a></h3>
+<p><code>tests/changed_partner_reaches_output.yaml</code> · id <code>changed-partner-reaches-output</code> · <strong>Journey · Positive</strong></p>
+<p><strong>Proves:</strong> An update is processed like the first upload, so the golden record stays current.</p>
+<p><strong>execution</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>What happens</th>
+<th>Step</th>
+<th>Must be true</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Get a token with the client credentials.</td>
+<td><code>security/oauth2/client_credentials</code></td>
+<td>☐ An access token is returned.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Upload a partner and share it, as in test 3, and wait for Success.</td>
+<td><code>labs/http/api_request</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Upload the same external id again with a new name, and set it ready to be shared.</td>
+<td><code>labs/http/api_request</code></td>
+<td>☐ The answer is 200.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Wait until the sharing state is Success again, at most 5 minutes.</td>
+<td><code>flow/retry</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Read it from the output.</td>
+<td><code>labs/http/api_request</code></td>
+<td>☐ The name is the new one.<br/>☐ The BPN is the one the first upload got: an update does not create a new partner.</td>
+</tr>
+</tbody>
+</table>
 <h2 id="5-break-it-on-purpose">5 · Break it on purpose<a class="headerlink" href="#5-break-it-on-purpose" title="Permanent link">&para;</a></h2>
 <p>A check that cannot fail proves nothing. Make each change once, see the test go red for this reason, and change it back.</p>
 <table>
@@ -3277,12 +3397,13 @@
 <li>CSV upload, relations and statistics.</li>
 <li>The Pool's and the Orchestrator's own APIs.</li>
 <li>Deleting a business partner. The Gate has no delete for input partners, so use a new external id in every run.</li>
+<li>Provider and consumer sides: the service exchanges no data in the dataspace, so its tests call its API only.</li>
 </ul>
 <h2 id="8-give-it-to-your-assistant">8 · Give it to your assistant<a class="headerlink" href="#8-give-it-to-your-assistant" title="Permanent link">&para;</a></h2>
 <p>Attach or paste <a href="../bpdm.yaml">the raw spec</a>, then send:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Build the E2E test project for Business Partner Data Management (BPDM) in tck/e2e, exactly as the spec
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>bpdm.yaml describes it. The manifest id is bpdm-e2e; every test
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>file repeats it as namespace. Write the required tests first: upload_and_read_back.yaml, no_token_is_refused.yaml.
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>file repeats it as namespace. Write the required tests first: upload_and_read_back.yaml, no_token_is_refused.yaml, gate_reads_match_the_api.yaml, changed_partner_reaches_output.yaml.
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>Use only the steps the spec names, and look each one up in the block catalog
 <a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>before you write its inputs. Every check in the spec becomes one validate entry.
 <a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>Addresses, BPNs and secrets are variables, never values in a test.
@@ -3293,6 +3414,8 @@
 <ul class="task-list">
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/upload_and_read_back.yaml</code> is green.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/no_token_is_refused.yaml</code> is green.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/gate_reads_match_the_api.yaml</code> is green.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/changed_partner_reaches_output.yaml</code> is green.</li>
 </ul>
 <h2 id="sources">Sources<a class="headerlink" href="#sources" title="Permanent link">&para;</a></h2>
 <ul>

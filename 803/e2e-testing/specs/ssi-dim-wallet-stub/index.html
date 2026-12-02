@@ -1877,6 +1877,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#test-4-the-stubs-bpn-directory-maps-the-participant-to-its-did" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 4 · The stub's BPN directory maps the participant to its DID
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-5-a-presentation-query-returns-the-participants-membership-credential" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 5 · A presentation query returns the participant's membership credential
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2885,6 +2907,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#test-4-the-stubs-bpn-directory-maps-the-participant-to-its-did" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 4 · The stub's BPN directory maps the participant to its DID
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-5-a-presentation-query-returns-the-participants-membership-credential" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 5 · A presentation query returns the participant's membership credential
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -3028,13 +3072,20 @@
 <h2 id="3-the-tck-you-deliver">3 · The TCK you deliver<a class="headerlink" href="#3-the-tck-you-deliver" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>tck/e2e/
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>├── index.yaml                # the manifest
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>└── tests/
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    ├── did_document.yaml
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    ├── sts_token.yaml
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    └── wrong_secret_is_refused.yaml
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>.tractusx                     # e2eTest: tck/e2e
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>.github/workflows/e2e-test.yml
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>├── tests/
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>│   ├── did_document.yaml
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>│   ├── sts_token.yaml
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>│   ├── wrong_secret_is_refused.yaml
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>│   ├── bpn_directory_lists_participant.yaml
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>│   └── presentation_with_membership.yaml
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>└── schemas/
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    ├── did_document.json
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    ├── verifiable_presentation.json
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    ├── membership_credential.json
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    └── jwt_access_token.json
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>.tractusx                     # e2eTest: tck/e2e
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>.github/workflows/e2e-test.yml
 </code></pre></div>
 <table>
 <thead>
@@ -3123,6 +3174,43 @@
 </tr>
 </tbody>
 </table>
+<p><strong>Schemas</strong> (<code>env.schemas</code>)</p>
+<table>
+<thead>
+<tr>
+<th>id</th>
+<th>File</th>
+<th>What it checks</th>
+<th>Copy it from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>did_document</code></td>
+<td><code>schemas/did_document.json</code></td>
+<td>A did:web DID document: DID context, verification methods with a public JWK, a CredentialService.</td>
+<td><code>schemas/did_document.json</code></td>
+</tr>
+<tr>
+<td><code>verifiable_presentation</code></td>
+<td><code>schemas/verifiable_presentation.json</code></td>
+<td>A verifiable presentation with at least one credential.</td>
+<td><code>schemas/verifiable_presentation.json</code></td>
+</tr>
+<tr>
+<td><code>membership_credential</code></td>
+<td><code>schemas/membership_credential.json</code></td>
+<td>A Catena-X membership credential, with the member's BPN as holderIdentifier.</td>
+<td><code>schemas/membership_credential.json</code></td>
+</tr>
+<tr>
+<td><code>jwt_access_token</code></td>
+<td><code>schemas/jwt_access_token.json</code></td>
+<td>An OAuth 2.0 token answer whose access token is a JWT.</td>
+<td><code>schemas/jwt_access_token.json</code></td>
+</tr>
+</tbody>
+</table>
 <p><strong>Runs in the workshop:</strong> No: build, validate and compile today; run where the product is deployed. <strong>Workflow input <code>run-in-toolbox</code>:</strong> <code>false</code>. Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.</p>
 <h3 id="systems-the-run-needs">Systems the run needs<a class="headerlink" href="#systems-the-run-needs" title="Permanent link">&para;</a></h3>
 <p>Next to the product itself, a run needs these systems. The <a href="../../reference/toolbox/">developer toolbox</a> has to provide them.</p>
@@ -3161,7 +3249,7 @@
 <td>1</td>
 <td>GET /{participant_bpnl}/did.json.</td>
 <td><code>http/http_request</code></td>
-<td>☐ The answer is 200.<br/>☐ id is a did:web that ends with participant_bpnl.<br/>☐ verificationMethod is not empty.</td>
+<td>☐ The answer is 200.<br/>☐ id is a did:web that ends with participant_bpnl.<br/>☐ verificationMethod is not empty.<br/>☐ The document validates against schemas/did_document.json: @context includes https://www.w3.org/ns/did/v1, id is a did:web, every verificationMethod has id, type, controller and a publicKeyJwk, and service has an entry of type CredentialService.</td>
 </tr>
 </tbody>
 </table>
@@ -3189,7 +3277,7 @@
 <td>2</td>
 <td>POST /api/sts with the participant's audience.</td>
 <td><code>http/http_request</code></td>
-<td>☐ The answer is 2XX.<br/>☐ A jwt is returned.</td>
+<td>☐ The answer is 2XX.<br/>☐ A jwt is returned.<br/>☐ The jwt is a well-formed JWT whose payload names the participant's DID as issuer.</td>
 </tr>
 </tbody>
 </table>
@@ -3212,6 +3300,74 @@
 <td>POST /oauth/token with a wrong secret.</td>
 <td><code>http/http_request</code></td>
 <td>☐ The answer is 401.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="test-4-the-stubs-bpn-directory-maps-the-participant-to-its-did">Test 4 · The stub's BPN directory maps the participant to its DID<a class="headerlink" href="#test-4-the-stubs-bpn-directory-maps-the-participant-to-its-did" title="Permanent link">&para;</a></h3>
+<p><code>tests/bpn_directory_lists_participant.yaml</code> · id <code>bpn-directory-lists-participant</code> · <strong>Positive · Contract</strong></p>
+<p><strong>Proves:</strong> The stub can stand in for BDRS: the BPN resolves to the DID its own document has.</p>
+<p><strong>execution</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>What happens</th>
+<th>Step</th>
+<th>Must be true</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Get a token with the client credentials.</td>
+<td><code>security/oauth2/client_credentials</code></td>
+<td>☐ An access token is returned.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>GET /api/v1/directory/bpn-directory.</td>
+<td><code>http/http_request</code></td>
+<td>☐ The answer is 200.<br/>☐ participant_bpnl maps to a did:web.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>GET /{participant_bpnl}/did.json.</td>
+<td><code>http/http_request</code></td>
+<td>☐ id is the DID the directory named.<br/>☐ The document validates against schemas/did_document.json: @context includes https://www.w3.org/ns/did/v1, id is a did:web, every verificationMethod has id, type, controller and a publicKeyJwk, and service has an entry of type CredentialService.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="test-5-a-presentation-query-returns-the-participants-membership-credential">Test 5 · A presentation query returns the participant's membership credential<a class="headerlink" href="#test-5-a-presentation-query-returns-the-participants-membership-credential" title="Permanent link">&para;</a></h3>
+<p><code>tests/presentation_with_membership.yaml</code> · id <code>presentation-with-membership</code> · <strong>Journey · Positive</strong></p>
+<p><strong>Proves:</strong> A connector asking the stub for credentials gets a presentation it can check, as in a real negotiation.</p>
+<p><strong>execution</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>What happens</th>
+<th>Step</th>
+<th>Must be true</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Get a token with the client credentials.</td>
+<td><code>security/oauth2/client_credentials</code></td>
+<td>☐ An access token is returned.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>POST /api/sts for the participant, with the scope for MembershipCredential.</td>
+<td><code>http/http_request</code></td>
+<td>☐ A jwt is returned.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>POST /api/presentations/query with that token, asking for MembershipCredential.</td>
+<td><code>http/http_request</code></td>
+<td>☐ The answer is 200.<br/>☐ The presentation holds a MembershipCredential whose subject is participant_bpnl.<br/>☐ It is signed by the DID of the stub's issuer.<br/>☐ The presentation validates against the verifiable_presentation schema, and its membership credential against membership_credential.</td>
 </tr>
 </tbody>
 </table>
@@ -3240,12 +3396,13 @@
 <h2 id="7-not-in-this-spec">7 · Not in this spec<a class="headerlink" href="#7-not-in-this-spec" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Credential issuance flows of the Portal.</li>
+<li>Provider and consumer sides: the service exchanges no data in the dataspace, so its tests call its API only.</li>
 </ul>
 <h2 id="8-give-it-to-your-assistant">8 · Give it to your assistant<a class="headerlink" href="#8-give-it-to-your-assistant" title="Permanent link">&para;</a></h2>
 <p>Attach or paste <a href="../ssi-dim-wallet-stub.yaml">the raw spec</a>, then send:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Build the E2E test project for SSI DIM Wallet Stub in tck/e2e, exactly as the spec
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>ssi-dim-wallet-stub.yaml describes it. The manifest id is ssi-dim-wallet-stub-e2e; every test
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>file repeats it as namespace. Write the required tests first: did_document.yaml, sts_token.yaml, wrong_secret_is_refused.yaml.
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>file repeats it as namespace. Write the required tests first: did_document.yaml, sts_token.yaml, wrong_secret_is_refused.yaml, bpn_directory_lists_participant.yaml, presentation_with_membership.yaml.
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>Use only the steps the spec names, and look each one up in the block catalog
 <a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>before you write its inputs. Every check in the spec becomes one validate entry.
 <a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>Addresses, BPNs and secrets are variables, never values in a test.
@@ -3257,6 +3414,8 @@
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/did_document.yaml</code> is green.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/sts_token.yaml</code> is green.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/wrong_secret_is_refused.yaml</code> is green.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/bpn_directory_lists_participant.yaml</code> is green.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/presentation_with_membership.yaml</code> is green.</li>
 </ul>
 <h2 id="sources">Sources<a class="headerlink" href="#sources" title="Permanent link">&para;</a></h2>
 <ul>

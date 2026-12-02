@@ -73,6 +73,15 @@ tck:
     what: A made-up BPN that belongs to no participant of the run. The other_company_policy uses it.
     example: BPNL0000000000XX
 
+  schemas:
+  - id: dcat_catalog
+    file: dcat_catalog.json
+    what: "A connector's DSP catalog: datasets with an id and at least one ODRL offer."
+    copyFrom: schemas/dcat_catalog.json
+  - id: edr
+    file: edr.json
+    what: 'The data address of a started transfer: data plane endpoint and token.'
+    copyFrom: schemas/edr.json
 tests:
 - file: credentials_open_the_contract.yaml
   id: credentials-open-the-contract

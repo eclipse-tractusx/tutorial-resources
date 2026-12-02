@@ -3072,15 +3072,17 @@
 <h2 id="3-the-tck-you-deliver">3 · The TCK you deliver<a class="headerlink" href="#3-the-tck-you-deliver" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>tck/e2e/
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>├── index.yaml                # the manifest
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>└── tests/
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    ├── legal_person.yaml
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    ├── missing_bpn_is_refused.yaml
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    ├── no_token_is_refused.yaml
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    ├── unknown_registration_type_is_refused.yaml
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    └── missing_address_is_refused.yaml
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>.tractusx                     # e2eTest: tck/e2e
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>.github/workflows/e2e-test.yml
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>├── tests/
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>│   ├── legal_person.yaml
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>│   ├── missing_bpn_is_refused.yaml
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>│   ├── no_token_is_refused.yaml
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>│   ├── unknown_registration_type_is_refused.yaml
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>│   └── missing_address_is_refused.yaml
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>└── schemas/
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    └── verifiable_credential.json
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>.tractusx                     # e2eTest: tck/e2e
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>.github/workflows/e2e-test.yml
 </code></pre></div>
 <table>
 <thead>
@@ -3169,6 +3171,25 @@
 </tr>
 </tbody>
 </table>
+<p><strong>Schemas</strong> (<code>env.schemas</code>)</p>
+<table>
+<thead>
+<tr>
+<th>id</th>
+<th>File</th>
+<th>What it checks</th>
+<th>Copy it from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>verifiable_credential</code></td>
+<td><code>schemas/verifiable_credential.json</code></td>
+<td>A W3C verifiable credential: context, types, DID issuer, subject, validity dates.</td>
+<td><code>schemas/verifiable_credential.json</code></td>
+</tr>
+</tbody>
+</table>
 <p><strong>Runs in the workshop:</strong> No: build, validate and compile today; run where the product is deployed. <strong>Workflow input <code>run-in-toolbox</code>:</strong> <code>false</code>. Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.</p>
 <h3 id="systems-the-run-needs">Systems the run needs<a class="headerlink" href="#systems-the-run-needs" title="Permanent link">&para;</a></h3>
 <p>Next to the product itself, a run needs these systems. The <a href="../../reference/toolbox/">developer toolbox</a> has to provide them.</p>
@@ -3219,7 +3240,7 @@
 <td>3</td>
 <td>Read the signed credential where the factory delivered it.</td>
 <td><code>http/http_request</code></td>
-<td>☐ credentialSubject names holder_bpnl and the registration number sent.<br/>☐ issuer is the factory's DID.<br/>☐ A proof is present and verifies against the issuer's DID document.</td>
+<td>☐ credentialSubject names holder_bpnl and the registration number sent.<br/>☐ issuer is the factory's DID.<br/>☐ A proof is present and verifies against the issuer's DID document.<br/>☐ The credential validates against the verifiable_credential schema.</td>
 </tr>
 </tbody>
 </table>

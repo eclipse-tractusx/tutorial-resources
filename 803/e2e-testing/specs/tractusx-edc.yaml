@@ -70,6 +70,15 @@ tck:
       DataExchangeGovernance:1.0 and the usage purpose cx.core.industrycore:1.
       Copy it from the template.
 
+  schemas:
+  - id: dcat_catalog
+    file: dcat_catalog.json
+    what: "A connector's DSP catalog: datasets with an id and at least one ODRL offer."
+    copyFrom: schemas/dcat_catalog.json
+  - id: edr
+    file: edr.json
+    what: 'The data address of a started transfer: data plane endpoint and token.'
+    copyFrom: schemas/edr.json
 tests:
 - file: partner_pulls_data.yaml
   id: partner-pulls-data
@@ -156,6 +165,7 @@ tests:
     check:
     - The dataset's asset id is the one created in setup.
     - The catalog policy is not empty.
+    - The catalog validates against the dcat_catalog schema.
   teardown:
   - do: Delete the contract definition, the asset and both policies, in that order.
     step: connector/provider/delete_contract_definition
@@ -179,6 +189,7 @@ tests:
     check:
     - The answer is 200.
     - Exactly one dataset is returned, with the mock asset id and an offer.
+    - The catalog validates against the dcat_catalog schema.
   - do: POST /v3/edrs on the system under test's management API (infrastructure.sut.connector) with that offer, to negotiate and start the transfer in one call.
     step: http/http_request
     check:
@@ -187,6 +198,7 @@ tests:
     step: flow/retry
     check:
     - An EDR with a data plane URL and a token is returned.
+    - The EDR validates against the edr schema.
   - do: Call the data plane with the token, on path /parts/42.
     step: connector/dataplane/http_request
     check:

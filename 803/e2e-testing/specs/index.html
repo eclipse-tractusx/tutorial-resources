@@ -2684,7 +2684,7 @@
 <tr>
 <td><a href="bpdm/">Business Partner Data Management (BPDM)</a></td>
 <td>A business partner a member uploads to the Gate can be read back, and the Gate refuses a caller without a token.</td>
-<td>2 + 1 optional</td>
+<td>4 + 1 optional</td>
 <td>None: API tests</td>
 <td>Build and compile only</td>
 <td>Draft</td>
@@ -2756,7 +2756,7 @@
 <tr>
 <td><a href="portal/">Portal</a></td>
 <td>A company's technical user reads its own company data and its connectors, and cannot read another company's.</td>
-<td>3</td>
+<td>12</td>
 <td>None: API tests</td>
 <td>Build and compile only</td>
 <td>Draft</td>
@@ -2764,7 +2764,7 @@
 <tr>
 <td><a href="puris/">PURIS</a></td>
 <td>A supplier's PURIS offers its stock and forecasts through its connector, and the customer's PURIS finds those offers and reads the item stock for a shared material.</td>
-<td>3</td>
+<td>5</td>
 <td>Connector, Wallet, BDRS, Digital Twin Registry</td>
 <td>Build and compile only</td>
 <td>Draft</td>
@@ -2780,7 +2780,7 @@
 <tr>
 <td><a href="sldt-bpn-discovery/">BPN Discovery</a></td>
 <td>A part number a member registers resolves to the member's BPN, and once it is removed it resolves to nothing.</td>
-<td>3</td>
+<td>5</td>
 <td>None: API tests</td>
 <td>Build and compile only</td>
 <td>Draft</td>
@@ -2796,7 +2796,7 @@
 <tr>
 <td><a href="sldt-discovery-finder/">Discovery Finder</a></td>
 <td>A caller asks which discovery services exist for an identifier type and gets their addresses; a caller without a token is refused.</td>
-<td>3</td>
+<td>5</td>
 <td>None: API tests</td>
 <td>Build and compile only</td>
 <td>Draft</td>
@@ -2804,7 +2804,7 @@
 <tr>
 <td><a href="sldt-semantic-hub/">Semantic Hub</a></td>
 <td>A published aspect model can be read by its URN, its JSON schema can be generated, and an unknown URN is not found.</td>
-<td>3</td>
+<td>5</td>
 <td>None: API tests</td>
 <td>Build and compile only</td>
 <td>Draft</td>
@@ -2812,7 +2812,7 @@
 <tr>
 <td><a href="ssi-credential-issuer/">SSI Credential Issuer</a></td>
 <td>A company asks for a framework credential, sees its request, and an unknown credential type is refused.</td>
-<td>2 + 1 optional</td>
+<td>4 + 1 optional</td>
 <td>Wallet, Portal backend</td>
 <td>Build and compile only</td>
 <td>Draft</td>
@@ -2820,7 +2820,7 @@
 <tr>
 <td><a href="ssi-dim-wallet-stub/">SSI DIM Wallet Stub</a></td>
 <td>A participant gets a token from the stub's STS, its DID document resolves, and a wrong client secret is refused.</td>
-<td>3</td>
+<td>5</td>
 <td>Connector</td>
 <td>Build and compile only</td>
 <td>Draft</td>
@@ -2828,7 +2828,7 @@
 <tr>
 <td><a href="traceability-foss/">Trace-X (Traceability FOSS)</a></td>
 <td>A user reads the company's as-built parts, and a quality notification sent to a supplier arrives there.</td>
-<td>2 + 1 optional</td>
+<td>4 + 1 optional</td>
 <td>Connector, Wallet, BDRS, Digital Twin Registry, Submodel server, IRS</td>
 <td>Build and compile only</td>
 <td>Draft</td>
@@ -3000,7 +3000,7 @@
 <td>It proves the product really fetched it, not that it only said so</td>
 </tr>
 <tr>
-<td>Checks look at <strong>content, shape and side effects</strong>: the values sent come back, the answer matches the OpenAPI (<code>labs/validate/api_response</code>), and a refused call leaves nothing behind</td>
+<td>Checks look at <strong>content, shape and side effects</strong>: the values sent come back, the answer matches the OpenAPI (<code>labs/validate/api_response</code>) or, for documents without one such as a DID document or a credential, a JSON schema in <code>schemas/</code>, copied from the ready ones in <a href="https://github.com/eclipse-tractusx/tutorial-resources/tree/main/e2e-testing/schemas"><code>e2e-testing/schemas</code></a>, and a refused call leaves nothing behind</td>
 <td>A status code alone proves little</td>
 </tr>
 <tr>

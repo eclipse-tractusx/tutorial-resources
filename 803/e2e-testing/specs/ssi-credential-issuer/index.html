@@ -1849,6 +1849,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#test-4-the-companys-use-case-frameworks-and-their-status-are-listed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 4 · The company's use case frameworks and their status are listed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-5-a-framework-request-without-a-version-is-refused-and-leaves-nothing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 5 · A framework request without a version is refused and leaves nothing
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2885,6 +2907,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#test-4-the-companys-use-case-frameworks-and-their-status-are-listed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 4 · The company's use case frameworks and their status are listed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-5-a-framework-request-without-a-version-is-refused-and-leaves-nothing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 5 · A framework request without a version is refused and leaves nothing
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -3028,13 +3072,17 @@
 <h2 id="3-the-tck-you-deliver">3 · The TCK you deliver<a class="headerlink" href="#3-the-tck-you-deliver" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>tck/e2e/
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>├── index.yaml                # the manifest
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>└── tests/
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    ├── certificate_types.yaml
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    ├── request_framework.yaml   (optional)
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    └── no_token_is_refused.yaml
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>.tractusx                     # e2eTest: tck/e2e
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>.github/workflows/e2e-test.yml
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>├── tests/
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>│   ├── certificate_types.yaml
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>│   ├── request_framework.yaml   (optional)
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>│   ├── no_token_is_refused.yaml
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>│   ├── use_case_participation.yaml
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>│   └── framework_without_version_is_refused.yaml
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>└── schemas/
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    └── verifiable_credential.json
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>.tractusx                     # e2eTest: tck/e2e
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>.github/workflows/e2e-test.yml
 </code></pre></div>
 <table>
 <thead>
@@ -3113,6 +3161,25 @@
 <td>Its secret. Supplied when the TCK runs, never written into a file.</td>
 <td>–</td>
 <td>Supplied when the TCK runs</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Schemas</strong> (<code>env.schemas</code>)</p>
+<table>
+<thead>
+<tr>
+<th>id</th>
+<th>File</th>
+<th>What it checks</th>
+<th>Copy it from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>verifiable_credential</code></td>
+<td><code>schemas/verifiable_credential.json</code></td>
+<td>A W3C verifiable credential: context, types, DID issuer, subject, validity dates.</td>
+<td><code>schemas/verifiable_credential.json</code></td>
 </tr>
 </tbody>
 </table>
@@ -3198,7 +3265,7 @@
 <td>3</td>
 <td>GET /owned-credentials.</td>
 <td><code>http/http_request</code></td>
-<td>☐ The new request is listed as PENDING.</td>
+<td>☐ The new request is listed as PENDING, with the framework and version sent.<br/>☐ Its id is the id the POST returned.</td>
 </tr>
 </tbody>
 </table>
@@ -3221,6 +3288,74 @@
 <td>GET /certificateTypes, without an Authorization header.</td>
 <td><code>http/http_request</code></td>
 <td>☐ The answer is 401.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="test-4-the-companys-use-case-frameworks-and-their-status-are-listed">Test 4 · The company's use case frameworks and their status are listed<a class="headerlink" href="#test-4-the-companys-use-case-frameworks-and-their-status-are-listed" title="Permanent link">&para;</a></h3>
+<p><code>tests/use_case_participation.yaml</code> · id <code>use-case-participation</code> · <strong>Positive · Contract</strong></p>
+<p><strong>Proves:</strong> A company can see which frameworks it can sign and where it stands.</p>
+<p><strong>execution</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>What happens</th>
+<th>Step</th>
+<th>Must be true</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Get a token with the client credentials.</td>
+<td><code>security/oauth2/client_credentials</code></td>
+<td>☐ An access token is returned.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>GET /useCaseParticipation.</td>
+<td><code>http/http_request</code></td>
+<td>☐ The answer is 200.<br/>☐ Every entry names a use case and its versions.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Check the answer against the issuer's OpenAPI.</td>
+<td><code>labs/validate/api_response</code></td>
+<td>☐ The body validates against the documented schema.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="test-5-a-framework-request-without-a-version-is-refused-and-leaves-nothing">Test 5 · A framework request without a version is refused and leaves nothing<a class="headerlink" href="#test-5-a-framework-request-without-a-version-is-refused-and-leaves-nothing" title="Permanent link">&para;</a></h3>
+<p><code>tests/framework_without_version_is_refused.yaml</code> · id <code>framework-without-version-is-refused</code> · <strong>Negative</strong></p>
+<p><strong>Proves:</strong> The issuer validates a request before it creates anything.</p>
+<p><strong>execution</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>What happens</th>
+<th>Step</th>
+<th>Must be true</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Get a token with the client credentials.</td>
+<td><code>security/oauth2/client_credentials</code></td>
+<td>☐ An access token is returned.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>POST /framework with a use case framework but no version.</td>
+<td><code>http/http_request</code></td>
+<td>☐ The answer is 400.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>GET /owned-credentials.</td>
+<td><code>http/http_request</code></td>
+<td>☐ No new PENDING request was added.</td>
 </tr>
 </tbody>
 </table>
@@ -3250,12 +3385,13 @@
 <ul>
 <li>Approval by the operator.</li>
 <li>Revocation.</li>
+<li>Provider and consumer sides: the service exchanges no data in the dataspace, so its tests call its API only.</li>
 </ul>
 <h2 id="8-give-it-to-your-assistant">8 · Give it to your assistant<a class="headerlink" href="#8-give-it-to-your-assistant" title="Permanent link">&para;</a></h2>
 <p>Attach or paste <a href="../ssi-credential-issuer.yaml">the raw spec</a>, then send:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Build the E2E test project for SSI Credential Issuer in tck/e2e, exactly as the spec
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>ssi-credential-issuer.yaml describes it. The manifest id is ssi-credential-issuer-e2e; every test
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>file repeats it as namespace. Write the required tests first: certificate_types.yaml, no_token_is_refused.yaml.
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>file repeats it as namespace. Write the required tests first: certificate_types.yaml, no_token_is_refused.yaml, use_case_participation.yaml, framework_without_version_is_refused.yaml.
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>Use only the steps the spec names, and look each one up in the block catalog
 <a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>before you write its inputs. Every check in the spec becomes one validate entry.
 <a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>Addresses, BPNs and secrets are variables, never values in a test.
@@ -3266,6 +3402,8 @@
 <ul class="task-list">
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/certificate_types.yaml</code> is green.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/no_token_is_refused.yaml</code> is green.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/use_case_participation.yaml</code> is green.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/framework_without_version_is_refused.yaml</code> is green.</li>
 </ul>
 <h2 id="sources">Sources<a class="headerlink" href="#sources" title="Permanent link">&para;</a></h2>
 <ul>
