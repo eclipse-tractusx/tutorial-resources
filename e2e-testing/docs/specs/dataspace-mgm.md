@@ -31,7 +31,10 @@ tck/e2e/
 ├── index.yaml                # the manifest
 └── tests/
     ├── own_participant.yaml
-    └── no_token_is_refused.yaml
+    ├── no_token_is_refused.yaml
+    ├── connectors_listed.yaml
+    ├── own_wallet.yaml
+    └── own_credentials.yaml
 
 .tractusx                     # e2eTest: tck/e2e
 .github/workflows/e2e-test.yml
@@ -55,6 +58,7 @@ tck/e2e/
 | `token_url` | `variable/type/string`, `source: input`, `scope: sut` | Token endpoint of the identity provider the product trusts. | `https://centralidp.example.org/auth/realms/CX-Central/protocol/openid-connect/token` | Supplied when the TCK runs |
 | `client_id` | `variable/type/string`, `source: input`, `scope: engine` | The technical user the test calls the product as. | – | Supplied when the TCK runs |
 | `client_secret` | `variable/type/string`, `source: input`, `scope: engine` | Its secret. Supplied when the TCK runs, never written into a file. | – | Supplied when the TCK runs |
+| `company_id` | `variable/type/string`, `source: input`, `scope: sut` | The company id of the participant the token belongs to. | `3fa85f64-5717-4562-b3fc-2c963f66afa6` | Supplied when the TCK runs |
 
 **Runs in the workshop:** No: build, validate and compile today; run where the product is deployed. **Workflow input `run-in-toolbox`:** `false`. Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.
 
@@ -91,6 +95,46 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | --- | --- | --- | --- |
 | 1 | GET the participant's own record, without an Authorization header. | `http/http_request` | ☐ The answer is 401. |
 
+### Test 3 · The participant's connectors are listed
+
+`tests/connectors_listed.yaml` · id `connectors-listed` · **Contract · Positive**
+
+**Proves:** A registered connector is visible through the management services.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
+| 2 | GET /connectors. | `http/http_request` | ☐ The answer is 200.<br/>☐ The list is an array. |
+| 3 | GET /connectors/{connectorId} for the first entry, if there is one. | `http/http_request` | ☐ The answer is 200 and names the same connector. |
+
+### Test 4 · The company's wallet is reachable
+
+`tests/own_wallet.yaml` · id `own-wallet` · **Contract · Positive**
+
+**Proves:** The management services know the wallet that was created for the company.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
+| 2 | GET /companies/{company_id}/wallet. | `http/http_request` | ☐ The answer is 200.<br/>☐ A DID is named. |
+
+### Test 5 · The company's credentials are listed
+
+`tests/own_credentials.yaml` · id `own-credentials` · **Contract · Positive**
+
+**Proves:** The credentials issued during onboarding can be read back.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
+| 2 | GET /companies/{company_id}/credentials. | `http/http_request` | ☐ The answer is 200.<br/>☐ A membership credential is listed. |
+
 ## 5 · Break it on purpose
 
 A check that cannot fail proves nothing. Make each change once, see the test go red for this reason, and change it back.
@@ -114,7 +158,7 @@ Attach or paste [the raw spec](dataspace-mgm.yaml), then send:
 ```text
 Build the E2E test project for Dataspace Management in tck/e2e, exactly as the spec
 dataspace-mgm.yaml describes it. The manifest id is dataspace-mgm-e2e; every test
-file repeats it as namespace. Write the required tests first: own_participant.yaml, no_token_is_refused.yaml.
+file repeats it as namespace. Write the required tests first: own_participant.yaml, no_token_is_refused.yaml, connectors_listed.yaml, own_wallet.yaml, own_credentials.yaml.
 Use only the steps the spec names, and look each one up in the block catalog
 before you write its inputs. Every check in the spec becomes one validate entry.
 Addresses, BPNs and secrets are variables, never values in a test.
@@ -127,6 +171,9 @@ The [definition of done](index.md#done-when) for every product, and:
 
 - [ ] `tests/own_participant.yaml` is green.
 - [ ] `tests/no_token_is_refused.yaml` is green.
+- [ ] `tests/connectors_listed.yaml` is green.
+- [ ] `tests/own_wallet.yaml` is green.
+- [ ] `tests/own_credentials.yaml` is green.
 
 ## Sources
 

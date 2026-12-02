@@ -31,7 +31,10 @@ tck/e2e/
 ├── index.yaml                # the manifest
 └── tests/
     ├── provision_request.yaml
-    └── unknown_service_is_refused.yaml
+    ├── unknown_service_is_refused.yaml
+    ├── execution_status.yaml
+    ├── unknown_execution_is_not_found.yaml
+    └── service_is_removed.yaml
 
 .tractusx                     # e2eTest: tck/e2e
 .github/workflows/e2e-test.yml
@@ -93,6 +96,48 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
 | 2 | POST a request for an unknown service id. | `http/http_request` | ☐ The answer is 4XX. |
 
+### Test 3 · The status of a provisioning request can be read
+
+`tests/execution_status.yaml` · id `execution-status` · **Contract · Positive**
+
+**Proves:** A caller can follow a provisioning request by its execution id.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
+| 2 | POST /autosetup for a test subscription, as in provision_request.yaml. | `http/http_request` | ☐ The answer names an execution id. |
+| 3 | GET /autosetup/{executionId}. | `http/http_request` | ☐ The answer is 200.<br/>☐ The status is named. |
+
+### Test 4 · An execution id that does not exist is not found
+
+`tests/unknown_execution_is_not_found.yaml` · id `unknown-execution-is-not-found` · **Negative**
+
+**Proves:** The orchestrator does not answer for requests it never received.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
+| 2 | GET /autosetup/{executionId} with a fresh UUID. | `http/http_request` | ☐ The answer is 4XX. |
+
+### Test 5 · A provisioned service can be removed
+
+`tests/service_is_removed.yaml` · id `service-is-removed` · **Journey · Positive**
+
+**Proves:** Unsubscribing really takes the service down again.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
+| 2 | POST /autosetup for a test subscription and wait until it is no longer pending. | `http/http_request` | ☐ The status is a success. |
+| 3 | DELETE /autosetup/{executionId}. | `http/http_request` | ☐ The answer is 2XX. |
+| 4 | GET /autosetup/{executionId} until it is no longer pending, at most 5 minutes. | `flow/retry` | ☐ The status shows the service as removed. |
+
 ## 5 · Break it on purpose
 
 A check that cannot fail proves nothing. Make each change once, see the test go red for this reason, and change it back.
@@ -117,7 +162,7 @@ Attach or paste [the raw spec](managed-service-orchestrator.yaml), then send:
 ```text
 Build the E2E test project for Managed Service Orchestrator in tck/e2e, exactly as the spec
 managed-service-orchestrator.yaml describes it. The manifest id is managed-service-orchestrator-e2e; every test
-file repeats it as namespace. Write the required tests first: provision_request.yaml, unknown_service_is_refused.yaml.
+file repeats it as namespace. Write the required tests first: provision_request.yaml, unknown_service_is_refused.yaml, execution_status.yaml, unknown_execution_is_not_found.yaml, service_is_removed.yaml.
 Use only the steps the spec names, and look each one up in the block catalog
 before you write its inputs. Every check in the spec becomes one validate entry.
 Addresses, BPNs and secrets are variables, never values in a test.
@@ -130,6 +175,9 @@ The [definition of done](index.md#done-when) for every product, and:
 
 - [ ] `tests/provision_request.yaml` is green.
 - [ ] `tests/unknown_service_is_refused.yaml` is green.
+- [ ] `tests/execution_status.yaml` is green.
+- [ ] `tests/unknown_execution_is_not_found.yaml` is green.
+- [ ] `tests/service_is_removed.yaml` is green.
 
 ## Sources
 

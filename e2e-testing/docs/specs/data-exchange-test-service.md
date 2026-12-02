@@ -31,7 +31,10 @@ tck/e2e/
 ├── index.yaml                # the manifest
 └── tests/
     ├── check_connector.yaml
-    └── dead_connector_fails.yaml
+    ├── dead_connector_fails.yaml
+    ├── missing_field_is_refused.yaml
+    ├── wrong_api_key_fails.yaml
+    └── own_connectors_talk.yaml
 
 .tractusx                     # e2eTest: tck/e2e
 .github/workflows/e2e-test.yml
@@ -101,6 +104,45 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
 | 2 | POST a test for an address on a host that does not exist. | `http/http_request` | ☐ The result reports a failure. |
 
+### Test 3 · A test request without the connector id is refused
+
+`tests/missing_field_is_refused.yaml` · id `missing-field-is-refused` · **Negative · Contract**
+
+**Proves:** The service checks its input: connector host, id, API key header and API key are all required.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
+| 2 | POST /connector-test without connectorId. | `http/http_request` | ☐ The answer is 400.<br/>☐ The message says the connector id is mandatory. |
+
+### Test 4 · A connector called with a wrong API key fails the test
+
+`tests/wrong_api_key_fails.yaml` · id `wrong-api-key-fails` · **Negative**
+
+**Proves:** The service really calls the connector's management API, and a refused call makes the test fail.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
+| 2 | POST /connector-test for the SUT connector with a wrong apiKeyValue. | `http/http_request` | ☐ The answer is 500.<br/>☐ The message is "Connector is not working properly". |
+
+### Test 5 · Two connectors of one's own are tested against each other
+
+`tests/own_connectors_talk.yaml` · id `own-connectors-talk` · **Journey · Positive**
+
+**Proves:** A company can check that two of its own connectors exchange data in both directions.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
+| 2 | POST /own-connector-test with the SUT connector as first and the toolbox's second connector as second connector. | `http/http_request` | ☐ The answer is 200.<br/>☐ The message says the connectors work as consumer and provider. |
+
 ## 5 · Break it on purpose
 
 A check that cannot fail proves nothing. Make each change once, see the test go red for this reason, and change it back.
@@ -124,7 +166,7 @@ Attach or paste [the raw spec](data-exchange-test-service.yaml), then send:
 ```text
 Build the E2E test project for E2E Data Exchange Test Service in tck/e2e, exactly as the spec
 data-exchange-test-service.yaml describes it. The manifest id is data-exchange-test-service-e2e; every test
-file repeats it as namespace. Write the required tests first: check_connector.yaml, dead_connector_fails.yaml.
+file repeats it as namespace. Write the required tests first: check_connector.yaml, dead_connector_fails.yaml, missing_field_is_refused.yaml, wrong_api_key_fails.yaml, own_connectors_talk.yaml.
 Use only the steps the spec names, and look each one up in the block catalog
 before you write its inputs. Every check in the spec becomes one validate entry.
 Addresses, BPNs and secrets are variables, never values in a test.
@@ -137,6 +179,9 @@ The [definition of done](index.md#done-when) for every product, and:
 
 - [ ] `tests/check_connector.yaml` is green.
 - [ ] `tests/dead_connector_fails.yaml` is green.
+- [ ] `tests/missing_field_is_refused.yaml` is green.
+- [ ] `tests/wrong_api_key_fails.yaml` is green.
+- [ ] `tests/own_connectors_talk.yaml` is green.
 
 ## Sources
 

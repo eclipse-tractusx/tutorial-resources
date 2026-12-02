@@ -32,7 +32,10 @@ tck/e2e/
 ├── index.yaml                # the manifest
 └── tests/
     ├── upload_serial_part.yaml
-    └── wrong_schema_is_refused.yaml
+    ├── wrong_schema_is_refused.yaml
+    ├── submodels_listed.yaml
+    ├── failed_row_is_reported.yaml
+    └── deleted_upload_is_gone.yaml
 
 .tractusx                     # e2eTest: tck/e2e
 .github/workflows/e2e-test.yml
@@ -104,6 +107,50 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
 | 2 | POST a row without the required fields. | `http/http_request` | ☐ The answer is 400, or the process reports the row as failed. |
 
+### Test 3 · The submodels the SDE can upload are listed with their schema
+
+`tests/submodels_listed.yaml` · id `submodels-listed` · **Contract · Positive**
+
+**Proves:** A provider can see which data the SDE takes, and in which shape, before uploading.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
+| 2 | GET /submodels. | `http/http_request` | ☐ The answer is 200.<br/>☐ The serial part submodel is listed. |
+| 3 | GET /submodels/{submodelName} for the serial part. | `http/http_request` | ☐ The answer is 200.<br/>☐ The schema names the part instance id as a required field. |
+
+### Test 4 · A row that fails is named in the processing report
+
+`tests/failed_row_is_reported.yaml` · id `failed-row-is-reported` · **Negative · Contract**
+
+**Proves:** A provider learns which row failed and why, not only that the upload failed.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
+| 2 | POST /{submodel}/manualentry for the serial part with one good row and one row without its part instance id. | `http/http_request` | ☐ The answer is 2XX with a process id. |
+| 3 | GET /processing-report/{id} until the process is no longer in progress, at most 2 minutes. | `flow/retry` | – |
+| 4 | GET /processing-report/failure-details/{id}. | `http/http_request` | ☐ One row is listed as failed.<br/>☐ The reason names the missing field. |
+
+### Test 5 · A deleted upload is no longer found by the partner
+
+`tests/deleted_upload_is_gone.yaml` · id `deleted-upload-is-gone` · **Journey · Negative**
+
+**Proves:** Deleting an upload in the SDE also takes the twin back from the dataspace.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
+| 2 | Upload one serial part as in upload_serial_part.yaml and keep the process id. | `http/http_request` | ☐ The process is COMPLETED. |
+| 3 | DELETE /{submodel}/delete/{processId}. | `http/http_request` | ☐ The answer is 2XX. |
+| 4 | As the partner, look the part instance id up. | `digital-twin-registry/consumer/dataplane/lookup_shell` | ☐ The list is empty. |
+
 ## 5 · Break it on purpose
 
 A check that cannot fail proves nothing. Make each change once, see the test go red for this reason, and change it back.
@@ -128,7 +175,7 @@ Attach or paste [the raw spec](managed-simple-data-exchanger.yaml), then send:
 ```text
 Build the E2E test project for Managed Simple Data Exchanger (SDE) in tck/e2e, exactly as the spec
 managed-simple-data-exchanger.yaml describes it. The manifest id is managed-simple-data-exchanger-e2e; every test
-file repeats it as namespace. Write the required tests first: upload_serial_part.yaml, wrong_schema_is_refused.yaml.
+file repeats it as namespace. Write the required tests first: upload_serial_part.yaml, wrong_schema_is_refused.yaml, submodels_listed.yaml, failed_row_is_reported.yaml, deleted_upload_is_gone.yaml.
 Use only the steps the spec names, and look each one up in the block catalog
 before you write its inputs. Every check in the spec becomes one validate entry.
 Addresses, BPNs and secrets are variables, never values in a test.
@@ -141,6 +188,9 @@ The [definition of done](index.md#done-when) for every product, and:
 
 - [ ] `tests/upload_serial_part.yaml` is green.
 - [ ] `tests/wrong_schema_is_refused.yaml` is green.
+- [ ] `tests/submodels_listed.yaml` is green.
+- [ ] `tests/failed_row_is_reported.yaml` is green.
+- [ ] `tests/deleted_upload_is_gone.yaml` is green.
 
 ## Sources
 

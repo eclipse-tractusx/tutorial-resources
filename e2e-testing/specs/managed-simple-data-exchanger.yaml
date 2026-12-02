@@ -104,6 +104,75 @@ tests:
     step: http/http_request
     check:
     - The answer is 400, or the process reports the row as failed.
+- file: submodels_listed.yaml
+  id: submodels-listed
+  name: The submodels the SDE can upload are listed with their schema
+  kinds:
+  - contract
+  - positive
+  proves: A provider can see which data the SDE takes, and in which shape, before uploading.
+  execution:
+  - do: Get a token with the client credentials.
+    step: security/oauth2/client_credentials
+    check:
+    - An access token is returned.
+  - do: GET /submodels.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - The serial part submodel is listed.
+  - do: GET /submodels/{submodelName} for the serial part.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - The schema names the part instance id as a required field.
+- file: failed_row_is_reported.yaml
+  id: failed-row-is-reported
+  name: A row that fails is named in the processing report
+  kinds:
+  - negative
+  - contract
+  proves: A provider learns which row failed and why, not only that the upload failed.
+  execution:
+  - do: Get a token with the client credentials.
+    step: security/oauth2/client_credentials
+    check:
+    - An access token is returned.
+  - do: POST /{submodel}/manualentry for the serial part with one good row and one row without its part instance id.
+    step: http/http_request
+    check:
+    - The answer is 2XX with a process id.
+  - do: GET /processing-report/{id} until the process is no longer in progress, at most 2 minutes.
+    step: flow/retry
+  - do: GET /processing-report/failure-details/{id}.
+    step: http/http_request
+    check:
+    - One row is listed as failed.
+    - The reason names the missing field.
+- file: deleted_upload_is_gone.yaml
+  id: deleted-upload-is-gone
+  name: A deleted upload is no longer found by the partner
+  kinds:
+  - journey
+  - negative
+  proves: Deleting an upload in the SDE also takes the twin back from the dataspace.
+  execution:
+  - do: Get a token with the client credentials.
+    step: security/oauth2/client_credentials
+    check:
+    - An access token is returned.
+  - do: Upload one serial part as in upload_serial_part.yaml and keep the process id.
+    step: http/http_request
+    check:
+    - The process is COMPLETED.
+  - do: DELETE /{submodel}/delete/{processId}.
+    step: http/http_request
+    check:
+    - The answer is 2XX.
+  - do: As the partner, look the part instance id up.
+    step: digital-twin-registry/consumer/dataplane/lookup_shell
+    check:
+    - The list is empty.
 breakItOnPurpose:
 - test: upload_serial_part.yaml
   change: Look up another part instance id.

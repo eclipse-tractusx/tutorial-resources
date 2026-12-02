@@ -81,6 +81,44 @@ tests:
     step: http/http_request
     check:
     - The answer is 400.
+- file: query_by_url.yaml
+  id: query-by-url
+  name: A query sent in the URL gets the same answer
+  kinds:
+  - contract
+  - positive
+  proves: The agent takes a query both as a request body and as a URL parameter.
+  execution:
+  - do: GET the agent with the query of federated_query.yaml as the query URL parameter, and the API key.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - The bindings are the same as in federated_query.yaml.
+- file: ask_query.yaml
+  id: ask-query
+  name: An ASK query answers yes for a part that exists
+  kinds:
+  - contract
+  - positive
+  proves: The agent answers yes-or-no questions, not only SELECT queries.
+  execution:
+  - do: POST an ASK query for the part of federated_query.yaml.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - boolean is true.
+- file: unknown_part_is_empty.yaml
+  id: unknown-part-is-empty
+  name: A query for a part that does not exist gives no rows
+  kinds:
+  - negative
+  proves: The agent returns nothing rather than inventing data.
+  execution:
+  - do: POST the query of federated_query.yaml for a fresh, random part id.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - The bindings are empty.
 breakItOnPurpose:
 - test: federated_query.yaml
   change: Ask for a part that does not exist.

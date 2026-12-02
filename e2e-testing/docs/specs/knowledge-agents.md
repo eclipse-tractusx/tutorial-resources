@@ -32,7 +32,10 @@ tck/e2e/
 ├── index.yaml                # the manifest
 └── tests/
     ├── federated_query.yaml
-    └── malformed_query.yaml
+    ├── malformed_query.yaml
+    ├── query_by_url.yaml
+    ├── ask_query.yaml
+    └── unknown_part_is_empty.yaml
 
 .tractusx                     # e2eTest: tck/e2e
 .github/workflows/e2e-test.yml
@@ -97,6 +100,42 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | --- | --- | --- | --- |
 | 1 | POST a query with a syntax error. | `http/http_request` | ☐ The answer is 400. |
 
+### Test 3 · A query sent in the URL gets the same answer
+
+`tests/query_by_url.yaml` · id `query-by-url` · **Contract · Positive**
+
+**Proves:** The agent takes a query both as a request body and as a URL parameter.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | GET the agent with the query of federated_query.yaml as the query URL parameter, and the API key. | `http/http_request` | ☐ The answer is 200.<br/>☐ The bindings are the same as in federated_query.yaml. |
+
+### Test 4 · An ASK query answers yes for a part that exists
+
+`tests/ask_query.yaml` · id `ask-query` · **Contract · Positive**
+
+**Proves:** The agent answers yes-or-no questions, not only SELECT queries.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | POST an ASK query for the part of federated_query.yaml. | `http/http_request` | ☐ The answer is 200.<br/>☐ boolean is true. |
+
+### Test 5 · A query for a part that does not exist gives no rows
+
+`tests/unknown_part_is_empty.yaml` · id `unknown-part-is-empty` · **Negative**
+
+**Proves:** The agent returns nothing rather than inventing data.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | POST the query of federated_query.yaml for a fresh, random part id. | `http/http_request` | ☐ The answer is 200.<br/>☐ The bindings are empty. |
+
 ## 5 · Break it on purpose
 
 A check that cannot fail proves nothing. Make each change once, see the test go red for this reason, and change it back.
@@ -120,7 +159,7 @@ Attach or paste [the raw spec](knowledge-agents.yaml), then send:
 ```text
 Build the E2E test project for Knowledge Agents in tck/e2e, exactly as the spec
 knowledge-agents.yaml describes it. The manifest id is knowledge-agents-e2e; every test
-file repeats it as namespace. Write the required tests first: federated_query.yaml, malformed_query.yaml.
+file repeats it as namespace. Write the required tests first: federated_query.yaml, malformed_query.yaml, query_by_url.yaml, ask_query.yaml, unknown_part_is_empty.yaml.
 Use only the steps the spec names, and look each one up in the block catalog
 before you write its inputs. Every check in the spec becomes one validate entry.
 Addresses, BPNs and secrets are variables, never values in a test.
@@ -133,6 +172,9 @@ The [definition of done](index.md#done-when) for every product, and:
 
 - [ ] `tests/federated_query.yaml` is green.
 - [ ] `tests/malformed_query.yaml` is green.
+- [ ] `tests/query_by_url.yaml` is green.
+- [ ] `tests/ask_query.yaml` is green.
+- [ ] `tests/unknown_part_is_empty.yaml` is green.
 
 ## Sources
 
