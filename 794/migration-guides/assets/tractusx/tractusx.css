@@ -789,3 +789,18 @@
   color: inherit;
   text-decoration: underline;
 }
+
+/* The header keeps the site's name. Material swaps it for the current
+   page's title once the page scrolls past its heading, which put "Home" or
+   a section name where the tutorial's name belongs. */
+.md-header__title--active .md-header__topic {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+  z-index: 0;
+  transition: none;
+}
+.md-header__title--active .md-header__topic + .md-header__topic,
+.md-header__title .md-header__topic + .md-header__topic {
+  display: none;
+}
