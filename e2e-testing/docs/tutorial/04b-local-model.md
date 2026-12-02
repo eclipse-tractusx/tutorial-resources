@@ -30,11 +30,12 @@ laptop without a GPU, expect a minute per step: route A or C is the better choic
     ollama pull qwen2.5:3b
     ```
 
-3. Start Ollama so that the IDE may call it. Put the address from box **B** of your handout
-   in place of the example:
+3. Start Ollama so that the IDE may call it. The address is the IDE's, from box **B** of
+   your handout. At the Community Days 2026 it is the one below; elsewhere, put yours in
+   its place:
 
     ```bash
-    OLLAMA_ORIGINS="https://ide.example.org" OLLAMA_CONTEXT_LENGTH=8192 ollama serve
+    OLLAMA_ORIGINS="https://test-suite-txcd.test.tractus-x.com" OLLAMA_CONTEXT_LENGTH=8192 ollama serve
     ```
 
 4. Download the template, [`e2e-test-template.zip`](../downloads/e2e-test-template.zip).
