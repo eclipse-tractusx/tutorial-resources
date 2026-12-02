@@ -1,0 +1,28 @@
+{
+  "name": "refuse search without filter",
+  "priority": 2,
+  "request": {
+    "method": "GET",
+    "urlPath": "/mock/managed-simple-data-exchanger/api/query-data-offers",
+    "queryParameters": {
+      "manufacturerPartId": {
+        "absent": true
+      },
+      "bpnNumber": {
+        "absent": true
+      }
+    }
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "msg": "manufacturerPartId or bpnNumber is required"
+    },
+    "transformers": [
+      "response-template"
+    ]
+  }
+}

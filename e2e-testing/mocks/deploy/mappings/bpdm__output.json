@@ -1,0 +1,36 @@
+{
+  "name": "output",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/mock/bpdm/gate/v6/output/business-partners/search"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "totalElements": 1,
+      "totalPages": 1,
+      "page": 0,
+      "contentSize": 1,
+      "content": [
+        {
+          "externalId": "E2E-BP-1",
+          "nameParts": [
+            "E2E Supplier GmbH"
+          ],
+          "legalEntity": {
+            "legalEntityBpn": "BPNL00000000E2E1"
+          }
+        }
+      ]
+    },
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "scenarioName": "bp",
+  "requiredScenarioState": "Shared"
+}

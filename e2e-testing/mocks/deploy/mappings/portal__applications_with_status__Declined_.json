@@ -1,0 +1,34 @@
+{
+  "name": "applications with status (Declined)",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/mock/portal/api/administration/registration/applicationsWithStatus"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "meta": {
+        "totalElements": 1,
+        "totalPages": 1,
+        "page": 0,
+        "contentSize": 1
+      },
+      "content": [
+        {
+          "applicationId": "5e1a0c6e-0000-4000-8000-00000000a991",
+          "applicationStatus": "DECLINED",
+          "bpn": null
+        }
+      ]
+    },
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "scenarioName": "app",
+  "requiredScenarioState": "Declined"
+}

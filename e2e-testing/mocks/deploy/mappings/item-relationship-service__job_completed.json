@@ -1,0 +1,45 @@
+{
+  "name": "job completed",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPathPattern": "/mock/item-relationship-service/irs/jobs/([^/]+)"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "job": {
+        "id": "{{request.pathSegments.[4]}}",
+        "globalAssetId": "urn:uuid:5e1a0c6e-0000-4000-8000-0000000a55e1",
+        "state": "COMPLETED",
+        "createdOn": "2026-12-02T00:00:00Z",
+        "completedOn": "2026-12-02T00:00:05Z"
+      },
+      "relationships": [
+        {
+          "catenaXId": "urn:uuid:5e1a0c6e-0000-4000-8000-0000000a55e1",
+          "linkedItem": {
+            "childCatenaXId": "urn:uuid:5e1a0c6e-0000-4000-8000-0000000a55e2",
+            "quantity": {
+              "quantityNumber": 1
+            }
+          },
+          "aspectType": "SingleLevelBomAsBuilt",
+          "bpn": "BPNL000000000001"
+        }
+      ],
+      "shells": [],
+      "submodels": [],
+      "tombstones": [],
+      "bpns": []
+    },
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "scenarioName": "job",
+  "requiredScenarioState": "Completed"
+}

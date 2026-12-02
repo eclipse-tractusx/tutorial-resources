@@ -1,0 +1,24 @@
+{
+  "name": "status pending, then success",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/mock/managed-service-orchestrator/autosetup/e2e-exec-1"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "executionId": "e2e-exec-1",
+      "status": "IN_PROGRESS"
+    },
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "scenarioName": "execution",
+  "requiredScenarioState": "Pending",
+  "newScenarioState": "Success"
+}

@@ -1,0 +1,23 @@
+{
+  "name": "subscribe download",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/mock/managed-simple-data-exchanger/api/subscribe-download-data-offers"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "processId": "5e1a0c6e-0000-4000-8000-000000005de9"
+    },
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "scenarioName": "download",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "Downloading"
+}

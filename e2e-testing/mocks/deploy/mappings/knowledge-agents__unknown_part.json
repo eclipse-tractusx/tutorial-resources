@@ -1,0 +1,33 @@
+{
+  "name": "unknown part",
+  "priority": 4,
+  "request": {
+    "method": "POST",
+    "urlPath": "/mock/knowledge-agents/api/agent",
+    "bodyPatterns": [
+      {
+        "doesNotContain": "E2E-PART-1"
+      }
+    ]
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/sparql-results+json"
+    },
+    "jsonBody": {
+      "head": {
+        "vars": [
+          "part",
+          "name"
+        ]
+      },
+      "results": {
+        "bindings": []
+      }
+    },
+    "transformers": [
+      "response-template"
+    ]
+  }
+}

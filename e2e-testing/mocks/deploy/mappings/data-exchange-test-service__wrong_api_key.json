@@ -1,0 +1,28 @@
+{
+  "name": "wrong api key",
+  "priority": 3,
+  "request": {
+    "method": "POST",
+    "urlPath": "/mock/data-exchange-test-service/api/connector-test",
+    "bodyPatterns": [
+      {
+        "matchesJsonPath": {
+          "expression": "$.apiKeyValue",
+          "equalTo": "wrong"
+        }
+      }
+    ]
+  },
+  "response": {
+    "status": 500,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "message": "Connector is not working properly"
+    },
+    "transformers": [
+      "response-template"
+    ]
+  }
+}

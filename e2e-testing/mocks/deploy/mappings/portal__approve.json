@@ -1,0 +1,17 @@
+{
+  "name": "approve",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/mock/portal/api/administration/registration/applications/5e1a0c6e-0000-4000-8000-00000000a991/approve"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    }
+  },
+  "scenarioName": "app",
+  "requiredScenarioState": "Submitted",
+  "newScenarioState": "Confirmed"
+}

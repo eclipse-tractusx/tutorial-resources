@@ -1,0 +1,31 @@
+{
+  "name": "partner stock",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/mock/puris/catena/stockView/partner-stock"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": [
+      {
+        "material": {
+          "ownMaterialNumber": "MNR-7307-AU340474.001"
+        },
+        "partner": {
+          "bpnl": "BPNL000000000002"
+        },
+        "quantity": 20.0,
+        "measurementUnit": "unit:piece"
+      }
+    ],
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "scenarioName": "stock",
+  "requiredScenarioState": "Fetched"
+}

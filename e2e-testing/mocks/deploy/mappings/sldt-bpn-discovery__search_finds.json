@@ -1,0 +1,29 @@
+{
+  "name": "search finds",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/mock/sldt-bpn-discovery/api/v1/administration/connectors/bpnDiscovery/search"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "bpns": [
+        {
+          "type": "manufacturerPartId",
+          "key": "E2E-1",
+          "value": "BPNL000000000001",
+          "resourceId": "5e1a0c6e-0000-4000-8000-00000000b9d1"
+        }
+      ]
+    },
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "scenarioName": "entry",
+  "requiredScenarioState": "Registered"
+}

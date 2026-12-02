@@ -1,0 +1,29 @@
+{
+  "name": "download history: done",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/mock/managed-simple-data-exchanger/api/view-download-history/5e1a0c6e-0000-4000-8000-000000005de9"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "processId": "5e1a0c6e-0000-4000-8000-000000005de9",
+      "status": "COMPLETED",
+      "offers": [
+        {
+          "assetId": "e2e-partner-serialpart",
+          "status": "SUCCESS"
+        }
+      ]
+    },
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "scenarioName": "download",
+  "requiredScenarioState": "Downloaded"
+}

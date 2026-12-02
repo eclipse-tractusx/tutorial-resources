@@ -1,0 +1,25 @@
+{
+  "name": "no token: PUT /input/business-partners",
+  "priority": 1,
+  "request": {
+    "method": "PUT",
+    "urlPathPattern": "/mock/bpdm/gate/v6/input/business-partners",
+    "headers": {
+      "Authorization": {
+        "absent": true
+      }
+    }
+  },
+  "response": {
+    "status": 401,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "error": "unauthorized"
+    },
+    "transformers": [
+      "response-template"
+    ]
+  }
+}

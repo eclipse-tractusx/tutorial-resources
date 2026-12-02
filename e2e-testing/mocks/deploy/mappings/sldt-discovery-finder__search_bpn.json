@@ -1,0 +1,36 @@
+{
+  "name": "search bpn",
+  "priority": 4,
+  "request": {
+    "method": "POST",
+    "urlPath": "/mock/sldt-discovery-finder/api/administration/connectors/discovery/search",
+    "bodyPatterns": [
+      {
+        "matchesJsonPath": {
+          "expression": "$.types[0]",
+          "equalTo": "bpn"
+        }
+      }
+    ]
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "endpoints": [
+        {
+          "type": "bpn",
+          "description": "BPN discovery",
+          "endpointAddress": "http://bpn-discovery.local/api/v1.0/administration/connectors/bpnDiscovery",
+          "documentation": "",
+          "resourceId": "5e1a0c6e-0000-4000-8000-0000000d15c0"
+        }
+      ]
+    },
+    "transformers": [
+      "response-template"
+    ]
+  }
+}

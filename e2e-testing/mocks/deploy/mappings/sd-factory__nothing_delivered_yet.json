@@ -1,0 +1,22 @@
+{
+  "name": "nothing delivered yet",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/mock/sd-factory/api/v2.0.0/delivered/credential"
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "error": "nothing delivered"
+    },
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "scenarioName": "delivery",
+  "requiredScenarioState": "Started"
+}

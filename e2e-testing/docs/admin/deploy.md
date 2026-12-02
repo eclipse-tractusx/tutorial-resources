@@ -108,6 +108,29 @@ as `helloUrl`: it is printed on the handouts. The
 [service's README](https://github.com/eclipse-tractusx/tutorial-resources/tree/main/e2e-testing/hello-service)
 lists what it answers.
 
+
+## The product mocks
+
+Teams whose product does not run in the workshop test a WireMock of it. One WireMock serves all
+17 products, each under `/mock/<product>/`.
+
+```bash
+# Set your host name in mocks/deploy/kustomization.yaml first.
+python e2e-testing/mocks/deploy/build_mappings.py      # collects every product's mappings
+kubectl create namespace e2e-mocks
+kubectl apply -k e2e-testing/mocks/deploy -n e2e-mocks
+```
+
+Give it a certificate under the secret `e2e-mocks-tls`, or remove the `tls` block of the Ingress.
+Each team's product address is then `https://<host>/mock/<product>/…` (the prefix of its spec),
+and the Bruno collections need `mockAdmin` set to `https://<host>/__admin`.
+
+> [!IMPORTANT]
+> The mocks keep each test's state in memory, and the admin API that resets it is open to anyone
+> who reaches the host. Keep one replica, keep the host to the workshop's network, and have teams
+> reset only their own product's scenarios. Two teams on the same product in one session share
+> its state: give them different sessions, as the assignments already do.
+
 ## 3 · What browsers must reach
 
 | From the participant's browser | For |

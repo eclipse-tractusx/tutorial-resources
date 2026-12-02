@@ -1,0 +1,21 @@
+{
+  "name": "business partner: read",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPathPattern": "/mock/industry-core-hub/v1/partner-management/business-partner/(BPNL[A-Z0-9]{12})"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "name": "Partner",
+      "bpnl": "{{request.pathSegments.[5]}}"
+    },
+    "transformers": [
+      "response-template"
+    ]
+  }
+}

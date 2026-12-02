@@ -1,0 +1,23 @@
+{
+  "name": "list jobs",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/mock/item-relationship-service/irs/jobs"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "content": [],
+      "pageNumber": 0,
+      "pageSize": 10,
+      "totalElements": 0
+    },
+    "transformers": [
+      "response-template"
+    ]
+  }
+}

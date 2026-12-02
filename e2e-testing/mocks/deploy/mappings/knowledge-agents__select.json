@@ -1,0 +1,39 @@
+{
+  "name": "select",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/mock/knowledge-agents/api/agent"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/sparql-results+json"
+    },
+    "jsonBody": {
+      "head": {
+        "vars": [
+          "part",
+          "name"
+        ]
+      },
+      "results": {
+        "bindings": [
+          {
+            "part": {
+              "type": "uri",
+              "value": "urn:uuid:5e1a0c6e-0000-4000-8000-0000000a55e1"
+            },
+            "name": {
+              "type": "literal",
+              "value": "E2E part"
+            }
+          }
+        ]
+      }
+    },
+    "transformers": [
+      "response-template"
+    ]
+  }
+}

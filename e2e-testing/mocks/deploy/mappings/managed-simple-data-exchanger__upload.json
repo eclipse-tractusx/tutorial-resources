@@ -1,0 +1,21 @@
+{
+  "name": "upload",
+  "priority": 4,
+  "request": {
+    "method": "POST",
+    "urlPath": "/mock/managed-simple-data-exchanger/api/serialpart/manualentry"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": "5e1a0c6e-0000-4000-8000-000000005de1",
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "scenarioName": "upload",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "Completed"
+}

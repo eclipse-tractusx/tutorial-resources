@@ -1,0 +1,22 @@
+{
+  "name": "token",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/mock/ssi-dim-wallet-stub/oauth/token"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "access_token": "eyJhbGciOiJub25lIn0.eyJpc3MiOiJlMmUifQ.",
+      "token_type": "Bearer",
+      "expires_in": 3600
+    },
+    "transformers": [
+      "response-template"
+    ]
+  }
+}

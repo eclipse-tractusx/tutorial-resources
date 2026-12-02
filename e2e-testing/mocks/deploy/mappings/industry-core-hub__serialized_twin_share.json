@@ -1,0 +1,17 @@
+{
+  "name": "serialized twin: share",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/mock/industry-core-hub/v1/twin-management/serialized-part-twin/share"
+  },
+  "response": {
+    "status": 201,
+    "headers": {
+      "Content-Type": "application/json"
+    }
+  },
+  "scenarioName": "serialized-twin",
+  "requiredScenarioState": "Created",
+  "newScenarioState": "Shared"
+}

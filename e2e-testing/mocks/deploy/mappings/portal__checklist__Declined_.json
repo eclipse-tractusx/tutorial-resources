@@ -1,0 +1,33 @@
+{
+  "name": "checklist (Declined)",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/mock/portal/api/administration/registration/applications/5e1a0c6e-0000-4000-8000-00000000a991/checklistDetails"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": [
+      {
+        "typeId": "REGISTRATION_VERIFICATION",
+        "statusId": "FAILED"
+      },
+      {
+        "typeId": "BUSINESS_PARTNER_NUMBER",
+        "statusId": "TO_DO"
+      },
+      {
+        "typeId": "IDENTITY_WALLET",
+        "statusId": "TO_DO"
+      }
+    ],
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "scenarioName": "app",
+  "requiredScenarioState": "Declined"
+}

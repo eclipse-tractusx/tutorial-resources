@@ -1,0 +1,29 @@
+{
+  "name": "refuse malformed key",
+  "priority": 2,
+  "request": {
+    "method": "POST",
+    "urlPath": "/mock/item-relationship-service/irs/jobs",
+    "bodyPatterns": [
+      {
+        "matchesJsonPath": {
+          "expression": "$.key.globalAssetId",
+          "doesNotMatch": "^urn:.*"
+        }
+      }
+    ]
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "statusCode": "BAD_REQUEST",
+      "error": "globalAssetId must be a URN"
+    },
+    "transformers": [
+      "response-template"
+    ]
+  }
+}

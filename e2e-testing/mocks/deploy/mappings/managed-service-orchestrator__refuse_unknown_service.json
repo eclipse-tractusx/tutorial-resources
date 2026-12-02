@@ -1,0 +1,25 @@
+{
+  "name": "refuse unknown service",
+  "priority": 2,
+  "request": {
+    "method": "POST",
+    "urlPath": "/mock/managed-service-orchestrator/autosetup",
+    "bodyPatterns": [
+      {
+        "contains": "unknown-service"
+      }
+    ]
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "msg": "unknown service id"
+    },
+    "transformers": [
+      "response-template"
+    ]
+  }
+}

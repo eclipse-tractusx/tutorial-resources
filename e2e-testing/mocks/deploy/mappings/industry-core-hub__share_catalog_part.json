@@ -1,0 +1,24 @@
+{
+  "name": "share catalog part",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/mock/industry-core-hub/v1/share/catalog-part"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "businessPartnerNumber": "{{jsonPath request.body '$.businessPartnerNumber'}}",
+      "manufacturerId": "{{jsonPath request.body '$.manufacturerId'}}",
+      "manufacturerPartId": "{{jsonPath request.body '$.manufacturerPartId'}}",
+      "customerPartId": "{{jsonPath request.body '$.customerPartId'}}",
+      "twinId": "urn:uuid:{{randomValue type='UUID'}}"
+    },
+    "transformers": [
+      "response-template"
+    ]
+  }
+}

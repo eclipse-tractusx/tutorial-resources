@@ -1,0 +1,25 @@
+{
+  "name": "no api key",
+  "priority": 1,
+  "request": {
+    "method": "GET",
+    "urlPathPattern": "/mock/puris/catena/stockView/.*",
+    "headers": {
+      "X-API-KEY": {
+        "absent": true
+      }
+    }
+  },
+  "response": {
+    "status": 401,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "error": "missing X-API-KEY"
+    },
+    "transformers": [
+      "response-template"
+    ]
+  }
+}

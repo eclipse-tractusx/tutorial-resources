@@ -1,0 +1,41 @@
+{
+  "name": "discover shells: known part",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/mock/industry-core-hub/v1/discover/shells",
+    "bodyPatterns": [
+      {
+        "contains": "E2E-PARTNER-PART"
+      }
+    ]
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "shellDescriptors": [
+        {
+          "id": "urn:uuid:5e1a0c6e-0000-4000-8000-00000000e2e2",
+          "idShort": "e2e-partner-twin",
+          "specificAssetIds": [
+            {
+              "name": "manufacturerPartId",
+              "value": "E2E-PARTNER-PART"
+            }
+          ],
+          "submodelDescriptors": [
+            {
+              "id": "urn:uuid:5e1a0c6e-0000-4000-8000-00000000e2e3"
+            }
+          ]
+        }
+      ]
+    },
+    "transformers": [
+      "response-template"
+    ]
+  }
+}

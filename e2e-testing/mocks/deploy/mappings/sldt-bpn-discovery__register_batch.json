@@ -1,0 +1,40 @@
+{
+  "name": "register batch",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/mock/sldt-bpn-discovery/api/v1/administration/connectors/bpnDiscovery/batch"
+  },
+  "response": {
+    "status": 201,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": [
+      {
+        "type": "manufacturerPartId",
+        "key": "E2E-1",
+        "value": "BPNL000000000001",
+        "resourceId": "5e1a0c6e-0000-4000-8000-00000000b9d2"
+      },
+      {
+        "type": "manufacturerPartId",
+        "key": "E2E-2",
+        "value": "BPNL000000000001",
+        "resourceId": "5e1a0c6e-0000-4000-8000-00000000b9d3"
+      },
+      {
+        "type": "manufacturerPartId",
+        "key": "E2E-3",
+        "value": "BPNL000000000001",
+        "resourceId": "5e1a0c6e-0000-4000-8000-00000000b9d4"
+      }
+    ],
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "scenarioName": "entry",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "Batch"
+}

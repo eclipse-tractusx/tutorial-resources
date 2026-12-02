@@ -1,0 +1,38 @@
+{
+  "name": "search finds registered",
+  "priority": 3,
+  "request": {
+    "method": "POST",
+    "urlPath": "/mock/sldt-discovery-finder/api/administration/connectors/discovery/search",
+    "bodyPatterns": [
+      {
+        "matchesJsonPath": {
+          "expression": "$.types[0]",
+          "equalTo": "e2e-type"
+        }
+      }
+    ]
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "endpoints": [
+        {
+          "type": "e2e-type",
+          "description": "E2E",
+          "endpointAddress": "http://e2e-endpoint.local",
+          "documentation": "",
+          "resourceId": "5e1a0c6e-0000-4000-8000-0000000d15c1"
+        }
+      ]
+    },
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "scenarioName": "endpoint",
+  "requiredScenarioState": "Registered"
+}

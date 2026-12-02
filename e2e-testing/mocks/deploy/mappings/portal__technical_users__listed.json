@@ -1,0 +1,35 @@
+{
+  "name": "technical users: listed",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/mock/portal/api/administration/serviceaccount/owncompany/serviceaccounts"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "meta": {
+        "totalElements": 1,
+        "totalPages": 1,
+        "page": 0,
+        "contentSize": 1
+      },
+      "content": [
+        {
+          "serviceAccountId": "5e1a0c6e-0000-4000-8000-00000000a5a1",
+          "clientId": "sa-e2e",
+          "name": "e2e-technical-user",
+          "status": "ACTIVE"
+        }
+      ]
+    },
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "scenarioName": "sa",
+  "requiredScenarioState": "Created"
+}

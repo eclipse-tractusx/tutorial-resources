@@ -1,0 +1,27 @@
+{
+  "name": "policies registered",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/mock/item-relationship-service/irs/policies"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "BPNL000000000001": [
+        {
+          "policyId": "e2e-policy",
+          "validUntil": "2030-01-01T00:00:00Z"
+        }
+      ]
+    },
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "scenarioName": "policy",
+  "requiredScenarioState": "Registered"
+}

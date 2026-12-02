@@ -1,0 +1,22 @@
+{
+  "name": "wallet",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/mock/dataspace-mgm/api/companies/3fa85f64-5717-4562-b3fc-2c963f66afa6/wallet"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "companyId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+      "did": "did:web:wallet-stub.local:BPNL000000000001",
+      "walletUrl": "http://wallet-stub.local/api"
+    },
+    "transformers": [
+      "response-template"
+    ]
+  }
+}

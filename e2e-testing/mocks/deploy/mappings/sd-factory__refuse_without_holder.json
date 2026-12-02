@@ -1,0 +1,28 @@
+{
+  "name": "refuse without holder",
+  "priority": 2,
+  "request": {
+    "method": "POST",
+    "urlPath": "/mock/sd-factory/api/v2.0.0/selfdescription",
+    "bodyPatterns": [
+      {
+        "matchesJsonPath": {
+          "expression": "$.holder",
+          "absent": true
+        }
+      }
+    ]
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "error": "holder is required"
+    },
+    "transformers": [
+      "response-template"
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "delete endpoint",
+  "priority": 5,
+  "request": {
+    "method": "DELETE",
+    "urlPathPattern": "/mock/sldt-discovery-finder/api/administration/connectors/discovery/([^/]+)"
+  },
+  "response": {
+    "status": 204,
+    "headers": {
+      "Content-Type": "application/json"
+    }
+  },
+  "scenarioName": "endpoint",
+  "requiredScenarioState": "Registered",
+  "newScenarioState": "Deleted"
+}

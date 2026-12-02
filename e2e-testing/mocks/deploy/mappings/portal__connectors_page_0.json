@@ -1,0 +1,38 @@
+{
+  "name": "connectors page 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/mock/portal/api/administration/Connectors",
+    "queryParameters": {
+      "page": {
+        "equalTo": "0"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "meta": {
+        "totalElements": 1,
+        "totalPages": 1,
+        "page": 0,
+        "contentSize": 1
+      },
+      "content": [
+        {
+          "id": "5e1a0c6e-0000-4000-8000-0000000c0c01",
+          "name": "E2E connector",
+          "hostId": "BPNL000000000001",
+          "status": "ACTIVE"
+        }
+      ]
+    },
+    "transformers": [
+      "response-template"
+    ]
+  }
+}

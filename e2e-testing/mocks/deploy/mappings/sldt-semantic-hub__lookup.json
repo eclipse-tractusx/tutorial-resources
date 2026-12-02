@@ -1,0 +1,32 @@
+{
+  "name": "lookup",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/mock/sldt-semantic-hub/hub/api/v1/models/lookup"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "items": [
+        {
+          "urn": "urn:samm:io.catenax.serial_part:3.0.0#SerialPart",
+          "version": "3.0.0",
+          "name": "SerialPart",
+          "type": "SAMM",
+          "status": "RELEASED"
+        }
+      ],
+      "totalItems": 1,
+      "currentPage": 0,
+      "totalPages": 1,
+      "itemCount": 1
+    },
+    "transformers": [
+      "response-template"
+    ]
+  }
+}

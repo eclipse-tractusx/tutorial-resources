@@ -1,0 +1,17 @@
+{
+  "name": "technical user: delete",
+  "priority": 5,
+  "request": {
+    "method": "DELETE",
+    "urlPath": "/mock/portal/api/administration/serviceaccount/owncompany/serviceaccounts/5e1a0c6e-0000-4000-8000-00000000a5a1"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    }
+  },
+  "scenarioName": "sa",
+  "requiredScenarioState": "Created",
+  "newScenarioState": "Deleted"
+}

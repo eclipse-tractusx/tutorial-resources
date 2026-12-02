@@ -1,0 +1,34 @@
+{
+  "name": "users",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/mock/portal/api/administration/user/owncompany/users"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "meta": {
+        "totalElements": 1,
+        "totalPages": 1,
+        "page": 0,
+        "contentSize": 1
+      },
+      "content": [
+        {
+          "companyUserId": "5e1a0c6e-0000-4000-8000-00000000a0a1",
+          "status": "ACTIVE",
+          "email": "admin@e2e.local",
+          "firstName": "E2E",
+          "lastName": "Admin"
+        }
+      ]
+    },
+    "transformers": [
+      "response-template"
+    ]
+  }
+}

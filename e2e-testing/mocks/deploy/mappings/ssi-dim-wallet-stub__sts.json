@@ -1,0 +1,20 @@
+{
+  "name": "sts",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/mock/ssi-dim-wallet-stub/api/sts"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "jwt": "eyJhbGciOiJub25lIn0.eyJpc3MiOiJkaWQ6d2ViOndhbGxldC1zdHViLmxvY2FsOkJQTkwwMDAwMDAwMDAwMDEifQ."
+    },
+    "transformers": [
+      "response-template"
+    ]
+  }
+}

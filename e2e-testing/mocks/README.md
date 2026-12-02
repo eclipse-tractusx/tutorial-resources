@@ -24,6 +24,10 @@ Then open `industry-core-hub/bruno` in Bruno, pick the environment `mock`, and r
 cd industry-core-hub/tck-sample && testlab run index.yaml --yes
 ```
 
+## Deploy them for the workshop
+
+One WireMock serves every product: `mocks/deploy` (see the [deployment guide](../docs/admin/deploy.md#the-product-mocks)). All 17 sample TCKs pass against it.
+
 ## How a team works with it
 
 1. **Prepare** the mock with the folder of your test in Bruno.

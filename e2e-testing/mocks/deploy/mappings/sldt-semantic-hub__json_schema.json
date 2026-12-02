@@ -1,0 +1,37 @@
+{
+  "name": "json schema",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPathPattern": "/mock/sldt-semantic-hub/hub/api/v1/models/urn(:|%3A)samm(:|%3A)io\\.catenax\\.serial_part(:|%3A)3\\.0\\.0[^/]*/json-schema"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "$schema": "http://json-schema.org/draft-04/schema",
+      "type": "object",
+      "required": [
+        "catenaXId",
+        "localIdentifiers",
+        "manufacturingInformation"
+      ],
+      "properties": {
+        "catenaXId": {
+          "type": "string"
+        },
+        "localIdentifiers": {
+          "type": "array"
+        },
+        "manufacturingInformation": {
+          "type": "object"
+        }
+      }
+    },
+    "transformers": [
+      "response-template"
+    ]
+  }
+}
