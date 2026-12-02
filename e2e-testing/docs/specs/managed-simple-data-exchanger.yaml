@@ -1,0 +1,114 @@
+# SPDX-FileCopyrightText: 2026 Contributors to the Eclipse Foundation
+# SPDX-License-Identifier: Apache-2.0
+#
+# E2E test spec. Rendered to docs/specs/managed-simple-data-exchanger.md by
+# specs/build_specs.py. Edit this file, not the page.
+
+$schema: ./spec.schema.json
+product: managed-simple-data-exchanger
+specVersion: '1.0'
+status: draft
+statusNote: >-
+  Not run yet. The exchanger, a Portal with its identity provider, a connector and a registry
+  are not in the workshop environment. Build and compile it in the workshop; run it where the
+  product is deployed. Check each path against the OpenAPI of the release you test.
+inOneSentence: >-
+  Serial part data uploaded to the exchanger becomes a twin and an offer that a partner finds
+  and reads through the connector.
+whatItDoes: >-
+  The Simple Data Exchanger lets a company without IT of its own publish Catena-X data: it takes
+  a CSV or JSON upload, creates the twins in the registry and the offers in the connector.
+journey:
+  yourSide: The exchanger, the owner's connector and registry
+  partnerSide: The partner's connector, where the tests run from
+  moves:
+  - The owner uploads one serial part as JSON.
+  - The upload is processed without failures.
+  - The partner finds the twin by its part instance id.
+  - A wrong schema is refused.
+tck:
+  id: managed-simple-data-exchanger-e2e
+  folder: tck/e2e
+  standards: []
+  infrastructure:
+    engine:
+    - connector
+    sut:
+    - connector
+    - dtr
+  runsInWorkshop: false
+  workflow:
+    runInToolbox: false
+    note: >-
+      Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.
+  variables:
+  - id: sde_url
+    kind: input
+    scope: sut
+    what: Base URL of the exchanger's API.
+    example: https://sde.example.org/api
+  - id: token_url
+    kind: input
+    scope: sut
+    what: Token endpoint of the identity provider the product trusts.
+    example: https://centralidp.example.org/auth/realms/CX-Central/protocol/openid-connect/token
+  - id: client_id
+    kind: input
+    scope: engine
+    what: The technical user the test calls the product as.
+  - id: client_secret
+    kind: input
+    scope: engine
+    what: Its secret. Supplied when the TCK runs, never written into a file.
+tests:
+- file: upload_serial_part.yaml
+  id: upload-serial-part
+  name: An uploaded serial part becomes a twin a partner finds
+  kinds:
+  - journey
+  - positive
+  proves: An upload in the exchanger ends as data a partner can reach.
+  execution:
+  - do: Get a token with the client credentials.
+    step: security/oauth2/client_credentials
+    check:
+    - An access token is returned.
+  - do: POST the upload for the serial part schema with one row and a fresh part instance id.
+    step: http/http_request
+    check:
+    - A process id is returned.
+  - do: GET the process until its status is COMPLETED.
+    step: flow/retry
+    check:
+    - No row failed.
+  - do: As the partner, look the part instance id up.
+    step: digital-twin-registry/consumer/dataplane/lookup_shell
+    check:
+    - One twin is found.
+- file: wrong_schema_is_refused.yaml
+  id: wrong-schema-is-refused
+  name: An upload in the wrong shape is refused
+  kinds:
+  - negative
+  proves: Broken data does not reach the dataspace.
+  execution:
+  - do: Get a token with the client credentials.
+    step: security/oauth2/client_credentials
+    check:
+    - An access token is returned.
+  - do: POST a row without the required fields.
+    step: http/http_request
+    check:
+    - The answer is 400, or the process reports the row as failed.
+breakItOnPurpose:
+- test: upload_serial_part.yaml
+  change: Look up another part instance id.
+  expect: Nothing is found and the check fails.
+notInScope:
+- CSV upload in the UI.
+- Policies per upload.
+pitfalls:
+- Check which submodel versions the release supports before writing the row.
+sources:
+- label: Simple Data Exchanger repository
+  url: https://github.com/eclipse-tractusx/managed-simple-data-exchanger

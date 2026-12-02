@@ -1,0 +1,135 @@
+# SPDX-FileCopyrightText: 2026 Contributors to the Eclipse Foundation
+# SPDX-License-Identifier: Apache-2.0
+#
+# E2E test spec. Rendered to docs/specs/puris.md by
+# specs/build_specs.py. Edit this file, not the page.
+
+$schema: ./spec.schema.json
+product: puris
+specVersion: '1.0'
+status: draft
+statusNote: >-
+  Not run yet. Two PURIS instances, each with a connector and a Digital Twin Registry, are not
+  in the workshop environment. Build and compile it in the workshop; run it where the product
+  is deployed. Check each path against the OpenAPI of the release you test.
+inOneSentence: >-
+  A supplier's PURIS offers its stock and forecasts through its connector, and the customer's
+  PURIS finds those offers and reads the item stock for a shared material.
+whatItDoes: >-
+  PURIS (Predictive Unit Real-Time Information Service) lets a customer and a supplier exchange
+  short-term data on a material: item stock, demand, production and planned deliveries, so shortages
+  show up early. Each side runs PURIS with its own connector and registry.
+journey:
+  yourSide: The supplier's PURIS, its connector and registry
+  partnerSide: The customer's PURIS and connector, where the tests run from
+  moves:
+  - >-
+    The supplier's connector offers the PURIS submodels (item stock, demand, production, delivery)
+    under the PURIS policies.
+  - The customer's connector finds those offers in the supplier's catalog.
+  - The customer finds the material's twin in the supplier's registry.
+  - The customer reads the item stock submodel and sees the material number.
+  - A partner without the framework agreement gets no contract.
+tck:
+  id: puris-e2e
+  folder: tck/e2e
+  standards: []
+  infrastructure:
+    engine:
+    - connector
+    sut:
+    - connector
+    - dtr
+  runsInWorkshop: false
+  workflow:
+    runInToolbox: false
+    note: >-
+      Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.
+  variables:
+  - id: puris_url
+    kind: input
+    scope: sut
+    what: Base URL of the supplier's PURIS backend.
+    example: https://puris-supplier.example.org/catena
+  - id: puris_api_key
+    kind: input
+    scope: sut
+    what: API key of the supplier's PURIS backend. Supplied at run time.
+  - id: material_number
+    kind: input
+    scope: sut
+    what: Material number both sides know, the customer's.
+    example: MNR-7307-AU340474.001
+  - id: supplier_bpnl
+    kind: input
+    scope: sut
+    what: BPN of the supplier.
+    example: BPNL000000000002
+tests:
+- file: offers_in_catalog.yaml
+  id: offers-in-catalog
+  name: The supplier's PURIS offers are in its catalog
+  kinds:
+  - positive
+  - contract
+  proves: PURIS publishes its data through the connector, where partners can find it.
+  execution:
+  - do: Query the supplier's catalog from the customer's connector.
+    step: connector/consumer/query_catalog
+    check:
+    - Offers for the PURIS submodels are listed, among them item stock.
+    - Each offer carries a usage policy with the framework agreement Puris.
+- file: customer_reads_item_stock.yaml
+  id: customer-reads-item-stock
+  name: The customer reads the supplier's item stock
+  kinds:
+  - journey
+  - positive
+  - contract
+  proves: The short-term data actually reaches the partner, for the right material.
+  execution:
+  - do: Negotiate access to the supplier's registry.
+    step: connector/discover/digital-twin-registry/auth
+    check:
+    - An EDR token is returned.
+  - do: Look up the material twin by the customer's material number.
+    step: digital-twin-registry/consumer/dataplane/lookup_shell
+    check:
+    - One twin is found.
+  - do: Read the twin and find its ItemStock submodel descriptor.
+    step: digital-twin-registry/consumer/dataplane/get_shell_descriptor
+  - do: Negotiate the item stock offer and read the submodel through the data plane.
+    step: connector/dataplane/http_request
+    check:
+    - The answer is 200.
+    - It names material_number.
+    - It holds at least one stock position with a quantity.
+- file: puris_backend_needs_key.yaml
+  id: puris-backend-needs-key
+  name: The PURIS backend refuses a caller without its API key
+  kinds:
+  - negative
+  proves: Stock data is not open to anyone in the network.
+  execution:
+  - do: GET {puris_url}/stockView/materials without the X-API-KEY header.
+    step: http/http_request
+    check:
+    - The answer is 401 or 403.
+breakItOnPurpose:
+- test: customer_reads_item_stock.yaml
+  change: Look up another material number.
+  expect: No twin is found and the check fails.
+notInScope:
+- Calculation of days of supply in the UI.
+- 'Demand and capacity management (DCM): its own spec.'
+pitfalls:
+- >-
+  Both sides need the same material in their master data, and a partner relationship to each other,
+  before the run.
+- >-
+  The PURIS usage policy names the framework agreement Puris: check the version the release uses.
+sources:
+- label: PURIS repository
+  url: https://github.com/eclipse-tractusx/puris
+- label: PURIS interface documentation
+  url: https://github.com/eclipse-tractusx/puris/tree/main/docs

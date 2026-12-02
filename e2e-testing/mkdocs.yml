@@ -101,11 +101,28 @@ nav:
       - 10 · What comes next: tutorial/10-what-comes-next.md
   - E2E specs:
       - specs/index.md
-      - BPDM: specs/bpdm.md
-      - BPN-DID Resolution Service: specs/bpn-did-resolution-service.md
+      - BPN Discovery: specs/sldt-bpn-discovery.md
+      - BPN-DID Resolution Service (BDRS): specs/bpn-did-resolution-service.md
+      - Business Partner Data Management (BPDM): specs/bpdm.md
+      - Dataspace Management: specs/dataspace-mgm.md
       - Digital Twin Registry: specs/sldt-digital-twin-registry.md
-      - Tractus-X EDC: specs/tractusx-edc.md
-      - Tractus-X IdentityHub: specs/tractusx-identityhub.md
+      - Discovery Finder: specs/sldt-discovery-finder.md
+      - E2E Data Exchange Test Service: specs/data-exchange-test-service.md
+      - Industry Core Hub: specs/industry-core-hub.md
+      - Item Relationship Service (IRS): specs/item-relationship-service.md
+      - Knowledge Agents: specs/knowledge-agents.md
+      - Managed Service Orchestrator: specs/managed-service-orchestrator.md
+      - Managed Simple Data Exchanger (SDE): specs/managed-simple-data-exchanger.md
+      - Portal: specs/portal.md
+      - Portal IAM (Keycloak instances): specs/portal-iam.md
+      - PURIS: specs/puris.md
+      - Self-Description Factory: specs/sd-factory.md
+      - Semantic Hub: specs/sldt-semantic-hub.md
+      - SSI Credential Issuer: specs/ssi-credential-issuer.md
+      - SSI DIM Wallet Stub: specs/ssi-dim-wallet-stub.md
+      - Trace-X (Traceability FOSS): specs/traceability-foss.md
+      - Tractus-X EDC (connector): specs/tractusx-edc.md
+      - Tractus-X IdentityHub (wallet and IssuerService): specs/tractusx-identityhub.md
   - Reference:
       - Glossary: reference/glossary.md
       - Prerequisites: reference/prepare.md

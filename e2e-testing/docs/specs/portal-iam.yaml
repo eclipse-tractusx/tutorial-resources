@@ -1,0 +1,119 @@
+# SPDX-FileCopyrightText: 2026 Contributors to the Eclipse Foundation
+# SPDX-License-Identifier: Apache-2.0
+#
+# E2E test spec. Rendered to docs/specs/portal-iam.md by
+# specs/build_specs.py. Edit this file, not the page.
+
+$schema: ./spec.schema.json
+product: portal-iam
+specVersion: '1.0'
+status: draft
+statusNote: >-
+  Not run yet. Both Keycloak instances are not in the workshop environment. Build and compile
+  it in the workshop; run it where the product is deployed. Check each path against the OpenAPI
+  of the release you test.
+inOneSentence: >-
+  The central identity provider issues a token to a technical user with the right secret, refuses
+  a wrong secret, and publishes its keys.
+whatItDoes: >-
+  Portal IAM is the pair of Keycloak instances behind the Portal: the central one issues every
+  Catena-X token, the shared one holds the companies' own identity providers.
+journey:
+  yourSide: The central Keycloak realm CX-Central
+  partnerSide: The test, acting as a technical user
+  moves:
+  - The test reads the realm's OpenID configuration.
+  - It gets a token with the right client secret.
+  - It is refused with a wrong one.
+  - The realm's signing keys can be read.
+tck:
+  id: portal-iam-e2e
+  folder: tck/e2e
+  standards: []
+  infrastructure:
+    engine: []
+    sut: []
+  runsInWorkshop: false
+  workflow:
+    runInToolbox: false
+    note: >-
+      Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.
+  variables:
+  - id: realm_url
+    kind: input
+    scope: sut
+    what: Base URL of the realm, without /protocol.
+    example: https://centralidp.example.org/auth/realms/CX-Central
+  - id: client_id
+    kind: input
+    scope: engine
+    what: The technical user the test calls the product as.
+  - id: client_secret
+    kind: input
+    scope: engine
+    what: Its secret. Supplied when the TCK runs, never written into a file.
+  - id: token_url
+    kind: input
+    scope: sut
+    what: Token endpoint of the identity provider the product trusts.
+    example: https://centralidp.example.org/auth/realms/CX-Central/protocol/openid-connect/token
+tests:
+- file: discovery_document.yaml
+  id: discovery-document
+  name: The realm publishes its OpenID configuration
+  kinds:
+  - positive
+  - contract
+  proves: Every service can find the token endpoint and the keys on its own.
+  execution:
+  - do: GET {realm_url}/.well-known/openid-configuration.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - issuer is realm_url.
+    - token_endpoint and jwks_uri are present.
+  - do: GET the jwks_uri.
+    step: http/http_request
+    check:
+    - At least one key with use sig is returned.
+- file: client_credentials.yaml
+  id: client-credentials
+  name: A technical user gets a token
+  kinds:
+  - positive
+  proves: Integrations can sign in without a person.
+  execution:
+  - do: Get a token with the client credentials.
+    step: security/oauth2/client_credentials
+    check:
+    - An access token is returned.
+  - do: Read the token's claims with util/json_path_extract after util/base64.
+    step: util/json_path_extract
+    check:
+    - azp is client_id.
+- file: wrong_secret_is_refused.yaml
+  id: wrong-secret-is-refused
+  name: A wrong secret is refused
+  kinds:
+  - negative
+  proves: A token is never given out for a guessed secret.
+  execution:
+  - do: POST to token_url with client_id and a secret that is new in every run.
+    step: http/http_request
+    check:
+    - The answer is 401.
+    - error is unauthorized_client or invalid_client.
+breakItOnPurpose:
+- test: wrong_secret_is_refused.yaml
+  change: Send the right secret.
+  expect: The answer is 200 and the check fails.
+notInScope:
+- The shared realm and company identity providers.
+- Theme and login pages.
+pitfalls:
+- >-
+  Brute-force protection may lock the client after many wrong secrets: run the negative test once,
+  not in a loop.
+sources:
+- label: Portal IAM repository
+  url: https://github.com/eclipse-tractusx/portal-iam
