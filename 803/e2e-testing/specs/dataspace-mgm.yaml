@@ -60,6 +60,11 @@ tck:
     kind: input
     scope: engine
     what: Its secret. Supplied when the TCK runs, never written into a file.
+  - id: company_id
+    kind: input
+    scope: sut
+    what: The company id of the participant the token belongs to.
+    example: 3fa85f64-5717-4562-b3fc-2c963f66afa6
 tests:
 - file: own_participant.yaml
   id: own-participant
@@ -88,6 +93,61 @@ tests:
     step: http/http_request
     check:
     - The answer is 401.
+- file: connectors_listed.yaml
+  id: connectors-listed
+  name: The participant's connectors are listed
+  kinds:
+  - contract
+  - positive
+  proves: A registered connector is visible through the management services.
+  execution:
+  - do: Get a token with the client credentials.
+    step: security/oauth2/client_credentials
+    check:
+    - An access token is returned.
+  - do: GET /connectors.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - The list is an array.
+  - do: GET /connectors/{connectorId} for the first entry, if there is one.
+    step: http/http_request
+    check:
+    - The answer is 200 and names the same connector.
+- file: own_wallet.yaml
+  id: own-wallet
+  name: The company's wallet is reachable
+  kinds:
+  - contract
+  - positive
+  proves: The management services know the wallet that was created for the company.
+  execution:
+  - do: Get a token with the client credentials.
+    step: security/oauth2/client_credentials
+    check:
+    - An access token is returned.
+  - do: GET /companies/{company_id}/wallet.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - A DID is named.
+- file: own_credentials.yaml
+  id: own-credentials
+  name: The company's credentials are listed
+  kinds:
+  - contract
+  - positive
+  proves: The credentials issued during onboarding can be read back.
+  execution:
+  - do: Get a token with the client credentials.
+    step: security/oauth2/client_credentials
+    check:
+    - An access token is returned.
+  - do: GET /companies/{company_id}/credentials.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - A membership credential is listed.
 breakItOnPurpose:
 - test: own_participant.yaml
   change: Expect another BPN.

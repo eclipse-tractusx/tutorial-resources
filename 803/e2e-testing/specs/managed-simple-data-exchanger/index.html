@@ -1698,6 +1698,39 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#test-3-the-submodels-the-sde-can-upload-are-listed-with-their-schema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 3 · The submodels the SDE can upload are listed with their schema
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-4-a-row-that-fails-is-named-in-the-processing-report" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 4 · A row that fails is named in the processing report
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-5-a-deleted-upload-is-no-longer-found-by-the-partner" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 5 · A deleted upload is no longer found by the partner
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2863,6 +2896,39 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#test-3-the-submodels-the-sde-can-upload-are-listed-with-their-schema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 3 · The submodels the SDE can upload are listed with their schema
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-4-a-row-that-fails-is-named-in-the-processing-report" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 4 · A row that fails is named in the processing report
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-5-a-deleted-upload-is-no-longer-found-by-the-partner" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 5 · A deleted upload is no longer found by the partner
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -3008,10 +3074,13 @@
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>├── index.yaml                # the manifest
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>└── tests/
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    ├── upload_serial_part.yaml
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    └── wrong_schema_is_refused.yaml
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>.tractusx                     # e2eTest: tck/e2e
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>.github/workflows/e2e-test.yml
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    ├── wrong_schema_is_refused.yaml
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    ├── submodels_listed.yaml
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    ├── failed_row_is_reported.yaml
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    └── deleted_upload_is_gone.yaml
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>.tractusx                     # e2eTest: tck/e2e
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>.github/workflows/e2e-test.yml
 </code></pre></div>
 <table>
 <thead>
@@ -3193,6 +3262,120 @@
 </tr>
 </tbody>
 </table>
+<h3 id="test-3-the-submodels-the-sde-can-upload-are-listed-with-their-schema">Test 3 · The submodels the SDE can upload are listed with their schema<a class="headerlink" href="#test-3-the-submodels-the-sde-can-upload-are-listed-with-their-schema" title="Permanent link">&para;</a></h3>
+<p><code>tests/submodels_listed.yaml</code> · id <code>submodels-listed</code> · <strong>Contract · Positive</strong></p>
+<p><strong>Proves:</strong> A provider can see which data the SDE takes, and in which shape, before uploading.</p>
+<p><strong>execution</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>What happens</th>
+<th>Step</th>
+<th>Must be true</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Get a token with the client credentials.</td>
+<td><code>security/oauth2/client_credentials</code></td>
+<td>☐ An access token is returned.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>GET /submodels.</td>
+<td><code>http/http_request</code></td>
+<td>☐ The answer is 200.<br/>☐ The serial part submodel is listed.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>GET /submodels/{submodelName} for the serial part.</td>
+<td><code>http/http_request</code></td>
+<td>☐ The answer is 200.<br/>☐ The schema names the part instance id as a required field.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="test-4-a-row-that-fails-is-named-in-the-processing-report">Test 4 · A row that fails is named in the processing report<a class="headerlink" href="#test-4-a-row-that-fails-is-named-in-the-processing-report" title="Permanent link">&para;</a></h3>
+<p><code>tests/failed_row_is_reported.yaml</code> · id <code>failed-row-is-reported</code> · <strong>Negative · Contract</strong></p>
+<p><strong>Proves:</strong> A provider learns which row failed and why, not only that the upload failed.</p>
+<p><strong>execution</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>What happens</th>
+<th>Step</th>
+<th>Must be true</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Get a token with the client credentials.</td>
+<td><code>security/oauth2/client_credentials</code></td>
+<td>☐ An access token is returned.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>POST /{submodel}/manualentry for the serial part with one good row and one row without its part instance id.</td>
+<td><code>http/http_request</code></td>
+<td>☐ The answer is 2XX with a process id.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>GET /processing-report/{id} until the process is no longer in progress, at most 2 minutes.</td>
+<td><code>flow/retry</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td>4</td>
+<td>GET /processing-report/failure-details/{id}.</td>
+<td><code>http/http_request</code></td>
+<td>☐ One row is listed as failed.<br/>☐ The reason names the missing field.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="test-5-a-deleted-upload-is-no-longer-found-by-the-partner">Test 5 · A deleted upload is no longer found by the partner<a class="headerlink" href="#test-5-a-deleted-upload-is-no-longer-found-by-the-partner" title="Permanent link">&para;</a></h3>
+<p><code>tests/deleted_upload_is_gone.yaml</code> · id <code>deleted-upload-is-gone</code> · <strong>Journey · Negative</strong></p>
+<p><strong>Proves:</strong> Deleting an upload in the SDE also takes the twin back from the dataspace.</p>
+<p><strong>execution</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>What happens</th>
+<th>Step</th>
+<th>Must be true</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Get a token with the client credentials.</td>
+<td><code>security/oauth2/client_credentials</code></td>
+<td>☐ An access token is returned.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Upload one serial part as in upload_serial_part.yaml and keep the process id.</td>
+<td><code>http/http_request</code></td>
+<td>☐ The process is COMPLETED.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>DELETE /{submodel}/delete/{processId}.</td>
+<td><code>http/http_request</code></td>
+<td>☐ The answer is 2XX.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>As the partner, look the part instance id up.</td>
+<td><code>digital-twin-registry/consumer/dataplane/lookup_shell</code></td>
+<td>☐ The list is empty.</td>
+</tr>
+</tbody>
+</table>
 <h2 id="5-break-it-on-purpose">5 · Break it on purpose<a class="headerlink" href="#5-break-it-on-purpose" title="Permanent link">&para;</a></h2>
 <p>A check that cannot fail proves nothing. Make each change once, see the test go red for this reason, and change it back.</p>
 <table>
@@ -3224,7 +3407,7 @@
 <p>Attach or paste <a href="../managed-simple-data-exchanger.yaml">the raw spec</a>, then send:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Build the E2E test project for Managed Simple Data Exchanger (SDE) in tck/e2e, exactly as the spec
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>managed-simple-data-exchanger.yaml describes it. The manifest id is managed-simple-data-exchanger-e2e; every test
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>file repeats it as namespace. Write the required tests first: upload_serial_part.yaml, wrong_schema_is_refused.yaml.
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>file repeats it as namespace. Write the required tests first: upload_serial_part.yaml, wrong_schema_is_refused.yaml, submodels_listed.yaml, failed_row_is_reported.yaml, deleted_upload_is_gone.yaml.
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>Use only the steps the spec names, and look each one up in the block catalog
 <a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>before you write its inputs. Every check in the spec becomes one validate entry.
 <a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>Addresses, BPNs and secrets are variables, never values in a test.
@@ -3235,6 +3418,9 @@
 <ul class="task-list">
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/upload_serial_part.yaml</code> is green.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/wrong_schema_is_refused.yaml</code> is green.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/submodels_listed.yaml</code> is green.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/failed_row_is_reported.yaml</code> is green.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/deleted_upload_is_gone.yaml</code> is green.</li>
 </ul>
 <h2 id="sources">Sources<a class="headerlink" href="#sources" title="Permanent link">&para;</a></h2>
 <ul>

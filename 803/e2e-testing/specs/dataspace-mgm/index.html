@@ -1474,6 +1474,39 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#test-3-the-participants-connectors-are-listed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 3 · The participant's connectors are listed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-4-the-companys-wallet-is-reachable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 4 · The company's wallet is reachable
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-5-the-companys-credentials-are-listed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 5 · The company's credentials are listed
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2863,6 +2896,39 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#test-3-the-participants-connectors-are-listed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 3 · The participant's connectors are listed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-4-the-companys-wallet-is-reachable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 4 · The company's wallet is reachable
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-5-the-companys-credentials-are-listed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 5 · The company's credentials are listed
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -3007,10 +3073,13 @@
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>├── index.yaml                # the manifest
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>└── tests/
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    ├── own_participant.yaml
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    └── no_token_is_refused.yaml
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>.tractusx                     # e2eTest: tck/e2e
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>.github/workflows/e2e-test.yml
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    ├── no_token_is_refused.yaml
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    ├── connectors_listed.yaml
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    ├── own_wallet.yaml
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    └── own_credentials.yaml
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>.tractusx                     # e2eTest: tck/e2e
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>.github/workflows/e2e-test.yml
 </code></pre></div>
 <table>
 <thead>
@@ -3090,6 +3159,13 @@
 <td>–</td>
 <td>Supplied when the TCK runs</td>
 </tr>
+<tr>
+<td><code>company_id</code></td>
+<td><code>variable/type/string</code>, <code>source: input</code>, <code>scope: sut</code></td>
+<td>The company id of the participant the token belongs to.</td>
+<td><code>3fa85f64-5717-4562-b3fc-2c963f66afa6</code></td>
+<td>Supplied when the TCK runs</td>
+</tr>
 </tbody>
 </table>
 <p><strong>Runs in the workshop:</strong> No: build, validate and compile today; run where the product is deployed. <strong>Workflow input <code>run-in-toolbox</code>:</strong> <code>false</code>. Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.</p>
@@ -3147,6 +3223,96 @@
 </tr>
 </tbody>
 </table>
+<h3 id="test-3-the-participants-connectors-are-listed">Test 3 · The participant's connectors are listed<a class="headerlink" href="#test-3-the-participants-connectors-are-listed" title="Permanent link">&para;</a></h3>
+<p><code>tests/connectors_listed.yaml</code> · id <code>connectors-listed</code> · <strong>Contract · Positive</strong></p>
+<p><strong>Proves:</strong> A registered connector is visible through the management services.</p>
+<p><strong>execution</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>What happens</th>
+<th>Step</th>
+<th>Must be true</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Get a token with the client credentials.</td>
+<td><code>security/oauth2/client_credentials</code></td>
+<td>☐ An access token is returned.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>GET /connectors.</td>
+<td><code>http/http_request</code></td>
+<td>☐ The answer is 200.<br/>☐ The list is an array.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>GET /connectors/{connectorId} for the first entry, if there is one.</td>
+<td><code>http/http_request</code></td>
+<td>☐ The answer is 200 and names the same connector.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="test-4-the-companys-wallet-is-reachable">Test 4 · The company's wallet is reachable<a class="headerlink" href="#test-4-the-companys-wallet-is-reachable" title="Permanent link">&para;</a></h3>
+<p><code>tests/own_wallet.yaml</code> · id <code>own-wallet</code> · <strong>Contract · Positive</strong></p>
+<p><strong>Proves:</strong> The management services know the wallet that was created for the company.</p>
+<p><strong>execution</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>What happens</th>
+<th>Step</th>
+<th>Must be true</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Get a token with the client credentials.</td>
+<td><code>security/oauth2/client_credentials</code></td>
+<td>☐ An access token is returned.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>GET /companies/{company_id}/wallet.</td>
+<td><code>http/http_request</code></td>
+<td>☐ The answer is 200.<br/>☐ A DID is named.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="test-5-the-companys-credentials-are-listed">Test 5 · The company's credentials are listed<a class="headerlink" href="#test-5-the-companys-credentials-are-listed" title="Permanent link">&para;</a></h3>
+<p><code>tests/own_credentials.yaml</code> · id <code>own-credentials</code> · <strong>Contract · Positive</strong></p>
+<p><strong>Proves:</strong> The credentials issued during onboarding can be read back.</p>
+<p><strong>execution</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>What happens</th>
+<th>Step</th>
+<th>Must be true</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Get a token with the client credentials.</td>
+<td><code>security/oauth2/client_credentials</code></td>
+<td>☐ An access token is returned.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>GET /companies/{company_id}/credentials.</td>
+<td><code>http/http_request</code></td>
+<td>☐ The answer is 200.<br/>☐ A membership credential is listed.</td>
+</tr>
+</tbody>
+</table>
 <h2 id="5-break-it-on-purpose">5 · Break it on purpose<a class="headerlink" href="#5-break-it-on-purpose" title="Permanent link">&para;</a></h2>
 <p>A check that cannot fail proves nothing. Make each change once, see the test go red for this reason, and change it back.</p>
 <table>
@@ -3177,7 +3343,7 @@
 <p>Attach or paste <a href="../dataspace-mgm.yaml">the raw spec</a>, then send:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Build the E2E test project for Dataspace Management in tck/e2e, exactly as the spec
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>dataspace-mgm.yaml describes it. The manifest id is dataspace-mgm-e2e; every test
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>file repeats it as namespace. Write the required tests first: own_participant.yaml, no_token_is_refused.yaml.
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>file repeats it as namespace. Write the required tests first: own_participant.yaml, no_token_is_refused.yaml, connectors_listed.yaml, own_wallet.yaml, own_credentials.yaml.
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>Use only the steps the spec names, and look each one up in the block catalog
 <a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>before you write its inputs. Every check in the spec becomes one validate entry.
 <a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>Addresses, BPNs and secrets are variables, never values in a test.
@@ -3188,6 +3354,9 @@
 <ul class="task-list">
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/own_participant.yaml</code> is green.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/no_token_is_refused.yaml</code> is green.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/connectors_listed.yaml</code> is green.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/own_wallet.yaml</code> is green.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/own_credentials.yaml</code> is green.</li>
 </ul>
 <h2 id="sources">Sources<a class="headerlink" href="#sources" title="Permanent link">&para;</a></h2>
 <ul>
