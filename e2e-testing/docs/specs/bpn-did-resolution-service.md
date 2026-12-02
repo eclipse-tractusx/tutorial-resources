@@ -33,7 +33,9 @@ tck/e2e/
 └── tests/
     ├── bpn_resolves_to_the_provider.yaml
     ├── catalog_by_bpn.yaml
-    └── unknown_offer_by_bpn_is_not_found.yaml
+    ├── unknown_offer_by_bpn_is_not_found.yaml
+    ├── full_exchange_by_bpn.yaml
+    └── both_directory_entries_resolve.yaml
 
 .tractusx                     # e2eTest: tck/e2e
 .github/workflows/e2e-test.yml
@@ -128,6 +130,44 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | --- | --- | --- | --- |
 | 1 | Ask for the catalog by sut_bpnl, filtered to an asset id that was never published. | `connector/consumer/query_catalog_by_bpnl` | ☐ The list of datasets is empty. |
 
+### Test 4 · A partner who knows only a BPN gets the data
+
+`tests/full_exchange_by_bpn.yaml` · id `full-exchange-by-bpn` · **Journey · Positive**
+
+**Proves:** BDRS resolves the BPN to the right DID so that negotiation and transfer succeed end to end, not only the catalog.
+
+**setup**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Create both policies, an asset behind product_internal_url, and the contract definition. | `connector/provider/create_contract_definition` | – |
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Run catalog, negotiation and transfer from sut_bpnl alone. | `connector/consumer/do_dsp_with_bpnl` | ☐ An agreement id and an EDR token are returned. |
+| 2 | Call the data plane with the token. | `connector/dataplane/http_request` | ☐ The answer is 200 and comes from product_internal_url. |
+
+**teardown**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Delete the contract definition, the asset and both policies. | `connector/provider/delete_contract_definition` | – |
+
+### Test 5 · Every participant's BPN resolves to its own connector
+
+`tests/both_directory_entries_resolve.yaml` · id `both-directory-entries-resolve` · **Positive · Contract**
+
+**Proves:** The directory holds a correct entry for each participant, not one shared or swapped entry.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Discover the connector for sut_bpnl. | `connector/consumer/discover_connector` | ☐ counter_party_id is infrastructure.sut.connector.participant_id. |
+| 2 | Discover the connector for the engine's own BPN. | `connector/consumer/discover_connector` | ☐ counter_party_id is infrastructure.engine.connector.participant_id.<br/>☐ The two addresses differ. |
+
 ## 5 · Break it on purpose
 
 A check that cannot fail proves nothing. Make each change once, see the test go red for this reason, and change it back.
@@ -155,7 +195,7 @@ Attach or paste [the raw spec](bpn-did-resolution-service.yaml), then send:
 ```text
 Build the E2E test project for BPN-DID Resolution Service (BDRS) in tck/e2e, exactly as the spec
 bpn-did-resolution-service.yaml describes it. The manifest id is bpn-did-resolution-service-e2e; every test
-file repeats it as namespace. Write the required tests first: bpn_resolves_to_the_provider.yaml, catalog_by_bpn.yaml, unknown_offer_by_bpn_is_not_found.yaml.
+file repeats it as namespace. Write the required tests first: bpn_resolves_to_the_provider.yaml, catalog_by_bpn.yaml, unknown_offer_by_bpn_is_not_found.yaml, full_exchange_by_bpn.yaml, both_directory_entries_resolve.yaml.
 Use only the steps the spec names, and look each one up in the block catalog
 before you write its inputs. Every check in the spec becomes one validate entry.
 Addresses, BPNs and secrets are variables, never values in a test.
@@ -169,6 +209,8 @@ The [definition of done](index.md#done-when) for every product, and:
 - [ ] `tests/bpn_resolves_to_the_provider.yaml` is green.
 - [ ] `tests/catalog_by_bpn.yaml` is green.
 - [ ] `tests/unknown_offer_by_bpn_is_not_found.yaml` is green.
+- [ ] `tests/full_exchange_by_bpn.yaml` is green.
+- [ ] `tests/both_directory_entries_resolve.yaml` is green.
 
 ## Sources
 
