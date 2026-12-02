@@ -44,7 +44,8 @@ run), for example the Discovery Finder or the Semantic Hub.
 ## Teams
 
 Nine teams per session, three people each (Driver, Navigator, Skeptic). The list is
-[`catalog/assignments.json`](https://github.com/eclipse-tractusx/tutorial-resources/blob/main/e2e-testing/catalog/assignments.json).
+[`catalog/assignments.community-days-2026.json`](https://github.com/eclipse-tractusx/tutorial-resources/blob/main/e2e-testing/catalog/assignments.community-days-2026.json);
+the handouts were built from it with `--assignments`.
 
 | Session | Team | Product | Scenario |
 | --- | --- | --- | --- |

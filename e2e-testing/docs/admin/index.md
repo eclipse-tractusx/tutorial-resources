@@ -77,7 +77,7 @@ From a laptop on the **venue's guest network**:
 | Decision | Default used in this kit |
 | --- | --- |
 | Address of the IDE at ARENA2036 | `https://test-suite-txcd.test.tractus-x.com`. See [Community Days 2026](community-days-2026.md). |
-| Team list | 27 teams, nine per session, in `catalog/assignments.json` |
+| Team list | 27 teams, nine per session, in `catalog/assignments.community-days-2026.json` |
 | One connector pair per team, or one shared pair | One shared pair: ARENA2036's `AI-Test-Dev-2` (your side) and `AI-Test-Dev-1` (partner side) |
 | Whether participants get personal accounts | One account per team, one organization per team |
 

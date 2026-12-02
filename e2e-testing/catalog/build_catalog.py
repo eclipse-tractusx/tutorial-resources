@@ -67,9 +67,9 @@ This work is licensed under the [CC-BY-4.0](https://creativecommons.org/licenses
 """
 
 
-def load(name: str) -> dict:
+def load(name: str, schema_name: str | None = None) -> dict:
     data = json.loads((HERE / name).read_text(encoding="utf-8"))
-    schema = json.loads((HERE / name.replace(".json", ".schema.json")).read_text(encoding="utf-8"))
+    schema = json.loads((HERE / (schema_name or name.replace(".json", ".schema.json"))).read_text(encoding="utf-8"))
     errors = sorted(Draft202012Validator(schema).iter_errors(data), key=lambda e: list(e.path))
     if errors:
         for error in errors:
@@ -79,13 +79,13 @@ def load(name: str) -> dict:
     return data
 
 
-def check_references(products: dict, assignments: dict) -> None:
+def check_references(products: dict, assignments: dict, name: str = "assignments.json") -> None:
     ids = [product["id"] for product in products["products"]]
     problems = [f"products.json: id '{i}' is used twice" for i in sorted({i for i in ids if ids.count(i) > 1})]
     teams = [entry["team"] for entry in assignments["assignments"]]
-    problems += [f"assignments.json: team '{t}' is listed twice" for t in sorted({t for t in teams if teams.count(t) > 1})]
+    problems += [f"{name}: team '{t}' is listed twice" for t in sorted({t for t in teams if teams.count(t) > 1})]
     problems += [
-        f"assignments.json: team '{entry['team']}' names the unknown product '{entry['productId']}'"
+        f"{name}: team '{entry['team']}' names the unknown product '{entry['productId']}'"
         for entry in assignments["assignments"]
         if entry["productId"] not in ids
     ]
@@ -195,8 +195,12 @@ def render(data: dict) -> str:
 
 def main() -> None:
     products = load("products.json")
-    assignments = load("assignments.json")
-    check_references(products, assignments)
+    # assignments.json is the sample; an event keeps its real list beside it,
+    # assignments.<event>.json, checked the same way.
+    for path in sorted(HERE.glob("assignments*.json")):
+        if path.name.endswith(".schema.json"):
+            continue
+        check_references(products, load(path.name, "assignments.schema.json"), path.name)
     page = render(products)
     if "--check" in sys.argv:
         if not PAGE.exists() or PAGE.read_text(encoding="utf-8") != page:
