@@ -81,6 +81,7 @@ tests:
     - The answer is 200.
     - id is a did:web that ends with participant_bpnl.
     - verificationMethod is not empty.
+    - 'The document validates against schemas/did_document.json: @context includes https://www.w3.org/ns/did/v1, id is a did:web, every verificationMethod has id, type, controller and a publicKeyJwk, and service has an entry of type CredentialService.'
 - file: sts_token.yaml
   id: sts-token
   name: The STS issues a self-issued token
@@ -130,6 +131,7 @@ tests:
     step: http/http_request
     check:
     - id is the DID the directory named.
+    - 'The document validates against schemas/did_document.json: @context includes https://www.w3.org/ns/did/v1, id is a did:web, every verificationMethod has id, type, controller and a publicKeyJwk, and service has an entry of type CredentialService.'
 - file: presentation_with_membership.yaml
   id: presentation-with-membership
   name: A presentation query returns the participant's membership credential

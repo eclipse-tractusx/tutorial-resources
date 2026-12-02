@@ -87,7 +87,7 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
-| 1 | GET /{participant_bpnl}/did.json. | `http/http_request` | ☐ The answer is 200.<br/>☐ id is a did:web that ends with participant_bpnl.<br/>☐ verificationMethod is not empty. |
+| 1 | GET /{participant_bpnl}/did.json. | `http/http_request` | ☐ The answer is 200.<br/>☐ id is a did:web that ends with participant_bpnl.<br/>☐ verificationMethod is not empty.<br/>☐ The document validates against schemas/did_document.json: @context includes https://www.w3.org/ns/did/v1, id is a did:web, every verificationMethod has id, type, controller and a publicKeyJwk, and service has an entry of type CredentialService. |
 
 ### Test 2 · The STS issues a self-issued token
 
@@ -126,7 +126,7 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | --- | --- | --- | --- |
 | 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
 | 2 | GET /api/v1/directory/bpn-directory. | `http/http_request` | ☐ The answer is 200.<br/>☐ participant_bpnl maps to a did:web. |
-| 3 | GET /{participant_bpnl}/did.json. | `http/http_request` | ☐ id is the DID the directory named. |
+| 3 | GET /{participant_bpnl}/did.json. | `http/http_request` | ☐ id is the DID the directory named.<br/>☐ The document validates against schemas/did_document.json: @context includes https://www.w3.org/ns/did/v1, id is a did:web, every verificationMethod has id, type, controller and a publicKeyJwk, and service has an entry of type CredentialService. |
 
 ### Test 5 · A presentation query returns the participant's membership credential
 

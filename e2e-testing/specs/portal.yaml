@@ -359,6 +359,7 @@ tests:
     - The answer is 200.
     - The document's id is that DID.
     - It has at least one verification method and a credential service endpoint.
+    - 'The document validates against schemas/did_document.json: @context includes https://www.w3.org/ns/did/v1, id is a did:web, every verificationMethod has id, type, controller and a publicKeyJwk, and service has an entry of type CredentialService.'
   - do: GET /administration/companydata/ownCompanyDetails.
     step: http/http_request
     check:

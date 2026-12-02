@@ -248,7 +248,7 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
 | 2 | GET /administration/companydata/decentralidentity/urls. | `http/http_request` | ☐ The answer is 200.<br/>☐ A DID and the wallet's URLs are named. |
 | 3 | Check the answer against the Portal's OpenAPI. | `labs/validate/api_response` | ☐ The body validates against the documented schema. |
-| 4 | Resolve the DID: GET its did.json. | `http/http_request` | ☐ The answer is 200.<br/>☐ The document's id is that DID.<br/>☐ It has at least one verification method and a credential service endpoint. |
+| 4 | Resolve the DID: GET its did.json. | `http/http_request` | ☐ The answer is 200.<br/>☐ The document's id is that DID.<br/>☐ It has at least one verification method and a credential service endpoint.<br/>☐ The document validates against schemas/did_document.json: @context includes https://www.w3.org/ns/did/v1, id is a did:web, every verificationMethod has id, type, controller and a publicKeyJwk, and service has an entry of type CredentialService. |
 | 5 | GET /administration/companydata/ownCompanyDetails. | `http/http_request` | ☐ bpn is company_bpnl, the BPN the DID belongs to. |
 
 ### Test 12 · The backend reads behind the company pages answer with the company's own data
