@@ -217,7 +217,7 @@ breakItOnPurpose:
   expect: relationships is empty and the check fails.
 notInScope:
 - Batch jobs and ESS investigations.
-- 'A provider side: the IRS only consumes. Its tests run against twins the toolbox offers as the mocked partner.'
+- 'A provider side: the IRS only consumes. Its tests run against twins TestLab offers as the mocked partner.'
 pitfalls:
 - 'Use flow/retry, never a fixed delay: crawling takes as long as the partners answer.'
 - The test twins must exist on the provider side before the run.

@@ -165,7 +165,7 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | 8 | As the partner, look the part instance id up again. | `digital-twin-registry/consumer/dataplane/lookup_shell` | ☐ The list is empty. |
 | 9 | GET /twin-management/serialized-part-twin/{global_id} again. | `http/http_request` | ☐ The answer is 200: the twin still exists for the owner.<br/>☐ shares no longer lists engine_bpnl. |
 
-### Test 6 · The hub finds and reads a twin the toolbox offers as a mocked partner
+### Test 6 · The hub finds and reads a twin TestLab offers as a mocked partner
 
 `tests/hub_consumes_partner_twin.yaml` · id `hub-consumes-partner-twin` · **Journey · Positive** · **Product as consumer**
 
@@ -176,8 +176,8 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
 | 1 | Mint a manufacturer part id and a twin id. | `util/generate_uuid` | – |
-| 2 | As the mocked partner, create a shell descriptor in the toolbox's registry with the part id as manufacturerPartId and one submodel whose data is a known JSON body. | `digital-twin-registry/provider/create_shell_descriptor` | – |
-| 3 | Add the submodel descriptor, pointing at the known JSON body behind the toolbox's data plane. | `digital-twin-registry/provider/create_submodel_descriptor` | – |
+| 2 | As the mocked partner, create a shell descriptor in the registry on TestLab's side with the part id as manufacturerPartId and one submodel whose data is a known JSON body. | `digital-twin-registry/provider/create_shell_descriptor` | – |
+| 3 | Add the submodel descriptor, pointing at the known JSON body behind TestLab's data plane. | `digital-twin-registry/provider/create_submodel_descriptor` | – |
 
 **execution**
 
@@ -190,7 +190,7 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
-| 1 | Delete the shell descriptor from the toolbox's registry. | `digital-twin-registry/provider/delete_shell_descriptor` | – |
+| 1 | Delete the shell descriptor from the registry on TestLab's side. | `digital-twin-registry/provider/delete_shell_descriptor` | – |
 
 ### Test 7 · The hub finds nothing when the partner offers no matching twin
 

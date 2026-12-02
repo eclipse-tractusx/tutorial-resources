@@ -175,7 +175,7 @@ A check that cannot fail proves nothing. Make each change once, see the test go 
 ## 7 · Not in this spec
 
 - Batch jobs and ESS investigations.
-- A provider side: the IRS only consumes. Its tests run against twins the toolbox offers as the mocked partner.
+- A provider side: the IRS only consumes. Its tests run against twins TestLab offers as the mocked partner.
 
 ## 8 · Give it to your assistant
 

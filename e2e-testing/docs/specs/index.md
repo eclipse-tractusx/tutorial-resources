@@ -85,8 +85,8 @@ No system at all, API tests only: Business Partner Data Management (BPDM), Datas
 | --- | --- |
 | At least **five tests**, with at least one **positive** and one **negative** | A test that only ever says yes proves nothing, and each person of the team builds at least one |
 | **Both sides** when the product does both: tests as **provider** and tests as **consumer** (`side`) | The team can split: one builds the provider side, one the consumer side |
-| **Provider side**: the product offers known data, the toolbox takes it as the partner, and the checks compare what arrived with what was offered | It proves the data really left the product, unchanged |
-| **Consumer side**: the toolbox mocks the provider with known data, waits for the product to take it, and the checks confirm the product got exactly that data | It proves the product really fetched it, not that it only said so |
+| **Provider side**: the product offers known data, TestLab takes it as the partner, and the checks compare what arrived with what was offered | It proves the data really left the product, unchanged |
+| **Consumer side**: TestLab mocks the provider with known data, waits for the product to take it, and the checks confirm the product got exactly that data | It proves the product really fetched it, not that it only said so |
 | Checks look at **content, shape and side effects**: the values sent come back, the answer matches the OpenAPI schema, and a refused call leaves nothing behind | A status code alone proves little |
 | Each test **file** is listed under `tests:` in the manifest, and repeats its `id` as `namespace` | Otherwise it is not part of the project |
 | Only **steps the spec names** | They are TestLab's ready-made steps. An invented step does not compile |

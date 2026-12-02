@@ -428,7 +428,7 @@
           "type": "string"
         },
         "side": {
-          "description": "Which side of the exchange the product plays in this test. provider: the product offers data and the toolbox, as the partner, takes it. consumer: the toolbox mocks a provider with known data and the product takes it. Leave it out when the test has no exchange.",
+          "description": "Which side of the exchange the product plays in this test. provider: the product offers data and TestLab, as the partner, takes it. consumer: TestLab mocks a provider with known data and the product takes it. Leave it out when the test has no exchange.",
           "enum": [
             "provider",
             "consumer"
