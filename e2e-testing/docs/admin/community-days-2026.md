@@ -59,7 +59,7 @@ The roles apply only to the team's spec work. Everybody does the Hello World par
 | Navigator | Reads the spec and the handout and tells the Driver what to do next. |
 | Skeptic | Questions every step and checks that the test really proves what the spec says, failure cases included. |
 
-The three people of a team share one account in the Test Suite IDE, the team's account on their handout. They upload their test there as drafts, so all three see the latest version and can improve it together.
+The three people of a team share one account in the Test Suite IDE, the team's account on their handout. They save their test there as drafts and upload them, so all three see the latest version and can improve it together.
  The list is
 [`catalog/assignments.community-days-2026.json`](https://github.com/eclipse-tractusx/tutorial-resources/blob/main/e2e-testing/catalog/assignments.community-days-2026.json);
 the handouts were built from it with `--assignments`. Each handout links to the team's spec,
