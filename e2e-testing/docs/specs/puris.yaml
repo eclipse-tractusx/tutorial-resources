@@ -148,7 +148,7 @@ tests:
   - do: Offer the registry and the submodel mock on TestLab's connector.
     step: connector/provider/create_mock_asset
   execution:
-  - do: Ask PURIS to refresh the partner's stock for material_number, through its API with the X-API-KEY header.
+  - do: "Ask PURIS to refresh its partners' data: GET {puris_url}/materials/refresh with the X-API-KEY header."
     step: http/http_request
     check:
     - The answer is 2XX.
@@ -156,10 +156,11 @@ tests:
     step: mock/wait/dataplane/http_request
     check:
     - The request arrived through TestLab's data plane.
-  - do: GET the partner's stock for material_number from PURIS until it is there, at most 2 minutes.
+  - do: GET {puris_url}/stockView/reported-material-stocks?ownMaterialNumber=<material_number, base64> until the partner's stock is there, at most 2 minutes.
     step: flow/retry
     check:
-    - The quantity and unit are exactly the ones the mock answered.
+    - The answer is 200.
+    - One entry is reported by TestLab's BPN, with exactly the quantity and unit the mock answered.
   teardown:
   - do: Delete the mock assets and their offers.
     step: connector/provider/delete_asset

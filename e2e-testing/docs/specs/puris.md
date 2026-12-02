@@ -156,9 +156,9 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
-| 1 | Ask PURIS to refresh the partner's stock for material_number, through its API with the X-API-KEY header. | `http/http_request` | ☐ The answer is 2XX. |
+| 1 | Ask PURIS to refresh its partners' data: GET {puris_url}/materials/refresh with the X-API-KEY header. | `http/http_request` | ☐ The answer is 2XX. |
 | 2 | Wait for PURIS's request for the ItemStock at the mock. | `mock/wait/dataplane/http_request` | ☐ The request arrived through TestLab's data plane. |
-| 3 | GET the partner's stock for material_number from PURIS until it is there, at most 2 minutes. | `flow/retry` | ☐ The quantity and unit are exactly the ones the mock answered. |
+| 3 | GET {puris_url}/stockView/reported-material-stocks?ownMaterialNumber=<material_number, base64> until the partner's stock is there, at most 2 minutes. | `flow/retry` | ☐ The answer is 200.<br/>☐ One entry is reported by TestLab's BPN, with exactly the quantity and unit the mock answered. |
 
 **teardown**
 

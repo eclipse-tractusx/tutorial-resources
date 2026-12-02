@@ -3,7 +3,7 @@
   "priority": 1,
   "request": {
     "method": "GET",
-    "urlPathPattern": "/mock/puris/catena/stockView/.*",
+    "urlPathPattern": "/mock/puris/catena/(stockView|materials)/.*",
     "headers": {
       "X-API-KEY": {
         "absent": true

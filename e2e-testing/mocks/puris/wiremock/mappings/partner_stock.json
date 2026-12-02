@@ -3,7 +3,7 @@
   "priority": 5,
   "request": {
     "method": "GET",
-    "urlPath": "/mock/puris/catena/stockView/partner-stock"
+    "urlPath": "/mock/puris/catena/stockView/reported-material-stocks"
   },
   "response": {
     "status": 200,
@@ -13,13 +13,14 @@
     "jsonBody": [
       {
         "material": {
-          "ownMaterialNumber": "MNR-7307-AU340474.001"
+          "materialNumberCustomer": "MNR-7307-AU340474.001"
         },
         "partner": {
           "bpnl": "BPNL000000000002"
         },
         "quantity": 20.0,
-        "measurementUnit": "unit:piece"
+        "measurementUnit": "unit:piece",
+        "isBlocked": false
       }
     ],
     "transformers": [

@@ -3,7 +3,7 @@
   "priority": 5,
   "request": {
     "method": "GET",
-    "urlPath": "/mock/puris/catena/stockView/partner-stock"
+    "urlPath": "/mock/puris/catena/stockView/reported-material-stocks"
   },
   "response": {
     "status": 200,

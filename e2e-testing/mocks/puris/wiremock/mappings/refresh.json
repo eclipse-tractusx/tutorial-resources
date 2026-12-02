@@ -2,8 +2,8 @@
   "name": "refresh",
   "priority": 5,
   "request": {
-    "method": "POST",
-    "urlPath": "/mock/puris/catena/stockView/refresh"
+    "method": "GET",
+    "urlPath": "/mock/puris/catena/materials/refresh"
   },
   "response": {
     "status": 200,
