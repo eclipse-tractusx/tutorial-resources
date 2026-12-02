@@ -34,7 +34,9 @@ tck/e2e/
 ├── tests/
 │   ├── upload_and_read_back.yaml
 │   ├── no_token_is_refused.yaml
-│   └── golden_record_has_a_bpn.yaml   (optional)
+│   ├── golden_record_has_a_bpn.yaml   (optional)
+│   ├── gate_reads_match_the_api.yaml
+│   └── changed_partner_reaches_output.yaml
 └── apis/
     └── gate.json
 
@@ -119,6 +121,35 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | 2 | Wait until the sharing state of the partner is Success, retrying the read instead of sleeping. | `flow/retry` | – |
 | 3 | Read it from the output: operation getBusinessPartnersOutput, with the external id. | `labs/http/api_request` | ☐ The answer holds the partner with a BPNL. |
 
+### Test 4 · Every read operation of the Gate answers as its OpenAPI says
+
+`tests/gate_reads_match_the_api.yaml` · id `gate-reads-match-the-api` · **Contract**
+
+**Proves:** Clients can rely on the documented shape of every Gate read, not only the ones the other tests use.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
+| 2 | Sweep the Gate's read operations (GET and the POST searches) from its OpenAPI file, without writes. | `labs/http/api_sweep` | ☐ Every answer has a documented status and content type.<br/>☐ Every body validates against its documented schema. |
+
+### Test 5 · A change to an uploaded partner reaches the output
+
+`tests/changed_partner_reaches_output.yaml` · id `changed-partner-reaches-output` · **Journey · Positive**
+
+**Proves:** An update is processed like the first upload, so the golden record stays current.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
+| 2 | Upload a partner and share it, as in test 3, and wait for Success. | `labs/http/api_request` | – |
+| 3 | Upload the same external id again with a new name, and set it ready to be shared. | `labs/http/api_request` | ☐ The answer is 200. |
+| 4 | Wait until the sharing state is Success again, at most 5 minutes. | `flow/retry` | – |
+| 5 | Read it from the output. | `labs/http/api_request` | ☐ The name is the new one.<br/>☐ The BPN is the one the first upload got: an update does not create a new partner. |
+
 ## 5 · Break it on purpose
 
 A check that cannot fail proves nothing. Make each change once, see the test go red for this reason, and change it back.
@@ -139,6 +170,7 @@ A check that cannot fail proves nothing. Make each change once, see the test go 
 - CSV upload, relations and statistics.
 - The Pool's and the Orchestrator's own APIs.
 - Deleting a business partner. The Gate has no delete for input partners, so use a new external id in every run.
+- Provider and consumer sides: the service exchanges no data in the dataspace, so its tests call its API only.
 
 ## 8 · Give it to your assistant
 
@@ -147,7 +179,7 @@ Attach or paste [the raw spec](bpdm.yaml), then send:
 ```text
 Build the E2E test project for Business Partner Data Management (BPDM) in tck/e2e, exactly as the spec
 bpdm.yaml describes it. The manifest id is bpdm-e2e; every test
-file repeats it as namespace. Write the required tests first: upload_and_read_back.yaml, no_token_is_refused.yaml.
+file repeats it as namespace. Write the required tests first: upload_and_read_back.yaml, no_token_is_refused.yaml, gate_reads_match_the_api.yaml, changed_partner_reaches_output.yaml.
 Use only the steps the spec names, and look each one up in the block catalog
 before you write its inputs. Every check in the spec becomes one validate entry.
 Addresses, BPNs and secrets are variables, never values in a test.
@@ -160,6 +192,8 @@ The [definition of done](index.md#done-when) for every product, and:
 
 - [ ] `tests/upload_and_read_back.yaml` is green.
 - [ ] `tests/no_token_is_refused.yaml` is green.
+- [ ] `tests/gate_reads_match_the_api.yaml` is green.
+- [ ] `tests/changed_partner_reaches_output.yaml` is green.
 
 ## Sources
 

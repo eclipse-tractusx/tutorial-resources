@@ -83,6 +83,7 @@ tests:
     check:
     - The answer is 200.
     - bpn is company_bpnl.
+    - companyId and name are set.
 - file: own_connectors.yaml
   id: own-connectors
   name: A technical user lists its own connectors
@@ -111,6 +112,43 @@ tests:
     step: http/http_request
     check:
     - The answer is 401.
+- file: reads_match_the_api.yaml
+  id: reads-match-the-api
+  name: The administration reads answer as the Portal's OpenAPI says
+  kinds:
+  - contract
+  proves: The Portal's documented shapes hold for the reads a partner's tooling uses.
+  execution:
+  - &id001
+    do: Get a token with the client credentials.
+    step: security/oauth2/client_credentials
+    check:
+    - An access token is returned.
+  - do: Sweep the GET operations under /administration/companydata and /administration/Connectors from the Portal's OpenAPI file.
+    step: labs/http/api_sweep
+    check:
+    - Every answer has a documented status and content type.
+    - Every body validates against its documented schema.
+- file: page_beyond_the_end_is_empty.yaml
+  id: page-beyond-the-end-is-empty
+  name: A page past the last connector is empty, not an error
+  kinds:
+  - negative
+  - contract
+  proves: 'Paging is consistent: the totals agree and a client can stop cleanly.'
+  execution:
+  - *id001
+  - do: GET /administration/Connectors?page=0&size=10.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - meta names totalElements and totalPages.
+  - do: GET the page after totalPages.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - content is empty.
+    - totalElements is the same as on page 0.
 breakItOnPurpose:
 - test: own_company.yaml
   change: Expect another BPN.
@@ -118,6 +156,7 @@ breakItOnPurpose:
 notInScope:
 - 'Registration of a new company: a long flow with manual approvals.'
 - App marketplace and subscriptions.
+- 'Provider and consumer sides: the service exchanges no data in the dataspace, so its tests call its API only.'
 pitfalls:
 - >-
   The technical user needs the role that reads company data; ask the Portal operator which one.

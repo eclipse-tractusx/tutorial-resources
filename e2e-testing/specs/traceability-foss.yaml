@@ -95,6 +95,7 @@ tests:
   - positive
   optional: true
   proves: Quality notifications travel through the dataspace, not by e-mail.
+  side: provider
   execution:
   - do: Get a token with the client credentials.
     step: security/oauth2/client_credentials
@@ -121,6 +122,53 @@ tests:
     step: http/http_request
     check:
     - The answer is 401.
+- file: investigation_from_supplier_arrives.yaml
+  id: investigation-from-supplier-arrives
+  name: An investigation the supplier sends arrives in the product
+  kinds:
+  - journey
+  - positive
+  proves: "Trace-X works as a receiver too: a partner's notification arrives with its content."
+  side: consumer
+  execution:
+  - &id001
+    do: Get a token with the client credentials.
+    step: security/oauth2/client_credentials
+    check:
+    - An access token is returned.
+  - do: On the supplier's Trace-X, create an investigation on a part the product built, with a known description, and approve it.
+    step: http/http_request
+    check:
+    - The answer is 2XX with an id.
+  - do: On the product, list received notifications until it appears, at most 5 minutes.
+    step: flow/retry
+  - do: Read the received notification.
+    step: http/http_request
+    check:
+    - Its description is the one the supplier sent.
+    - It names the supplier's BPN as sender.
+    - Its status is RECEIVED.
+- file: closed_investigation_reaches_supplier.yaml
+  id: closed-investigation-reaches-supplier
+  name: Closing an investigation updates it on the supplier's side
+  kinds:
+  - journey
+  - positive
+  proves: Status changes travel both ways, not only the first message.
+  side: provider
+  execution:
+  - *id001
+  - do: Send an investigation as in test 2 and wait until the supplier received it.
+    step: http/http_request
+  - do: POST /notifications/{id}/close with a reason.
+    step: http/http_request
+    check:
+    - The answer is 2XX.
+  - do: On the supplier's Trace-X, read the notification until its status changes, at most 5 minutes.
+    step: flow/retry
+    check:
+    - The status is CLOSED.
+    - The reason is the one sent.
 breakItOnPurpose:
 - test: as_built_parts.yaml
   change: Expect an empty list.

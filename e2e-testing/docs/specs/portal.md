@@ -33,7 +33,9 @@ tck/e2e/
 └── tests/
     ├── own_company.yaml
     ├── own_connectors.yaml
-    └── no_token_is_refused.yaml
+    ├── no_token_is_refused.yaml
+    ├── reads_match_the_api.yaml
+    └── page_beyond_the_end_is_empty.yaml
 
 .tractusx                     # e2eTest: tck/e2e
 .github/workflows/e2e-test.yml
@@ -80,7 +82,7 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
 | 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
-| 2 | GET /administration/companydata/ownCompanyDetails. | `http/http_request` | ☐ The answer is 200.<br/>☐ bpn is company_bpnl. |
+| 2 | GET /administration/companydata/ownCompanyDetails. | `http/http_request` | ☐ The answer is 200.<br/>☐ bpn is company_bpnl.<br/>☐ companyId and name are set. |
 
 ### Test 2 · A technical user lists its own connectors
 
@@ -107,6 +109,33 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | --- | --- | --- | --- |
 | 1 | GET ownCompanyDetails, without an Authorization header. | `http/http_request` | ☐ The answer is 401. |
 
+### Test 4 · The administration reads answer as the Portal's OpenAPI says
+
+`tests/reads_match_the_api.yaml` · id `reads-match-the-api` · **Contract**
+
+**Proves:** The Portal's documented shapes hold for the reads a partner's tooling uses.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
+| 2 | Sweep the GET operations under /administration/companydata and /administration/Connectors from the Portal's OpenAPI file. | `labs/http/api_sweep` | ☐ Every answer has a documented status and content type.<br/>☐ Every body validates against its documented schema. |
+
+### Test 5 · A page past the last connector is empty, not an error
+
+`tests/page_beyond_the_end_is_empty.yaml` · id `page-beyond-the-end-is-empty` · **Negative · Contract**
+
+**Proves:** Paging is consistent: the totals agree and a client can stop cleanly.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
+| 2 | GET /administration/Connectors?page=0&size=10. | `http/http_request` | ☐ The answer is 200.<br/>☐ meta names totalElements and totalPages. |
+| 3 | GET the page after totalPages. | `http/http_request` | ☐ The answer is 200.<br/>☐ content is empty.<br/>☐ totalElements is the same as on page 0. |
+
 ## 5 · Break it on purpose
 
 A check that cannot fail proves nothing. Make each change once, see the test go red for this reason, and change it back.
@@ -124,6 +153,7 @@ A check that cannot fail proves nothing. Make each change once, see the test go 
 
 - Registration of a new company: a long flow with manual approvals.
 - App marketplace and subscriptions.
+- Provider and consumer sides: the service exchanges no data in the dataspace, so its tests call its API only.
 
 ## 8 · Give it to your assistant
 
@@ -132,7 +162,7 @@ Attach or paste [the raw spec](portal.yaml), then send:
 ```text
 Build the E2E test project for Portal in tck/e2e, exactly as the spec
 portal.yaml describes it. The manifest id is portal-e2e; every test
-file repeats it as namespace. Write the required tests first: own_company.yaml, own_connectors.yaml, no_token_is_refused.yaml.
+file repeats it as namespace. Write the required tests first: own_company.yaml, own_connectors.yaml, no_token_is_refused.yaml, reads_match_the_api.yaml, page_beyond_the_end_is_empty.yaml.
 Use only the steps the spec names, and look each one up in the block catalog
 before you write its inputs. Every check in the spec becomes one validate entry.
 Addresses, BPNs and secrets are variables, never values in a test.
@@ -146,6 +176,8 @@ The [definition of done](index.md#done-when) for every product, and:
 - [ ] `tests/own_company.yaml` is green.
 - [ ] `tests/own_connectors.yaml` is green.
 - [ ] `tests/no_token_is_refused.yaml` is green.
+- [ ] `tests/reads_match_the_api.yaml` is green.
+- [ ] `tests/page_beyond_the_end_is_empty.yaml` is green.
 
 ## Sources
 

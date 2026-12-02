@@ -33,7 +33,9 @@ tck/e2e/
 └── tests/
     ├── as_built_parts.yaml
     ├── investigation_reaches_supplier.yaml   (optional)
-    └── no_token_is_refused.yaml
+    ├── no_token_is_refused.yaml
+    ├── investigation_from_supplier_arrives.yaml
+    └── closed_investigation_reaches_supplier.yaml
 
 .tractusx                     # e2eTest: tck/e2e
 .github/workflows/e2e-test.yml
@@ -95,7 +97,7 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 
 ### Test 2 · An investigation reaches the supplier (optional)
 
-`tests/investigation_reaches_supplier.yaml` · id `investigation-reaches-supplier` · **Journey · Positive**
+`tests/investigation_reaches_supplier.yaml` · id `investigation-reaches-supplier` · **Journey · Positive** · **Product as provider**
 
 **Proves:** Quality notifications travel through the dataspace, not by e-mail.
 
@@ -119,6 +121,36 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
 | 1 | GET /assets/as-built, without an Authorization header. | `http/http_request` | ☐ The answer is 401. |
+
+### Test 4 · An investigation the supplier sends arrives in the product
+
+`tests/investigation_from_supplier_arrives.yaml` · id `investigation-from-supplier-arrives` · **Journey · Positive** · **Product as consumer**
+
+**Proves:** Trace-X works as a receiver too: a partner's notification arrives with its content.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
+| 2 | On the supplier's Trace-X, create an investigation on a part the product built, with a known description, and approve it. | `http/http_request` | ☐ The answer is 2XX with an id. |
+| 3 | On the product, list received notifications until it appears, at most 5 minutes. | `flow/retry` | – |
+| 4 | Read the received notification. | `http/http_request` | ☐ Its description is the one the supplier sent.<br/>☐ It names the supplier's BPN as sender.<br/>☐ Its status is RECEIVED. |
+
+### Test 5 · Closing an investigation updates it on the supplier's side
+
+`tests/closed_investigation_reaches_supplier.yaml` · id `closed-investigation-reaches-supplier` · **Journey · Positive** · **Product as provider**
+
+**Proves:** Status changes travel both ways, not only the first message.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
+| 2 | Send an investigation as in test 2 and wait until the supplier received it. | `http/http_request` | – |
+| 3 | POST /notifications/{id}/close with a reason. | `http/http_request` | ☐ The answer is 2XX. |
+| 4 | On the supplier's Trace-X, read the notification until its status changes, at most 5 minutes. | `flow/retry` | ☐ The status is CLOSED.<br/>☐ The reason is the one sent. |
 
 ## 5 · Break it on purpose
 
@@ -144,7 +176,7 @@ Attach or paste [the raw spec](traceability-foss.yaml), then send:
 ```text
 Build the E2E test project for Trace-X (Traceability FOSS) in tck/e2e, exactly as the spec
 traceability-foss.yaml describes it. The manifest id is traceability-foss-e2e; every test
-file repeats it as namespace. Write the required tests first: as_built_parts.yaml, no_token_is_refused.yaml.
+file repeats it as namespace. Write the required tests first: as_built_parts.yaml, no_token_is_refused.yaml, investigation_from_supplier_arrives.yaml, closed_investigation_reaches_supplier.yaml.
 Use only the steps the spec names, and look each one up in the block catalog
 before you write its inputs. Every check in the spec becomes one validate entry.
 Addresses, BPNs and secrets are variables, never values in a test.
@@ -157,6 +189,8 @@ The [definition of done](index.md#done-when) for every product, and:
 
 - [ ] `tests/as_built_parts.yaml` is green.
 - [ ] `tests/no_token_is_refused.yaml` is green.
+- [ ] `tests/investigation_from_supplier_arrives.yaml` is green.
+- [ ] `tests/closed_investigation_reaches_supplier.yaml` is green.
 
 ## Sources
 

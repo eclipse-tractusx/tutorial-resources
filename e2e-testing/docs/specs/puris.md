@@ -34,7 +34,9 @@ tck/e2e/
 └── tests/
     ├── offers_in_catalog.yaml
     ├── customer_reads_item_stock.yaml
-    └── puris_backend_needs_key.yaml
+    ├── puris_backend_needs_key.yaml
+    ├── puris_pulls_partner_stock.yaml
+    └── unknown_material_has_no_stock.yaml
 
 .tractusx                     # e2eTest: tck/e2e
 .github/workflows/e2e-test.yml
@@ -80,7 +82,7 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 
 ### Test 1 · The supplier's PURIS offers are in its catalog
 
-`tests/offers_in_catalog.yaml` · id `offers-in-catalog` · **Positive · Contract**
+`tests/offers_in_catalog.yaml` · id `offers-in-catalog` · **Positive · Contract** · **Product as provider**
 
 **Proves:** PURIS publishes its data through the connector, where partners can find it.
 
@@ -92,7 +94,7 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 
 ### Test 2 · The customer reads the supplier's item stock
 
-`tests/customer_reads_item_stock.yaml` · id `customer-reads-item-stock` · **Journey · Positive · Contract**
+`tests/customer_reads_item_stock.yaml` · id `customer-reads-item-stock` · **Journey · Positive · Contract** · **Product as provider**
 
 **Proves:** The short-term data actually reaches the partner, for the right material.
 
@@ -116,6 +118,47 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
 | 1 | GET {puris_url}/stockView/materials without the X-API-KEY header. | `http/http_request` | ☐ The answer is 401 or 403. |
+
+### Test 4 · PURIS fetches a partner's item stock from TestLab and shows exactly it
+
+`tests/puris_pulls_partner_stock.yaml` · id `puris-pulls-partner-stock` · **Journey · Positive** · **Product as consumer**
+
+**Proves:** PURIS works as a customer too: it finds the partner's twin, pulls its ItemStock and shows the quantities the partner offered.
+
+**setup**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Register a mock registry with a material twin for material_number and an ItemStock submodel. | `mock/dtr` | – |
+| 2 | Register a mock that answers the ItemStock submodel with a known quantity. | `mock/api` | – |
+| 3 | Offer the registry and the submodel mock on TestLab's connector. | `connector/provider/create_mock_asset` | – |
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Ask PURIS to refresh the partner's stock for material_number, through its API with the X-API-KEY header. | `http/http_request` | ☐ The answer is 2XX. |
+| 2 | Wait for PURIS's request for the ItemStock at the mock. | `mock/wait/dataplane/http_request` | ☐ The request arrived through TestLab's data plane. |
+| 3 | GET the partner's stock for material_number from PURIS until it is there, at most 2 minutes. | `flow/retry` | ☐ The quantity and unit are exactly the ones the mock answered. |
+
+**teardown**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Delete the mock assets and their offers. | `connector/provider/delete_asset` | – |
+
+### Test 5 · A material number the supplier never registered has no twin
+
+`tests/unknown_material_has_no_stock.yaml` · id `unknown-material-has-no-stock` · **Negative** · **Product as provider**
+
+**Proves:** PURIS does not publish twins for materials it does not know.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Negotiate access to the supplier's registry. | `connector/discover/digital-twin-registry/auth` | – |
+| 2 | Look up a material number that is new in every run. | `digital-twin-registry/consumer/dataplane/lookup_shell` | ☐ The list of shell ids is empty. |
 
 ## 5 · Break it on purpose
 
@@ -142,7 +185,7 @@ Attach or paste [the raw spec](puris.yaml), then send:
 ```text
 Build the E2E test project for PURIS in tck/e2e, exactly as the spec
 puris.yaml describes it. The manifest id is puris-e2e; every test
-file repeats it as namespace. Write the required tests first: offers_in_catalog.yaml, customer_reads_item_stock.yaml, puris_backend_needs_key.yaml.
+file repeats it as namespace. Write the required tests first: offers_in_catalog.yaml, customer_reads_item_stock.yaml, puris_backend_needs_key.yaml, puris_pulls_partner_stock.yaml, unknown_material_has_no_stock.yaml.
 Use only the steps the spec names, and look each one up in the block catalog
 before you write its inputs. Every check in the spec becomes one validate entry.
 Addresses, BPNs and secrets are variables, never values in a test.
@@ -156,6 +199,8 @@ The [definition of done](index.md#done-when) for every product, and:
 - [ ] `tests/offers_in_catalog.yaml` is green.
 - [ ] `tests/customer_reads_item_stock.yaml` is green.
 - [ ] `tests/puris_backend_needs_key.yaml` is green.
+- [ ] `tests/puris_pulls_partner_stock.yaml` is green.
+- [ ] `tests/unknown_material_has_no_stock.yaml` is green.
 
 ## Sources
 

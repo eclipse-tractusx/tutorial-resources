@@ -82,7 +82,7 @@
     },
     "tests": {
       "type": "array",
-      "minItems": 2,
+      "minItems": 5,
       "items": {
         "$ref": "#/$defs/test"
       }
