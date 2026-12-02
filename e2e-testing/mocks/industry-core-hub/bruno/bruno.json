@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "Industry Core Hub mock",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

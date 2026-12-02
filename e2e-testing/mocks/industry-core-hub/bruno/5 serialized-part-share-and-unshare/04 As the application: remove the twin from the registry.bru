@@ -1,0 +1,23 @@
+meta {
+  name: As the application: remove the twin from the registry
+  type: http
+  seq: 4
+}
+
+delete {
+  url: {{dtrUrl}}/shell-descriptors/dXJuOnV1aWQ6NWUxYTBjNmUtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDBlMmUx
+  body: none
+  auth: none
+}
+
+headers {
+  Edc-Bpn: {{ownerBpnl}}
+}
+
+assert {
+  res.status: in 204,404
+}
+
+docs {
+  What the real hub does on unshare. Run it after your TCK's unshare call, before its last partner lookup.
+}

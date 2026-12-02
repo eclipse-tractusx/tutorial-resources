@@ -1,0 +1,44 @@
+meta {
+  name: As the application: negotiate and start the transfer
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{sutManagementUrl}}/v3/edrs
+  body: json
+  auth: none
+}
+
+headers {
+  X-Api-Key: {{sutApiKey}}
+}
+
+body:json {
+  {
+    "@context": [
+      "https://w3id.org/tractusx/policy/v1.0.0",
+      "http://www.w3.org/ns/odrl.jsonld",
+      {
+        "@vocab": "https://w3id.org/edc/v0.0.1/ns/"
+      }
+    ],
+    "@type": "ContractRequest",
+    "counterPartyAddress": "{{testlabDspUrl}}",
+    "protocol": "dataspace-protocol-http",
+    "policy": {
+      "@id": "{{offerId}}",
+      "@type": "Offer",
+      "assigner": "{{testlabBpnl}}",
+      "target": "{{mockAssetId}}"
+    }
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  The negotiation and transfer the hub would start. Your TCK's mock/wait step sees the call once the data arrives.
+}

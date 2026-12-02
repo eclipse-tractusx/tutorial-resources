@@ -1,0 +1,27 @@
+{
+  "name": "catalog part: update",
+  "priority": 5,
+  "request": {
+    "method": "PUT",
+    "urlPathPattern": "/mock/industry-core-hub/v1/part-management/catalog-part/([^/]+)/([^/]+)"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "status": "draft",
+      "manufacturerId": "{{request.pathSegments.[5]}}",
+      "manufacturerPartId": "{{request.pathSegments.[6]}}",
+      "name": "E2E part renamed",
+      "customerPartIds": {}
+    },
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "scenarioName": "catalog-part",
+  "requiredScenarioState": "Created",
+  "newScenarioState": "Updated"
+}

@@ -1,0 +1,31 @@
+{
+  "name": "catalog part: read after mapping",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPathPattern": "/mock/industry-core-hub/v1/part-management/catalog-part/([^/]+)/([^/]+)"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "status": "draft",
+      "manufacturerId": "{{request.pathSegments.[5]}}",
+      "manufacturerPartId": "{{request.pathSegments.[6]}}",
+      "name": "E2E part",
+      "customerPartIds": {
+        "CUST-E2E-1": {
+          "name": "Partner",
+          "bpnl": "BPNL000000000002"
+        }
+      }
+    },
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "scenarioName": "catalog-part",
+  "requiredScenarioState": "Mapped"
+}

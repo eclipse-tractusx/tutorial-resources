@@ -1,0 +1,46 @@
+meta {
+  name: As the application: publish the shared twin in the registry
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{dtrUrl}}/shell-descriptors
+  body: json
+  auth: none
+}
+
+headers {
+  Edc-Bpn: {{ownerBpnl}}
+}
+
+body:json {
+  {
+    "id": "urn:uuid:5e1a0c6e-0000-4000-8000-00000000e2e1",
+    "idShort": "e2e-hub-twin",
+    "specificAssetIds": [
+      {
+        "name": "manufacturerPartId",
+        "value": "{{partId}}",
+        "externalSubjectId": {
+          "type": "ExternalReference",
+          "keys": [
+            {
+              "type": "GlobalReference",
+              "value": "{{partnerBpnl}}"
+            }
+          ]
+        }
+      }
+    ],
+    "submodelDescriptors": []
+  }
+}
+
+assert {
+  res.status: in 201,409
+}
+
+docs {
+  The real hub writes the twin into the owner's registry when it shares. The mock cannot, so you do it here, after your TCK's share call and before its partner lookup. Set partId to the part id your TCK minted (copy it from What did my test call).
+}

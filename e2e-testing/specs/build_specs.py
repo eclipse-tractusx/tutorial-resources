@@ -229,6 +229,38 @@ def step_table(steps: list[dict]) -> list[str]:
     return lines
 
 
+STARTER_KIT_TOOLBOX = "https://eclipse-tractusx.github.io/tractusx-starter-kit/#/configure?target=toolbox"
+MOCKS = "https://github.com/eclipse-tractusx/tutorial-resources/tree/main/e2e-testing/mocks"
+
+
+def render_stages(spec: dict) -> list[str]:
+    product = spec["product"]
+    in_workshop = spec["tck"].get("runsInWorkshop")
+    stage1 = (
+        "The product runs in the workshop environment, next to the connectors, wallets and registry: run your "
+        "TCK against it in the Test Suite."
+        if in_workshop
+        else f"The product is a WireMock in the Community Days cluster, next to the real connectors, wallets and "
+        f"registry: its address is on your handout. The [mock and its Bruno collection]({MOCKS}/{product}) answer "
+        "every call of this spec, including the refusals. Click through the collection once to see the API, then "
+        "build and run your TCK against the mock in the Test Suite."
+    )
+    return [
+        "### Run it in two stages",
+        "",
+        "| Stage | Where | What you do |",
+        "| --- | --- | --- |",
+        f"| 1 · Workshop | {'Workshop environment' if in_workshop else 'WireMock of the product'} | {stage1} |",
+        f"| 2 · Pull request | Developer toolbox in a GitHub runner, with the product deployed from its Helm chart | "
+        f"In the [Starter Kit configurator]({STARTER_KIT_TOOLBOX}), select **{product}** as your application and "
+        "download the bundle. Its workflow runs every TCK your `.tractusx` names under `e2eTests`. On your machine: "
+        "`tx-toolbox testlab run tck/e2e/index.yaml`. |",
+        "",
+        "The tests do not change between the stages: only the addresses in the variables do.",
+        "",
+    ]
+
+
 SIDE_LABEL = {"provider": "Product as provider", "consumer": "Product as consumer"}
 
 
@@ -350,6 +382,7 @@ def render_spec(path: Path, spec: dict, product: dict) -> str:
         + (f" {workflow['note']}" if workflow.get("note") else ""),
         "",
         *render_toolbox(spec),
+        *render_stages(spec),
         "## 4 · The tests",
         "",
         "Every row is one step. Every ☐ is one `validate` entry. The step names are TestLab's own: "

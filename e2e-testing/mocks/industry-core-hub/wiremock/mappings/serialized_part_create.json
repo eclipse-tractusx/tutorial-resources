@@ -1,0 +1,28 @@
+{
+  "name": "serialized part: create",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/mock/industry-core-hub/v1/part-management/serialized-part"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "customerPartId": "CUST-E2E-1",
+      "businessPartner": {
+        "name": "Partner",
+        "bpnl": "{{jsonPath request.body '$.businessPartnerNumber'}}"
+      },
+      "manufacturerId": "{{jsonPath request.body '$.manufacturerId'}}",
+      "manufacturerPartId": "{{jsonPath request.body '$.manufacturerPartId'}}",
+      "partInstanceId": "{{jsonPath request.body '$.partInstanceId'}}",
+      "name": "E2E part"
+    },
+    "transformers": [
+      "response-template"
+    ]
+  }
+}

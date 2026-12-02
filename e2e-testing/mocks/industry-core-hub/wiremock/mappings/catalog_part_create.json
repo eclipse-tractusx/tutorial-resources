@@ -1,0 +1,27 @@
+{
+  "name": "catalog part: create",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/mock/industry-core-hub/v1/part-management/catalog-part"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "status": "draft",
+      "manufacturerId": "{{jsonPath request.body '$.manufacturerId'}}",
+      "manufacturerPartId": "{{jsonPath request.body '$.manufacturerPartId'}}",
+      "name": "{{jsonPath request.body '$.name'}}",
+      "customerPartIds": {}
+    },
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "scenarioName": "catalog-part",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "Created"
+}

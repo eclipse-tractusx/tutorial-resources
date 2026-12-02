@@ -1,0 +1,24 @@
+{
+  "name": "discover submodel",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/mock/industry-core-hub/v1/discover/shell/submodel"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "partInstanceId": "E2E-PARTNER-INSTANCE",
+      "manufacturingInformation": {
+        "date": "2026-11-30T00:00:00Z",
+        "country": "DEU"
+      }
+    },
+    "transformers": [
+      "response-template"
+    ]
+  }
+}

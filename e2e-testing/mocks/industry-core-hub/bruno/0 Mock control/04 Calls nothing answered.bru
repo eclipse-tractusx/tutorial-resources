@@ -1,0 +1,19 @@
+meta {
+  name: Calls nothing answered
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{mockAdmin}}/requests/unmatched
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Calls no mapping matched: the application would not know them either.
+}

@@ -1,0 +1,19 @@
+meta {
+  name: Show the application's state
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{mockAdmin}}/scenarios
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  The state of each scenario: catalog-part (Started, Created, Updated, Mapped, Deleted) and serialized-twin (Started, Created, Shared, Unshared).
+}

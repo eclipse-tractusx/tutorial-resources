@@ -85,6 +85,15 @@ Next to the product itself, a run needs these systems. The [developer toolbox](.
 | BDRS | Yes |
 | Digital Twin Registry | Yes |
 
+### Run it in two stages
+
+| Stage | Where | What you do |
+| --- | --- | --- |
+| 1 · Workshop | Workshop environment | The product runs in the workshop environment, next to the connectors, wallets and registry: run your TCK against it in the Test Suite. |
+| 2 · Pull request | Developer toolbox in a GitHub runner, with the product deployed from its Helm chart | In the [Starter Kit configurator](https://eclipse-tractusx.github.io/tractusx-starter-kit/#/configure?target=toolbox), select **sldt-digital-twin-registry** as your application and download the bundle. Its workflow runs every TCK your `.tractusx` names under `e2eTests`. On your machine: `tx-toolbox testlab run tck/e2e/index.yaml`. |
+
+The tests do not change between the stages: only the addresses in the variables do.
+
 ## 4 · The tests
 
 Every row is one step. Every ☐ is one `validate` entry. The step names are TestLab's own: look each one up in the IDE's block catalog for its inputs.

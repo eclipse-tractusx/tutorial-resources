@@ -1,0 +1,25 @@
+meta {
+  name: Prepare: serialized-twin is Started
+  type: http
+  seq: 1
+}
+
+put {
+  url: {{mockAdmin}}/scenarios/serialized-twin/state
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "state": "Started"
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Your TCK creates the serialized part and its twin, shares and unshares it.
+}

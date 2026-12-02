@@ -1,0 +1,35 @@
+{
+  "name": "serialized twin: read when unshared",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPathPattern": "/mock/industry-core-hub/v1/twin-management/serialized-part-twin/([^/]+)"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "globalId": "{{request.pathSegments.[5]}}",
+      "dtrAasId": "urn:uuid:5e1a0c6e-0000-4000-8000-00000000e2e1",
+      "createdDate": "2026-12-02T00:00:00Z",
+      "modifiedDate": "2026-12-02T00:00:00Z",
+      "shares": [],
+      "customerPartId": "CUST-E2E-1",
+      "businessPartner": {
+        "name": "Partner",
+        "bpnl": "BPNL000000000002"
+      },
+      "manufacturerId": "BPNL000000000001",
+      "manufacturerPartId": "E2E-PART",
+      "partInstanceId": "E2E-INSTANCE",
+      "name": "E2E part"
+    },
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "scenarioName": "serialized-twin",
+  "requiredScenarioState": "Unshared"
+}

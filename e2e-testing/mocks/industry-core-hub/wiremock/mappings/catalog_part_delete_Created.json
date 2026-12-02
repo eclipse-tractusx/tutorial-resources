@@ -1,0 +1,17 @@
+{
+  "name": "catalog part: delete (Created)",
+  "priority": 5,
+  "request": {
+    "method": "DELETE",
+    "urlPathPattern": "/mock/industry-core-hub/v1/part-management/catalog-part/([^/]+)/([^/]+)"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    }
+  },
+  "scenarioName": "catalog-part",
+  "requiredScenarioState": "Created",
+  "newScenarioState": "Deleted"
+}
