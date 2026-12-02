@@ -107,8 +107,8 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
 | 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
-| 2 | POST /autosetup for a test subscription, as in provision_request.yaml. | `http/http_request` | ☐ The answer names an execution id. |
-| 3 | GET /autosetup/{executionId}. | `http/http_request` | ☐ The answer is 200.<br/>☐ The status is named. |
+| 2 | POST /autosetup for a test subscription, as in provision_request.yaml. | `http/http_request` | ☐ The answer is 2XX.<br/>☐ An execution id is named. |
+| 3 | GET /autosetup/{executionId}. | `http/http_request` | ☐ The answer is 200.<br/>☐ The execution id is the one from the POST.<br/>☐ The status is one of the orchestrator's known states. |
 
 ### Test 4 · An execution id that does not exist is not found
 
@@ -121,7 +121,7 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
 | 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
-| 2 | GET /autosetup/{executionId} with a fresh UUID. | `http/http_request` | ☐ The answer is 4XX. |
+| 2 | GET /autosetup/{executionId} with a fresh UUID. | `http/http_request` | ☐ The answer is 4XX.<br/>☐ No service details are in the body. |
 
 ### Test 5 · A provisioned service can be removed
 
@@ -154,6 +154,7 @@ A check that cannot fail proves nothing. Make each change once, see the test go 
 ## 7 · Not in this spec
 
 - The deployed service itself.
+- Provider and consumer sides: the orchestrator exchanges no data in the dataspace, so the tests call its API only.
 
 ## 8 · Give it to your assistant
 

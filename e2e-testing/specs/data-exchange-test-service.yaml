@@ -78,8 +78,8 @@ tests:
   - do: POST a test for the SUT connector's DSP address and BPN.
     step: http/http_request
     check:
-    - The answer is 2XX.
-    - The result reports success.
+    - The answer is 200.
+    - message is "Connector is working as a consumer and provider".
 - file: dead_connector_fails.yaml
   id: dead-connector-fails
   name: An address that does not answer fails the check
@@ -94,7 +94,9 @@ tests:
   - do: POST a test for an address on a host that does not exist.
     step: http/http_request
     check:
-    - The result reports a failure.
+    - The answer is 500.
+    - message is "Connector is not working properly".
+    - The answer comes back within the service's timeout, not hanging.
 - file: missing_field_is_refused.yaml
   id: missing-field-is-refused
   name: A test request without the connector id is refused
@@ -111,7 +113,8 @@ tests:
     step: http/http_request
     check:
     - The answer is 400.
-    - The message says the connector id is mandatory.
+    - The message says "Connector id is mandatory".
+    - "No test is started: the SUT connector's management API shows no new negotiation."
 - file: wrong_api_key_fails.yaml
   id: wrong-api-key-fails
   name: A connector called with a wrong API key fails the test
@@ -127,7 +130,8 @@ tests:
     step: http/http_request
     check:
     - The answer is 500.
-    - The message is "Connector is not working properly".
+    - message is "Connector is not working properly".
+    - The SUT connector shows no new contract agreement.
 - file: own_connectors_talk.yaml
   id: own-connectors-talk
   name: Two connectors of one's own are tested against each other
@@ -144,13 +148,15 @@ tests:
     step: http/http_request
     check:
     - The answer is 200.
-    - The message says the connectors work as consumer and provider.
+    - message says the connectors work as consumer and provider.
+    - Each connector's management API shows a finalized contract agreement with the other one.
 breakItOnPurpose:
 - test: dead_connector_fails.yaml
   change: Expect success.
   expect: The check fails.
 notInScope:
 - The Portal's UI around the service.
+- 'Separate provider and consumer tests: one call of the service already checks the connector in both roles.'
 pitfalls:
 - >-
   Use a host that cannot resolve for the negative test, not a real one that is down for maintenance.

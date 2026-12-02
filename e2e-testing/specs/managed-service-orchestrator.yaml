@@ -108,12 +108,14 @@ tests:
   - do: POST /autosetup for a test subscription, as in provision_request.yaml.
     step: http/http_request
     check:
-    - The answer names an execution id.
+    - The answer is 2XX.
+    - An execution id is named.
   - do: GET /autosetup/{executionId}.
     step: http/http_request
     check:
     - The answer is 200.
-    - The status is named.
+    - The execution id is the one from the POST.
+    - The status is one of the orchestrator's known states.
 - file: unknown_execution_is_not_found.yaml
   id: unknown-execution-is-not-found
   name: An execution id that does not exist is not found
@@ -129,6 +131,7 @@ tests:
     step: http/http_request
     check:
     - The answer is 4XX.
+    - No service details are in the body.
 - file: service_is_removed.yaml
   id: service-is-removed
   name: A provisioned service can be removed
@@ -159,6 +162,7 @@ breakItOnPurpose:
   expect: The check fails with the real status.
 notInScope:
 - The deployed service itself.
+- 'Provider and consumer sides: the orchestrator exchanges no data in the dataspace, so the tests call its API only.'
 pitfalls:
 - 'Run it against a throwaway namespace: it really deploys.'
 - Remove what it deployed in teardown.

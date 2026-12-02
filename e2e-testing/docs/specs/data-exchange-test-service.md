@@ -89,7 +89,7 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
 | 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
-| 2 | POST a test for the SUT connector's DSP address and BPN. | `http/http_request` | ☐ The answer is 2XX.<br/>☐ The result reports success. |
+| 2 | POST a test for the SUT connector's DSP address and BPN. | `http/http_request` | ☐ The answer is 200.<br/>☐ message is "Connector is working as a consumer and provider". |
 
 ### Test 2 · An address that does not answer fails the check
 
@@ -102,7 +102,7 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
 | 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
-| 2 | POST a test for an address on a host that does not exist. | `http/http_request` | ☐ The result reports a failure. |
+| 2 | POST a test for an address on a host that does not exist. | `http/http_request` | ☐ The answer is 500.<br/>☐ message is "Connector is not working properly".<br/>☐ The answer comes back within the service's timeout, not hanging. |
 
 ### Test 3 · A test request without the connector id is refused
 
@@ -115,7 +115,7 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
 | 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
-| 2 | POST /connector-test without connectorId. | `http/http_request` | ☐ The answer is 400.<br/>☐ The message says the connector id is mandatory. |
+| 2 | POST /connector-test without connectorId. | `http/http_request` | ☐ The answer is 400.<br/>☐ The message says "Connector id is mandatory".<br/>☐ No test is started: the SUT connector's management API shows no new negotiation. |
 
 ### Test 4 · A connector called with a wrong API key fails the test
 
@@ -128,7 +128,7 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
 | 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
-| 2 | POST /connector-test for the SUT connector with a wrong apiKeyValue. | `http/http_request` | ☐ The answer is 500.<br/>☐ The message is "Connector is not working properly". |
+| 2 | POST /connector-test for the SUT connector with a wrong apiKeyValue. | `http/http_request` | ☐ The answer is 500.<br/>☐ message is "Connector is not working properly".<br/>☐ The SUT connector shows no new contract agreement. |
 
 ### Test 5 · Two connectors of one's own are tested against each other
 
@@ -141,7 +141,7 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
 | 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
-| 2 | POST /own-connector-test with the SUT connector as first and the toolbox's second connector as second connector. | `http/http_request` | ☐ The answer is 200.<br/>☐ The message says the connectors work as consumer and provider. |
+| 2 | POST /own-connector-test with the SUT connector as first and the toolbox's second connector as second connector. | `http/http_request` | ☐ The answer is 200.<br/>☐ message says the connectors work as consumer and provider.<br/>☐ Each connector's management API shows a finalized contract agreement with the other one. |
 
 ## 5 · Break it on purpose
 
@@ -158,6 +158,7 @@ A check that cannot fail proves nothing. Make each change once, see the test go 
 ## 7 · Not in this spec
 
 - The Portal's UI around the service.
+- Separate provider and consumer tests: one call of the service already checks the connector in both roles.
 
 ## 8 · Give it to your assistant
 

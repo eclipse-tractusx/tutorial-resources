@@ -93,7 +93,7 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
-| 1 | GET the participant's own record, without an Authorization header. | `http/http_request` | ☐ The answer is 401. |
+| 1 | GET the participant's own record, without an Authorization header. | `http/http_request` | ☐ The answer is 401.<br/>☐ No participant data is in the body. |
 
 ### Test 3 · The participant's connectors are listed
 
@@ -106,8 +106,8 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
 | 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
-| 2 | GET /connectors. | `http/http_request` | ☐ The answer is 200.<br/>☐ The list is an array. |
-| 3 | GET /connectors/{connectorId} for the first entry, if there is one. | `http/http_request` | ☐ The answer is 200 and names the same connector. |
+| 2 | GET /connectors. | `http/http_request` | ☐ The answer is 200.<br/>☐ The list is an array, and every entry has an id and a BPN. |
+| 3 | GET /connectors/{connectorId} for the first entry, if there is one. | `http/http_request` | ☐ The answer is 200.<br/>☐ id and BPN are the ones from the list. |
 
 ### Test 4 · The company's wallet is reachable
 
@@ -120,7 +120,7 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
 | 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
-| 2 | GET /companies/{company_id}/wallet. | `http/http_request` | ☐ The answer is 200.<br/>☐ A DID is named. |
+| 2 | GET /companies/{company_id}/wallet. | `http/http_request` | ☐ The answer is 200.<br/>☐ A DID is named, and it resolves to a DID document. |
 
 ### Test 5 · The company's credentials are listed
 
@@ -133,7 +133,7 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
 | 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
-| 2 | GET /companies/{company_id}/credentials. | `http/http_request` | ☐ The answer is 200.<br/>☐ A membership credential is listed. |
+| 2 | GET /companies/{company_id}/credentials. | `http/http_request` | ☐ The answer is 200.<br/>☐ A membership credential is listed.<br/>☐ Every credential names the company's BPN as holder. |
 
 ## 5 · Break it on purpose
 
@@ -150,6 +150,7 @@ A check that cannot fail proves nothing. Make each change once, see the test go 
 ## 7 · Not in this spec
 
 - Onboarding a new participant.
+- Provider and consumer sides: the services exchange no data in the dataspace, so the tests call their API only.
 
 ## 8 · Give it to your assistant
 

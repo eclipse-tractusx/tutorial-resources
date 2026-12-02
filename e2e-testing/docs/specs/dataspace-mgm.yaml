@@ -93,6 +93,7 @@ tests:
     step: http/http_request
     check:
     - The answer is 401.
+    - No participant data is in the body.
 - file: connectors_listed.yaml
   id: connectors-listed
   name: The participant's connectors are listed
@@ -109,11 +110,12 @@ tests:
     step: http/http_request
     check:
     - The answer is 200.
-    - The list is an array.
+    - The list is an array, and every entry has an id and a BPN.
   - do: GET /connectors/{connectorId} for the first entry, if there is one.
     step: http/http_request
     check:
-    - The answer is 200 and names the same connector.
+    - The answer is 200.
+    - id and BPN are the ones from the list.
 - file: own_wallet.yaml
   id: own-wallet
   name: The company's wallet is reachable
@@ -130,7 +132,7 @@ tests:
     step: http/http_request
     check:
     - The answer is 200.
-    - A DID is named.
+    - A DID is named, and it resolves to a DID document.
 - file: own_credentials.yaml
   id: own-credentials
   name: The company's credentials are listed
@@ -148,12 +150,14 @@ tests:
     check:
     - The answer is 200.
     - A membership credential is listed.
+    - Every credential names the company's BPN as holder.
 breakItOnPurpose:
 - test: own_participant.yaml
   change: Expect another BPN.
   expect: The check fails.
 notInScope:
 - Onboarding a new participant.
+- 'Provider and consumer sides: the services exchange no data in the dataspace, so the tests call their API only.'
 pitfalls:
 - 'The project is young: read the OpenAPI document of the release, the paths change.'
 sources:

@@ -35,7 +35,9 @@ tck/e2e/
     ├── wrong_schema_is_refused.yaml
     ├── submodels_listed.yaml
     ├── failed_row_is_reported.yaml
-    └── deleted_upload_is_gone.yaml
+    ├── deleted_upload_is_gone.yaml
+    ├── sde_consumes_offer.yaml
+    └── query_without_part_or_bpn_is_refused.yaml
 
 .tractusx                     # e2eTest: tck/e2e
 .github/workflows/e2e-test.yml
@@ -81,7 +83,7 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 
 ### Test 1 · An uploaded serial part becomes a twin a partner finds
 
-`tests/upload_serial_part.yaml` · id `upload-serial-part` · **Journey · Positive**
+`tests/upload_serial_part.yaml` · id `upload-serial-part` · **Journey · Positive** · **Product as provider**
 
 **Proves:** An upload in the exchanger ends as data a partner can reach.
 
@@ -90,9 +92,10 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
 | 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
-| 2 | POST the upload for the serial part schema with one row and a fresh part instance id. | `http/http_request` | ☐ A process id is returned. |
-| 3 | GET the process until its status is COMPLETED. | `flow/retry` | ☐ No row failed. |
-| 4 | As the partner, look the part instance id up. | `digital-twin-registry/consumer/dataplane/lookup_shell` | ☐ One twin is found. |
+| 2 | POST the upload for the serial part schema with one row and a fresh part instance id. | `http/http_request` | ☐ The answer is 2XX with a processId. |
+| 3 | GET the process until its status is COMPLETED. | `flow/retry` | ☐ status is COMPLETED.<br/>☐ numberOfItems is 1, numberOfSucceededItems is 1 and numberOfFailedItems is 0. |
+| 4 | As the partner, look the part instance id up. | `digital-twin-registry/consumer/dataplane/lookup_shell` | ☐ Exactly one twin is found. |
+| 5 | As the partner, negotiate access to the submodel and read it through the SDE's connector. | `connector/consumer/pull_data_filtered` | ☐ The serial part data has the part instance id, manufacturer part id and values of the uploaded row, unchanged. |
 
 ### Test 2 · An upload in the wrong shape is refused
 
@@ -105,7 +108,7 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
 | 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
-| 2 | POST a row without the required fields. | `http/http_request` | ☐ The answer is 400, or the process reports the row as failed. |
+| 2 | POST a row without the required fields. | `http/http_request` | ☐ The answer is 400.<br/>☐ The message names the missing required fields.<br/>☐ No twin is created: the partner's lookup of the row's part instance id is empty. |
 
 ### Test 3 · The submodels the SDE can upload are listed with their schema
 
@@ -118,8 +121,8 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
 | 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
-| 2 | GET /submodels. | `http/http_request` | ☐ The answer is 200.<br/>☐ The serial part submodel is listed. |
-| 3 | GET /submodels/{submodelName} for the serial part. | `http/http_request` | ☐ The answer is 200.<br/>☐ The schema names the part instance id as a required field. |
+| 2 | GET /submodels. | `http/http_request` | ☐ The answer is 200.<br/>☐ The serial part submodel is listed with its name and version. |
+| 3 | GET /submodels/{submodelName} for the serial part. | `http/http_request` | ☐ The answer is 200.<br/>☐ The schema marks the part instance id and manufacturer part id as required.<br/>☐ The schema matches the serial part aspect model version the SDE names. |
 
 ### Test 4 · A row that fails is named in the processing report
 
@@ -132,13 +135,14 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
 | 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
-| 2 | POST /{submodel}/manualentry for the serial part with one good row and one row without its part instance id. | `http/http_request` | ☐ The answer is 2XX with a process id. |
+| 2 | POST /{submodel}/manualentry for the serial part with one good row and one row without its part instance id. | `http/http_request` | ☐ The answer is 2XX with a processId. |
 | 3 | GET /processing-report/{id} until the process is no longer in progress, at most 2 minutes. | `flow/retry` | – |
-| 4 | GET /processing-report/failure-details/{id}. | `http/http_request` | ☐ One row is listed as failed.<br/>☐ The reason names the missing field. |
+| 4 | GET /processing-report/failure-details/{id}. | `http/http_request` | ☐ Exactly one row is listed as failed.<br/>☐ The reason names the missing part instance id.<br/>☐ The good row is not listed. |
+| 5 | GET /processing-report/{id}. | `http/http_request` | ☐ numberOfItems is 2, numberOfSucceededItems is 1 and numberOfFailedItems is 1. |
 
 ### Test 5 · A deleted upload is no longer found by the partner
 
-`tests/deleted_upload_is_gone.yaml` · id `deleted-upload-is-gone` · **Journey · Negative**
+`tests/deleted_upload_is_gone.yaml` · id `deleted-upload-is-gone` · **Journey · Negative** · **Product as provider**
 
 **Proves:** Deleting an upload in the SDE also takes the twin back from the dataspace.
 
@@ -150,6 +154,55 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | 2 | Upload one serial part as in upload_serial_part.yaml and keep the process id. | `http/http_request` | ☐ The process is COMPLETED. |
 | 3 | DELETE /{submodel}/delete/{processId}. | `http/http_request` | ☐ The answer is 2XX. |
 | 4 | As the partner, look the part instance id up. | `digital-twin-registry/consumer/dataplane/lookup_shell` | ☐ The list is empty. |
+| 5 | GET /processing-report/{id} for the delete. | `http/http_request` | ☐ numberOfDeletedItems is 1. |
+
+### Test 6 · The SDE finds and downloads data TestLab offers as a mocked partner
+
+`tests/sde_consumes_offer.yaml` · id `sde-consumes-offer` · **Journey · Positive** · **Product as consumer**
+
+**Proves:** The SDE works as a consumer too: it finds a partner's offer and downloads exactly the data offered.
+
+**setup**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Mint a manufacturer part id. | `util/generate_uuid` | – |
+| 2 | As the mocked partner, create the access and usage policies. | `connector/provider/create_policy` | – |
+| 3 | Create an asset with the part id and a known serial part body behind TestLab's data plane. | `connector/provider/create_asset` | – |
+| 4 | Publish the offer. | `connector/provider/create_contract_definition` | – |
+| 5 | Register a twin for the part id in the registry on TestLab's side. | `digital-twin-registry/provider/create_shell_descriptor` | – |
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
+| 2 | GET /query-data-offers with manufacturerPartId and bpnNumber of TestLab. | `http/http_request` | ☐ The answer is 200.<br/>☐ Exactly one offer is returned, and its assetId is the asset created in setup. |
+| 3 | POST /subscribe-download-data-offers for that offer. | `http/http_request` | ☐ The answer is 2XX. |
+| 4 | GET /view-download-history until the download is no longer in progress, at most 2 minutes. | `flow/retry` | – |
+| 5 | Read the downloaded data. | `http/http_request` | ☐ The download is COMPLETED.<br/>☐ The data is exactly the known body TestLab offered: every field and value matches. |
+
+**teardown**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Delete the shell descriptor. | `digital-twin-registry/provider/delete_shell_descriptor` | – |
+| 2 | Delete the contract definition. | `connector/provider/delete_contract_definition` | – |
+| 3 | Delete the asset. | `connector/provider/delete_asset` | – |
+| 4 | Delete both policies. | `connector/provider/delete_policy` | – |
+
+### Test 7 · A search with neither part id nor BPN is refused
+
+`tests/query_without_part_or_bpn_is_refused.yaml` · id `query-without-part-or-bpn-is-refused` · **Negative** · **Product as consumer**
+
+**Proves:** The SDE does not search the whole dataspace without a filter.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
+| 2 | GET /query-data-offers with no manufacturerPartId and no bpnNumber. | `http/http_request` | ☐ The answer is 400.<br/>☐ No offer is returned. |
 
 ## 5 · Break it on purpose
 
@@ -175,7 +228,7 @@ Attach or paste [the raw spec](managed-simple-data-exchanger.yaml), then send:
 ```text
 Build the E2E test project for Managed Simple Data Exchanger (SDE) in tck/e2e, exactly as the spec
 managed-simple-data-exchanger.yaml describes it. The manifest id is managed-simple-data-exchanger-e2e; every test
-file repeats it as namespace. Write the required tests first: upload_serial_part.yaml, wrong_schema_is_refused.yaml, submodels_listed.yaml, failed_row_is_reported.yaml, deleted_upload_is_gone.yaml.
+file repeats it as namespace. Write the required tests first: upload_serial_part.yaml, wrong_schema_is_refused.yaml, submodels_listed.yaml, failed_row_is_reported.yaml, deleted_upload_is_gone.yaml, sde_consumes_offer.yaml, query_without_part_or_bpn_is_refused.yaml.
 Use only the steps the spec names, and look each one up in the block catalog
 before you write its inputs. Every check in the spec becomes one validate entry.
 Addresses, BPNs and secrets are variables, never values in a test.
@@ -191,6 +244,8 @@ The [definition of done](index.md#done-when) for every product, and:
 - [ ] `tests/submodels_listed.yaml` is green.
 - [ ] `tests/failed_row_is_reported.yaml` is green.
 - [ ] `tests/deleted_upload_is_gone.yaml` is green.
+- [ ] `tests/sde_consumes_offer.yaml` is green.
+- [ ] `tests/query_without_part_or_bpn_is_refused.yaml` is green.
 
 ## Sources
 

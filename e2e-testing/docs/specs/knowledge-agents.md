@@ -78,7 +78,7 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 
 ### Test 1 · A federated query is answered
 
-`tests/federated_query.yaml` · id `federated-query` · **Journey · Positive · Contract**
+`tests/federated_query.yaml` · id `federated-query` · **Journey · Positive · Contract** · **Product as consumer**
 
 **Proves:** A question crosses the dataspace and comes back with the partner's facts.
 
@@ -86,7 +86,7 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
-| 1 | POST a SELECT query (application/sparql-query) that asks the provider's graph for one part. | `http/http_request` | ☐ The answer is 200.<br/>☐ results.bindings is not empty. |
+| 1 | POST a SELECT query (application/sparql-query) that asks the provider's graph for one part. | `http/http_request` | ☐ The answer is 200 in application/sparql-results+json.<br/>☐ Exactly one binding is returned, and its values are the ones the provider's graph holds for that part. |
 
 ### Test 2 · A malformed query is refused
 
@@ -98,11 +98,11 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
-| 1 | POST a query with a syntax error. | `http/http_request` | ☐ The answer is 400. |
+| 1 | POST a query with a syntax error. | `http/http_request` | ☐ The answer is 400.<br/>☐ No result bindings are in the body. |
 
 ### Test 3 · A query sent in the URL gets the same answer
 
-`tests/query_by_url.yaml` · id `query-by-url` · **Contract · Positive**
+`tests/query_by_url.yaml` · id `query-by-url` · **Contract · Positive** · **Product as consumer**
 
 **Proves:** The agent takes a query both as a request body and as a URL parameter.
 
@@ -110,11 +110,11 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
-| 1 | GET the agent with the query of federated_query.yaml as the query URL parameter, and the API key. | `http/http_request` | ☐ The answer is 200.<br/>☐ The bindings are the same as in federated_query.yaml. |
+| 1 | GET the agent with the query of federated_query.yaml as the query URL parameter, and the API key. | `http/http_request` | ☐ The answer is 200.<br/>☐ The bindings are exactly the same as in federated_query.yaml. |
 
 ### Test 4 · An ASK query answers yes for a part that exists
 
-`tests/ask_query.yaml` · id `ask-query` · **Contract · Positive**
+`tests/ask_query.yaml` · id `ask-query` · **Contract · Positive** · **Product as consumer**
 
 **Proves:** The agent answers yes-or-no questions, not only SELECT queries.
 
@@ -134,7 +134,7 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
-| 1 | POST the query of federated_query.yaml for a fresh, random part id. | `http/http_request` | ☐ The answer is 200.<br/>☐ The bindings are empty. |
+| 1 | POST the query of federated_query.yaml for a fresh, random part id. | `http/http_request` | ☐ The answer is 200.<br/>☐ bindings is an empty list, not an error. |
 
 ## 5 · Break it on purpose
 
@@ -151,6 +151,7 @@ A check that cannot fail proves nothing. Make each change once, see the test go 
 ## 7 · Not in this spec
 
 - Skill registration and the ontology itself.
+- The provider side, where the product's own graph is queried by a partner agent: next scenario.
 
 ## 8 · Give it to your assistant
 
