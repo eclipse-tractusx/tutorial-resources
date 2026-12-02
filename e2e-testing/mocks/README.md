@@ -8,7 +8,7 @@ same tests: only the address changes.
 | --- | --- |
 | `<product>/wiremock/mappings/` | How the mock answers, built from the product's OpenAPI. Stateful: a part you create can be read, changed and deleted, and is then gone (404). |
 | `<product>/bruno/` | A [Bruno](https://www.usebruno.com/) collection that plays the application: it puts the mock into the state a test starts from, shows what your TCK called, and makes the calls the application would make on its own (as a consumer, or when it publishes a twin). It does not test anything: TestLab does. |
-| `<product>/tck-sample/` | A small TCK that passes against the mock, to show the shape. |
+| `<product>/mock.json` | The mock's base path, the address a team's TCK calls. |
 
 ## Run it on your machine
 
@@ -18,17 +18,15 @@ docker run --rm -p 8089:8080 -v "$PWD/industry-core-hub/wiremock:/home/wiremock"
 ```
 
 Then open `industry-core-hub/bruno` in Bruno, pick the environment `mock`, and run
-**0 Mock control / Reset every scenario**. The sample TCK passes:
-
-```bash
-cd industry-core-hub/tck-sample && testlab run index.yaml --yes
-```
+**0 Mock control / Reset every scenario**.
 
 ## Deploy them for the workshop
 
-One WireMock serves every product: `mocks/deploy` (see the [deployment guide](../docs/admin/deploy.md#the-product-mocks)). All 17 sample TCKs pass against it.
+One WireMock serves every product: `mocks/deploy` (see the [deployment guide](../docs/admin/deploy.md#the-product-mocks)).
 
 ## How a team works with it
+
+We provide the running mock and the Bruno collection that configures it. The TCK is the team's own work: they write it in the Test Suite, from their spec.
 
 1. **Prepare** the mock with the folder of your test in Bruno.
 2. **Run** your TCK in the Test Suite against the mock's address on your handout.
@@ -39,25 +37,25 @@ One WireMock serves every product: `mocks/deploy` (see the [deployment guide](..
 
 ## Done
 
-| Product | Mock | Bruno | Sample TCK |
-| --- | --- | --- | --- |
-| Industry Core Hub | ✓ | ✓ | ✓ passes |
-| SD Factory | ✓ | ✓ | ✓ passes |
-| Item Relationship Service | ✓ | ✓ | ✓ passes |
-| Managed Service Orchestrator | ✓ | ✓ | ✓ passes |
-| Data Exchange Test Service | ✓ | ✓ | ✓ passes |
-| Discovery Finder | ✓ | ✓ | ✓ passes |
-| BPN Discovery | ✓ | ✓ | ✓ passes |
-| Semantic Hub | ✓ | ✓ | ✓ passes |
-| SSI DIM Wallet Stub | ✓ | ✓ | ✓ passes |
-| SSI Credential Issuer | ✓ | ✓ | ✓ passes |
-| Dataspace Management | ✓ | ✓ | ✓ passes |
-| Portal | ✓ | ✓ | ✓ passes |
-| BPDM | ✓ | ✓ | ✓ passes |
-| Traceability FOSS | ✓ | ✓ | ✓ passes |
-| PURIS | ✓ | ✓ | ✓ passes |
-| Knowledge Agents | ✓ | ✓ | ✓ passes |
-| Simple Data Exchanger | ✓ | ✓ | ✓ passes |
+| Product | Mock | Bruno |
+| --- | --- | --- |
+| Industry Core Hub | ✓ | ✓ |
+| SD Factory | ✓ | ✓ |
+| Item Relationship Service | ✓ | ✓ |
+| Managed Service Orchestrator | ✓ | ✓ |
+| Data Exchange Test Service | ✓ | ✓ |
+| Discovery Finder | ✓ | ✓ |
+| BPN Discovery | ✓ | ✓ |
+| Semantic Hub | ✓ | ✓ |
+| SSI DIM Wallet Stub | ✓ | ✓ |
+| SSI Credential Issuer | ✓ | ✓ |
+| Dataspace Management | ✓ | ✓ |
+| Portal | ✓ | ✓ |
+| BPDM | ✓ | ✓ |
+| Traceability FOSS | ✓ | ✓ |
+| PURIS | ✓ | ✓ |
+| Knowledge Agents | ✓ | ✓ |
+| Simple Data Exchanger | ✓ | ✓ |
 
 ## NOTICE
 

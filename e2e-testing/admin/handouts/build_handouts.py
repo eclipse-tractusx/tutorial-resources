@@ -126,12 +126,11 @@ def load_spec(product_id: str) -> dict | None:
 
 
 def mock_url(base: str | None, product_id: str) -> str:
-    """The address of a product's mock: the mocks host plus the base path its sample TCK uses."""
-    index = MOCKS / product_id / "tck-sample" / "index.yaml"
-    if not base or not index.is_file():
+    """The address of a product's mock: the mocks host plus the base path in its mock.json."""
+    meta = MOCKS / product_id / "mock.json"
+    if not base or not meta.is_file():
         return ""
-    match = re.search(r"/mock/" + re.escape(product_id) + r"[^\"\s]*", index.read_text(encoding="utf-8"))
-    return base.rstrip("/") + match.group(0) if match else ""
+    return base.rstrip("/") + json.loads(meta.read_text(encoding="utf-8"))["basePath"]
 
 
 def one_line(text: str) -> str:
