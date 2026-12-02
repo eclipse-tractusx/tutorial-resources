@@ -33,7 +33,9 @@ tck/e2e/
 └── tests/
     ├── certificate_types.yaml
     ├── request_framework.yaml   (optional)
-    └── no_token_is_refused.yaml
+    ├── no_token_is_refused.yaml
+    ├── use_case_participation.yaml
+    └── framework_without_version_is_refused.yaml
 
 .tractusx                     # e2eTest: tck/e2e
 .github/workflows/e2e-test.yml
@@ -100,7 +102,7 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | --- | --- | --- | --- |
 | 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
 | 2 | POST /framework with a use case framework and its version. | `http/http_request` | ☐ The answer is 2XX and returns an id. |
-| 3 | GET /owned-credentials. | `http/http_request` | ☐ The new request is listed as PENDING. |
+| 3 | GET /owned-credentials. | `http/http_request` | ☐ The new request is listed as PENDING, with the framework and version sent.<br/>☐ Its id is the id the POST returned. |
 
 ### Test 3 · The issuer refuses a caller without a token
 
@@ -113,6 +115,34 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
 | 1 | GET /certificateTypes, without an Authorization header. | `http/http_request` | ☐ The answer is 401. |
+
+### Test 4 · The company's use case frameworks and their status are listed
+
+`tests/use_case_participation.yaml` · id `use-case-participation` · **Positive · Contract**
+
+**Proves:** A company can see which frameworks it can sign and where it stands.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
+| 2 | GET /useCaseParticipation. | `http/http_request` | ☐ The answer is 200.<br/>☐ Every entry names a use case and its versions. |
+| 3 | Check the answer against the issuer's OpenAPI. | `labs/validate/api_response` | ☐ The body validates against the documented schema. |
+
+### Test 5 · A framework request without a version is refused and leaves nothing
+
+`tests/framework_without_version_is_refused.yaml` · id `framework-without-version-is-refused` · **Negative**
+
+**Proves:** The issuer validates a request before it creates anything.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
+| 2 | POST /framework with a use case framework but no version. | `http/http_request` | ☐ The answer is 400. |
+| 3 | GET /owned-credentials. | `http/http_request` | ☐ No new PENDING request was added. |
 
 ## 5 · Break it on purpose
 
@@ -130,6 +160,7 @@ A check that cannot fail proves nothing. Make each change once, see the test go 
 
 - Approval by the operator.
 - Revocation.
+- Provider and consumer sides: the service exchanges no data in the dataspace, so its tests call its API only.
 
 ## 8 · Give it to your assistant
 
@@ -138,7 +169,7 @@ Attach or paste [the raw spec](ssi-credential-issuer.yaml), then send:
 ```text
 Build the E2E test project for SSI Credential Issuer in tck/e2e, exactly as the spec
 ssi-credential-issuer.yaml describes it. The manifest id is ssi-credential-issuer-e2e; every test
-file repeats it as namespace. Write the required tests first: certificate_types.yaml, no_token_is_refused.yaml.
+file repeats it as namespace. Write the required tests first: certificate_types.yaml, no_token_is_refused.yaml, use_case_participation.yaml, framework_without_version_is_refused.yaml.
 Use only the steps the spec names, and look each one up in the block catalog
 before you write its inputs. Every check in the spec becomes one validate entry.
 Addresses, BPNs and secrets are variables, never values in a test.
@@ -151,6 +182,8 @@ The [definition of done](index.md#done-when) for every product, and:
 
 - [ ] `tests/certificate_types.yaml` is green.
 - [ ] `tests/no_token_is_refused.yaml` is green.
+- [ ] `tests/use_case_participation.yaml` is green.
+- [ ] `tests/framework_without_version_is_refused.yaml` is green.
 
 ## Sources
 

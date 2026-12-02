@@ -108,12 +108,54 @@ tests:
     step: http/http_request
     check:
     - The answer is 401.
+- file: bpn_directory_lists_participant.yaml
+  id: bpn-directory-lists-participant
+  name: The stub's BPN directory maps the participant to its DID
+  kinds:
+  - positive
+  - contract
+  proves: 'The stub can stand in for BDRS: the BPN resolves to the DID its own document has.'
+  execution:
+  - &id001
+    do: Get a token with the client credentials.
+    step: security/oauth2/client_credentials
+    check:
+    - An access token is returned.
+  - do: GET /api/v1/directory/bpn-directory.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - participant_bpnl maps to a did:web.
+  - do: GET /{participant_bpnl}/did.json.
+    step: http/http_request
+    check:
+    - id is the DID the directory named.
+- file: presentation_with_membership.yaml
+  id: presentation-with-membership
+  name: A presentation query returns the participant's membership credential
+  kinds:
+  - journey
+  - positive
+  proves: A connector asking the stub for credentials gets a presentation it can check, as in a real negotiation.
+  execution:
+  - *id001
+  - do: POST /api/sts for the participant, with the scope for MembershipCredential.
+    step: http/http_request
+    check:
+    - A jwt is returned.
+  - do: POST /api/presentations/query with that token, asking for MembershipCredential.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - The presentation holds a MembershipCredential whose subject is participant_bpnl.
+    - It is signed by the DID of the stub's issuer.
 breakItOnPurpose:
 - test: did_document.yaml
   change: Ask for another BPN's document and expect participant_bpnl in the id.
   expect: The check fails.
 notInScope:
 - Credential issuance flows of the Portal.
+- 'Provider and consumer sides: the service exchanges no data in the dataspace, so its tests call its API only.'
 pitfalls:
 - The stub is for test environments only; never point this TCK at a real wallet.
 sources:

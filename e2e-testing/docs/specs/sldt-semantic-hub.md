@@ -33,7 +33,9 @@ tck/e2e/
 └── tests/
     ├── read_model.yaml
     ├── json_schema.yaml
-    └── unknown_urn_is_not_found.yaml
+    ├── unknown_urn_is_not_found.yaml
+    ├── lookup_by_urn_list.yaml
+    └── example_payload_fits_schema.yaml
 
 .tractusx                     # e2eTest: tck/e2e
 .github/workflows/e2e-test.yml
@@ -108,6 +110,34 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
 | 2 | GET /models/ with a URN that is new in every run. | `http/http_request` | ☐ The answer is 404. |
 
+### Test 4 · A lookup by a list of URNs returns exactly the known models
+
+`tests/lookup_by_urn_list.yaml` · id `lookup-by-urn-list` · **Positive · Contract**
+
+**Proves:** The lookup returns what exists and leaves out what does not.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
+| 2 | POST /models/lookup with model_urn and a URN that is new in every run. | `http/http_request` | ☐ The answer is 200.<br/>☐ Exactly one model is returned, and its urn is model_urn. |
+| 3 | Check the answer against the hub's OpenAPI. | `labs/validate/api_response` | ☐ The body validates against the documented schema. |
+
+### Test 5 · The model's example payload fits its own JSON schema
+
+`tests/example_payload_fits_schema.yaml` · id `example-payload-fits-schema` · **Contract · Positive**
+
+**Proves:** The hub's artefacts for one model agree with each other, so a provider who copies the example sends valid data.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
+| 2 | GET /models/{model_urn}/json-schema. | `http/http_request` | ☐ The answer is 200. |
+| 3 | GET /models/{model_urn}/example-payload. | `http/http_request` | ☐ The answer is 200.<br/>☐ The payload validates against the JSON schema of the previous step. |
+
 ## 5 · Break it on purpose
 
 A check that cannot fail proves nothing. Make each change once, see the test go red for this reason, and change it back.
@@ -123,6 +153,7 @@ A check that cannot fail proves nothing. Make each change once, see the test go 
 ## 7 · Not in this spec
 
 - Uploading and deleting models: that needs write rights.
+- Provider and consumer sides: the service exchanges no data in the dataspace, so its tests call its API only.
 
 ## 8 · Give it to your assistant
 
@@ -131,7 +162,7 @@ Attach or paste [the raw spec](sldt-semantic-hub.yaml), then send:
 ```text
 Build the E2E test project for Semantic Hub in tck/e2e, exactly as the spec
 sldt-semantic-hub.yaml describes it. The manifest id is semantic-hub-e2e; every test
-file repeats it as namespace. Write the required tests first: read_model.yaml, json_schema.yaml, unknown_urn_is_not_found.yaml.
+file repeats it as namespace. Write the required tests first: read_model.yaml, json_schema.yaml, unknown_urn_is_not_found.yaml, lookup_by_urn_list.yaml, example_payload_fits_schema.yaml.
 Use only the steps the spec names, and look each one up in the block catalog
 before you write its inputs. Every check in the spec becomes one validate entry.
 Addresses, BPNs and secrets are variables, never values in a test.
@@ -145,6 +176,8 @@ The [definition of done](index.md#done-when) for every product, and:
 - [ ] `tests/read_model.yaml` is green.
 - [ ] `tests/json_schema.yaml` is green.
 - [ ] `tests/unknown_urn_is_not_found.yaml` is green.
+- [ ] `tests/lookup_by_urn_list.yaml` is green.
+- [ ] `tests/example_payload_fits_schema.yaml` is green.
 
 ## Sources
 

@@ -33,7 +33,9 @@ tck/e2e/
 └── tests/
     ├── finds_endpoints.yaml
     ├── unknown_type_finds_nothing.yaml
-    └── no_token_is_refused.yaml
+    ├── no_token_is_refused.yaml
+    ├── endpoint_round_trip.yaml
+    └── search_matches_the_api.yaml
 
 .tractusx                     # e2eTest: tck/e2e
 .github/workflows/e2e-test.yml
@@ -106,6 +108,37 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | --- | --- | --- | --- |
 | 1 | POST the search of test 1, without an Authorization header. | `http/http_request` | ☐ The answer is 401. |
 
+### Test 4 · A discovery endpoint is registered, found and deleted
+
+`tests/endpoint_round_trip.yaml` · id `endpoint-round-trip` · **Journey · Positive · Contract**
+
+**Proves:** The finder returns what was registered and forgets it once deleted.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
+| 2 | Mint a type name that is new in every run. | `util/generate_uuid` | – |
+| 3 | POST /administration/connectors/discovery with that type and the URL of a test endpoint. | `http/http_request` | ☐ The answer is 201.<br/>☐ resourceId is returned, and type and endpointAddress are the ones sent. |
+| 4 | POST /administration/connectors/discovery/search with the type. | `http/http_request` | ☐ Exactly one endpoint is returned, with the address sent and the resourceId of the registration. |
+| 5 | DELETE /administration/connectors/discovery/{resourceId}. | `http/http_request` | ☐ The answer is 204. |
+| 6 | Search for the type again. | `http/http_request` | ☐ endpoints is empty. |
+
+### Test 5 · The search answer matches the finder's OpenAPI
+
+`tests/search_matches_the_api.yaml` · id `search-matches-the-api` · **Contract**
+
+**Proves:** Clients such as the EDC discovery can rely on the documented shape of the answer.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
+| 2 | POST the search of test 1. | `http/http_request` | – |
+| 3 | Check the answer against the finder's OpenAPI. | `labs/validate/api_response` | ☐ The status 200 is documented.<br/>☐ The body validates against the documented schema. |
+
 ## 5 · Break it on purpose
 
 A check that cannot fail proves nothing. Make each change once, see the test go red for this reason, and change it back.
@@ -122,6 +155,7 @@ A check that cannot fail proves nothing. Make each change once, see the test go 
 ## 7 · Not in this spec
 
 - Registering and deleting endpoints: that needs the administrator role.
+- Provider and consumer sides: the service exchanges no data in the dataspace, so its tests call its API only.
 
 ## 8 · Give it to your assistant
 
@@ -130,7 +164,7 @@ Attach or paste [the raw spec](sldt-discovery-finder.yaml), then send:
 ```text
 Build the E2E test project for Discovery Finder in tck/e2e, exactly as the spec
 sldt-discovery-finder.yaml describes it. The manifest id is discovery-finder-e2e; every test
-file repeats it as namespace. Write the required tests first: finds_endpoints.yaml, unknown_type_finds_nothing.yaml, no_token_is_refused.yaml.
+file repeats it as namespace. Write the required tests first: finds_endpoints.yaml, unknown_type_finds_nothing.yaml, no_token_is_refused.yaml, endpoint_round_trip.yaml, search_matches_the_api.yaml.
 Use only the steps the spec names, and look each one up in the block catalog
 before you write its inputs. Every check in the spec becomes one validate entry.
 Addresses, BPNs and secrets are variables, never values in a test.
@@ -144,6 +178,8 @@ The [definition of done](index.md#done-when) for every product, and:
 - [ ] `tests/finds_endpoints.yaml` is green.
 - [ ] `tests/unknown_type_finds_nothing.yaml` is green.
 - [ ] `tests/no_token_is_refused.yaml` is green.
+- [ ] `tests/endpoint_round_trip.yaml` is green.
+- [ ] `tests/search_matches_the_api.yaml` is green.
 
 ## Sources
 

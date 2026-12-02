@@ -33,7 +33,9 @@ tck/e2e/
 └── tests/
     ├── did_document.yaml
     ├── sts_token.yaml
-    └── wrong_secret_is_refused.yaml
+    ├── wrong_secret_is_refused.yaml
+    ├── bpn_directory_lists_participant.yaml
+    └── presentation_with_membership.yaml
 
 .tractusx                     # e2eTest: tck/e2e
 .github/workflows/e2e-test.yml
@@ -112,6 +114,34 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | --- | --- | --- | --- |
 | 1 | POST /oauth/token with a wrong secret. | `http/http_request` | ☐ The answer is 401. |
 
+### Test 4 · The stub's BPN directory maps the participant to its DID
+
+`tests/bpn_directory_lists_participant.yaml` · id `bpn-directory-lists-participant` · **Positive · Contract**
+
+**Proves:** The stub can stand in for BDRS: the BPN resolves to the DID its own document has.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
+| 2 | GET /api/v1/directory/bpn-directory. | `http/http_request` | ☐ The answer is 200.<br/>☐ participant_bpnl maps to a did:web. |
+| 3 | GET /{participant_bpnl}/did.json. | `http/http_request` | ☐ id is the DID the directory named. |
+
+### Test 5 · A presentation query returns the participant's membership credential
+
+`tests/presentation_with_membership.yaml` · id `presentation-with-membership` · **Journey · Positive**
+
+**Proves:** A connector asking the stub for credentials gets a presentation it can check, as in a real negotiation.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
+| 2 | POST /api/sts for the participant, with the scope for MembershipCredential. | `http/http_request` | ☐ A jwt is returned. |
+| 3 | POST /api/presentations/query with that token, asking for MembershipCredential. | `http/http_request` | ☐ The answer is 200.<br/>☐ The presentation holds a MembershipCredential whose subject is participant_bpnl.<br/>☐ It is signed by the DID of the stub's issuer. |
+
 ## 5 · Break it on purpose
 
 A check that cannot fail proves nothing. Make each change once, see the test go red for this reason, and change it back.
@@ -127,6 +157,7 @@ A check that cannot fail proves nothing. Make each change once, see the test go 
 ## 7 · Not in this spec
 
 - Credential issuance flows of the Portal.
+- Provider and consumer sides: the service exchanges no data in the dataspace, so its tests call its API only.
 
 ## 8 · Give it to your assistant
 
@@ -135,7 +166,7 @@ Attach or paste [the raw spec](ssi-dim-wallet-stub.yaml), then send:
 ```text
 Build the E2E test project for SSI DIM Wallet Stub in tck/e2e, exactly as the spec
 ssi-dim-wallet-stub.yaml describes it. The manifest id is ssi-dim-wallet-stub-e2e; every test
-file repeats it as namespace. Write the required tests first: did_document.yaml, sts_token.yaml, wrong_secret_is_refused.yaml.
+file repeats it as namespace. Write the required tests first: did_document.yaml, sts_token.yaml, wrong_secret_is_refused.yaml, bpn_directory_lists_participant.yaml, presentation_with_membership.yaml.
 Use only the steps the spec names, and look each one up in the block catalog
 before you write its inputs. Every check in the spec becomes one validate entry.
 Addresses, BPNs and secrets are variables, never values in a test.
@@ -149,6 +180,8 @@ The [definition of done](index.md#done-when) for every product, and:
 - [ ] `tests/did_document.yaml` is green.
 - [ ] `tests/sts_token.yaml` is green.
 - [ ] `tests/wrong_secret_is_refused.yaml` is green.
+- [ ] `tests/bpn_directory_lists_participant.yaml` is green.
+- [ ] `tests/presentation_with_membership.yaml` is green.
 
 ## Sources
 

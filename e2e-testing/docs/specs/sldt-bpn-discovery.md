@@ -32,7 +32,9 @@ tck/e2e/
 └── tests/
     ├── register_and_find.yaml
     ├── removed_id_is_not_found.yaml
-    └── no_token_is_refused.yaml
+    ├── no_token_is_refused.yaml
+    ├── batch_register_and_find.yaml
+    └── search_matches_the_api.yaml
 
 .tractusx                     # e2eTest: tck/e2e
 .github/workflows/e2e-test.yml
@@ -114,6 +116,41 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | --- | --- | --- | --- |
 | 1 | POST the search for any part id, without an Authorization header. | `http/http_request` | ☐ The answer is 401. |
 
+### Test 4 · Part ids registered in one batch are all found
+
+`tests/batch_register_and_find.yaml` · id `batch-register-and-find` · **Positive · Contract**
+
+**Proves:** The batch endpoint stores every entry, not only the first.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
+| 2 | Mint three part ids. | `util/generate_uuid` | – |
+| 3 | POST /administration/connectors/bpnDiscovery/batch with the three ids, type manufacturerPartId. | `http/http_request` | ☐ The answer is 201.<br/>☐ Three entries come back, each with a resourceId. |
+| 4 | Look all three ids up. | `discovery/bpns_by_identifier` | ☐ Each id resolves to owner_bpnl, and only to it. |
+
+**teardown**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | DELETE /administration/connectors/bpnDiscovery/{resourceId} for each entry. | `http/http_request` | – |
+
+### Test 5 · The search answer matches the service's OpenAPI
+
+`tests/search_matches_the_api.yaml` · id `search-matches-the-api` · **Contract**
+
+**Proves:** A partner's client can parse the answer as documented.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
+| 2 | Register a fresh part id as in test 1, then POST /administration/connectors/bpnDiscovery/search for it. | `http/http_request` | – |
+| 3 | Check the answer against the service's OpenAPI. | `labs/validate/api_response` | ☐ The status 200 is documented.<br/>☐ The body validates against the documented schema.<br/>☐ The entry for the id names owner_bpnl. |
+
 ## 5 · Break it on purpose
 
 A check that cannot fail proves nothing. Make each change once, see the test go red for this reason, and change it back.
@@ -131,6 +168,7 @@ A check that cannot fail proves nothing. Make each change once, see the test go 
 
 - Batch registration.
 - The Discovery Finder that points at this service: see its own spec.
+- Provider and consumer sides: the service exchanges no data in the dataspace, so its tests call its API only.
 
 ## 8 · Give it to your assistant
 
@@ -139,7 +177,7 @@ Attach or paste [the raw spec](sldt-bpn-discovery.yaml), then send:
 ```text
 Build the E2E test project for BPN Discovery in tck/e2e, exactly as the spec
 sldt-bpn-discovery.yaml describes it. The manifest id is bpn-discovery-e2e; every test
-file repeats it as namespace. Write the required tests first: register_and_find.yaml, removed_id_is_not_found.yaml, no_token_is_refused.yaml.
+file repeats it as namespace. Write the required tests first: register_and_find.yaml, removed_id_is_not_found.yaml, no_token_is_refused.yaml, batch_register_and_find.yaml, search_matches_the_api.yaml.
 Use only the steps the spec names, and look each one up in the block catalog
 before you write its inputs. Every check in the spec becomes one validate entry.
 Addresses, BPNs and secrets are variables, never values in a test.
@@ -153,6 +191,8 @@ The [definition of done](index.md#done-when) for every product, and:
 - [ ] `tests/register_and_find.yaml` is green.
 - [ ] `tests/removed_id_is_not_found.yaml` is green.
 - [ ] `tests/no_token_is_refused.yaml` is green.
+- [ ] `tests/batch_register_and_find.yaml` is green.
+- [ ] `tests/search_matches_the_api.yaml` is green.
 
 ## Sources
 
