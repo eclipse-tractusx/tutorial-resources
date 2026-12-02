@@ -1,0 +1,123 @@
+# SPDX-FileCopyrightText: 2026 Contributors to the Eclipse Foundation
+# SPDX-License-Identifier: Apache-2.0
+#
+# E2E test spec. Rendered to docs/specs/portal.md by
+# specs/build_specs.py. Edit this file, not the page.
+
+$schema: ./spec.schema.json
+product: portal
+specVersion: '1.0'
+status: draft
+statusNote: >-
+  Not run yet. The Portal backend and both identity providers are not in the workshop environment.
+  Build and compile it in the workshop; run it where the product is deployed. Check each path
+  against the OpenAPI of the release you test.
+inOneSentence: >-
+  A company's technical user reads its own company data and its connectors, and cannot read another
+  company's.
+whatItDoes: >-
+  The Portal is where companies register for Catena-X, manage their users, connectors and apps.
+  Its backend is a set of REST services behind Keycloak.
+journey:
+  yourSide: The Portal backend, called with a token of a company's technical user
+  partnerSide: The test, acting as that company's integration
+  moves:
+  - The company's technical user gets a token.
+  - It reads its own company details and sees its BPN.
+  - It lists its own connectors.
+  - A request without a token is refused.
+tck:
+  id: portal-e2e
+  folder: tck/e2e
+  standards: []
+  infrastructure:
+    engine: []
+    sut: []
+  runsInWorkshop: false
+  workflow:
+    runInToolbox: false
+    note: >-
+      Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.
+  variables:
+  - id: portal_url
+    kind: input
+    scope: sut
+    what: Base URL of the Portal backend.
+    example: https://portal-backend.example.org/api
+  - id: company_bpnl
+    kind: input
+    scope: sut
+    what: BPN of the company the technical user belongs to.
+    example: BPNL000000000001
+  - id: token_url
+    kind: input
+    scope: sut
+    what: Token endpoint of the identity provider the product trusts.
+    example: https://centralidp.example.org/auth/realms/CX-Central/protocol/openid-connect/token
+  - id: client_id
+    kind: input
+    scope: engine
+    what: The technical user the test calls the product as.
+  - id: client_secret
+    kind: input
+    scope: engine
+    what: Its secret. Supplied when the TCK runs, never written into a file.
+tests:
+- file: own_company.yaml
+  id: own-company
+  name: A technical user reads its own company
+  kinds:
+  - positive
+  proves: An integration sees exactly the company it was issued for.
+  execution:
+  - do: Get a token with the client credentials.
+    step: security/oauth2/client_credentials
+    check:
+    - An access token is returned.
+  - do: GET /administration/companydata/ownCompanyDetails.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - bpn is company_bpnl.
+- file: own_connectors.yaml
+  id: own-connectors
+  name: A technical user lists its own connectors
+  kinds:
+  - positive
+  - contract
+  proves: The connectors a company registered are visible to it, with their status.
+  execution:
+  - do: Get a token with the client credentials.
+    step: security/oauth2/client_credentials
+    check:
+    - An access token is returned.
+  - do: GET /administration/Connectors?page=0&size=10.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - Every connector listed has a name and a status.
+- file: no_token_is_refused.yaml
+  id: no-token-is-refused
+  name: The Portal backend refuses a caller without a token
+  kinds:
+  - negative
+  proves: The data is not open to anyone who finds the address.
+  execution:
+  - do: GET ownCompanyDetails, without an Authorization header.
+    step: http/http_request
+    check:
+    - The answer is 401.
+breakItOnPurpose:
+- test: own_company.yaml
+  change: Expect another BPN.
+  expect: The check fails with the real BPN.
+notInScope:
+- 'Registration of a new company: a long flow with manual approvals.'
+- App marketplace and subscriptions.
+pitfalls:
+- >-
+  The technical user needs the role that reads company data; ask the Portal operator which one.
+- 'Plan more than one session: the Portal is large.'
+sources:
+- label: Portal backend repository
+  url: https://github.com/eclipse-tractusx/portal-backend

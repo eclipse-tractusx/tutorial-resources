@@ -1,0 +1,131 @@
+# SPDX-FileCopyrightText: 2026 Contributors to the Eclipse Foundation
+# SPDX-License-Identifier: Apache-2.0
+#
+# E2E test spec. Rendered to docs/specs/traceability-foss.md by
+# specs/build_specs.py. Edit this file, not the page.
+
+$schema: ./spec.schema.json
+product: traceability-foss
+specVersion: '1.0'
+status: draft
+statusNote: >-
+  Not run yet. Trace-X, the IRS and a data provider stack on two sides are not in the workshop
+  environment. Build and compile it in the workshop; run it where the product is deployed. Check
+  each path against the OpenAPI of the release you test.
+inOneSentence: >-
+  A user reads the company's as-built parts, and a quality notification sent to a supplier arrives
+  there.
+whatItDoes: >-
+  Trace-X is the traceability application: it shows a company's parts and their suppliers and
+  customers, and sends quality investigations and alerts along the chain through the dataspace.
+journey:
+  yourSide: Trace-X of the sending company, and of its supplier
+  partnerSide: The test, acting as the quality engineer
+  moves:
+  - The user reads the company's as-built parts.
+  - The user opens an investigation on one part, addressed to its supplier.
+  - The investigation is sent and reaches the supplier's Trace-X.
+  - A request without a token is refused.
+tck:
+  id: traceability-foss-e2e
+  folder: tck/e2e
+  standards: []
+  infrastructure:
+    engine:
+    - connector
+    sut:
+    - connector
+  runsInWorkshop: false
+  workflow:
+    runInToolbox: false
+    note: >-
+      Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.
+  variables:
+  - id: tracex_url
+    kind: input
+    scope: sut
+    what: Base URL of the sender's Trace-X API.
+    example: https://tracex.example.org/api
+  - id: supplier_tracex_url
+    kind: input
+    scope: sut
+    what: Base URL of the supplier's Trace-X API.
+    example: https://tracex-supplier.example.org/api
+  - id: token_url
+    kind: input
+    scope: sut
+    what: Token endpoint of the identity provider the product trusts.
+    example: https://centralidp.example.org/auth/realms/CX-Central/protocol/openid-connect/token
+  - id: client_id
+    kind: input
+    scope: engine
+    what: The technical user the test calls the product as.
+  - id: client_secret
+    kind: input
+    scope: engine
+    what: Its secret. Supplied when the TCK runs, never written into a file.
+tests:
+- file: as_built_parts.yaml
+  id: as-built-parts
+  name: The as-built parts are listed
+  kinds:
+  - positive
+  - contract
+  proves: Trace-X shows the parts the company produced.
+  execution:
+  - do: Get a token with the client credentials.
+    step: security/oauth2/client_credentials
+    check:
+    - An access token is returned.
+  - do: GET /assets/as-built?page=0&size=10.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - content is not empty.
+    - Every part has an id and a manufacturerId.
+- file: investigation_reaches_supplier.yaml
+  id: investigation-reaches-supplier
+  name: An investigation reaches the supplier
+  kinds:
+  - journey
+  - positive
+  optional: true
+  proves: Quality notifications travel through the dataspace, not by e-mail.
+  execution:
+  - do: Get a token with the client credentials.
+    step: security/oauth2/client_credentials
+    check:
+    - An access token is returned.
+  - do: POST /notifications to create an investigation on one part.
+    step: http/http_request
+    check:
+    - A notification id is returned.
+  - do: POST /notifications/{id}/approve to send it.
+    step: http/http_request
+  - do: On the supplier's Trace-X, list received notifications until it appears.
+    step: flow/retry
+    check:
+    - It is listed with status RECEIVED.
+- file: no_token_is_refused.yaml
+  id: no-token-is-refused
+  name: Trace-X refuses a caller without a token
+  kinds:
+  - negative
+  proves: The data is not open to anyone who finds the address.
+  execution:
+  - do: GET /assets/as-built, without an Authorization header.
+    step: http/http_request
+    check:
+    - The answer is 401.
+breakItOnPurpose:
+- test: as_built_parts.yaml
+  change: Expect an empty list.
+  expect: The check fails.
+notInScope:
+- Alerts to customers; the dashboard; import of test data.
+pitfalls:
+- 'Notifications stay behind: close them in teardown.'
+- 'Plan more than one session: two Trace-X instances must run.'
+sources:
+- label: Trace-X repository
+  url: https://github.com/eclipse-tractusx/traceability-foss

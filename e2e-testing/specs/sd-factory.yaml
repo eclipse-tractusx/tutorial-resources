@@ -1,0 +1,112 @@
+# SPDX-FileCopyrightText: 2026 Contributors to the Eclipse Foundation
+# SPDX-License-Identifier: Apache-2.0
+#
+# E2E test spec. Rendered to docs/specs/sd-factory.md by
+# specs/build_specs.py. Edit this file, not the page.
+
+$schema: ./spec.schema.json
+product: sd-factory
+specVersion: '1.0'
+status: draft
+statusNote: >-
+  Not run yet. The SD Factory, its identity provider and a signing service are not in the workshop
+  environment. Build and compile it in the workshop; run it where the product is deployed. Check
+  each path against the OpenAPI of the release you test.
+inOneSentence: >-
+  A self-description requested for a legal person comes back as a signed verifiable credential,
+  and an incomplete request is refused.
+whatItDoes: >-
+  The SD Factory creates the Gaia-X self-descriptions of companies and their connectors: it takes
+  the company data, has it signed, and returns a verifiable credential.
+journey:
+  yourSide: The SD Factory, called with a token
+  partnerSide: The test, acting as the Portal that asks for a self-description
+  moves:
+  - The caller gets a token.
+  - It asks for a self-description of a legal person with a BPN and its registration numbers.
+  - It gets a verifiable credential with a proof.
+  - A request without the BPN is refused.
+tck:
+  id: sd-factory-e2e
+  folder: tck/e2e
+  standards: []
+  infrastructure:
+    engine: []
+    sut: []
+  runsInWorkshop: false
+  workflow:
+    runInToolbox: false
+    note: >-
+      Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.
+  variables:
+  - id: sdf_url
+    kind: input
+    scope: sut
+    what: Base URL of the SD Factory API.
+    example: https://sdfactory.example.org/api/v2.0.0
+  - id: holder_bpnl
+    kind: input
+    scope: sut
+    what: BPN of the legal person.
+    example: BPNL000000000001
+  - id: token_url
+    kind: input
+    scope: sut
+    what: Token endpoint of the identity provider the product trusts.
+    example: https://centralidp.example.org/auth/realms/CX-Central/protocol/openid-connect/token
+  - id: client_id
+    kind: input
+    scope: engine
+    what: The technical user the test calls the product as.
+  - id: client_secret
+    kind: input
+    scope: engine
+    what: Its secret. Supplied when the TCK runs, never written into a file.
+tests:
+- file: legal_person.yaml
+  id: legal-person
+  name: A legal person gets a signed self-description
+  kinds:
+  - journey
+  - positive
+  - contract
+  proves: A company's self-description is issued in the shape the Gaia-X clearing house expects.
+  execution:
+  - do: Get a token with the client credentials.
+    step: security/oauth2/client_credentials
+    check:
+    - An access token is returned.
+  - do: POST /selfdescription with type LegalParticipant, holder_bpnl and a registration number.
+    step: http/http_request
+    check:
+    - The answer is 2XX.
+    - The credential subject carries holder_bpnl.
+    - A proof is present.
+- file: missing_bpn_is_refused.yaml
+  id: missing-bpn-is-refused
+  name: A request without a BPN is refused
+  kinds:
+  - negative
+  proves: No self-description is signed for an unknown party.
+  execution:
+  - do: Get a token with the client credentials.
+    step: security/oauth2/client_credentials
+    check:
+    - An access token is returned.
+  - do: POST the same request without the BPN.
+    step: http/http_request
+    check:
+    - The answer is 400.
+breakItOnPurpose:
+- test: legal_person.yaml
+  change: Expect another BPN in the subject.
+  expect: The check fails with the real BPN.
+notInScope:
+- Service offerings.
+- Submitting to the clearing house.
+pitfalls:
+- Check the API version in the path of the release you test.
+- 'Signing is asynchronous in some setups: use flow/retry, not flow/delay.'
+sources:
+- label: SD Factory repository
+  url: https://github.com/eclipse-tractusx/sd-factory
