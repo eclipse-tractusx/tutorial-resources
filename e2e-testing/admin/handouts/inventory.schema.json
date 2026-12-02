@@ -30,6 +30,10 @@
       "type": "string",
       "format": "uri"
     },
+    "dtrClientSecret": {
+      "description": "Client secret of the registry sandbox's Keycloak client dtr-sandbox (cluster Secret dtr-sandbox, key client-secret). Goes into the teams' Bruno environments only.",
+      "type": "string"
+    },
     "tutorialUrl": {
       "description": "Address of this tutorial. Printed as a QR code.",
       "type": "string",

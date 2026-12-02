@@ -1,0 +1,30 @@
+meta {
+  name: Get a registry token
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{dtrTokenUrl}}
+  body: formUrlEncoded
+  auth: none
+}
+
+body:form-urlencoded {
+  grant_type: client_credentials
+  client_id: {{dtrClientId}}
+  client_secret: {{dtrClientSecret}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:post-response {
+  bru.setVar("dtrToken", res.getBody().access_token);
+}
+
+docs {
+  Run once before the "As the application" requests that write to the registry: it logs in to the
+  registry sandbox's Keycloak (realm dtr-sandbox) and keeps the token for them.
+}

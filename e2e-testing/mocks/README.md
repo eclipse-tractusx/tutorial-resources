@@ -31,7 +31,7 @@ Every Bruno collection has two environments:
 | Environment | For | What it holds |
 | --- | --- | --- |
 | `mock` | Your machine | The mock on localhost:8089. |
-| `workshop` | Community Days | The mock host (`test-suite-mocks-txcd.test.tractus-x.com`), our side's connector `AI-Test-Dev-2` and BPN `BPNL000000000MQ6`, TestLab's partner connector `AI-Test-Dev-1` and BPN `BPNL000000000LQV`, and the registry sandbox. Only the secrets are left: the connector's API key and, for the registry, a token. |
+| `workshop` | Community Days | The mocks on the engine's host (`test-suite-engine-txcd.test.tractus-x.com/mock/…`), our side's connector `AI-Test-Dev-2` and BPN `BPNL000000000MQ6`, TestLab's partner connector `AI-Test-Dev-1` and BPN `BPNL000000000LQV`, and the registry sandbox. Only the secrets are left: the connector's API key and the registry sandbox's client secret; *0 Mock control / Get a registry token* logs in with it. |
 
 When the handouts are built, each team whose product is mocked also gets
 `out/<team>.bruno-workshop.bru`: the same environment with every value from the inventory,

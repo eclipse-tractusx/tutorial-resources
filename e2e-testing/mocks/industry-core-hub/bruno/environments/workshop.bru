@@ -1,7 +1,9 @@
 vars {
-  mocksHost: https://test-suite-mocks-txcd.test.tractus-x.com
+  mocksHost: https://test-suite-engine-txcd.test.tractus-x.com
   mockAdmin: {{mocksHost}}/__admin
   sutManagementUrl: https://edc-ai-test-dev-2.test.tractus-x.com/management
+  dtrTokenUrl: https://test-suite-auth-txcd.test.tractus-x.com/realms/dtr-sandbox/protocol/openid-connect/token
+  dtrClientId: dtr-sandbox
   dtrUrl: https://test-suite-engine-txcd.test.tractus-x.com/dtr-sandbox/api/v3
   testlabDspUrl: https://edc-ai-test-dev-1.test.tractus-x.com/api/v1/dsp/2025-1
   testlabBpnl: BPNL000000000LQV
@@ -12,5 +14,5 @@ vars {
 }
 vars:secret [
   sutApiKey,
-  dtrToken
+  dtrClientSecret
 ]

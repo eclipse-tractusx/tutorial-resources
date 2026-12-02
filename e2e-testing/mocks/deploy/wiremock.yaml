@@ -103,13 +103,21 @@ metadata:
     app.kubernetes.io/name: e2e-mocks
 spec:
   tls:
-    - hosts: [mocks.example.org]
-      secretName: e2e-mocks-tls
+    - hosts: [test-suite-engine-txcd.test.tractus-x.com]
+      secretName: test-suite-engine-tls
   rules:
-    - host: mocks.example.org
+    - host: test-suite-engine-txcd.test.tractus-x.com
       http:
+        # The mocks share the engine's host: only their own paths go to WireMock.
         paths:
-          - path: /
+          - path: /mock
+            pathType: Prefix
+            backend:
+              service:
+                name: e2e-mocks
+                port:
+                  name: http
+          - path: /__admin
             pathType: Prefix
             backend:
               service:

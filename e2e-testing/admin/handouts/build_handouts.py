@@ -159,6 +159,7 @@ def bruno_environment(inventory: dict, team: dict, product_id: str) -> str:
         "testlabDspUrl": engine.get("dspUrl"),
         "testlabBpnl": engine.get("bpn"),
         "partnerBpnl": engine.get("bpn"),
+        "dtrClientSecret": inventory.get("dtrClientSecret"),
     }
     for key in [*values, *secrets]:
         if known.get(key):

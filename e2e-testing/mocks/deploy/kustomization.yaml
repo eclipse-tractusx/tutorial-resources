@@ -231,7 +231,7 @@ patches:
     patch: |-
       - op: replace
         path: /spec/rules/0/host
-        value: test-suite-mocks-txcd.test.tractus-x.com
+        value: test-suite-engine-txcd.test.tractus-x.com
       - op: replace
         path: /spec/tls/0/hosts/0
-        value: test-suite-mocks-txcd.test.tractus-x.com
+        value: test-suite-engine-txcd.test.tractus-x.com
