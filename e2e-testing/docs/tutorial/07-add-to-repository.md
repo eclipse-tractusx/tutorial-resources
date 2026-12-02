@@ -1,4 +1,4 @@
-<span class="route">Getting Started · chapter 7 of 9 · ● ● ● ● ● ● ● ○ ○</span>
+<span class="route">Getting Started · chapter 7 of 10 · ● ● ● ● ● ● ● ○ ○ ○</span>
 
 # 7 · Add it to your repository
 
@@ -88,7 +88,7 @@ And this is all the workflow is: a few lines that call a
 
 ---
 
-[← 6 · Run it against your connectors](06-run-it.md) · [Home](../index.md) · [Next: 8 · Link it and open the pull request →](08-link-and-pull-request.md)
+[← 6 · Run it against your connectors](06-run-it.md) · [Home](../index.md) · [Next: 8 · Configure the developer toolbox →](08-configure-the-toolbox.md)
 
 ## NOTICE
 

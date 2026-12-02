@@ -66,6 +66,10 @@ on:
         description: Optional extra Helm values file for the developer toolbox in the calling repository, applied last. Use it to deploy the image built from this pull request.
         type: string
         default: ""
+      toolbox-config:
+        description: Optional developer toolbox configuration (a YAML file) in the calling repository, merged over the toolbox's default toolbox.yaml. Use it for more participants, registries, credentials or your own Helm charts.
+        type: string
+        default: ""
       testlab-ci-ref:
         description: Deprecated and ignored. The developer toolbox now comes from the Tractus-X Starter Kit, with its own helper scripts and Helm values.
         type: string
@@ -171,6 +175,7 @@ jobs:
         id: toolbox
         uses: eclipse-tractusx/tractusx-starter-kit/developer-toolbox@main
         with:
+          config: ${{ inputs.toolbox-config }}
           extra-values: ${{ inputs.toolbox-values }}
           # The toolbox installs TestLab too; without this it installs its own
           # default over the version above.

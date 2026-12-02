@@ -28,8 +28,9 @@ Made for the "AI and Test Management" session of the 7th Eclipse Tractus-X Commu
 | 5 | [Build the test with the assistant](docs/tutorial/05-build-the-test.md) | 15 |
 | 6 | [Run it against your connectors](docs/tutorial/06-run-it.md) | 10 |
 | 7 | [Add it to your repository](docs/tutorial/07-add-to-repository.md) | 10 |
-| 8 | [Link it and open the pull request](docs/tutorial/08-link-and-pull-request.md) | 5 |
-| 9 | [What comes next](docs/tutorial/09-what-comes-next.md) | 5 |
+| 8 | [Configure the developer toolbox](docs/tutorial/08-configure-the-toolbox.md) (optional) | 10 |
+| 9 | [Link it and open the pull request](docs/tutorial/09-link-and-pull-request.md) | 5 |
+| 10 | [What comes next](docs/tutorial/10-what-comes-next.md) | 5 |
 | | | **about 75** |
 
 ## What is in this folder

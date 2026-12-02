@@ -74,6 +74,7 @@ The workflow calls it in one step and runs your package against the values it re
 | `testlab-version` | `1.0.0a25` | Pin the TestLab version that validates, compiles and runs. The developer toolbox installs the same one. 1.0.0a25 runs on the Eclipse Tractus-X SDK (`tractusx-sdk`) 0.8.5. |
 | `run-in-toolbox` | `true` | Set to `false` to only validate and compile, for a product the developer toolbox cannot run yet. |
 | `config` | none | Add run values of your own: a YAML file with `variables:`. |
+| `toolbox-config` | none | Shape the developer toolbox: more participants, registries, credentials, your own Helm charts. A [toolbox configuration](https://github.com/eclipse-tractusx/tractusx-starter-kit/tree/main/developer-toolbox#configure-it) in your repository, merged over the default. See [chapter 8](../tutorial/08-configure-the-toolbox.md). |
 | `toolbox-values` | none | Add Helm values to the developer toolbox, for example the image built from this pull request. |
 
 ## Values your test gets for free
@@ -121,7 +122,7 @@ request, build your image in a job of your own and pass its tag as Helm values:
 | Real run on a fork of this repository, worked example | 3 tests passed |
 | Real run on a fork of this repository, template | 2 tests passed |
 | Real run in a fork of `sldt-digital-twin-registry`, called across repositories, with the project exported from the IDE | 3 tests passed, 5 minutes 25 seconds in total |
-| `config` and `toolbox-values` inputs | **Not run** with a file of a calling repository |
+| `config`, `toolbox-config` and `toolbox-values` inputs | **Not run** with a file of a calling repository |
 
 ## When it is red
 

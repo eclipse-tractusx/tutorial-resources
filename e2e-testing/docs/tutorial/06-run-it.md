@@ -1,4 +1,4 @@
-<span class="route">Getting Started · chapter 6 of 9 · ● ● ● ● ● ● ○ ○ ○</span>
+<span class="route">Getting Started · chapter 6 of 10 · ● ● ● ● ● ● ○ ○ ○ ○</span>
 
 # 6 · Run it against your connectors
 

@@ -1,4 +1,4 @@
-<span class="route">Getting Started · chapter 2 of 9 · ● ● ○ ○ ○ ○ ○ ○ ○</span>
+<span class="route">Getting Started · chapter 2 of 10 · ● ● ○ ○ ○ ○ ○ ○ ○ ○</span>
 
 # 2 · Your product and your connectors
 

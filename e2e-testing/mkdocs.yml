@@ -96,8 +96,9 @@ nav:
       - 5 · Build the test with the assistant: tutorial/05-build-the-test.md
       - 6 · Run it against your connectors: tutorial/06-run-it.md
       - 7 · Add it to your repository: tutorial/07-add-to-repository.md
-      - 8 · Link it and open the pull request: tutorial/08-link-and-pull-request.md
-      - 9 · What comes next: tutorial/09-what-comes-next.md
+      - 8 · Configure the developer toolbox: tutorial/08-configure-the-toolbox.md
+      - 9 · Link it and open the pull request: tutorial/09-link-and-pull-request.md
+      - 10 · What comes next: tutorial/10-what-comes-next.md
   - E2E specs:
       - specs/index.md
       - BPDM: specs/bpdm.md

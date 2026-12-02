@@ -1,4 +1,4 @@
-<span class="route">Getting Started · chapter 3 of 9 · ● ● ● ○ ○ ○ ○ ○ ○</span>
+<span class="route">Getting Started · chapter 3 of 10 · ● ● ● ○ ○ ○ ○ ○ ○ ○</span>
 
 # 3 · Hello, TestLab: your first test, by hand
 
