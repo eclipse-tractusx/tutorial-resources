@@ -3244,7 +3244,7 @@
 <td>2</td>
 <td>POST /jobs with key {globalAssetId, bpn}, aspects [SingleLevelBomAsBuilt], depth 1.</td>
 <td><code>http/http_request</code></td>
-<td>☐ The answer is 201 with a job id.</td>
+<td>☐ The answer is 201.<br/>☐ The body matches JobHandle from the IRS OpenAPI.<br/>☐ id is a UUID.</td>
 </tr>
 <tr>
 <td>3</td>
@@ -3256,7 +3256,7 @@
 <td>4</td>
 <td>Read the job.</td>
 <td><code>http/http_request</code></td>
-<td>☐ state is COMPLETED.<br/>☐ relationships is not empty.<br/>☐ Every relationship's catenaXId is global_asset_id.</td>
+<td>☐ The body matches Jobs from the IRS OpenAPI.<br/>☐ job.state is COMPLETED and job.exception is empty.<br/>☐ job.globalAssetId is global_asset_id.<br/>☐ relationships is not empty, and every relationship's catenaXId is global_asset_id.<br/>☐ Every relationship has a linkedItem with a childCatenaXId.<br/>☐ tombstones is empty: no part of the tree failed.</td>
 </tr>
 </tbody>
 </table>
@@ -3284,7 +3284,13 @@
 <td>2</td>
 <td>POST /jobs with a globalAssetId that is not a URN.</td>
 <td><code>http/http_request</code></td>
-<td>☐ The answer is 400.</td>
+<td>☐ The answer is 400.<br/>☐ The body matches ErrorResponse from the IRS OpenAPI.<br/>☐ The message names globalAssetId.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>GET /jobs.</td>
+<td><code>http/http_request</code></td>
+<td>☐ No job with the malformed globalAssetId is listed: nothing was registered.</td>
 </tr>
 </tbody>
 </table>
@@ -3312,19 +3318,25 @@
 <td>2</td>
 <td>POST /jobs for global_asset_id and owner_bpnl with depth 10, so that the job runs for a while.</td>
 <td><code>http/http_request</code></td>
-<td>☐ The answer is 201 with a job id.</td>
+<td>☐ The answer is 201.<br/>☐ The body matches JobHandle from the IRS OpenAPI.</td>
 </tr>
 <tr>
 <td>3</td>
 <td>PUT /jobs/{id} to cancel it.</td>
 <td><code>http/http_request</code></td>
-<td>☐ The answer is 200.</td>
+<td>☐ The answer is 200.<br/>☐ The body matches Job from the IRS OpenAPI.<br/>☐ id is the job's id.</td>
 </tr>
 <tr>
 <td>4</td>
 <td>GET /jobs/{id}.</td>
 <td><code>http/http_request</code></td>
-<td>☐ state is CANCELED.</td>
+<td>☐ job.state is CANCELED.<br/>☐ job.completedOn is set.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Wait 30 seconds and GET /jobs/{id} again.</td>
+<td><code>http/http_request</code></td>
+<td>☐ job.state is still CANCELED: the job did not resume.</td>
 </tr>
 </tbody>
 </table>
@@ -3358,13 +3370,13 @@
 <td>3</td>
 <td>POST /policies with the policy id, owner_bpnl as business partner number, a validUntil date in the future and the framework agreement and usage purpose of the test twin's offer.</td>
 <td><code>http/http_request</code></td>
-<td>☐ The answer is 201.</td>
+<td>☐ The answer is 201.<br/>☐ The body matches CreatePoliciesResponse from the IRS OpenAPI.<br/>☐ policyId is the minted id.</td>
 </tr>
 <tr>
 <td>4</td>
 <td>GET /policies.</td>
 <td><code>http/http_request</code></td>
-<td>☐ The policy id is listed under owner_bpnl.</td>
+<td>☐ The answer is 200.<br/>☐ The policy id is listed under owner_bpnl.<br/>☐ Its validUntil is the date sent.</td>
 </tr>
 <tr>
 <td>5</td>
@@ -3376,7 +3388,7 @@
 <td>6</td>
 <td>GET /policies again.</td>
 <td><code>http/http_request</code></td>
-<td>☐ The policy id is gone.</td>
+<td>☐ The answer is 200.<br/>☐ The policy id is not listed under any BPN.</td>
 </tr>
 </tbody>
 </table>
@@ -3404,7 +3416,7 @@
 <td>2</td>
 <td>GET /aspectmodels.</td>
 <td><code>http/http_request</code></td>
-<td>☐ The answer is 200.<br/>☐ SingleLevelBomAsBuilt is among the models.</td>
+<td>☐ The answer is 200.<br/>☐ The body matches AspectModels from the IRS OpenAPI.<br/>☐ models holds an entry named SingleLevelBomAsBuilt with a urn and a version.<br/>☐ Every model has a urn.</td>
 </tr>
 </tbody>
 </table>

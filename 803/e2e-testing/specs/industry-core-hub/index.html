@@ -3210,13 +3210,13 @@
 <td>2</td>
 <td>POST /part-management/catalog-part with the part id and a name.</td>
 <td><code>http/http_request</code></td>
-<td>☐ The answer is 2XX.</td>
+<td>☐ The answer is 200.<br/>☐ The body matches CatalogPartDetailsReadWithStatus from the hub's OpenAPI, with all its required fields.<br/>☐ manufacturerPartId is the minted id and name is the one sent.</td>
 </tr>
 <tr>
 <td>3</td>
 <td>POST /share/catalog-part for the part and engine_bpnl.</td>
 <td><code>http/http_request</code></td>
-<td>☐ The answer is 2XX and names the twin id.</td>
+<td>☐ The answer is 200.<br/>☐ The body matches SharedPartBase from the hub's OpenAPI, with all its required fields.<br/>☐ The share names engine_bpnl and a twin id.</td>
 </tr>
 <tr>
 <td>4</td>
@@ -3228,7 +3228,7 @@
 <td>5</td>
 <td>Look the part id up.</td>
 <td><code>digital-twin-registry/consumer/dataplane/lookup_shell</code></td>
-<td>☐ The twin from the share is found.</td>
+<td>☐ Exactly one twin is found.<br/>☐ Its id is the twin id the share named.</td>
 </tr>
 </tbody>
 </table>
@@ -3278,37 +3278,43 @@
 <td>2</td>
 <td>POST /part-management/catalog-part with the owner's BPN as manufacturer id, the part id and a name.</td>
 <td><code>http/http_request</code></td>
-<td>☐ The answer is 2XX.</td>
+<td>☐ The answer is 200.<br/>☐ The body matches CatalogPartDetailsReadWithStatus from the hub's OpenAPI, with all its required fields.<br/>☐ manufacturerId, manufacturerPartId and name are the ones sent.</td>
 </tr>
 <tr>
 <td>3</td>
 <td>GET /part-management/catalog-part/{manufacturer_id}/{manufacturer_part_id}.</td>
 <td><code>http/http_request</code></td>
-<td>☐ The answer is 200.<br/>☐ The name is the one sent.</td>
+<td>☐ The answer is 200.<br/>☐ The body matches CatalogPartDetailsReadWithStatus from the hub's OpenAPI, with all its required fields.<br/>☐ manufacturerPartId is the minted id.<br/>☐ name is the one sent.</td>
 </tr>
 <tr>
 <td>4</td>
 <td>PUT /part-management/catalog-part/{manufacturer_id}/{manufacturer_part_id} with a new name.</td>
 <td><code>http/http_request</code></td>
-<td>☐ The answer is 2XX.</td>
+<td>☐ The answer is 200.<br/>☐ name in the answer is the new one.</td>
 </tr>
 <tr>
 <td>5</td>
 <td>GET the part again.</td>
 <td><code>http/http_request</code></td>
-<td>☐ The name is the new one.</td>
+<td>☐ The answer is 200.<br/>☐ name is the new one.<br/>☐ manufacturerId and manufacturerPartId did not change.</td>
 </tr>
 <tr>
 <td>6</td>
 <td>DELETE /part-management/catalog-part/{manufacturer_id}/{manufacturer_part_id}.</td>
 <td><code>http/http_request</code></td>
-<td>☐ The answer is 2XX.</td>
+<td>☐ The answer is 200.</td>
 </tr>
 <tr>
 <td>7</td>
 <td>GET the part once more.</td>
 <td><code>http/http_request</code></td>
-<td>☐ The answer is 404.</td>
+<td>☐ The answer is 404.<br/>☐ The body matches ErrorDetail.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>GET /part-management/catalog-part.</td>
+<td><code>http/http_request</code></td>
+<td>☐ The answer is 200.<br/>☐ The minted id is not in the list.</td>
 </tr>
 </tbody>
 </table>
@@ -3330,31 +3336,31 @@
 <td>1</td>
 <td>POST /partner-management/business-partner with a name and engine_bpnl.</td>
 <td><code>http/http_request</code></td>
-<td>☐ The answer is 2XX, or the partner already exists.</td>
+<td>☐ The answer is 200, or 409 when the partner already exists.<br/>☐ The body matches BusinessPartnerRead from the hub's OpenAPI, with all its required fields. (on 200)</td>
 </tr>
 <tr>
 <td>2</td>
 <td>GET /partner-management/business-partner/{engine_bpnl}.</td>
 <td><code>http/http_request</code></td>
-<td>☐ The answer is 200 and names engine_bpnl.</td>
+<td>☐ The answer is 200.<br/>☐ The body matches BusinessPartnerRead from the hub's OpenAPI, with all its required fields.<br/>☐ bpnl is engine_bpnl.</td>
 </tr>
 <tr>
 <td>3</td>
 <td>Mint a manufacturer part id and POST /part-management/catalog-part with it.</td>
 <td><code>http/http_request</code></td>
-<td>☐ The answer is 2XX.</td>
+<td>☐ The answer is 200.<br/>☐ manufacturerPartId is the minted id.</td>
 </tr>
 <tr>
 <td>4</td>
 <td>POST /part-management/catalog-part/create-partner-mapping with engine_bpnl and a customer part id.</td>
 <td><code>http/http_request</code></td>
-<td>☐ The answer is 2XX.</td>
+<td>☐ The answer is 200.<br/>☐ The body matches PartnerCatalogPartRead from the hub's OpenAPI, with all its required fields.<br/>☐ It names engine_bpnl and the customer part id sent.</td>
 </tr>
 <tr>
 <td>5</td>
 <td>GET the catalog part.</td>
 <td><code>http/http_request</code></td>
-<td>☐ The mapping to engine_bpnl and the customer part id are listed.</td>
+<td>☐ customerPartIds maps the customer part id sent to engine_bpnl.<br/>☐ No other partner is mapped to that customer part id.</td>
 </tr>
 </tbody>
 </table>
@@ -3376,19 +3382,19 @@
 <td>1</td>
 <td>Register a catalog part with a partner mapping to engine_bpnl, as in partner_and_mapping.yaml.</td>
 <td><code>http/http_request</code></td>
-<td>–</td>
+<td>☐ The answer is 200.<br/>☐ The partner mapping names engine_bpnl.</td>
 </tr>
 <tr>
 <td>2</td>
 <td>Mint a part instance id and POST /part-management/serialized-part for it.</td>
 <td><code>http/http_request</code></td>
-<td>☐ The answer is 2XX.</td>
+<td>☐ The answer is 200.<br/>☐ The body matches SerializedPartRead from the hub's OpenAPI, with all its required fields.<br/>☐ partInstanceId is the minted id and businessPartner names engine_bpnl.</td>
 </tr>
 <tr>
 <td>3</td>
 <td>POST /twin-management/serialized-part-twin for the part.</td>
 <td><code>http/http_request</code></td>
-<td>☐ The answer is 2XX and names the twin's global id.</td>
+<td>☐ The answer is 200.<br/>☐ The body matches TwinRead from the hub's OpenAPI, with all its required fields.<br/>☐ globalId and dtrAasId are set.</td>
 </tr>
 <tr>
 <td>4</td>
@@ -3398,21 +3404,33 @@
 </tr>
 <tr>
 <td>5</td>
-<td>As the partner, negotiate access to the registry and look up the part instance id.</td>
-<td><code>digital-twin-registry/consumer/dataplane/lookup_shell</code></td>
-<td>☐ The twin's global id is found.</td>
+<td>GET /twin-management/serialized-part-twin/{global_id}.</td>
+<td><code>http/http_request</code></td>
+<td>☐ The answer is 200.<br/>☐ shares lists engine_bpnl.</td>
 </tr>
 <tr>
 <td>6</td>
+<td>As the partner, negotiate access to the registry and look up the part instance id.</td>
+<td><code>digital-twin-registry/consumer/dataplane/lookup_shell</code></td>
+<td>☐ Exactly one twin is found.<br/>☐ Its id is the dtrAasId from the twin creation.</td>
+</tr>
+<tr>
+<td>7</td>
 <td>POST /twin-management/serialized-part-twin/unshare for engine_bpnl.</td>
 <td><code>http/http_request</code></td>
 <td>☐ The answer is 2XX.</td>
 </tr>
 <tr>
-<td>7</td>
+<td>8</td>
 <td>As the partner, look the part instance id up again.</td>
 <td><code>digital-twin-registry/consumer/dataplane/lookup_shell</code></td>
 <td>☐ The list is empty.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>GET /twin-management/serialized-part-twin/{global_id} again.</td>
+<td><code>http/http_request</code></td>
+<td>☐ The answer is 200: the twin still exists for the owner.<br/>☐ shares no longer lists engine_bpnl.</td>
 </tr>
 </tbody>
 </table>

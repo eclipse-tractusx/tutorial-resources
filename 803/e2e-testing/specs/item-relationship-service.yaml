@@ -88,15 +88,20 @@ tests:
   - do: POST /jobs with key {globalAssetId, bpn}, aspects [SingleLevelBomAsBuilt], depth 1.
     step: http/http_request
     check:
-    - The answer is 201 with a job id.
+    - The answer is 201.
+    - The body matches JobHandle from the IRS OpenAPI.
+    - id is a UUID.
   - do: GET /jobs/{id} until its state is COMPLETED or ERROR, at most 5 minutes.
     step: flow/retry
   - do: Read the job.
     step: http/http_request
     check:
-    - state is COMPLETED.
-    - relationships is not empty.
-    - Every relationship's catenaXId is global_asset_id.
+    - The body matches Jobs from the IRS OpenAPI.
+    - job.state is COMPLETED and job.exception is empty.
+    - job.globalAssetId is global_asset_id.
+    - relationships is not empty, and every relationship's catenaXId is global_asset_id.
+    - Every relationship has a linkedItem with a childCatenaXId.
+    - 'tombstones is empty: no part of the tree failed.'
 - file: malformed_key_is_refused.yaml
   id: malformed-key-is-refused
   name: A job with a malformed key is refused
@@ -112,6 +117,12 @@ tests:
     step: http/http_request
     check:
     - The answer is 400.
+    - The body matches ErrorResponse from the IRS OpenAPI.
+    - The message names globalAssetId.
+  - do: GET /jobs.
+    step: http/http_request
+    check:
+    - 'No job with the malformed globalAssetId is listed: nothing was registered.'
 - file: job_is_cancelled.yaml
   id: job-is-cancelled
   name: A running job can be cancelled
@@ -127,15 +138,23 @@ tests:
   - do: POST /jobs for global_asset_id and owner_bpnl with depth 10, so that the job runs for a while.
     step: http/http_request
     check:
-    - The answer is 201 with a job id.
+    - The answer is 201.
+    - The body matches JobHandle from the IRS OpenAPI.
   - do: PUT /jobs/{id} to cancel it.
     step: http/http_request
     check:
     - The answer is 200.
+    - The body matches Job from the IRS OpenAPI.
+    - id is the job's id.
   - do: GET /jobs/{id}.
     step: http/http_request
     check:
-    - state is CANCELED.
+    - job.state is CANCELED.
+    - job.completedOn is set.
+  - do: Wait 30 seconds and GET /jobs/{id} again.
+    step: http/http_request
+    check:
+    - 'job.state is still CANCELED: the job did not resume.'
 - file: policy_round_trip.yaml
   id: policy-round-trip
   name: A policy the IRS accepts in negotiations is registered, listed and removed
@@ -154,10 +173,14 @@ tests:
     step: http/http_request
     check:
     - The answer is 201.
+    - The body matches CreatePoliciesResponse from the IRS OpenAPI.
+    - policyId is the minted id.
   - do: GET /policies.
     step: http/http_request
     check:
+    - The answer is 200.
     - The policy id is listed under owner_bpnl.
+    - Its validUntil is the date sent.
   - do: DELETE /policies/{policyId}.
     step: http/http_request
     check:
@@ -165,7 +188,8 @@ tests:
   - do: GET /policies again.
     step: http/http_request
     check:
-    - The policy id is gone.
+    - The answer is 200.
+    - The policy id is not listed under any BPN.
 - file: aspect_models_listed.yaml
   id: aspect-models-listed
   name: The aspect models a job can ask for are listed
@@ -182,7 +206,9 @@ tests:
     step: http/http_request
     check:
     - The answer is 200.
-    - SingleLevelBomAsBuilt is among the models.
+    - The body matches AspectModels from the IRS OpenAPI.
+    - models holds an entry named SingleLevelBomAsBuilt with a urn and a version.
+    - Every model has a urn.
 breakItOnPurpose:
 - test: job_completes.yaml
   change: Use depth 0.
