@@ -35,6 +35,10 @@ tck:
     sut:
     - connector
   runsInWorkshop: false
+  toolbox:
+    needs: [connector, wallet, bdrs, portal]
+    note: >-
+      The service checks a participant's connector on behalf of the Portal.
   workflow:
     runInToolbox: false
     note: >-

@@ -41,6 +41,10 @@ tck:
     - connector
     - dtr
   runsInWorkshop: false
+  toolbox:
+    needs: [connector, wallet, bdrs, dtr]
+    note: >-
+      PURIS itself on both sides, the supplier's and the customer's.
   workflow:
     runInToolbox: false
     note: >-

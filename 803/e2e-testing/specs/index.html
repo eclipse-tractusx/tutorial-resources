@@ -1185,8 +1185,6 @@
       
         
       
-        
-      
     
     
     
@@ -1593,34 +1591,6 @@
     
   
     Portal
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="portal-iam/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Portal IAM (Keycloak instances)
   
 
     
@@ -2608,6 +2578,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#what-the-developer-toolbox-has-to-provide" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the developer toolbox has to provide
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#every-spec-has-the-same-eight-parts" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2694,6 +2675,7 @@
 <th>Product</th>
 <th>What the test proves</th>
 <th>Tests</th>
+<th>Needs from the toolbox</th>
 <th>Runs in the workshop</th>
 <th>Spec</th>
 </tr>
@@ -2703,6 +2685,7 @@
 <td><a href="bpdm/">Business Partner Data Management (BPDM)</a></td>
 <td>A business partner a member uploads to the Gate can be read back, and the Gate refuses a caller without a token.</td>
 <td>2 + 1 optional</td>
+<td>None: API tests</td>
 <td>Build and compile only</td>
 <td>Draft</td>
 </tr>
@@ -2710,6 +2693,7 @@
 <td><a href="bpn-did-resolution-service/">BPN-DID Resolution Service (BDRS)</a></td>
 <td>A partner is found and its catalog is reached with nothing but its BPN, and it resolves to the right identity.</td>
 <td>3</td>
+<td>Connector, Wallet, BDRS</td>
 <td><img alt="" src="../assets/toolbox/toolbox-app-icon-small.png" style="vertical-align: middle" width="20" /> Yes</td>
 <td>Draft</td>
 </tr>
@@ -2717,6 +2701,7 @@
 <td><a href="data-exchange-test-service/">E2E Data Exchange Test Service</a></td>
 <td>The test service runs a data exchange check against a participant's connector and reports the result.</td>
 <td>2</td>
+<td>Connector, Wallet, BDRS, Portal backend</td>
 <td>Build and compile only</td>
 <td>Draft</td>
 </tr>
@@ -2724,6 +2709,7 @@
 <td><a href="dataspace-mgm/">Dataspace Management</a></td>
 <td>A participant's data is read through the dataspace management services, and a caller without a token is refused.</td>
 <td>2</td>
+<td>None: API tests</td>
 <td>Build and compile only</td>
 <td>Draft</td>
 </tr>
@@ -2731,6 +2717,7 @@
 <td><a href="industry-core-hub/">Industry Core Hub</a></td>
 <td>A part registered in the hub and shared with a partner becomes a twin the partner finds and reads through the owner's connector.</td>
 <td>2</td>
+<td>Connector, Wallet, BDRS, Digital Twin Registry, Submodel server</td>
 <td>Build and compile only</td>
 <td>Draft</td>
 </tr>
@@ -2738,6 +2725,7 @@
 <td><a href="item-relationship-service/">Item Relationship Service (IRS)</a></td>
 <td>A job for a known part completes and returns its tree of parts; a job for an unknown part ends without relationships; a bad request is refused.</td>
 <td>2</td>
+<td>Connector, Wallet, BDRS, Digital Twin Registry, Submodel server, Discovery Finder, BPN Discovery</td>
 <td>Build and compile only</td>
 <td>Draft</td>
 </tr>
@@ -2745,6 +2733,7 @@
 <td><a href="knowledge-agents/">Knowledge Agents</a></td>
 <td>A federated SPARQL query sent to the consumer's agent is answered with data from the provider's graph, and a malformed query is refused.</td>
 <td>2</td>
+<td>Connector, Wallet, BDRS</td>
 <td>Build and compile only</td>
 <td>Draft</td>
 </tr>
@@ -2752,6 +2741,7 @@
 <td><a href="managed-service-orchestrator/">Managed Service Orchestrator</a></td>
 <td>A request to provision a service for a company is accepted and reported, and a request for an unknown offer is refused.</td>
 <td>2</td>
+<td>None: API tests</td>
 <td>Build and compile only</td>
 <td>Draft</td>
 </tr>
@@ -2759,13 +2749,7 @@
 <td><a href="managed-simple-data-exchanger/">Managed Simple Data Exchanger (SDE)</a></td>
 <td>Serial part data uploaded to the exchanger becomes a twin and an offer that a partner finds and reads through the connector.</td>
 <td>2</td>
-<td>Build and compile only</td>
-<td>Draft</td>
-</tr>
-<tr>
-<td><a href="portal-iam/">Portal IAM (Keycloak instances)</a></td>
-<td>The central identity provider issues a token to a technical user with the right secret, refuses a wrong secret, and publishes its keys.</td>
-<td>3</td>
+<td>Connector, Wallet, BDRS, Digital Twin Registry</td>
 <td>Build and compile only</td>
 <td>Draft</td>
 </tr>
@@ -2773,6 +2757,7 @@
 <td><a href="portal/">Portal</a></td>
 <td>A company's technical user reads its own company data and its connectors, and cannot read another company's.</td>
 <td>3</td>
+<td>None: API tests</td>
 <td>Build and compile only</td>
 <td>Draft</td>
 </tr>
@@ -2780,6 +2765,7 @@
 <td><a href="puris/">PURIS</a></td>
 <td>A supplier's PURIS offers its stock and forecasts through its connector, and the customer's PURIS finds those offers and reads the item stock for a shared material.</td>
 <td>3</td>
+<td>Connector, Wallet, BDRS, Digital Twin Registry</td>
 <td>Build and compile only</td>
 <td>Draft</td>
 </tr>
@@ -2787,6 +2773,7 @@
 <td><a href="sd-factory/">Self-Description Factory</a></td>
 <td>A self-description requested for a legal person comes back as a signed verifiable credential, and an incomplete request is refused.</td>
 <td>2</td>
+<td>Wallet</td>
 <td>Build and compile only</td>
 <td>Draft</td>
 </tr>
@@ -2794,6 +2781,7 @@
 <td><a href="sldt-bpn-discovery/">BPN Discovery</a></td>
 <td>A part number a member registers resolves to the member's BPN, and once it is removed it resolves to nothing.</td>
 <td>3</td>
+<td>None: API tests</td>
 <td>Build and compile only</td>
 <td>Draft</td>
 </tr>
@@ -2801,6 +2789,7 @@
 <td><a href="sldt-digital-twin-registry/">Digital Twin Registry</a></td>
 <td>A partner finds a twin by its part number and reads it through the owner's connector, and a twin that does not exist is not found.</td>
 <td>3 + 1 optional</td>
+<td>Connector, Wallet, BDRS, Digital Twin Registry</td>
 <td><img alt="" src="../assets/toolbox/toolbox-app-icon-small.png" style="vertical-align: middle" width="20" /> Yes</td>
 <td>Proven</td>
 </tr>
@@ -2808,6 +2797,7 @@
 <td><a href="sldt-discovery-finder/">Discovery Finder</a></td>
 <td>A caller asks which discovery services exist for an identifier type and gets their addresses; a caller without a token is refused.</td>
 <td>3</td>
+<td>None: API tests</td>
 <td>Build and compile only</td>
 <td>Draft</td>
 </tr>
@@ -2815,6 +2805,7 @@
 <td><a href="sldt-semantic-hub/">Semantic Hub</a></td>
 <td>A published aspect model can be read by its URN, its JSON schema can be generated, and an unknown URN is not found.</td>
 <td>3</td>
+<td>None: API tests</td>
 <td>Build and compile only</td>
 <td>Draft</td>
 </tr>
@@ -2822,6 +2813,7 @@
 <td><a href="ssi-credential-issuer/">SSI Credential Issuer</a></td>
 <td>A company asks for a framework credential, sees its request, and an unknown credential type is refused.</td>
 <td>2 + 1 optional</td>
+<td>Wallet, Portal backend</td>
 <td>Build and compile only</td>
 <td>Draft</td>
 </tr>
@@ -2829,6 +2821,7 @@
 <td><a href="ssi-dim-wallet-stub/">SSI DIM Wallet Stub</a></td>
 <td>A participant gets a token from the stub's STS, its DID document resolves, and a wrong client secret is refused.</td>
 <td>3</td>
+<td>Connector</td>
 <td>Build and compile only</td>
 <td>Draft</td>
 </tr>
@@ -2836,6 +2829,7 @@
 <td><a href="traceability-foss/">Trace-X (Traceability FOSS)</a></td>
 <td>A user reads the company's as-built parts, and a quality notification sent to a supplier arrives there.</td>
 <td>2 + 1 optional</td>
+<td>Connector, Wallet, BDRS, Digital Twin Registry, Submodel server, IRS</td>
 <td>Build and compile only</td>
 <td>Draft</td>
 </tr>
@@ -2843,6 +2837,7 @@
 <td><a href="tractusx-edc/">Tractus-X EDC (connector)</a></td>
 <td>A partner finds an offer in the catalog, negotiates a contract and gets the data, and without a token it gets nothing.</td>
 <td>3 + 1 optional</td>
+<td>Connector, Wallet, BDRS</td>
 <td><img alt="" src="../assets/toolbox/toolbox-app-icon-small.png" style="vertical-align: middle" width="20" /> Yes</td>
 <td>Draft</td>
 </tr>
@@ -2850,13 +2845,84 @@
 <td><a href="tractusx-identityhub/">Tractus-X IdentityHub (wallet and IssuerService)</a></td>
 <td>A partner whose wallet holds the right credentials gets the contract, and an offer meant for another company stays invisible to it.</td>
 <td>2</td>
+<td>Connector, Wallet, BDRS</td>
 <td><img alt="" src="../assets/toolbox/toolbox-app-icon-small.png" style="vertical-align: middle" width="20" /> Yes</td>
 <td>Draft</td>
 </tr>
 </tbody>
 </table>
+<p><strong>None: API tests:</strong> the tests call the product's own API with a token from its own identity provider. A run needs the product and nothing else.</p>
 <p><img alt="" src="../assets/toolbox/toolbox-app-icon-small.png" style="vertical-align: middle" width="20" /> <strong>Yes:</strong> the test runs against the <a href="../reference/toolbox/">developer toolbox</a>, the small Eclipse Tractus-X dataspace the workflow starts in the GitHub runner.</p>
 <p><strong>Proven:</strong> a TCK built from the spec passed in GitHub Actions. <strong>Draft:</strong> not run end to end yet. If something in a draft does not hold, tell a facilitator: your finding fixes the spec.</p>
+<h2 id="what-the-developer-toolbox-has-to-provide">What the developer toolbox has to provide<a class="headerlink" href="#what-the-developer-toolbox-has-to-provide" title="Permanent link">&para;</a></h2>
+<p>Each spec lists the systems a run needs next to the product (<code>tck.toolbox.needs</code>). Together they are the shopping list for the <a href="../reference/toolbox/">developer toolbox</a>:</p>
+<table>
+<thead>
+<tr>
+<th>System</th>
+<th>In the toolbox today</th>
+<th>Specs</th>
+<th>Needed by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Connector</td>
+<td>Yes</td>
+<td>12</td>
+<td>BPN-DID Resolution Service (BDRS), E2E Data Exchange Test Service, Industry Core Hub, Item Relationship Service (IRS), Knowledge Agents, Managed Simple Data Exchanger (SDE), PURIS, Digital Twin Registry, SSI DIM Wallet Stub, Trace-X (Traceability FOSS), Tractus-X EDC (connector), Tractus-X IdentityHub (wallet and IssuerService)</td>
+</tr>
+<tr>
+<td>Wallet</td>
+<td>Yes</td>
+<td>13</td>
+<td>BPN-DID Resolution Service (BDRS), E2E Data Exchange Test Service, Industry Core Hub, Item Relationship Service (IRS), Knowledge Agents, Managed Simple Data Exchanger (SDE), PURIS, Self-Description Factory, Digital Twin Registry, SSI Credential Issuer, Trace-X (Traceability FOSS), Tractus-X EDC (connector), Tractus-X IdentityHub (wallet and IssuerService)</td>
+</tr>
+<tr>
+<td>BDRS</td>
+<td>Yes</td>
+<td>11</td>
+<td>BPN-DID Resolution Service (BDRS), E2E Data Exchange Test Service, Industry Core Hub, Item Relationship Service (IRS), Knowledge Agents, Managed Simple Data Exchanger (SDE), PURIS, Digital Twin Registry, Trace-X (Traceability FOSS), Tractus-X EDC (connector), Tractus-X IdentityHub (wallet and IssuerService)</td>
+</tr>
+<tr>
+<td>Digital Twin Registry</td>
+<td>Yes</td>
+<td>6</td>
+<td>Industry Core Hub, Item Relationship Service (IRS), Managed Simple Data Exchanger (SDE), PURIS, Digital Twin Registry, Trace-X (Traceability FOSS)</td>
+</tr>
+<tr>
+<td>Submodel server</td>
+<td><strong>No: to add</strong></td>
+<td>3</td>
+<td>Industry Core Hub, Item Relationship Service (IRS), Trace-X (Traceability FOSS)</td>
+</tr>
+<tr>
+<td>Discovery Finder</td>
+<td><strong>No: to add</strong></td>
+<td>1</td>
+<td>Item Relationship Service (IRS)</td>
+</tr>
+<tr>
+<td>BPN Discovery</td>
+<td><strong>No: to add</strong></td>
+<td>1</td>
+<td>Item Relationship Service (IRS)</td>
+</tr>
+<tr>
+<td>IRS</td>
+<td><strong>No: to add</strong></td>
+<td>1</td>
+<td>Trace-X (Traceability FOSS)</td>
+</tr>
+<tr>
+<td>Portal backend</td>
+<td><strong>No: to add</strong></td>
+<td>2</td>
+<td>E2E Data Exchange Test Service, SSI Credential Issuer</td>
+</tr>
+</tbody>
+</table>
+<p>No system at all, API tests only: Business Partner Data Management (BPDM), Dataspace Management, Managed Service Orchestrator, Portal, BPN Discovery, Discovery Finder, Semantic Hub.</p>
 <h2 id="every-spec-has-the-same-eight-parts">Every spec has the same eight parts<a class="headerlink" href="#every-spec-has-the-same-eight-parts" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
