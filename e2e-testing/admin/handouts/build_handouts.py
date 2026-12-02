@@ -133,6 +133,42 @@ def mock_url(base: str | None, product_id: str) -> str:
     return base.rstrip("/") + json.loads(meta.read_text(encoding="utf-8"))["basePath"]
 
 
+def bruno_environment(inventory: dict, team: dict, product_id: str) -> str:
+    """The team's Bruno environment for its product's mock: every address filled in, keys included.
+
+    It starts from the committed workshop environment of the collection and puts in what this
+    team's inventory entry knows. The file holds secrets, so it is written to the output folder
+    only, which Git ignores.
+    """
+    workshop = MOCKS / product_id / "bruno" / "environments" / "workshop.bru"
+    if not workshop.is_file():
+        return ""
+    text = workshop.read_text(encoding="utf-8")
+    values = dict(re.findall(r"^  (\w+): ?(.*)$", re.search(r"vars \{\n(.*?)\n\}", text, re.S).group(1), re.M))
+    secrets = re.findall(r"^  (\w+),?$", text.split("vars:secret", 1)[1], re.M) if "vars:secret" in text else []
+    sut, engine = team["sut"], team["engine"]
+    known = {
+        "mocksHost": inventory.get("mocksUrl", "").rstrip("/"),
+        "sutManagementUrl": sut.get("managementUrl"),
+        "sutApiKey": sut.get("apiKey"),
+        "ownerBpnl": sut.get("bpn"),
+        "holderBpnl": sut.get("bpn"),
+        "participantBpnl": sut.get("bpn"),
+        "companyBpnl": sut.get("bpn"),
+        "dtrUrl": sut.get("dtrInternalUrl"),
+        "testlabDspUrl": engine.get("dspUrl"),
+        "testlabBpnl": engine.get("bpn"),
+        "partnerBpnl": engine.get("bpn"),
+    }
+    for key in [*values, *secrets]:
+        if known.get(key):
+            values[key] = known[key]
+    for key in secrets:
+        values.setdefault(key, "fill-me-in")
+    lines = "".join(f"  {key}: {value}\n" for key, value in values.items())
+    return f"vars {{\n{lines}}}\n"
+
+
 def one_line(text: str) -> str:
     return " ".join(text.split())
 
@@ -246,6 +282,9 @@ def main() -> None:
             ),
             encoding="utf-8",
         )
+        environment = bruno_environment(inventory, team, product["id"])
+        if environment and not product["fitsWorkshop"]:
+            (args.out / f"{entry['team']}.bruno-workshop.bru").write_text(environment, encoding="utf-8")
         if browser:
             print_pdf(browser, page, args.out / f"{entry['team']}.pdf")
         print(f"{entry['team']}: {page.name}" + (f", {entry['team']}.pdf" if browser else ""))

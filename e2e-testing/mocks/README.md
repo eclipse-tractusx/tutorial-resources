@@ -24,6 +24,19 @@ Then open `industry-core-hub/bruno` in Bruno, pick the environment `mock`, and r
 
 One WireMock serves every product: `mocks/deploy` (see the [deployment guide](../docs/admin/deploy.md#the-product-mocks)).
 
+## The addresses are already set
+
+Every Bruno collection has two environments:
+
+| Environment | For | What it holds |
+| --- | --- | --- |
+| `mock` | Your machine | The mock on localhost:8089. |
+| `workshop` | Community Days | The mock host (`test-suite-mocks-txcd.test.tractus-x.com`), our side's connector `AI-Test-Dev-2` and BPN `BPNL000000000MQ6`, TestLab's partner connector `AI-Test-Dev-1` and BPN `BPNL000000000LQV`, and the registry sandbox. Only the secrets are left: the connector's API key and, for the registry, a token. |
+
+When the handouts are built, each team whose product is mocked also gets
+`out/<team>.bruno-workshop.bru`: the same environment with every value from the inventory,
+the API key included. Import it into Bruno as an environment; it stays out of Git.
+
 ## How a team works with it
 
 We provide the running mock and the Bruno collection that configures it. The TCK is the team's own work: they write it in the Test Suite, from their spec.

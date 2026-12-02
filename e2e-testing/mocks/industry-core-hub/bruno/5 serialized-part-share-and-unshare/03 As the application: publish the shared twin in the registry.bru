@@ -7,7 +7,11 @@ meta {
 post {
   url: {{dtrUrl}}/shell-descriptors
   body: json
-  auth: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{dtrToken}}
 }
 
 headers {

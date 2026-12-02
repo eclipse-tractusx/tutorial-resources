@@ -115,7 +115,7 @@ Teams whose product does not run in the workshop test a WireMock of it. One Wire
 17 products, each under `/mock/<product>/`.
 
 ```bash
-# Set your host name in mocks/deploy/kustomization.yaml first.
+# The host is test-suite-mocks-txcd.test.tractus-x.com: change it in mocks/deploy/kustomization.yaml if yours differs.
 python e2e-testing/mocks/deploy/build_mappings.py      # collects every product's mappings
 kubectl create namespace e2e-mocks
 kubectl apply -k e2e-testing/mocks/deploy -n e2e-mocks
@@ -123,7 +123,8 @@ kubectl apply -k e2e-testing/mocks/deploy -n e2e-mocks
 
 Give it a certificate under the secret `e2e-mocks-tls`, or remove the `tls` block of the Ingress.
 Each team's product address is then `https://<host>/mock/<product>/…` (the prefix of its spec),
-and the Bruno collections need `mockAdmin` set to `https://<host>/__admin`.
+and the Bruno collections' `workshop` environment already points at that host. The handout build
+writes each mocked team's environment with its keys to `out/<team>.bruno-workshop.bru`.
 
 > [!IMPORTANT]
 > The mocks keep each test's state in memory, and the admin API that resets it is open to anyone

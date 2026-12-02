@@ -7,7 +7,11 @@ meta {
 delete {
   url: {{dtrUrl}}/shell-descriptors/dXJuOnV1aWQ6NWUxYTBjNmUtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDBlMmUx
   body: none
-  auth: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{dtrToken}}
 }
 
 headers {
