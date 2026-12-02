@@ -1,0 +1,20 @@
+{
+  "name": "policies at start",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/mock/item-relationship-service/irs/policies"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {},
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "scenarioName": "policy",
+  "requiredScenarioState": "Started"
+}

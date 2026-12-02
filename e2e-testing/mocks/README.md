@@ -38,6 +38,10 @@ cd industry-core-hub/tck-sample && testlab run index.yaml --yes
 | Product | Mock | Bruno | Sample TCK |
 | --- | --- | --- | --- |
 | Industry Core Hub | ✓ | ✓ | ✓ passes |
+| SD Factory | ✓ | ✓ | – |
+| Item Relationship Service | ✓ | ✓ | – |
+| Managed Service Orchestrator | ✓ | ✓ | – |
+| Data Exchange Test Service | ✓ | ✓ | – |
 
 ## NOTICE
 

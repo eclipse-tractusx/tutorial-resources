@@ -1,0 +1,29 @@
+{
+  "name": "aspect models",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/mock/item-relationship-service/irs/aspectmodels"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "lastUpdated": "2026-12-01T00:00:00Z",
+      "models": [
+        {
+          "name": "SingleLevelBomAsBuilt",
+          "urn": "urn:samm:io.catenax.single_level_bom_as_built:3.0.0#SingleLevelBomAsBuilt",
+          "version": "3.0.0",
+          "status": "RELEASED",
+          "type": "BAMM"
+        }
+      ]
+    },
+    "transformers": [
+      "response-template"
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "sd-factory mock",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

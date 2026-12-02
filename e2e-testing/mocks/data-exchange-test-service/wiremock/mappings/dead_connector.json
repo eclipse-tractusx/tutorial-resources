@@ -1,0 +1,25 @@
+{
+  "name": "dead connector",
+  "priority": 3,
+  "request": {
+    "method": "POST",
+    "urlPath": "/mock/data-exchange-test-service/api/connector-test",
+    "bodyPatterns": [
+      {
+        "contains": "does-not-exist"
+      }
+    ]
+  },
+  "response": {
+    "status": 500,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "message": "Connector is not working properly"
+    },
+    "transformers": [
+      "response-template"
+    ]
+  }
+}
