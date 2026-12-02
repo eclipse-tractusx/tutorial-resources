@@ -150,7 +150,7 @@
     </div>
     
       
-        <form class="md-header__option" data-md-component="palette"><button type="button" class="md-header__button md-icon tx-about-button" popovertarget="tx-about" title="About this tutorial" aria-label="About this tutorial">About</button>
+        <form class="md-header__option" data-md-component="palette"><button type="button" class="md-header__button md-icon tx-about-button" popovertarget="tx-about" aria-controls="tx-about" aria-expanded="false" title="About this tutorial" aria-label="About this tutorial">About</button>
   
     
     
@@ -2521,6 +2521,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#the-product-mocks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The product mocks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#3-what-browsers-must-reach" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2825,6 +2836,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#the-product-mocks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The product mocks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#3-what-browsers-must-reach" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3070,6 +3092,24 @@ Ingress if your ingress controller terminates TLS for you. Put its address in th
 as <code>helloUrl</code>: it is printed on the handouts. The
 <a href="https://github.com/eclipse-tractusx/tutorial-resources/tree/main/e2e-testing/hello-service">service's README</a>
 lists what it answers.</p>
+<h2 id="the-product-mocks">The product mocks<a class="headerlink" href="#the-product-mocks" title="Permanent link">&para;</a></h2>
+<p>Teams whose product does not run in the workshop test a WireMock of it. One WireMock serves all
+17 products, each under <code>/mock/&lt;product&gt;/</code>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># Set your host name in mocks/deploy/kustomization.yaml first.</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>python<span class="w"> </span>e2e-testing/mocks/deploy/build_mappings.py<span class="w">      </span><span class="c1"># collects every product's mappings</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>kubectl<span class="w"> </span>create<span class="w"> </span>namespace<span class="w"> </span>e2e-mocks
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>kubectl<span class="w"> </span>apply<span class="w"> </span>-k<span class="w"> </span>e2e-testing/mocks/deploy<span class="w"> </span>-n<span class="w"> </span>e2e-mocks
+</code></pre></div>
+<p>Give it a certificate under the secret <code>e2e-mocks-tls</code>, or remove the <code>tls</code> block of the Ingress.
+Each team's product address is then <code>https://&lt;host&gt;/mock/&lt;product&gt;/…</code> (the prefix of its spec),
+and the Bruno collections need <code>mockAdmin</code> set to <code>https://&lt;host&gt;/__admin</code>.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>The mocks keep each test's state in memory, and the admin API that resets it is open to anyone
+who reaches the host. Keep one replica, keep the host to the workshop's network, and have teams
+reset only their own product's scenarios. Two teams on the same product in one session share
+its state: give them different sessions, as the assignments already do.</p>
+</div>
 <h2 id="3-what-browsers-must-reach">3 · What browsers must reach<a class="headerlink" href="#3-what-browsers-must-reach" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -3189,5 +3229,51 @@ The workflow uses a small echo service for that; deploy one per pair, or point
         <script src="../../assets/javascripts/diagrams.js"></script>
       
     
-  <div id="tx-about" class="tx-about" popover><div class="tx-about__head"><h2>About this tutorial</h2><button type="button" class="tx-about__close" popovertarget="tx-about" popovertargetaction="hide" aria-label="Close">&times;</button></div><dl class="tx-about__facts"><div><dt>Version</dt><dd>v1.0</dd></div><div><dt>Added</dt><dd>Nov 2026</dd></div><div><dt>Updated</dt><dd>Dec 2026</dd></div></dl><h3>Authors</h3><ul class="tx-about__authors"><li><a href="https://github.com/matbmoser"><img src="https://github.com/matbmoser.png?size=56" alt="" width="28" height="28" loading="lazy">matbmoser</a></li></ul><h3>Versions</h3><ol class="tx-about__history" reversed><li><b>1.0</b> <span>Nov 2026</span> First published, for the Tractus-X Community Days 2026.</li></ol><p class="tx-about__links"><a href="https://github.com/eclipse-tractusx/tutorial-resources/tree/main/e2e-testing">Source on GitHub</a> · <a href="https://eclipse-tractusx.github.io/tutorial-resources/pr-preview/803/">All tutorials</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC-BY-4.0</a></p></div></body>
+  <div id="tx-about" class="tx-about" popover><div class="tx-about__head"><h2>About this tutorial</h2><button type="button" class="tx-about__close" popovertarget="tx-about" popovertargetaction="hide" aria-label="Close">&times;</button></div><dl class="tx-about__facts"><div><dt>Version</dt><dd>v1.0</dd></div><div><dt>Added</dt><dd>Nov 2026</dd></div><div><dt>Updated</dt><dd>Dec 2026</dd></div></dl><h3>Authors</h3><ul class="tx-about__authors"><li><a href="https://github.com/matbmoser"><img src="https://github.com/matbmoser.png?size=56" alt="" width="28" height="28" loading="lazy">matbmoser</a></li><li><a href="https://github.com/CDiezRodriguez"><img src="https://github.com/CDiezRodriguez.png?size=56" alt="" width="28" height="28" loading="lazy">CDiezRodriguez</a></li><li><a href="https://github.com/axkluge"><img src="https://github.com/axkluge.png?size=56" alt="" width="28" height="28" loading="lazy">axkluge</a></li><li><a href="https://github.com/MonikaJacobsen"><img src="https://github.com/MonikaJacobsen.png?size=56" alt="" width="28" height="28" loading="lazy">MonikaJacobsen</a></li></ul><h3>Versions</h3><ol class="tx-about__history" reversed><li><b>1.0</b> <span>Nov 2026</span> First published, for the Tractus-X Community Days 2026.</li></ol><p class="tx-about__links"><a href="https://github.com/eclipse-tractusx/tutorial-resources/tree/main/e2e-testing">Source on GitHub</a> · <a href="https://eclipse-tractusx.github.io/tutorial-resources/pr-preview/803/">All tutorials</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC-BY-4.0</a></p></div><script>
+(() => {
+  const panel = document.getElementById("tx-about");
+  const button = document.querySelector(".tx-about-button");
+  if (!panel || !button) return;
+  const close = panel.querySelector(".tx-about__close");
+  const popover = typeof panel.showPopover === "function";
+  for (const el of [button, close]) {
+    el?.removeAttribute("popovertarget");
+    el?.removeAttribute("popovertargetaction");
+  }
+  if (!popover) panel.removeAttribute("popover");
+  const isOpen = () => (popover ? panel.matches(":popover-open") : panel.classList.contains("tx-about--open"));
+  const sync = () => button.setAttribute("aria-expanded", String(isOpen()));
+  const show = () => {
+    if (!isOpen()) popover ? panel.showPopover() : panel.classList.add("tx-about--open");
+    sync();
+  };
+  const hide = () => {
+    if (isOpen()) popover ? panel.hidePopover() : panel.classList.remove("tx-about--open");
+    sync();
+  };
+  // A click on the button of an open panel first closes it (light dismiss on
+  // pointerdown): remember that, so the click does not open it again.
+  let wasOpen = false;
+  button.addEventListener("pointerdown", () => { wasOpen = isOpen(); });
+  button.addEventListener("click", (event) => {
+    event.preventDefault();
+    const open = event.detail === 0 ? isOpen() : wasOpen || isOpen();
+    wasOpen = false;
+    open ? hide() : show();
+  });
+  // The light/dark switch turns Enter anywhere in its form into a theme
+  // change and moves the focus away: keep Enter on this button for the button.
+  button.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") event.stopPropagation();
+  });
+  close?.addEventListener("click", hide);
+  panel.addEventListener("toggle", sync);
+  if (!popover) {
+    document.addEventListener("keydown", (event) => { if (event.key === "Escape") hide(); });
+    document.addEventListener("click", (event) => {
+      if (!panel.contains(event.target) && !button.contains(event.target)) hide();
+    });
+  }
+})();
+</script></body>
 </html>

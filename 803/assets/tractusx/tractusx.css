@@ -494,7 +494,6 @@
   opacity: 1;
 }
 
-.tx-about-button:popover-open,
 .tx-about-button[aria-expanded="true"] {
   color: var(--tx-orange);
 }
@@ -594,6 +593,15 @@
 
 .tx-about::backdrop {
   background: transparent;
+}
+
+/* A browser without popovers: the script opens the panel with a class. */
+.tx-about:not([popover]):not(.tx-about--open) {
+  display: none;
+}
+
+.tx-about:not([popover]) {
+  z-index: 10;
 }
 
 .tx-about__head {
@@ -770,7 +778,7 @@
 }
 .md-header__option[data-md-component="palette"] .md-header__button.tx-about-button:hover,
 .md-header__option[data-md-component="palette"] .md-header__button.tx-about-button:focus-visible,
-.tx-about-button:popover-open {
+.tx-about-button[aria-expanded="true"] {
   border-color: var(--tx-orange);
 }
 
