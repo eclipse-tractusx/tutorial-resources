@@ -34,6 +34,10 @@ tck:
     engine: []
     sut: []
   runsInWorkshop: false
+  toolbox:
+    needs: []
+    note: >-
+      None: the tests call the product's API with a token from its own identity provider.
   workflow:
     runInToolbox: false
     note: >-
@@ -118,6 +122,49 @@ tests:
     step: http/http_request
     check:
     - The answer is 401.
+- file: batch_register_and_find.yaml
+  id: batch-register-and-find
+  name: Part ids registered in one batch are all found
+  kinds:
+  - positive
+  - contract
+  proves: The batch endpoint stores every entry, not only the first.
+  execution:
+  - &id001
+    do: Get a token with the client credentials.
+    step: security/oauth2/client_credentials
+    check:
+    - An access token is returned.
+  - do: Mint three part ids.
+    step: util/generate_uuid
+  - do: POST /administration/connectors/bpnDiscovery/batch with the three ids, type manufacturerPartId.
+    step: http/http_request
+    check:
+    - The answer is 201.
+    - Three entries come back, each with a resourceId.
+  - do: Look all three ids up.
+    step: discovery/bpns_by_identifier
+    check:
+    - Each id resolves to owner_bpnl, and only to it.
+  teardown:
+  - do: DELETE /administration/connectors/bpnDiscovery/{resourceId} for each entry.
+    step: http/http_request
+- file: search_matches_the_api.yaml
+  id: search-matches-the-api
+  name: The search answer matches the service's OpenAPI
+  kinds:
+  - contract
+  proves: A partner's client can parse the answer as documented.
+  execution:
+  - *id001
+  - do: Register a fresh part id as in test 1, then POST /administration/connectors/bpnDiscovery/search for it.
+    step: http/http_request
+  - do: Check the answer against the service's OpenAPI.
+    step: labs/validate/api_response
+    check:
+    - The status 200 is documented.
+    - The body validates against the documented schema.
+    - The entry for the id names owner_bpnl.
 breakItOnPurpose:
 - test: register_and_find.yaml
   change: Look up a different fresh part id.
@@ -125,6 +172,7 @@ breakItOnPurpose:
 notInScope:
 - Batch registration.
 - 'The Discovery Finder that points at this service: see its own spec.'
+- 'Provider and consumer sides: the service exchanges no data in the dataspace, so its tests call its API only.'
 pitfalls:
 - 'Always clean up in teardown: a part id left behind keeps resolving.'
 - The BPN in the answer is the token's, not one you send.

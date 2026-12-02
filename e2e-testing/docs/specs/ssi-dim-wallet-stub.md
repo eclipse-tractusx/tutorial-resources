@@ -30,10 +30,17 @@ The DIM wallet stub stands in for the managed wallet in test environments: it is
 ```text
 tck/e2e/
 ├── index.yaml                # the manifest
-└── tests/
-    ├── did_document.yaml
-    ├── sts_token.yaml
-    └── wrong_secret_is_refused.yaml
+├── tests/
+│   ├── did_document.yaml
+│   ├── sts_token.yaml
+│   ├── wrong_secret_is_refused.yaml
+│   ├── bpn_directory_lists_participant.yaml
+│   └── presentation_with_membership.yaml
+└── schemas/
+    ├── did_document.json
+    ├── verifiable_presentation.json
+    ├── membership_credential.json
+    └── jwt_access_token.json
 
 .tractusx                     # e2eTest: tck/e2e
 .github/workflows/e2e-test.yml
@@ -59,7 +66,35 @@ tck/e2e/
 | `client_id` | `variable/type/string`, `source: input`, `scope: engine` | The technical user the test calls the product as. | – | Supplied when the TCK runs |
 | `client_secret` | `variable/type/string`, `source: input`, `scope: engine` | Its secret. Supplied when the TCK runs, never written into a file. | – | Supplied when the TCK runs |
 
+**Schemas** (`env.schemas`)
+
+| id | File | What it checks | Copy it from |
+| --- | --- | --- | --- |
+| `did_document` | `schemas/did_document.json` | A did:web DID document: DID context, verification methods with a public JWK, a CredentialService. | `schemas/did_document.json` |
+| `verifiable_presentation` | `schemas/verifiable_presentation.json` | A verifiable presentation with at least one credential. | `schemas/verifiable_presentation.json` |
+| `membership_credential` | `schemas/membership_credential.json` | A Catena-X membership credential, with the member's BPN as holderIdentifier. | `schemas/membership_credential.json` |
+| `jwt_access_token` | `schemas/jwt_access_token.json` | An OAuth 2.0 token answer whose access token is a JWT. | `schemas/jwt_access_token.json` |
+
 **Runs in the workshop:** No: build, validate and compile today; run where the product is deployed. **Workflow input `run-in-toolbox`:** `false`. Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.
+
+### Systems the run needs
+
+Next to the product itself, a run needs these systems. The [developer toolbox](../reference/toolbox.md) has to provide them.
+
+| System | In the developer toolbox today |
+| --- | --- |
+| Connector | Yes |
+
+Also: The test plays the connector that asks the stub for a token.
+
+### Run it in two stages
+
+| Stage | Where | What you do |
+| --- | --- | --- |
+| 1 · Workshop | WireMock of the product | The product is a WireMock in the Community Days cluster, next to the real connectors, wallets and registry: its address is on your handout. The [mock and its Bruno collection](https://github.com/eclipse-tractusx/tutorial-resources/tree/main/e2e-testing/mocks/ssi-dim-wallet-stub) answer every call of this spec, including the refusals. Click through the collection once to see the API, then build and run your TCK against the mock in the Test Suite. |
+| 2 · Pull request | Developer toolbox in a GitHub runner, with the product deployed from its Helm chart | In the [Starter Kit configurator](https://eclipse-tractusx.github.io/tractusx-starter-kit/#/configure?target=toolbox), select **ssi-dim-wallet-stub** as your application and download the bundle. Its workflow runs every TCK your `.tractusx` names under `e2eTests`. On your machine: `tx-toolbox testlab run tck/e2e/index.yaml`. |
+
+The tests do not change between the stages: only the addresses in the variables do.
 
 ## 4 · The tests
 
@@ -75,7 +110,7 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
-| 1 | GET /{participant_bpnl}/did.json. | `http/http_request` | ☐ The answer is 200.<br/>☐ id is a did:web that ends with participant_bpnl.<br/>☐ verificationMethod is not empty. |
+| 1 | GET /{participant_bpnl}/did.json. | `http/http_request` | ☐ The answer is 200.<br/>☐ id is a did:web that ends with participant_bpnl.<br/>☐ verificationMethod is not empty.<br/>☐ The document validates against schemas/did_document.json: @context includes https://www.w3.org/ns/did/v1, id is a did:web, every verificationMethod has id, type, controller and a publicKeyJwk, and service has an entry of type CredentialService. |
 
 ### Test 2 · The STS issues a self-issued token
 
@@ -88,7 +123,7 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
 | 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
-| 2 | POST /api/sts with the participant's audience. | `http/http_request` | ☐ The answer is 2XX.<br/>☐ A jwt is returned. |
+| 2 | POST /api/sts with the participant's audience. | `http/http_request` | ☐ The answer is 2XX.<br/>☐ A jwt is returned.<br/>☐ The jwt is a well-formed JWT whose payload names the participant's DID as issuer. |
 
 ### Test 3 · A wrong secret is refused
 
@@ -101,6 +136,34 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
 | 1 | POST /oauth/token with a wrong secret. | `http/http_request` | ☐ The answer is 401. |
+
+### Test 4 · The stub's BPN directory maps the participant to its DID
+
+`tests/bpn_directory_lists_participant.yaml` · id `bpn-directory-lists-participant` · **Positive · Contract**
+
+**Proves:** The stub can stand in for BDRS: the BPN resolves to the DID its own document has.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
+| 2 | GET /api/v1/directory/bpn-directory. | `http/http_request` | ☐ The answer is 200.<br/>☐ participant_bpnl maps to a did:web. |
+| 3 | GET /{participant_bpnl}/did.json. | `http/http_request` | ☐ id is the DID the directory named.<br/>☐ The document validates against schemas/did_document.json: @context includes https://www.w3.org/ns/did/v1, id is a did:web, every verificationMethod has id, type, controller and a publicKeyJwk, and service has an entry of type CredentialService. |
+
+### Test 5 · A presentation query returns the participant's membership credential
+
+`tests/presentation_with_membership.yaml` · id `presentation-with-membership` · **Journey · Positive**
+
+**Proves:** A connector asking the stub for credentials gets a presentation it can check, as in a real negotiation.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
+| 2 | POST /api/sts for the participant, with the scope for MembershipCredential. | `http/http_request` | ☐ A jwt is returned. |
+| 3 | POST /api/presentations/query with that token, asking for MembershipCredential. | `http/http_request` | ☐ The answer is 200.<br/>☐ The presentation holds a MembershipCredential whose subject is participant_bpnl.<br/>☐ It is signed by the DID of the stub's issuer.<br/>☐ The presentation validates against the verifiable_presentation schema, and its membership credential against membership_credential. |
 
 ## 5 · Break it on purpose
 
@@ -117,6 +180,7 @@ A check that cannot fail proves nothing. Make each change once, see the test go 
 ## 7 · Not in this spec
 
 - Credential issuance flows of the Portal.
+- Provider and consumer sides: the service exchanges no data in the dataspace, so its tests call its API only.
 
 ## 8 · Give it to your assistant
 
@@ -125,7 +189,7 @@ Attach or paste [the raw spec](ssi-dim-wallet-stub.yaml), then send:
 ```text
 Build the E2E test project for SSI DIM Wallet Stub in tck/e2e, exactly as the spec
 ssi-dim-wallet-stub.yaml describes it. The manifest id is ssi-dim-wallet-stub-e2e; every test
-file repeats it as namespace. Write the required tests first: did_document.yaml, sts_token.yaml, wrong_secret_is_refused.yaml.
+file repeats it as namespace. Write the required tests first: did_document.yaml, sts_token.yaml, wrong_secret_is_refused.yaml, bpn_directory_lists_participant.yaml, presentation_with_membership.yaml.
 Use only the steps the spec names, and look each one up in the block catalog
 before you write its inputs. Every check in the spec becomes one validate entry.
 Addresses, BPNs and secrets are variables, never values in a test.
@@ -139,6 +203,8 @@ The [definition of done](index.md#done-when) for every product, and:
 - [ ] `tests/did_document.yaml` is green.
 - [ ] `tests/sts_token.yaml` is green.
 - [ ] `tests/wrong_secret_is_refused.yaml` is green.
+- [ ] `tests/bpn_directory_lists_participant.yaml` is green.
+- [ ] `tests/presentation_with_membership.yaml` is green.
 
 ## Sources
 

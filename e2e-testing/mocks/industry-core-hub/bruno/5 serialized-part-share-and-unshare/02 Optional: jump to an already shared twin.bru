@@ -1,0 +1,25 @@
+meta {
+  name: Optional: jump to an already shared twin
+  type: http
+  seq: 2
+}
+
+put {
+  url: {{mockAdmin}}/scenarios/serialized-twin/state
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "state": "Shared"
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Skip ahead when you build the read-and-unshare part of the test on its own.
+}

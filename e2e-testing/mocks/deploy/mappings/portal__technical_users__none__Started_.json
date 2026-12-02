@@ -1,0 +1,28 @@
+{
+  "name": "technical users: none (Started)",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/mock/portal/api/administration/serviceaccount/owncompany/serviceaccounts"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "meta": {
+        "totalElements": 0,
+        "totalPages": 0,
+        "page": 0,
+        "contentSize": 0
+      },
+      "content": []
+    },
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "scenarioName": "sa",
+  "requiredScenarioState": "Started"
+}

@@ -1,0 +1,19 @@
+meta {
+  name: Reset every scenario
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{mockAdmin}}/scenarios/reset
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: lt 300
+}
+
+docs {
+  Puts the application back to its start. Run it before every test.
+}

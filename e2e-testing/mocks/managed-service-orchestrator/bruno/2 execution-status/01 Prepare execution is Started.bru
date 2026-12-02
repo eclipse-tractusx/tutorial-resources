@@ -1,0 +1,25 @@
+meta {
+  name: Prepare: execution is Started
+  type: http
+  seq: 1
+}
+
+put {
+  url: {{mockAdmin}}/scenarios/execution/state
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "state": "Started"
+  }
+}
+
+assert {
+  res.status: lt 300
+}
+
+docs {
+  Nothing provisioned. Your POST starts it; the first status read says IN_PROGRESS, the next SUCCESS.
+}

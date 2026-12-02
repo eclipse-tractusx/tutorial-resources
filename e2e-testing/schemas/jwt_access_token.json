@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:testlab:e2e:jwt-access-token",
+  "title": "OAuth2TokenResponse",
+  "description": "An OAuth 2.0 token answer (RFC 6749, 5.1) whose access token is a JWT.",
+  "type": "object",
+  "required": [
+    "access_token",
+    "token_type"
+  ],
+  "properties": {
+    "access_token": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]*$"
+    },
+    "token_type": {
+      "type": "string",
+      "pattern": "^(?i:bearer)$"
+    },
+    "expires_in": {
+      "type": "integer",
+      "minimum": 1
+    }
+  }
+}

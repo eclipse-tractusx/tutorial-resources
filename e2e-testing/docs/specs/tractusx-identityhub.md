@@ -31,9 +31,15 @@ Every company in the dataspace has a wallet that holds its verifiable credential
 ```text
 tck/e2e/
 ├── index.yaml                # the manifest
-└── tests/
-    ├── credentials_open_the_contract.yaml
-    └── offer_for_another_company_is_hidden.yaml
+├── tests/
+│   ├── credentials_open_the_contract.yaml
+│   ├── offer_for_another_company_is_hidden.yaml
+│   ├── offer_for_the_partner_is_visible.yaml
+│   ├── missing_credential_blocks_the_contract.yaml
+│   └── product_wallet_opens_partner_offer.yaml
+└── schemas/
+    ├── dcat_catalog.json
+    └── edr.json
 
 .tractusx                     # e2eTest: tck/e2e
 .github/workflows/e2e-test.yml
@@ -59,7 +65,33 @@ tck/e2e/
 | `other_company_policy` | `config/connector/policy` | An access policy with one constraint: BusinessPartnerNumber isAnyOf a BPN that is neither the provider's nor the partner's. | `BPNL0000000000XX` | Written in the manifest |
 | `other_company_bpnl` | `variable/type/string`, `source: input`, `scope: engine` | A made-up BPN that belongs to no participant of the run. The other_company_policy uses it. | `BPNL0000000000XX` | Supplied when the TCK runs |
 
+**Schemas** (`env.schemas`)
+
+| id | File | What it checks | Copy it from |
+| --- | --- | --- | --- |
+| `dcat_catalog` | `schemas/dcat_catalog.json` | A connector's DSP catalog: datasets with an id and at least one ODRL offer. | `schemas/dcat_catalog.json` |
+| `edr` | `schemas/edr.json` | The data address of a started transfer: data plane endpoint and token. | `schemas/edr.json` |
+
 **Runs in the workshop:** ![](../assets/toolbox/toolbox-app-icon-small.png){ width="20" style="vertical-align: middle" } Yes, in the [developer toolbox](../reference/toolbox.md). **Workflow input `run-in-toolbox`:** `true`.
+
+### Systems the run needs
+
+Next to the product itself, a run needs these systems. The [developer toolbox](../reference/toolbox.md) has to provide them.
+
+| System | In the developer toolbox today |
+| --- | --- |
+| Connector | Yes |
+| Wallet | Yes |
+| BDRS | Yes |
+
+### Run it in two stages
+
+| Stage | Where | What you do |
+| --- | --- | --- |
+| 1 · Workshop | Workshop environment | The product runs in the workshop environment, next to the connectors, wallets and registry: run your TCK against it in the Test Suite. |
+| 2 · Pull request | Developer toolbox in a GitHub runner, with the product deployed from its Helm chart | In the [Starter Kit configurator](https://eclipse-tractusx.github.io/tractusx-starter-kit/#/configure?target=toolbox), select **tractusx-identityhub** as your application and download the bundle. Its workflow runs every TCK your `.tractusx` names under `e2eTests`. On your machine: `tx-toolbox testlab run tck/e2e/index.yaml`. |
+
+The tests do not change between the stages: only the addresses in the variables do.
 
 ## 4 · The tests
 
@@ -67,7 +99,7 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 
 ### Test 1 · The partner's credentials are accepted and the contract is agreed
 
-`tests/credentials_open_the_contract.yaml` · id `credentials-open-the-contract` · **Journey · Positive**
+`tests/credentials_open_the_contract.yaml` · id `credentials-open-the-contract` · **Journey · Positive** · **Product as provider**
 
 **Proves:** Wallet, credentials and the policy check work together. Without them no contract is agreed.
 
@@ -85,6 +117,7 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
 | 1 | As the partner, find the offer, negotiate and start the transfer. | `connector/consumer/pull_data_filtered` | ☐ The asset id is the one created in setup.<br/>☐ An agreement id is returned.<br/>☐ An EDR token is returned. |
+| 2 | Call the data plane with the token. | `connector/dataplane/http_request` | ☐ The answer is 200.<br/>☐ The echo body shows the call the partner made: the data came through under the agreement. |
 
 **teardown**
 
@@ -97,7 +130,7 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 
 ### Test 2 · An offer meant for another BPN is not in the partner's catalog
 
-`tests/offer_for_another_company_is_hidden.yaml` · id `offer-for-another-company-is-hidden` · **Negative**
+`tests/offer_for_another_company_is_hidden.yaml` · id `offer-for-another-company-is-hidden` · **Negative** · **Product as provider**
 
 **Proves:** The provider reads the partner's identity from its credentials and hides what is not meant for it.
 
@@ -121,6 +154,85 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | --- | --- | --- | --- |
 | 1 | Delete the contract definition, the asset and both policies, in that order. | `connector/provider/delete_contract_definition` | – |
 
+### Test 3 · An offer restricted to the partner's BPN is visible to the partner
+
+`tests/offer_for_the_partner_is_visible.yaml` · id `offer-for-the-partner-is-visible` · **Positive · Contract** · **Product as provider**
+
+**Proves:** The BPN the provider reads from the partner's membership credential is the right one: an offer for exactly that BPN shows up.
+
+**setup**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Create an access policy that allows only engine_bpnl, and the usage policy. | `connector/provider/create_policy` | – |
+| 2 | Create an asset with id tractusx-identityhub-e2e-partner-asset. | `connector/provider/create_asset` | – |
+| 3 | Publish the offer under both policies. | `connector/provider/create_contract_definition` | – |
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | As the partner, ask the catalog for the asset by its id. | `connector/consumer/query_catalog_by_asset_id` | ☐ Exactly one dataset is returned.<br/>☐ Its asset id is tractusx-identityhub-e2e-partner-asset. |
+
+**teardown**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Delete the contract definition, the asset and both policies. | `connector/provider/delete_contract_definition` | – |
+
+### Test 4 · A usage policy that needs a credential the partner lacks blocks the contract
+
+`tests/missing_credential_blocks_the_contract.yaml` · id `missing-credential-blocks-the-contract` · **Negative** · **Product as provider**
+
+**Proves:** The policy check really reads the partner's credentials: without the required one, no agreement and no token.
+
+**setup**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Create the access policy, and a usage policy that requires a framework agreement credential the toolbox does not issue to the partner. | `connector/provider/create_policy` | – |
+| 2 | Create an asset and publish it under both policies. | `connector/provider/create_contract_definition` | – |
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | As the partner, negotiate and start the transfer. | `connector/consumer/pull_data_filtered` | ☐ The negotiation ends TERMINATED, or the step reports it failed.<br/>☐ No agreement id and no EDR token are returned. |
+
+**teardown**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Delete the contract definition, the asset and both policies. | `connector/provider/delete_contract_definition` | – |
+
+### Test 5 · The product's wallet gets its company a partner's data
+
+`tests/product_wallet_opens_partner_offer.yaml` · id `product-wallet-opens-partner-offer` · **Journey · Positive** · **Product as consumer**
+
+**Proves:** The wallet works on the consumer side too: its credentials satisfy TestLab's membership policy and the data arrives.
+
+**setup**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Register a mock backend with a known JSON body. | `mock/api` | – |
+| 2 | Offer it on TestLab's connector under a membership access policy and the usage policy. | `connector/provider/create_mock_asset` | – |
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | POST /v3/edrs on the system under test's management API (infrastructure.sut.connector) for the mock asset at TestLab's DSP address. | `http/http_request` | ☐ The answer is 200. |
+| 2 | GET the EDR until it is there, at most 2 minutes. | `flow/retry` | ☐ An EDR with a token is returned: the provider accepted the product's credentials. |
+| 3 | Call the data plane with the token. | `connector/dataplane/http_request` | ☐ The body is exactly the mock's known JSON. |
+| 4 | Wait for the call at the mock. | `mock/wait/dataplane/http_request` | ☐ Exactly one call arrived through TestLab's data plane. |
+
+**teardown**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Delete the mock asset, its contract definition and policies. | `connector/provider/delete_asset` | – |
+
 ## 5 · Break it on purpose
 
 A check that cannot fail proves nothing. Make each change once, see the test go red for this reason, and change it back.
@@ -139,7 +251,7 @@ A check that cannot fail proves nothing. Make each change once, see the test go 
 ## 7 · Not in this spec
 
 - The wallet's own APIs (creating participants, storing credentials). The toolbox does that before the tests run.
-- Issuing a credential during the test.
+- Issuing a credential during the test: the toolbox issues them before the run.
 
 ## 8 · Give it to your assistant
 
@@ -148,7 +260,7 @@ Attach or paste [the raw spec](tractusx-identityhub.yaml), then send:
 ```text
 Build the E2E test project for Tractus-X IdentityHub (wallet and IssuerService) in tck/e2e, exactly as the spec
 tractusx-identityhub.yaml describes it. The manifest id is tractusx-identityhub-e2e; every test
-file repeats it as namespace. Write the required tests first: credentials_open_the_contract.yaml, offer_for_another_company_is_hidden.yaml.
+file repeats it as namespace. Write the required tests first: credentials_open_the_contract.yaml, offer_for_another_company_is_hidden.yaml, offer_for_the_partner_is_visible.yaml, missing_credential_blocks_the_contract.yaml, product_wallet_opens_partner_offer.yaml.
 Use only the steps the spec names, and look each one up in the block catalog
 before you write its inputs. Every check in the spec becomes one validate entry.
 Addresses, BPNs and secrets are variables, never values in a test.
@@ -161,6 +273,9 @@ The [definition of done](index.md#done-when) for every product, and:
 
 - [ ] `tests/credentials_open_the_contract.yaml` is green.
 - [ ] `tests/offer_for_another_company_is_hidden.yaml` is green.
+- [ ] `tests/offer_for_the_partner_is_visible.yaml` is green.
+- [ ] `tests/missing_credential_blocks_the_contract.yaml` is green.
+- [ ] `tests/product_wallet_opens_partner_offer.yaml` is green.
 
 ## Sources
 

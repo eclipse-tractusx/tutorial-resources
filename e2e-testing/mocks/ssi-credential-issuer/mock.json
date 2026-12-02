@@ -1,0 +1,4 @@
+{
+  "product": "ssi-credential-issuer",
+  "basePath": "/mock/ssi-credential-issuer/api/issuer"
+}

@@ -1,0 +1,35 @@
+{
+  "name": "technical user: create",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/mock/portal/api/administration/serviceaccount/owncompany/serviceaccounts"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": [
+      {
+        "serviceAccountId": "5e1a0c6e-0000-4000-8000-00000000a5a1",
+        "clientId": "sa-e2e",
+        "name": "{{jsonPath request.body '$.name'}}",
+        "authenticationType": "SECRET",
+        "secret": "e2e-secret",
+        "roles": [
+          {
+            "roleId": "5e1a0c6e-0000-4000-8000-0000000000e1",
+            "roleName": "Connector User"
+          }
+        ]
+      }
+    ],
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "scenarioName": "sa",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "Created"
+}

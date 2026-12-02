@@ -1,0 +1,25 @@
+meta {
+  name: Prepare: job is Started
+  type: http
+  seq: 1
+}
+
+put {
+  url: {{mockAdmin}}/scenarios/job/state
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "state": "Started"
+  }
+}
+
+assert {
+  res.status: lt 300
+}
+
+docs {
+  A job your TCK registers (any depth but 10) completes with one relationship of global asset urn:uuid:5e1a0c6e-0000-4000-8000-0000000a55e1.
+}

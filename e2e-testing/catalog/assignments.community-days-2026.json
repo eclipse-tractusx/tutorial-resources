@@ -3,32 +3,140 @@
   "event": "7th Eclipse Tractus-X Community Days, 3-4 December 2026",
   "sample": false,
   "assignments": [
-    {"team": "team-01", "teamName": "Team 01 · Session 1 · Thu 3 Dec, 14:15", "productId": "sldt-digital-twin-registry"},
-    {"team": "team-02", "teamName": "Team 02 · Session 1 · Thu 3 Dec, 14:15", "productId": "sldt-digital-twin-registry", "scenario": "A partner only sees the twins and identifiers it is allowed to see."},
-    {"team": "team-03", "teamName": "Team 03 · Session 1 · Thu 3 Dec, 14:15", "productId": "sldt-digital-twin-registry", "scenario": "A twin that does not exist is answered with 404."},
-    {"team": "team-04", "teamName": "Team 04 · Session 1 · Thu 3 Dec, 14:15", "productId": "tractusx-edc"},
-    {"team": "team-05", "teamName": "Team 05 · Session 1 · Thu 3 Dec, 14:15", "productId": "tractusx-edc", "scenario": "Data is served with a valid EDR token and refused without one."},
-    {"team": "team-06", "teamName": "Team 06 · Session 1 · Thu 3 Dec, 14:15", "productId": "tractusx-edc", "scenario": "A push transfer delivers the data to the partner's endpoint."},
-    {"team": "team-07", "teamName": "Team 07 · Session 1 · Thu 3 Dec, 14:15", "productId": "tractusx-edc", "scenario": "A partner without the required credential is refused the contract."},
-    {"team": "team-08", "teamName": "Team 08 · Session 1 · Thu 3 Dec, 14:15", "productId": "tractusx-identityhub"},
-    {"team": "team-09", "teamName": "Team 09 · Session 1 · Thu 3 Dec, 14:15", "productId": "bpn-did-resolution-service"},
-    {"team": "team-10", "teamName": "Team 10 · Session 2 · Thu 3 Dec, after the coffee break", "productId": "sldt-digital-twin-registry"},
-    {"team": "team-11", "teamName": "Team 11 · Session 2 · Thu 3 Dec, after the coffee break", "productId": "sldt-digital-twin-registry", "scenario": "A partner only sees the twins and identifiers it is allowed to see."},
-    {"team": "team-12", "teamName": "Team 12 · Session 2 · Thu 3 Dec, after the coffee break", "productId": "sldt-digital-twin-registry", "scenario": "A twin that does not exist is answered with 404."},
-    {"team": "team-13", "teamName": "Team 13 · Session 2 · Thu 3 Dec, after the coffee break", "productId": "tractusx-edc"},
-    {"team": "team-14", "teamName": "Team 14 · Session 2 · Thu 3 Dec, after the coffee break", "productId": "tractusx-edc", "scenario": "Data is served with a valid EDR token and refused without one."},
-    {"team": "team-15", "teamName": "Team 15 · Session 2 · Thu 3 Dec, after the coffee break", "productId": "tractusx-edc", "scenario": "A push transfer delivers the data to the partner's endpoint."},
-    {"team": "team-16", "teamName": "Team 16 · Session 2 · Thu 3 Dec, after the coffee break", "productId": "tractusx-edc", "scenario": "A partner without the required credential is refused the contract."},
-    {"team": "team-17", "teamName": "Team 17 · Session 2 · Thu 3 Dec, after the coffee break", "productId": "tractusx-identityhub"},
-    {"team": "team-18", "teamName": "Team 18 · Session 2 · Thu 3 Dec, after the coffee break", "productId": "bpn-did-resolution-service"},
-    {"team": "team-19", "teamName": "Team 19 · Session 3 · Fri 4 Dec, 09:30", "productId": "sldt-digital-twin-registry"},
-    {"team": "team-20", "teamName": "Team 20 · Session 3 · Fri 4 Dec, 09:30", "productId": "sldt-digital-twin-registry", "scenario": "A partner only sees the twins and identifiers it is allowed to see."},
-    {"team": "team-21", "teamName": "Team 21 · Session 3 · Fri 4 Dec, 09:30", "productId": "sldt-digital-twin-registry", "scenario": "A twin that does not exist is answered with 404."},
-    {"team": "team-22", "teamName": "Team 22 · Session 3 · Fri 4 Dec, 09:30", "productId": "tractusx-edc"},
-    {"team": "team-23", "teamName": "Team 23 · Session 3 · Fri 4 Dec, 09:30", "productId": "tractusx-edc", "scenario": "Data is served with a valid EDR token and refused without one."},
-    {"team": "team-24", "teamName": "Team 24 · Session 3 · Fri 4 Dec, 09:30", "productId": "tractusx-edc", "scenario": "A push transfer delivers the data to the partner's endpoint."},
-    {"team": "team-25", "teamName": "Team 25 · Session 3 · Fri 4 Dec, 09:30", "productId": "tractusx-edc", "scenario": "A partner without the required credential is refused the contract."},
-    {"team": "team-26", "teamName": "Team 26 · Session 3 · Fri 4 Dec, 09:30", "productId": "tractusx-identityhub"},
-    {"team": "team-27", "teamName": "Team 27 · Session 3 · Fri 4 Dec, 09:30", "productId": "bpn-did-resolution-service"}
+    {
+      "team": "team-01",
+      "teamName": "Team 01 · Session 1 · Thu 3 Dec, 14:15",
+      "productId": "sldt-digital-twin-registry"
+    },
+    {
+      "team": "team-02",
+      "teamName": "Team 02 · Session 1 · Thu 3 Dec, 14:15",
+      "productId": "tractusx-edc"
+    },
+    {
+      "team": "team-03",
+      "teamName": "Team 03 · Session 1 · Thu 3 Dec, 14:15",
+      "productId": "tractusx-identityhub"
+    },
+    {
+      "team": "team-04",
+      "teamName": "Team 04 · Session 1 · Thu 3 Dec, 14:15",
+      "productId": "sldt-bpn-discovery"
+    },
+    {
+      "team": "team-05",
+      "teamName": "Team 05 · Session 1 · Thu 3 Dec, 14:15",
+      "productId": "bpdm"
+    },
+    {
+      "team": "team-06",
+      "teamName": "Team 06 · Session 1 · Thu 3 Dec, 14:15",
+      "productId": "portal"
+    },
+    {
+      "team": "team-07",
+      "teamName": "Team 07 · Session 1 · Thu 3 Dec, 14:15",
+      "productId": "industry-core-hub"
+    },
+    {
+      "team": "team-08",
+      "teamName": "Team 08 · Session 1 · Thu 3 Dec, 14:15",
+      "productId": "item-relationship-service"
+    },
+    {
+      "team": "team-09",
+      "teamName": "Team 09 · Session 1 · Thu 3 Dec, 14:15",
+      "productId": "puris"
+    },
+    {
+      "team": "team-10",
+      "teamName": "Team 10 · Session 2 · Thu 3 Dec, after the coffee break",
+      "productId": "sldt-digital-twin-registry"
+    },
+    {
+      "team": "team-11",
+      "teamName": "Team 11 · Session 2 · Thu 3 Dec, after the coffee break",
+      "productId": "tractusx-edc"
+    },
+    {
+      "team": "team-12",
+      "teamName": "Team 12 · Session 2 · Thu 3 Dec, after the coffee break",
+      "productId": "bpn-did-resolution-service"
+    },
+    {
+      "team": "team-13",
+      "teamName": "Team 13 · Session 2 · Thu 3 Dec, after the coffee break",
+      "productId": "sldt-discovery-finder"
+    },
+    {
+      "team": "team-14",
+      "teamName": "Team 14 · Session 2 · Thu 3 Dec, after the coffee break",
+      "productId": "sd-factory"
+    },
+    {
+      "team": "team-15",
+      "teamName": "Team 15 · Session 2 · Thu 3 Dec, after the coffee break",
+      "productId": "ssi-dim-wallet-stub"
+    },
+    {
+      "team": "team-16",
+      "teamName": "Team 16 · Session 2 · Thu 3 Dec, after the coffee break",
+      "productId": "portal"
+    },
+    {
+      "team": "team-17",
+      "teamName": "Team 17 · Session 2 · Thu 3 Dec, after the coffee break",
+      "productId": "traceability-foss"
+    },
+    {
+      "team": "team-18",
+      "teamName": "Team 18 · Session 2 · Thu 3 Dec, after the coffee break",
+      "productId": "knowledge-agents"
+    },
+    {
+      "team": "team-19",
+      "teamName": "Team 19 · Session 3 · Fri 4 Dec, 09:30",
+      "productId": "sldt-digital-twin-registry"
+    },
+    {
+      "team": "team-20",
+      "teamName": "Team 20 · Session 3 · Fri 4 Dec, 09:30",
+      "productId": "tractusx-identityhub"
+    },
+    {
+      "team": "team-21",
+      "teamName": "Team 21 · Session 3 · Fri 4 Dec, 09:30",
+      "productId": "bpn-did-resolution-service"
+    },
+    {
+      "team": "team-22",
+      "teamName": "Team 22 · Session 3 · Fri 4 Dec, 09:30",
+      "productId": "sldt-semantic-hub"
+    },
+    {
+      "team": "team-23",
+      "teamName": "Team 23 · Session 3 · Fri 4 Dec, 09:30",
+      "productId": "dataspace-mgm"
+    },
+    {
+      "team": "team-24",
+      "teamName": "Team 24 · Session 3 · Fri 4 Dec, 09:30",
+      "productId": "ssi-credential-issuer"
+    },
+    {
+      "team": "team-25",
+      "teamName": "Team 25 · Session 3 · Fri 4 Dec, 09:30",
+      "productId": "managed-simple-data-exchanger"
+    },
+    {
+      "team": "team-26",
+      "teamName": "Team 26 · Session 3 · Fri 4 Dec, 09:30",
+      "productId": "managed-service-orchestrator"
+    },
+    {
+      "team": "team-27",
+      "teamName": "Team 27 · Session 3 · Fri 4 Dec, 09:30",
+      "productId": "data-exchange-test-service"
+    }
   ]
 }

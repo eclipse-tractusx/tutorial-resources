@@ -137,6 +137,55 @@ def check_spec(name: str, spec: dict, products: dict, steps: set[str]) -> list[s
 # next to it says the same.
 TOOLBOX_ICON = '![](../assets/toolbox/toolbox-app-icon-small.png){ width="20" style="vertical-align: middle" }'
 
+# The systems a spec can ask the developer toolbox for (tck.toolbox.needs), in
+# print order, and the ones the toolbox has today (reference/toolbox.md).
+SYSTEMS = {
+    "connector": "Connector",
+    "wallet": "Wallet",
+    "bdrs": "BDRS",
+    "dtr": "Digital Twin Registry",
+    "submodel-server": "Submodel server",
+    "discovery-finder": "Discovery Finder",
+    "bpn-discovery": "BPN Discovery",
+    "irs": "IRS",
+    "portal": "Portal backend",
+}
+IN_TOOLBOX = {"connector", "wallet", "bdrs", "dtr"}
+API_ONLY = "None: API tests"
+
+
+def needs_list(spec: dict) -> str:
+    needs = spec["tck"]["toolbox"]["needs"]
+    return ", ".join(SYSTEMS[n] for n in SYSTEMS if n in needs) or API_ONLY
+
+
+def render_toolbox(spec: dict) -> list[str]:
+    toolbox = spec["tck"]["toolbox"]
+    lines = ["### Systems the run needs", ""]
+    if not toolbox["needs"]:
+        lines += [
+            "**None from the [developer toolbox](../reference/toolbox.md).** The tests call the product's "
+            "own API with a token from its own identity provider: deploy the product, and nothing else.",
+            "",
+        ]
+    else:
+        lines += [
+            "Next to the product itself, a run needs these systems. The "
+            "[developer toolbox](../reference/toolbox.md) has to provide them.",
+            "",
+            "| System | In the developer toolbox today |",
+            "| --- | --- |",
+            *[
+                f"| {SYSTEMS[n]} | " + ("Yes" if n in IN_TOOLBOX else "**No: to add**") + " |"
+                for n in SYSTEMS
+                if n in toolbox["needs"]
+            ],
+            "",
+        ]
+        if toolbox.get("note"):
+            lines += [f"Also: {' '.join(toolbox['note'].split())}", ""]
+    return lines
+
 
 def code(text: str) -> str:
     return f"`{text}`"
@@ -180,6 +229,41 @@ def step_table(steps: list[dict]) -> list[str]:
     return lines
 
 
+STARTER_KIT_TOOLBOX = "https://eclipse-tractusx.github.io/tractusx-starter-kit/#/configure?target=toolbox"
+MOCKS = "https://github.com/eclipse-tractusx/tutorial-resources/tree/main/e2e-testing/mocks"
+
+
+def render_stages(spec: dict) -> list[str]:
+    product = spec["product"]
+    in_workshop = spec["tck"].get("runsInWorkshop")
+    stage1 = (
+        "The product runs in the workshop environment, next to the connectors, wallets and registry: run your "
+        "TCK against it in the Test Suite."
+        if in_workshop
+        else f"The product is a WireMock in the Community Days cluster, next to the real connectors, wallets and "
+        f"registry: its address is on your handout. The [mock and its Bruno collection]({MOCKS}/{product}) answer "
+        "every call of this spec, including the refusals. Click through the collection once to see the API, then "
+        "build and run your TCK against the mock in the Test Suite."
+    )
+    return [
+        "### Run it in two stages",
+        "",
+        "| Stage | Where | What you do |",
+        "| --- | --- | --- |",
+        f"| 1 · Workshop | {'Workshop environment' if in_workshop else 'WireMock of the product'} | {stage1} |",
+        f"| 2 · Pull request | Developer toolbox in a GitHub runner, with the product deployed from its Helm chart | "
+        f"In the [Starter Kit configurator]({STARTER_KIT_TOOLBOX}), select **{product}** as your application and "
+        "download the bundle. Its workflow runs every TCK your `.tractusx` names under `e2eTests`. On your machine: "
+        "`tx-toolbox testlab run tck/e2e/index.yaml`. |",
+        "",
+        "The tests do not change between the stages: only the addresses in the variables do.",
+        "",
+    ]
+
+
+SIDE_LABEL = {"provider": "Product as provider", "consumer": "Product as consumer"}
+
+
 def render_test(n: int, test: dict) -> list[str]:
     kinds = " · ".join(KIND_LABEL[k] for k in test["kinds"])
     title = f"### Test {n} · {test['name']}"
@@ -188,7 +272,8 @@ def render_test(n: int, test: dict) -> list[str]:
     lines = [
         title,
         "",
-        f"`tests/{test['file']}` · id `{test['id']}` · **{kinds}**",
+        f"`tests/{test['file']}` · id `{test['id']}` · **{kinds}**"
+        + (f" · **{SIDE_LABEL[test['side']]}**" if test.get("side") else ""),
         "",
         f"**Proves:** {test['proves']}",
         "",
@@ -296,6 +381,8 @@ def render_spec(path: Path, spec: dict, product: dict) -> str:
         f"**Workflow input `run-in-toolbox`:** `{str(workflow.get('runInToolbox', True)).lower()}`."
         + (f" {workflow['note']}" if workflow.get("note") else ""),
         "",
+        *render_toolbox(spec),
+        *render_stages(spec),
         "## 4 · The tests",
         "",
         "Every row is one step. Every ☐ is one `validate` entry. The step names are TestLab's own: "
@@ -351,8 +438,16 @@ def render_index(specs: list[tuple[Path, dict]], products: dict) -> str:
         run = f"{TOOLBOX_ICON} Yes" if spec["tck"].get("runsInWorkshop") else "Build and compile only"
         status = "Proven" if spec["status"] == "proven" else "Draft"
         rows.append(
-            f"| [{product['name']}]({path.stem}.md) | {spec['inOneSentence'].strip()} | {tests} | {run} | {status} |"
+            f"| [{product['name']}]({path.stem}.md) | {spec['inOneSentence'].strip()} | {tests} "
+            f"| {needs_list(spec)} | {run} | {status} |"
         )
+    gaps = []
+    for n, label in SYSTEMS.items():
+        users = [products[s["product"]]["name"] for _, s in specs if n in s["tck"]["toolbox"]["needs"]]
+        if users:
+            today = "Yes" if n in IN_TOOLBOX else "**No: to add**"
+            gaps.append(f"| {label} | {today} | {len(users)} | {', '.join(users)} |")
+    api_only = [products[s["product"]]["name"] for _, s in specs if not s["tck"]["toolbox"]["needs"]]
     return "\n".join(
         [
             GENERATED.format(source="*.yaml"),
@@ -367,15 +462,29 @@ def render_index(specs: list[tuple[Path, dict]], products: dict) -> str:
             "",
             "## Pick your product",
             "",
-            "| Product | What the test proves | Tests | Runs in the workshop | Spec |",
-            "| --- | --- | --- | --- | --- |",
+            "| Product | What the test proves | Tests | Needs from the toolbox | Runs in the workshop | Spec |",
+            "| --- | --- | --- | --- | --- | --- |",
             *rows,
+            "",
+            f"**{API_ONLY}:** the tests call the product's own API with a token from its own identity "
+            "provider. A run needs the product and nothing else.",
             "",
             f"{TOOLBOX_ICON} **Yes:** the test runs against the [developer toolbox](../reference/toolbox.md), "
             "the small Eclipse Tractus-X dataspace the workflow starts in the GitHub runner.",
             "",
             "**Proven:** a TCK built from the spec passed in GitHub Actions. **Draft:** not run end to end yet. "
             "If something in a draft does not hold, tell a facilitator: your finding fixes the spec.",
+            "",
+            "## What the developer toolbox has to provide",
+            "",
+            "Each spec lists the systems a run needs next to the product (`tck.toolbox.needs`). "
+            "Together they are the shopping list for the [developer toolbox](../reference/toolbox.md):",
+            "",
+            "| System | In the toolbox today | Specs | Needed by |",
+            "| --- | --- | --- | --- |",
+            *gaps,
+            "",
+            f"No system at all, API tests only: {', '.join(api_only)}.",
             "",
             "## Every spec has the same eight parts",
             "",
@@ -404,7 +513,11 @@ def render_index(specs: list[tuple[Path, dict]], products: dict) -> str:
             "",
             "| Rule | Why |",
             "| --- | --- |",
-            "| At least one **positive** test and one **negative** test | A test that only ever says yes proves nothing |",
+            "| At least **five tests**, with at least one **positive** and one **negative** | A test that only ever says yes proves nothing, and each person of the team builds at least one |",
+            "| **Both sides** when the product does both: tests as **provider** and tests as **consumer** (`side`) | The team can split: one builds the provider side, one the consumer side |",
+            "| **Provider side**: the product offers known data, TestLab takes it as the partner, and the checks compare what arrived with what was offered | It proves the data really left the product, unchanged |",
+            "| **Consumer side**: TestLab mocks the provider with known data (`mock/api`, `mock/dtr`, offered with `connector/provider/create_mock_asset`), waits for the product to take it (`mock/wait/*`), and the checks confirm the product got exactly that data | It proves the product really fetched it, not that it only said so |",
+            "| Checks look at **content, shape and side effects**: the values sent come back, the answer matches the OpenAPI (`labs/validate/api_response`) or, for documents without one such as a DID document or a credential, a JSON schema in `schemas/`, copied from the ready ones in [`e2e-testing/schemas`](https://github.com/eclipse-tractusx/tutorial-resources/tree/main/e2e-testing/schemas), and a refused call leaves nothing behind | A status code alone proves little |",
             "| Each test **file** is listed under `tests:` in the manifest, and repeats its `id` as `namespace` | Otherwise it is not part of the project |",
             "| Only **steps the spec names** | They are TestLab's ready-made steps. An invented step does not compile |",
             "| Every **check** in the spec is a `validate` entry | The checks are what the test proves |",

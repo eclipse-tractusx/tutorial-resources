@@ -1,0 +1,26 @@
+{
+  "name": "ask",
+  "priority": 3,
+  "request": {
+    "method": "POST",
+    "urlPath": "/mock/knowledge-agents/api/agent",
+    "bodyPatterns": [
+      {
+        "contains": "ASK"
+      }
+    ]
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/sparql-results+json"
+    },
+    "jsonBody": {
+      "head": {},
+      "boolean": true
+    },
+    "transformers": [
+      "response-template"
+    ]
+  }
+}

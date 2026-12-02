@@ -30,10 +30,14 @@ Trace-X is the traceability application: it shows a company's parts and their su
 ```text
 tck/e2e/
 ├── index.yaml                # the manifest
-└── tests/
-    ├── as_built_parts.yaml
-    ├── investigation_reaches_supplier.yaml   (optional)
-    └── no_token_is_refused.yaml
+├── tests/
+│   ├── as_built_parts.yaml
+│   ├── investigation_reaches_supplier.yaml   (optional)
+│   ├── no_token_is_refused.yaml
+│   ├── investigation_from_supplier_arrives.yaml
+│   └── closed_investigation_reaches_supplier.yaml
+└── schemas/
+    └── shell_descriptor.json
 
 .tractusx                     # e2eTest: tck/e2e
 .github/workflows/e2e-test.yml
@@ -59,7 +63,37 @@ tck/e2e/
 | `client_id` | `variable/type/string`, `source: input`, `scope: engine` | The technical user the test calls the product as. | – | Supplied when the TCK runs |
 | `client_secret` | `variable/type/string`, `source: input`, `scope: engine` | Its secret. Supplied when the TCK runs, never written into a file. | – | Supplied when the TCK runs |
 
+**Schemas** (`env.schemas`)
+
+| id | File | What it checks | Copy it from |
+| --- | --- | --- | --- |
+| `shell_descriptor` | `schemas/shell_descriptor.json` | The AAS shell descriptor. Every answer that returns a twin is held to it. | `schemas/shell_descriptor.json` |
+
 **Runs in the workshop:** No: build, validate and compile today; run where the product is deployed. **Workflow input `run-in-toolbox`:** `false`. Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.
+
+### Systems the run needs
+
+Next to the product itself, a run needs these systems. The [developer toolbox](../reference/toolbox.md) has to provide them.
+
+| System | In the developer toolbox today |
+| --- | --- |
+| Connector | Yes |
+| Wallet | Yes |
+| BDRS | Yes |
+| Digital Twin Registry | Yes |
+| Submodel server | **No: to add** |
+| IRS | **No: to add** |
+
+Also: Trace-X on two sides, the sender's and its supplier's.
+
+### Run it in two stages
+
+| Stage | Where | What you do |
+| --- | --- | --- |
+| 1 · Workshop | WireMock of the product | The product is a WireMock in the Community Days cluster, next to the real connectors, wallets and registry: its address is on your handout. The [mock and its Bruno collection](https://github.com/eclipse-tractusx/tutorial-resources/tree/main/e2e-testing/mocks/traceability-foss) answer every call of this spec, including the refusals. Click through the collection once to see the API, then build and run your TCK against the mock in the Test Suite. |
+| 2 · Pull request | Developer toolbox in a GitHub runner, with the product deployed from its Helm chart | In the [Starter Kit configurator](https://eclipse-tractusx.github.io/tractusx-starter-kit/#/configure?target=toolbox), select **traceability-foss** as your application and download the bundle. Its workflow runs every TCK your `.tractusx` names under `e2eTests`. On your machine: `tx-toolbox testlab run tck/e2e/index.yaml`. |
+
+The tests do not change between the stages: only the addresses in the variables do.
 
 ## 4 · The tests
 
@@ -80,7 +114,7 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 
 ### Test 2 · An investigation reaches the supplier (optional)
 
-`tests/investigation_reaches_supplier.yaml` · id `investigation-reaches-supplier` · **Journey · Positive**
+`tests/investigation_reaches_supplier.yaml` · id `investigation-reaches-supplier` · **Journey · Positive** · **Product as provider**
 
 **Proves:** Quality notifications travel through the dataspace, not by e-mail.
 
@@ -104,6 +138,36 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
 | 1 | GET /assets/as-built, without an Authorization header. | `http/http_request` | ☐ The answer is 401. |
+
+### Test 4 · An investigation the supplier sends arrives in the product
+
+`tests/investigation_from_supplier_arrives.yaml` · id `investigation-from-supplier-arrives` · **Journey · Positive** · **Product as consumer**
+
+**Proves:** Trace-X works as a receiver too: a partner's notification arrives with its content.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
+| 2 | On the supplier's Trace-X, create an investigation on a part the product built, with a known description, and approve it. | `http/http_request` | ☐ The answer is 2XX with an id. |
+| 3 | On the product, list received notifications until it appears, at most 5 minutes. | `flow/retry` | – |
+| 4 | Read the received notification. | `http/http_request` | ☐ Its description is the one the supplier sent.<br/>☐ It names the supplier's BPN as sender.<br/>☐ Its status is RECEIVED. |
+
+### Test 5 · Closing an investigation updates it on the supplier's side
+
+`tests/closed_investigation_reaches_supplier.yaml` · id `closed-investigation-reaches-supplier` · **Journey · Positive** · **Product as provider**
+
+**Proves:** Status changes travel both ways, not only the first message.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
+| 2 | Send an investigation as in test 2 and wait until the supplier received it. | `http/http_request` | – |
+| 3 | POST /notifications/{id}/close with a reason. | `http/http_request` | ☐ The answer is 2XX. |
+| 4 | On the supplier's Trace-X, read the notification until its status changes, at most 5 minutes. | `flow/retry` | ☐ The status is CLOSED.<br/>☐ The reason is the one sent. |
 
 ## 5 · Break it on purpose
 
@@ -129,7 +193,7 @@ Attach or paste [the raw spec](traceability-foss.yaml), then send:
 ```text
 Build the E2E test project for Trace-X (Traceability FOSS) in tck/e2e, exactly as the spec
 traceability-foss.yaml describes it. The manifest id is traceability-foss-e2e; every test
-file repeats it as namespace. Write the required tests first: as_built_parts.yaml, no_token_is_refused.yaml.
+file repeats it as namespace. Write the required tests first: as_built_parts.yaml, no_token_is_refused.yaml, investigation_from_supplier_arrives.yaml, closed_investigation_reaches_supplier.yaml.
 Use only the steps the spec names, and look each one up in the block catalog
 before you write its inputs. Every check in the spec becomes one validate entry.
 Addresses, BPNs and secrets are variables, never values in a test.
@@ -142,6 +206,8 @@ The [definition of done](index.md#done-when) for every product, and:
 
 - [ ] `tests/as_built_parts.yaml` is green.
 - [ ] `tests/no_token_is_refused.yaml` is green.
+- [ ] `tests/investigation_from_supplier_arrives.yaml` is green.
+- [ ] `tests/closed_investigation_reaches_supplier.yaml` is green.
 
 ## Sources
 

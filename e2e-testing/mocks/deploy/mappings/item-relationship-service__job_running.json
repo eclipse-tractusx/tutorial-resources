@@ -1,0 +1,27 @@
+{
+  "name": "job running",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPathPattern": "/mock/item-relationship-service/irs/jobs/([^/]+)"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "job": {
+        "id": "{{request.pathSegments.[4]}}",
+        "state": "RUNNING"
+      },
+      "relationships": [],
+      "tombstones": []
+    },
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "scenarioName": "job",
+  "requiredScenarioState": "Running"
+}

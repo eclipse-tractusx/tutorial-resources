@@ -1,0 +1,25 @@
+{
+  "name": "malformed query",
+  "priority": 2,
+  "request": {
+    "method": "POST",
+    "urlPath": "/mock/knowledge-agents/api/agent",
+    "bodyPatterns": [
+      {
+        "contains": "SELEKT"
+      }
+    ]
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "Content-Type": "application/sparql-results+json"
+    },
+    "jsonBody": {
+      "error": "Lexical error"
+    },
+    "transformers": [
+      "response-template"
+    ]
+  }
+}

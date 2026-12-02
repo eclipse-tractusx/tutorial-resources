@@ -1,0 +1,25 @@
+{
+  "name": "no token: GET /assets/as-built",
+  "priority": 1,
+  "request": {
+    "method": "GET",
+    "urlPathPattern": "/mock/traceability-foss/api/assets/as-built",
+    "headers": {
+      "Authorization": {
+        "absent": true
+      }
+    }
+  },
+  "response": {
+    "status": 401,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "error": "unauthorized"
+    },
+    "transformers": [
+      "response-template"
+    ]
+  }
+}

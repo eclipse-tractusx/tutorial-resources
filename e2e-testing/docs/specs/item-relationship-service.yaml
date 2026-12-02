@@ -34,6 +34,10 @@ tck:
     engine: []
     sut: []
   runsInWorkshop: false
+  toolbox:
+    needs: [connector, wallet, bdrs, dtr, submodel-server, discovery-finder, bpn-discovery]
+    note: >-
+      Linked test twins in the registry, so the IRS has a tree to crawl.
   workflow:
     runInToolbox: false
     note: >-
@@ -67,6 +71,11 @@ tck:
     kind: input
     scope: engine
     what: Its secret. Supplied when the TCK runs, never written into a file.
+  schemas:
+  - id: shell_descriptor
+    file: shell_descriptor.json
+    what: The AAS shell descriptor. Every answer that returns a twin is held to it.
+    copyFrom: schemas/shell_descriptor.json
 tests:
 - file: job_completes.yaml
   id: job-completes
@@ -76,6 +85,7 @@ tests:
   - positive
   - contract
   proves: The IRS can follow a part through the dataspace and give its children back.
+  side: consumer
   execution:
   - do: Get a token with the client credentials.
     step: security/oauth2/client_credentials
@@ -84,15 +94,20 @@ tests:
   - do: POST /jobs with key {globalAssetId, bpn}, aspects [SingleLevelBomAsBuilt], depth 1.
     step: http/http_request
     check:
-    - The answer is 201 with a job id.
+    - The answer is 201.
+    - The body matches JobHandle from the IRS OpenAPI.
+    - id is a UUID.
   - do: GET /jobs/{id} until its state is COMPLETED or ERROR, at most 5 minutes.
     step: flow/retry
   - do: Read the job.
     step: http/http_request
     check:
-    - state is COMPLETED.
-    - relationships is not empty.
-    - Every relationship's catenaXId is global_asset_id.
+    - The body matches Jobs from the IRS OpenAPI.
+    - job.state is COMPLETED and job.exception is empty.
+    - job.globalAssetId is global_asset_id.
+    - relationships is not empty, and every relationship's catenaXId is global_asset_id.
+    - Every relationship has a linkedItem with a childCatenaXId.
+    - 'tombstones is empty: no part of the tree failed.'
 - file: malformed_key_is_refused.yaml
   id: malformed-key-is-refused
   name: A job with a malformed key is refused
@@ -108,13 +123,106 @@ tests:
     step: http/http_request
     check:
     - The answer is 400.
+    - The body matches ErrorResponse from the IRS OpenAPI.
+    - The message names globalAssetId.
+  - do: GET /jobs.
+    step: http/http_request
+    check:
+    - 'No job with the malformed globalAssetId is listed: nothing was registered.'
+- file: job_is_cancelled.yaml
+  id: job-is-cancelled
+  name: A running job can be cancelled
+  kinds:
+  - contract
+  - positive
+  proves: A job that is no longer needed stops and stays stopped.
+  side: consumer
+  execution:
+  - do: Get a token with the client credentials.
+    step: security/oauth2/client_credentials
+    check:
+    - An access token is returned.
+  - do: POST /jobs for global_asset_id and owner_bpnl with depth 10, so that the job runs for a while.
+    step: http/http_request
+    check:
+    - The answer is 201.
+    - The body matches JobHandle from the IRS OpenAPI.
+  - do: PUT /jobs/{id} to cancel it.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - The body matches Job from the IRS OpenAPI.
+    - id is the job's id.
+  - do: GET /jobs/{id}.
+    step: http/http_request
+    check:
+    - job.state is CANCELED.
+    - job.completedOn is set.
+  - do: Wait 30 seconds and GET /jobs/{id} again.
+    step: http/http_request
+    check:
+    - 'job.state is still CANCELED: the job did not resume.'
+- file: policy_round_trip.yaml
+  id: policy-round-trip
+  name: A policy the IRS accepts in negotiations is registered, listed and removed
+  kinds:
+  - contract
+  - positive
+  proves: The policy store decides which offers the IRS accepts, and it can be changed through the API.
+  execution:
+  - do: Get a token with the client credentials.
+    step: security/oauth2/client_credentials
+    check:
+    - An access token is returned.
+  - do: Mint a policy id.
+    step: util/generate_uuid
+  - do: POST /policies with the policy id, owner_bpnl as business partner number, a validUntil date in the future and the framework agreement and usage purpose of the test twin's offer.
+    step: http/http_request
+    check:
+    - The answer is 201.
+    - The body matches CreatePoliciesResponse from the IRS OpenAPI.
+    - policyId is the minted id.
+  - do: GET /policies.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - The policy id is listed under owner_bpnl.
+    - Its validUntil is the date sent.
+  - do: DELETE /policies/{policyId}.
+    step: http/http_request
+    check:
+    - The answer is 200.
+  - do: GET /policies again.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - The policy id is not listed under any BPN.
+- file: aspect_models_listed.yaml
+  id: aspect-models-listed
+  name: The aspect models a job can ask for are listed
+  kinds:
+  - contract
+  - positive
+  proves: The IRS reaches the Semantic Hub, or its local models, and knows the aspect the main test asks for.
+  execution:
+  - do: Get a token with the client credentials.
+    step: security/oauth2/client_credentials
+    check:
+    - An access token is returned.
+  - do: GET /aspectmodels.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - The body matches AspectModels from the IRS OpenAPI.
+    - models holds an entry named SingleLevelBomAsBuilt with a urn and a version.
+    - Every model has a urn.
 breakItOnPurpose:
 - test: job_completes.yaml
   change: Use depth 0.
   expect: relationships is empty and the check fails.
 notInScope:
 - Batch jobs and ESS investigations.
-- Policy store administration.
+- 'A provider side: the IRS only consumes. Its tests run against twins TestLab offers as the mocked partner.'
 pitfalls:
 - 'Use flow/retry, never a fixed delay: crawling takes as long as the partners answer.'
 - The test twins must exist on the provider side before the run.

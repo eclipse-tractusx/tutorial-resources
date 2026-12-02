@@ -33,7 +33,9 @@ tck/e2e/
 └── tests/
     ├── finds_endpoints.yaml
     ├── unknown_type_finds_nothing.yaml
-    └── no_token_is_refused.yaml
+    ├── no_token_is_refused.yaml
+    ├── endpoint_round_trip.yaml
+    └── search_matches_the_api.yaml
 
 .tractusx                     # e2eTest: tck/e2e
 .github/workflows/e2e-test.yml
@@ -59,6 +61,19 @@ tck/e2e/
 | `client_secret` | `variable/type/string`, `source: input`, `scope: engine` | Its secret. Supplied when the TCK runs, never written into a file. | – | Supplied when the TCK runs |
 
 **Runs in the workshop:** No: build, validate and compile today; run where the product is deployed. **Workflow input `run-in-toolbox`:** `false`. Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.
+
+### Systems the run needs
+
+**None from the [developer toolbox](../reference/toolbox.md).** The tests call the product's own API with a token from its own identity provider: deploy the product, and nothing else.
+
+### Run it in two stages
+
+| Stage | Where | What you do |
+| --- | --- | --- |
+| 1 · Workshop | WireMock of the product | The product is a WireMock in the Community Days cluster, next to the real connectors, wallets and registry: its address is on your handout. The [mock and its Bruno collection](https://github.com/eclipse-tractusx/tutorial-resources/tree/main/e2e-testing/mocks/sldt-discovery-finder) answer every call of this spec, including the refusals. Click through the collection once to see the API, then build and run your TCK against the mock in the Test Suite. |
+| 2 · Pull request | Developer toolbox in a GitHub runner, with the product deployed from its Helm chart | In the [Starter Kit configurator](https://eclipse-tractusx.github.io/tractusx-starter-kit/#/configure?target=toolbox), select **sldt-discovery-finder** as your application and download the bundle. Its workflow runs every TCK your `.tractusx` names under `e2eTests`. On your machine: `tx-toolbox testlab run tck/e2e/index.yaml`. |
+
+The tests do not change between the stages: only the addresses in the variables do.
 
 ## 4 · The tests
 
@@ -102,6 +117,37 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | --- | --- | --- | --- |
 | 1 | POST the search of test 1, without an Authorization header. | `http/http_request` | ☐ The answer is 401. |
 
+### Test 4 · A discovery endpoint is registered, found and deleted
+
+`tests/endpoint_round_trip.yaml` · id `endpoint-round-trip` · **Journey · Positive · Contract**
+
+**Proves:** The finder returns what was registered and forgets it once deleted.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
+| 2 | Mint a type name that is new in every run. | `util/generate_uuid` | – |
+| 3 | POST /administration/connectors/discovery with that type and the URL of a test endpoint. | `http/http_request` | ☐ The answer is 201.<br/>☐ resourceId is returned, and type and endpointAddress are the ones sent. |
+| 4 | POST /administration/connectors/discovery/search with the type. | `http/http_request` | ☐ Exactly one endpoint is returned, with the address sent and the resourceId of the registration. |
+| 5 | DELETE /administration/connectors/discovery/{resourceId}. | `http/http_request` | ☐ The answer is 204. |
+| 6 | Search for the type again. | `http/http_request` | ☐ endpoints is empty. |
+
+### Test 5 · The search answer matches the finder's OpenAPI
+
+`tests/search_matches_the_api.yaml` · id `search-matches-the-api` · **Contract**
+
+**Proves:** Clients such as the EDC discovery can rely on the documented shape of the answer.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
+| 2 | POST the search of test 1. | `http/http_request` | – |
+| 3 | Check the answer against the finder's OpenAPI. | `labs/validate/api_response` | ☐ The status 200 is documented.<br/>☐ The body validates against the documented schema. |
+
 ## 5 · Break it on purpose
 
 A check that cannot fail proves nothing. Make each change once, see the test go red for this reason, and change it back.
@@ -118,6 +164,7 @@ A check that cannot fail proves nothing. Make each change once, see the test go 
 ## 7 · Not in this spec
 
 - Registering and deleting endpoints: that needs the administrator role.
+- Provider and consumer sides: the service exchanges no data in the dataspace, so its tests call its API only.
 
 ## 8 · Give it to your assistant
 
@@ -126,7 +173,7 @@ Attach or paste [the raw spec](sldt-discovery-finder.yaml), then send:
 ```text
 Build the E2E test project for Discovery Finder in tck/e2e, exactly as the spec
 sldt-discovery-finder.yaml describes it. The manifest id is discovery-finder-e2e; every test
-file repeats it as namespace. Write the required tests first: finds_endpoints.yaml, unknown_type_finds_nothing.yaml, no_token_is_refused.yaml.
+file repeats it as namespace. Write the required tests first: finds_endpoints.yaml, unknown_type_finds_nothing.yaml, no_token_is_refused.yaml, endpoint_round_trip.yaml, search_matches_the_api.yaml.
 Use only the steps the spec names, and look each one up in the block catalog
 before you write its inputs. Every check in the spec becomes one validate entry.
 Addresses, BPNs and secrets are variables, never values in a test.
@@ -140,6 +187,8 @@ The [definition of done](index.md#done-when) for every product, and:
 - [ ] `tests/finds_endpoints.yaml` is green.
 - [ ] `tests/unknown_type_finds_nothing.yaml` is green.
 - [ ] `tests/no_token_is_refused.yaml` is green.
+- [ ] `tests/endpoint_round_trip.yaml` is green.
+- [ ] `tests/search_matches_the_api.yaml` is green.
 
 ## Sources
 

@@ -1,0 +1,25 @@
+meta {
+  name: Prepare: execution is Success
+  type: http
+  seq: 1
+}
+
+put {
+  url: {{mockAdmin}}/scenarios/execution/state
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "state": "Success"
+  }
+}
+
+assert {
+  res.status: lt 300
+}
+
+docs {
+  A provisioned service, ready for your TCK to remove it.
+}

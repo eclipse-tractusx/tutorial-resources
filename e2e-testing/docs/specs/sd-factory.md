@@ -30,9 +30,14 @@ The SD Factory creates the Gaia-X self-descriptions of companies and their conne
 ```text
 tck/e2e/
 ├── index.yaml                # the manifest
-└── tests/
-    ├── legal_person.yaml
-    └── missing_bpn_is_refused.yaml
+├── tests/
+│   ├── legal_person.yaml
+│   ├── missing_bpn_is_refused.yaml
+│   ├── no_token_is_refused.yaml
+│   ├── unknown_registration_type_is_refused.yaml
+│   └── missing_address_is_refused.yaml
+└── schemas/
+    └── verifiable_credential.json
 
 .tractusx                     # e2eTest: tck/e2e
 .github/workflows/e2e-test.yml
@@ -58,7 +63,32 @@ tck/e2e/
 | `client_id` | `variable/type/string`, `source: input`, `scope: engine` | The technical user the test calls the product as. | – | Supplied when the TCK runs |
 | `client_secret` | `variable/type/string`, `source: input`, `scope: engine` | Its secret. Supplied when the TCK runs, never written into a file. | – | Supplied when the TCK runs |
 
+**Schemas** (`env.schemas`)
+
+| id | File | What it checks | Copy it from |
+| --- | --- | --- | --- |
+| `verifiable_credential` | `schemas/verifiable_credential.json` | A W3C verifiable credential: context, types, DID issuer, subject, validity dates. | `schemas/verifiable_credential.json` |
+
 **Runs in the workshop:** No: build, validate and compile today; run where the product is deployed. **Workflow input `run-in-toolbox`:** `false`. Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.
+
+### Systems the run needs
+
+Next to the product itself, a run needs these systems. The [developer toolbox](../reference/toolbox.md) has to provide them.
+
+| System | In the developer toolbox today |
+| --- | --- |
+| Wallet | Yes |
+
+Also: The wallet that signs the self-description.
+
+### Run it in two stages
+
+| Stage | Where | What you do |
+| --- | --- | --- |
+| 1 · Workshop | WireMock of the product | The product is a WireMock in the Community Days cluster, next to the real connectors, wallets and registry: its address is on your handout. The [mock and its Bruno collection](https://github.com/eclipse-tractusx/tutorial-resources/tree/main/e2e-testing/mocks/sd-factory) answer every call of this spec, including the refusals. Click through the collection once to see the API, then build and run your TCK against the mock in the Test Suite. |
+| 2 · Pull request | Developer toolbox in a GitHub runner, with the product deployed from its Helm chart | In the [Starter Kit configurator](https://eclipse-tractusx.github.io/tractusx-starter-kit/#/configure?target=toolbox), select **sd-factory** as your application and download the bundle. Its workflow runs every TCK your `.tractusx` names under `e2eTests`. On your machine: `tx-toolbox testlab run tck/e2e/index.yaml`. |
+
+The tests do not change between the stages: only the addresses in the variables do.
 
 ## 4 · The tests
 
@@ -75,7 +105,8 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
 | 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
-| 2 | POST /selfdescription with type LegalParticipant, holder_bpnl and a registration number. | `http/http_request` | ☐ The answer is 2XX.<br/>☐ The credential subject carries holder_bpnl.<br/>☐ A proof is present. |
+| 2 | POST /selfdescription with type LegalParticipant, holder_bpnl and a registration number. | `http/http_request` | ☐ The answer is 202, as the OpenAPI says: the request is accepted for processing.<br/>☐ No credential is in the answer; the signed credential is delivered later, where the factory is configured to send it. |
+| 3 | Read the signed credential where the factory delivered it. | `http/http_request` | ☐ credentialSubject names holder_bpnl and the registration number sent.<br/>☐ issuer is the factory's DID.<br/>☐ A proof is present and verifies against the issuer's DID document.<br/>☐ The credential validates against the verifiable_credential schema. |
 
 ### Test 2 · A request without a BPN is refused
 
@@ -88,7 +119,45 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
 | 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
-| 2 | POST the same request without the BPN. | `http/http_request` | ☐ The answer is 400. |
+| 2 | POST the same request without the BPN. | `http/http_request` | ☐ The answer is 400.<br/>☐ The message names the holder field.<br/>☐ No credential is delivered for the request. |
+
+### Test 3 · A request without a token is refused
+
+`tests/no_token_is_refused.yaml` · id `no-token-is-refused` · **Negative**
+
+**Proves:** Only an authorised caller can have a self-description signed.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | POST the request of legal_person.yaml without an Authorization header. | `http/http_request` | ☐ The answer is 401.<br/>☐ No credential is delivered for the request. |
+
+### Test 4 · A registration number of an unknown type is refused
+
+`tests/unknown_registration_type_is_refused.yaml` · id `unknown-registration-type-is-refused` · **Negative**
+
+**Proves:** The factory only accepts the registration number types of the API (taxID, vatID, EUID, EORI, leiCode).
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
+| 2 | POST the request of legal_person.yaml with registration number type passportID. | `http/http_request` | ☐ The answer is 400.<br/>☐ The message names registrationNumber or its type.<br/>☐ No credential is delivered for the request. |
+
+### Test 5 · A legal person without its address subdivision codes is refused
+
+`tests/missing_address_is_refused.yaml` · id `missing-address-is-refused` · **Negative**
+
+**Proves:** The required fields headquarterAddress.countrySubdivisionCode and legalAddress.countrySubdivisionCode are enforced.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
+| 2 | POST the request of legal_person.yaml without the two countrySubdivisionCode fields. | `http/http_request` | ☐ The answer is 400.<br/>☐ The message names the missing countrySubdivisionCode fields.<br/>☐ No credential is delivered for the request. |
 
 ## 5 · Break it on purpose
 
@@ -107,6 +176,7 @@ A check that cannot fail proves nothing. Make each change once, see the test go 
 
 - Service offerings.
 - Submitting to the clearing house.
+- Provider and consumer sides: the factory exchanges no data in the dataspace, so its tests call its API only.
 
 ## 8 · Give it to your assistant
 
@@ -115,7 +185,7 @@ Attach or paste [the raw spec](sd-factory.yaml), then send:
 ```text
 Build the E2E test project for Self-Description Factory in tck/e2e, exactly as the spec
 sd-factory.yaml describes it. The manifest id is sd-factory-e2e; every test
-file repeats it as namespace. Write the required tests first: legal_person.yaml, missing_bpn_is_refused.yaml.
+file repeats it as namespace. Write the required tests first: legal_person.yaml, missing_bpn_is_refused.yaml, no_token_is_refused.yaml, unknown_registration_type_is_refused.yaml, missing_address_is_refused.yaml.
 Use only the steps the spec names, and look each one up in the block catalog
 before you write its inputs. Every check in the spec becomes one validate entry.
 Addresses, BPNs and secrets are variables, never values in a test.
@@ -128,6 +198,9 @@ The [definition of done](index.md#done-when) for every product, and:
 
 - [ ] `tests/legal_person.yaml` is green.
 - [ ] `tests/missing_bpn_is_refused.yaml` is green.
+- [ ] `tests/no_token_is_refused.yaml` is green.
+- [ ] `tests/unknown_registration_type_is_refused.yaml` is green.
+- [ ] `tests/missing_address_is_refused.yaml` is green.
 
 ## Sources
 

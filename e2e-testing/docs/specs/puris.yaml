@@ -41,6 +41,10 @@ tck:
     - connector
     - dtr
   runsInWorkshop: false
+  toolbox:
+    needs: [connector, wallet, bdrs, dtr]
+    note: >-
+      PURIS itself on both sides, the supplier's and the customer's.
   workflow:
     runInToolbox: false
     note: >-
@@ -65,6 +69,15 @@ tck:
     scope: sut
     what: BPN of the supplier.
     example: BPNL000000000002
+  schemas:
+  - id: dcat_catalog
+    file: dcat_catalog.json
+    what: "A connector's DSP catalog: datasets with an id and at least one ODRL offer."
+    copyFrom: schemas/dcat_catalog.json
+  - id: shell_descriptor
+    file: shell_descriptor.json
+    what: The AAS shell descriptor. Every answer that returns a twin is held to it.
+    copyFrom: schemas/shell_descriptor.json
 tests:
 - file: offers_in_catalog.yaml
   id: offers-in-catalog
@@ -73,6 +86,7 @@ tests:
   - positive
   - contract
   proves: PURIS publishes its data through the connector, where partners can find it.
+  side: provider
   execution:
   - do: Query the supplier's catalog from the customer's connector.
     step: connector/consumer/query_catalog
@@ -87,6 +101,7 @@ tests:
   - positive
   - contract
   proves: The short-term data actually reaches the partner, for the right material.
+  side: provider
   execution:
   - do: Negotiate access to the supplier's registry.
     step: connector/discover/digital-twin-registry/auth
@@ -98,6 +113,8 @@ tests:
     - One twin is found.
   - do: Read the twin and find its ItemStock submodel descriptor.
     step: digital-twin-registry/consumer/dataplane/get_shell_descriptor
+    check:
+    - The twin validates against the shell_descriptor schema.
   - do: Negotiate the item stock offer and read the submodel through the data plane.
     step: connector/dataplane/http_request
     check:
@@ -115,6 +132,52 @@ tests:
     step: http/http_request
     check:
     - The answer is 401 or 403.
+- file: puris_pulls_partner_stock.yaml
+  id: puris-pulls-partner-stock
+  name: PURIS fetches a partner's item stock from TestLab and shows exactly it
+  kinds:
+  - journey
+  - positive
+  proves: "PURIS works as a customer too: it finds the partner's twin, pulls its ItemStock and shows the quantities the partner offered."
+  side: consumer
+  setup:
+  - do: Register a mock registry with a material twin for material_number and an ItemStock submodel.
+    step: mock/dtr
+  - do: Register a mock that answers the ItemStock submodel with a known quantity.
+    step: mock/api
+  - do: Offer the registry and the submodel mock on TestLab's connector.
+    step: connector/provider/create_mock_asset
+  execution:
+  - do: "Ask PURIS to refresh its partners' data: GET {puris_url}/materials/refresh with the X-API-KEY header."
+    step: http/http_request
+    check:
+    - The answer is 2XX.
+  - do: Wait for PURIS's request for the ItemStock at the mock.
+    step: mock/wait/dataplane/http_request
+    check:
+    - The request arrived through TestLab's data plane.
+  - do: GET {puris_url}/stockView/reported-material-stocks?ownMaterialNumber=<material_number, base64> until the partner's stock is there, at most 2 minutes.
+    step: flow/retry
+    check:
+    - The answer is 200.
+    - One entry is reported by TestLab's BPN, with exactly the quantity and unit the mock answered.
+  teardown:
+  - do: Delete the mock assets and their offers.
+    step: connector/provider/delete_asset
+- file: unknown_material_has_no_stock.yaml
+  id: unknown-material-has-no-stock
+  name: A material number the supplier never registered has no twin
+  kinds:
+  - negative
+  proves: PURIS does not publish twins for materials it does not know.
+  side: provider
+  execution:
+  - do: Negotiate access to the supplier's registry.
+    step: connector/discover/digital-twin-registry/auth
+  - do: Look up a material number that is new in every run.
+    step: digital-twin-registry/consumer/dataplane/lookup_shell
+    check:
+    - The list of shell ids is empty.
 breakItOnPurpose:
 - test: customer_reads_item_stock.yaml
   change: Look up another material number.

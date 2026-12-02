@@ -1,0 +1,28 @@
+{
+  "name": "refuse without subdivision codes",
+  "priority": 3,
+  "request": {
+    "method": "POST",
+    "urlPath": "/mock/sd-factory/api/v2.0.0/selfdescription",
+    "bodyPatterns": [
+      {
+        "matchesJsonPath": {
+          "expression": "$['headquarterAddress.countrySubdivisionCode']",
+          "absent": true
+        }
+      }
+    ]
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "error": "headquarterAddress.countrySubdivisionCode and legalAddress.countrySubdivisionCode are required"
+    },
+    "transformers": [
+      "response-template"
+    ]
+  }
+}

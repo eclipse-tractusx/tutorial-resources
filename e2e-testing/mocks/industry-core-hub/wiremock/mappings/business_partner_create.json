@@ -1,0 +1,21 @@
+{
+  "name": "business partner: create",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/mock/industry-core-hub/v1/partner-management/business-partner"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "name": "{{jsonPath request.body '$.name'}}",
+      "bpnl": "{{jsonPath request.body '$.bpnl'}}"
+    },
+    "transformers": [
+      "response-template"
+    ]
+  }
+}

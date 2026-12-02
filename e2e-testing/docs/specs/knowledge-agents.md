@@ -30,9 +30,14 @@ Knowledge Agents let partners ask questions across companies in SPARQL: the cons
 ```text
 tck/e2e/
 ├── index.yaml                # the manifest
-└── tests/
-    ├── federated_query.yaml
-    └── malformed_query.yaml
+├── tests/
+│   ├── federated_query.yaml
+│   ├── malformed_query.yaml
+│   ├── query_by_url.yaml
+│   ├── ask_query.yaml
+│   └── unknown_part_is_empty.yaml
+└── schemas/
+    └── sparql_results.json
 
 .tractusx                     # e2eTest: tck/e2e
 .github/workflows/e2e-test.yml
@@ -55,7 +60,34 @@ tck/e2e/
 | `agent_url` | `variable/type/string`, `source: input`, `scope: sut` | SPARQL endpoint of the consumer's agent. | `https://consumer-agent.example.org/api/agent` | Supplied when the TCK runs |
 | `agent_api_key` | `variable/type/string`, `source: input`, `scope: engine` | API key of the agent endpoint. Supplied at run time. | – | Supplied when the TCK runs |
 
+**Schemas** (`env.schemas`)
+
+| id | File | What it checks | Copy it from |
+| --- | --- | --- | --- |
+| `sparql_results` | `schemas/sparql_results.json` | SPARQL 1.1 JSON results: bindings for SELECT, a boolean for ASK. | `schemas/sparql_results.json` |
+
 **Runs in the workshop:** No: build, validate and compile today; run where the product is deployed. **Workflow input `run-in-toolbox`:** `false`. Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.
+
+### Systems the run needs
+
+Next to the product itself, a run needs these systems. The [developer toolbox](../reference/toolbox.md) has to provide them.
+
+| System | In the developer toolbox today |
+| --- | --- |
+| Connector | Yes |
+| Wallet | Yes |
+| BDRS | Yes |
+
+Also: Connectors built with the agent plane, and a provisioning agent.
+
+### Run it in two stages
+
+| Stage | Where | What you do |
+| --- | --- | --- |
+| 1 · Workshop | WireMock of the product | The product is a WireMock in the Community Days cluster, next to the real connectors, wallets and registry: its address is on your handout. The [mock and its Bruno collection](https://github.com/eclipse-tractusx/tutorial-resources/tree/main/e2e-testing/mocks/knowledge-agents) answer every call of this spec, including the refusals. Click through the collection once to see the API, then build and run your TCK against the mock in the Test Suite. |
+| 2 · Pull request | Developer toolbox in a GitHub runner, with the product deployed from its Helm chart | In the [Starter Kit configurator](https://eclipse-tractusx.github.io/tractusx-starter-kit/#/configure?target=toolbox), select **knowledge-agents** as your application and download the bundle. Its workflow runs every TCK your `.tractusx` names under `e2eTests`. On your machine: `tx-toolbox testlab run tck/e2e/index.yaml`. |
+
+The tests do not change between the stages: only the addresses in the variables do.
 
 ## 4 · The tests
 
@@ -63,7 +95,7 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 
 ### Test 1 · A federated query is answered
 
-`tests/federated_query.yaml` · id `federated-query` · **Journey · Positive · Contract**
+`tests/federated_query.yaml` · id `federated-query` · **Journey · Positive · Contract** · **Product as consumer**
 
 **Proves:** A question crosses the dataspace and comes back with the partner's facts.
 
@@ -71,7 +103,7 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
-| 1 | POST a SELECT query (application/sparql-query) that asks the provider's graph for one part. | `http/http_request` | ☐ The answer is 200.<br/>☐ results.bindings is not empty. |
+| 1 | POST a SELECT query (application/sparql-query) that asks the provider's graph for one part. | `http/http_request` | ☐ The answer is 200 in application/sparql-results+json.<br/>☐ Exactly one binding is returned, and its values are the ones the provider's graph holds for that part.<br/>☐ The body validates against the sparql_results schema. |
 
 ### Test 2 · A malformed query is refused
 
@@ -83,7 +115,43 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
-| 1 | POST a query with a syntax error. | `http/http_request` | ☐ The answer is 400. |
+| 1 | POST a query with a syntax error. | `http/http_request` | ☐ The answer is 400.<br/>☐ No result bindings are in the body. |
+
+### Test 3 · A query sent in the URL gets the same answer
+
+`tests/query_by_url.yaml` · id `query-by-url` · **Contract · Positive** · **Product as consumer**
+
+**Proves:** The agent takes a query both as a request body and as a URL parameter.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | GET the agent with the query of federated_query.yaml as the query URL parameter, and the API key. | `http/http_request` | ☐ The answer is 200.<br/>☐ The bindings are exactly the same as in federated_query.yaml. |
+
+### Test 4 · An ASK query answers yes for a part that exists
+
+`tests/ask_query.yaml` · id `ask-query` · **Contract · Positive** · **Product as consumer**
+
+**Proves:** The agent answers yes-or-no questions, not only SELECT queries.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | POST an ASK query for the part of federated_query.yaml. | `http/http_request` | ☐ The answer is 200.<br/>☐ boolean is true.<br/>☐ The body validates against the sparql_results schema. |
+
+### Test 5 · A query for a part that does not exist gives no rows
+
+`tests/unknown_part_is_empty.yaml` · id `unknown-part-is-empty` · **Negative**
+
+**Proves:** The agent returns nothing rather than inventing data.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | POST the query of federated_query.yaml for a fresh, random part id. | `http/http_request` | ☐ The answer is 200.<br/>☐ bindings is an empty list, not an error. |
 
 ## 5 · Break it on purpose
 
@@ -100,6 +168,7 @@ A check that cannot fail proves nothing. Make each change once, see the test go 
 ## 7 · Not in this spec
 
 - Skill registration and the ontology itself.
+- The provider side, where the product's own graph is queried by a partner agent: next scenario.
 
 ## 8 · Give it to your assistant
 
@@ -108,7 +177,7 @@ Attach or paste [the raw spec](knowledge-agents.yaml), then send:
 ```text
 Build the E2E test project for Knowledge Agents in tck/e2e, exactly as the spec
 knowledge-agents.yaml describes it. The manifest id is knowledge-agents-e2e; every test
-file repeats it as namespace. Write the required tests first: federated_query.yaml, malformed_query.yaml.
+file repeats it as namespace. Write the required tests first: federated_query.yaml, malformed_query.yaml, query_by_url.yaml, ask_query.yaml, unknown_part_is_empty.yaml.
 Use only the steps the spec names, and look each one up in the block catalog
 before you write its inputs. Every check in the spec becomes one validate entry.
 Addresses, BPNs and secrets are variables, never values in a test.
@@ -121,6 +190,9 @@ The [definition of done](index.md#done-when) for every product, and:
 
 - [ ] `tests/federated_query.yaml` is green.
 - [ ] `tests/malformed_query.yaml` is green.
+- [ ] `tests/query_by_url.yaml` is green.
+- [ ] `tests/ask_query.yaml` is green.
+- [ ] `tests/unknown_part_is_empty.yaml` is green.
 
 ## Sources
 

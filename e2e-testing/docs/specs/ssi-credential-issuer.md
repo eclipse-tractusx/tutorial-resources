@@ -30,10 +30,14 @@ The SSI Credential Issuer issues the Catena-X verifiable credentials (membership
 ```text
 tck/e2e/
 ├── index.yaml                # the manifest
-└── tests/
-    ├── certificate_types.yaml
-    ├── request_framework.yaml   (optional)
-    └── no_token_is_refused.yaml
+├── tests/
+│   ├── certificate_types.yaml
+│   ├── request_framework.yaml   (optional)
+│   ├── no_token_is_refused.yaml
+│   ├── use_case_participation.yaml
+│   └── framework_without_version_is_refused.yaml
+└── schemas/
+    └── verifiable_credential.json
 
 .tractusx                     # e2eTest: tck/e2e
 .github/workflows/e2e-test.yml
@@ -58,7 +62,33 @@ tck/e2e/
 | `client_id` | `variable/type/string`, `source: input`, `scope: engine` | The technical user the test calls the product as. | – | Supplied when the TCK runs |
 | `client_secret` | `variable/type/string`, `source: input`, `scope: engine` | Its secret. Supplied when the TCK runs, never written into a file. | – | Supplied when the TCK runs |
 
+**Schemas** (`env.schemas`)
+
+| id | File | What it checks | Copy it from |
+| --- | --- | --- | --- |
+| `verifiable_credential` | `schemas/verifiable_credential.json` | A W3C verifiable credential: context, types, DID issuer, subject, validity dates. | `schemas/verifiable_credential.json` |
+
 **Runs in the workshop:** No: build, validate and compile today; run where the product is deployed. **Workflow input `run-in-toolbox`:** `false`. Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.
+
+### Systems the run needs
+
+Next to the product itself, a run needs these systems. The [developer toolbox](../reference/toolbox.md) has to provide them.
+
+| System | In the developer toolbox today |
+| --- | --- |
+| Wallet | Yes |
+| Portal backend | **No: to add** |
+
+Also: The issuer reads the company from the Portal and writes the credential into its wallet.
+
+### Run it in two stages
+
+| Stage | Where | What you do |
+| --- | --- | --- |
+| 1 · Workshop | WireMock of the product | The product is a WireMock in the Community Days cluster, next to the real connectors, wallets and registry: its address is on your handout. The [mock and its Bruno collection](https://github.com/eclipse-tractusx/tutorial-resources/tree/main/e2e-testing/mocks/ssi-credential-issuer) answer every call of this spec, including the refusals. Click through the collection once to see the API, then build and run your TCK against the mock in the Test Suite. |
+| 2 · Pull request | Developer toolbox in a GitHub runner, with the product deployed from its Helm chart | In the [Starter Kit configurator](https://eclipse-tractusx.github.io/tractusx-starter-kit/#/configure?target=toolbox), select **ssi-credential-issuer** as your application and download the bundle. Its workflow runs every TCK your `.tractusx` names under `e2eTests`. On your machine: `tx-toolbox testlab run tck/e2e/index.yaml`. |
+
+The tests do not change between the stages: only the addresses in the variables do.
 
 ## 4 · The tests
 
@@ -89,7 +119,7 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | --- | --- | --- | --- |
 | 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
 | 2 | POST /framework with a use case framework and its version. | `http/http_request` | ☐ The answer is 2XX and returns an id. |
-| 3 | GET /owned-credentials. | `http/http_request` | ☐ The new request is listed as PENDING. |
+| 3 | GET /owned-credentials. | `http/http_request` | ☐ The new request is listed as PENDING, with the framework and version sent.<br/>☐ Its id is the id the POST returned. |
 
 ### Test 3 · The issuer refuses a caller without a token
 
@@ -102,6 +132,34 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
 | 1 | GET /certificateTypes, without an Authorization header. | `http/http_request` | ☐ The answer is 401. |
+
+### Test 4 · The company's use case frameworks and their status are listed
+
+`tests/use_case_participation.yaml` · id `use-case-participation` · **Positive · Contract**
+
+**Proves:** A company can see which frameworks it can sign and where it stands.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
+| 2 | GET /useCaseParticipation. | `http/http_request` | ☐ The answer is 200.<br/>☐ Every entry names a use case and its versions. |
+| 3 | Check the answer against the issuer's OpenAPI. | `labs/validate/api_response` | ☐ The body validates against the documented schema. |
+
+### Test 5 · A framework request without a version is refused and leaves nothing
+
+`tests/framework_without_version_is_refused.yaml` · id `framework-without-version-is-refused` · **Negative**
+
+**Proves:** The issuer validates a request before it creates anything.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
+| 2 | POST /framework with a use case framework but no version. | `http/http_request` | ☐ The answer is 400. |
+| 3 | GET /owned-credentials. | `http/http_request` | ☐ No new PENDING request was added. |
 
 ## 5 · Break it on purpose
 
@@ -119,6 +177,7 @@ A check that cannot fail proves nothing. Make each change once, see the test go 
 
 - Approval by the operator.
 - Revocation.
+- Provider and consumer sides: the service exchanges no data in the dataspace, so its tests call its API only.
 
 ## 8 · Give it to your assistant
 
@@ -127,7 +186,7 @@ Attach or paste [the raw spec](ssi-credential-issuer.yaml), then send:
 ```text
 Build the E2E test project for SSI Credential Issuer in tck/e2e, exactly as the spec
 ssi-credential-issuer.yaml describes it. The manifest id is ssi-credential-issuer-e2e; every test
-file repeats it as namespace. Write the required tests first: certificate_types.yaml, no_token_is_refused.yaml.
+file repeats it as namespace. Write the required tests first: certificate_types.yaml, no_token_is_refused.yaml, use_case_participation.yaml, framework_without_version_is_refused.yaml.
 Use only the steps the spec names, and look each one up in the block catalog
 before you write its inputs. Every check in the spec becomes one validate entry.
 Addresses, BPNs and secrets are variables, never values in a test.
@@ -140,6 +199,8 @@ The [definition of done](index.md#done-when) for every product, and:
 
 - [ ] `tests/certificate_types.yaml` is green.
 - [ ] `tests/no_token_is_refused.yaml` is green.
+- [ ] `tests/use_case_participation.yaml` is green.
+- [ ] `tests/framework_without_version_is_refused.yaml` is green.
 
 ## Sources
 

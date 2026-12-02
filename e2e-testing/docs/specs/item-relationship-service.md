@@ -30,9 +30,14 @@ The Item Relationship Service builds the bill of material of a part across compa
 ```text
 tck/e2e/
 ├── index.yaml                # the manifest
-└── tests/
-    ├── job_completes.yaml
-    └── malformed_key_is_refused.yaml
+├── tests/
+│   ├── job_completes.yaml
+│   ├── malformed_key_is_refused.yaml
+│   ├── job_is_cancelled.yaml
+│   ├── policy_round_trip.yaml
+│   └── aspect_models_listed.yaml
+└── schemas/
+    └── shell_descriptor.json
 
 .tractusx                     # e2eTest: tck/e2e
 .github/workflows/e2e-test.yml
@@ -59,7 +64,38 @@ tck/e2e/
 | `client_id` | `variable/type/string`, `source: input`, `scope: engine` | The technical user the test calls the product as. | – | Supplied when the TCK runs |
 | `client_secret` | `variable/type/string`, `source: input`, `scope: engine` | Its secret. Supplied when the TCK runs, never written into a file. | – | Supplied when the TCK runs |
 
+**Schemas** (`env.schemas`)
+
+| id | File | What it checks | Copy it from |
+| --- | --- | --- | --- |
+| `shell_descriptor` | `schemas/shell_descriptor.json` | The AAS shell descriptor. Every answer that returns a twin is held to it. | `schemas/shell_descriptor.json` |
+
 **Runs in the workshop:** No: build, validate and compile today; run where the product is deployed. **Workflow input `run-in-toolbox`:** `false`. Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.
+
+### Systems the run needs
+
+Next to the product itself, a run needs these systems. The [developer toolbox](../reference/toolbox.md) has to provide them.
+
+| System | In the developer toolbox today |
+| --- | --- |
+| Connector | Yes |
+| Wallet | Yes |
+| BDRS | Yes |
+| Digital Twin Registry | Yes |
+| Submodel server | **No: to add** |
+| Discovery Finder | **No: to add** |
+| BPN Discovery | **No: to add** |
+
+Also: Linked test twins in the registry, so the IRS has a tree to crawl.
+
+### Run it in two stages
+
+| Stage | Where | What you do |
+| --- | --- | --- |
+| 1 · Workshop | WireMock of the product | The product is a WireMock in the Community Days cluster, next to the real connectors, wallets and registry: its address is on your handout. The [mock and its Bruno collection](https://github.com/eclipse-tractusx/tutorial-resources/tree/main/e2e-testing/mocks/item-relationship-service) answer every call of this spec, including the refusals. Click through the collection once to see the API, then build and run your TCK against the mock in the Test Suite. |
+| 2 · Pull request | Developer toolbox in a GitHub runner, with the product deployed from its Helm chart | In the [Starter Kit configurator](https://eclipse-tractusx.github.io/tractusx-starter-kit/#/configure?target=toolbox), select **item-relationship-service** as your application and download the bundle. Its workflow runs every TCK your `.tractusx` names under `e2eTests`. On your machine: `tx-toolbox testlab run tck/e2e/index.yaml`. |
+
+The tests do not change between the stages: only the addresses in the variables do.
 
 ## 4 · The tests
 
@@ -67,7 +103,7 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 
 ### Test 1 · A job for a known part completes with relationships
 
-`tests/job_completes.yaml` · id `job-completes` · **Journey · Positive · Contract**
+`tests/job_completes.yaml` · id `job-completes` · **Journey · Positive · Contract** · **Product as consumer**
 
 **Proves:** The IRS can follow a part through the dataspace and give its children back.
 
@@ -76,9 +112,9 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
 | 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
-| 2 | POST /jobs with key {globalAssetId, bpn}, aspects [SingleLevelBomAsBuilt], depth 1. | `http/http_request` | ☐ The answer is 201 with a job id. |
+| 2 | POST /jobs with key {globalAssetId, bpn}, aspects [SingleLevelBomAsBuilt], depth 1. | `http/http_request` | ☐ The answer is 201.<br/>☐ The body matches JobHandle from the IRS OpenAPI.<br/>☐ id is a UUID. |
 | 3 | GET /jobs/{id} until its state is COMPLETED or ERROR, at most 5 minutes. | `flow/retry` | – |
-| 4 | Read the job. | `http/http_request` | ☐ state is COMPLETED.<br/>☐ relationships is not empty.<br/>☐ Every relationship's catenaXId is global_asset_id. |
+| 4 | Read the job. | `http/http_request` | ☐ The body matches Jobs from the IRS OpenAPI.<br/>☐ job.state is COMPLETED and job.exception is empty.<br/>☐ job.globalAssetId is global_asset_id.<br/>☐ relationships is not empty, and every relationship's catenaXId is global_asset_id.<br/>☐ Every relationship has a linkedItem with a childCatenaXId.<br/>☐ tombstones is empty: no part of the tree failed. |
 
 ### Test 2 · A job with a malformed key is refused
 
@@ -91,7 +127,54 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
 | 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
-| 2 | POST /jobs with a globalAssetId that is not a URN. | `http/http_request` | ☐ The answer is 400. |
+| 2 | POST /jobs with a globalAssetId that is not a URN. | `http/http_request` | ☐ The answer is 400.<br/>☐ The body matches ErrorResponse from the IRS OpenAPI.<br/>☐ The message names globalAssetId. |
+| 3 | GET /jobs. | `http/http_request` | ☐ No job with the malformed globalAssetId is listed: nothing was registered. |
+
+### Test 3 · A running job can be cancelled
+
+`tests/job_is_cancelled.yaml` · id `job-is-cancelled` · **Contract · Positive** · **Product as consumer**
+
+**Proves:** A job that is no longer needed stops and stays stopped.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
+| 2 | POST /jobs for global_asset_id and owner_bpnl with depth 10, so that the job runs for a while. | `http/http_request` | ☐ The answer is 201.<br/>☐ The body matches JobHandle from the IRS OpenAPI. |
+| 3 | PUT /jobs/{id} to cancel it. | `http/http_request` | ☐ The answer is 200.<br/>☐ The body matches Job from the IRS OpenAPI.<br/>☐ id is the job's id. |
+| 4 | GET /jobs/{id}. | `http/http_request` | ☐ job.state is CANCELED.<br/>☐ job.completedOn is set. |
+| 5 | Wait 30 seconds and GET /jobs/{id} again. | `http/http_request` | ☐ job.state is still CANCELED: the job did not resume. |
+
+### Test 4 · A policy the IRS accepts in negotiations is registered, listed and removed
+
+`tests/policy_round_trip.yaml` · id `policy-round-trip` · **Contract · Positive**
+
+**Proves:** The policy store decides which offers the IRS accepts, and it can be changed through the API.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
+| 2 | Mint a policy id. | `util/generate_uuid` | – |
+| 3 | POST /policies with the policy id, owner_bpnl as business partner number, a validUntil date in the future and the framework agreement and usage purpose of the test twin's offer. | `http/http_request` | ☐ The answer is 201.<br/>☐ The body matches CreatePoliciesResponse from the IRS OpenAPI.<br/>☐ policyId is the minted id. |
+| 4 | GET /policies. | `http/http_request` | ☐ The answer is 200.<br/>☐ The policy id is listed under owner_bpnl.<br/>☐ Its validUntil is the date sent. |
+| 5 | DELETE /policies/{policyId}. | `http/http_request` | ☐ The answer is 200. |
+| 6 | GET /policies again. | `http/http_request` | ☐ The answer is 200.<br/>☐ The policy id is not listed under any BPN. |
+
+### Test 5 · The aspect models a job can ask for are listed
+
+`tests/aspect_models_listed.yaml` · id `aspect-models-listed` · **Contract · Positive**
+
+**Proves:** The IRS reaches the Semantic Hub, or its local models, and knows the aspect the main test asks for.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
+| 2 | GET /aspectmodels. | `http/http_request` | ☐ The answer is 200.<br/>☐ The body matches AspectModels from the IRS OpenAPI.<br/>☐ models holds an entry named SingleLevelBomAsBuilt with a urn and a version.<br/>☐ Every model has a urn. |
 
 ## 5 · Break it on purpose
 
@@ -109,7 +192,7 @@ A check that cannot fail proves nothing. Make each change once, see the test go 
 ## 7 · Not in this spec
 
 - Batch jobs and ESS investigations.
-- Policy store administration.
+- A provider side: the IRS only consumes. Its tests run against twins TestLab offers as the mocked partner.
 
 ## 8 · Give it to your assistant
 
@@ -118,7 +201,7 @@ Attach or paste [the raw spec](item-relationship-service.yaml), then send:
 ```text
 Build the E2E test project for Item Relationship Service (IRS) in tck/e2e, exactly as the spec
 item-relationship-service.yaml describes it. The manifest id is item-relationship-service-e2e; every test
-file repeats it as namespace. Write the required tests first: job_completes.yaml, malformed_key_is_refused.yaml.
+file repeats it as namespace. Write the required tests first: job_completes.yaml, malformed_key_is_refused.yaml, job_is_cancelled.yaml, policy_round_trip.yaml, aspect_models_listed.yaml.
 Use only the steps the spec names, and look each one up in the block catalog
 before you write its inputs. Every check in the spec becomes one validate entry.
 Addresses, BPNs and secrets are variables, never values in a test.
@@ -131,6 +214,9 @@ The [definition of done](index.md#done-when) for every product, and:
 
 - [ ] `tests/job_completes.yaml` is green.
 - [ ] `tests/malformed_key_is_refused.yaml` is green.
+- [ ] `tests/job_is_cancelled.yaml` is green.
+- [ ] `tests/policy_round_trip.yaml` is green.
+- [ ] `tests/aspect_models_listed.yaml` is green.
 
 ## Sources
 

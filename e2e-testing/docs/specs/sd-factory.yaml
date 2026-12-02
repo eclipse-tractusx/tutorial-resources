@@ -34,6 +34,10 @@ tck:
     engine: []
     sut: []
   runsInWorkshop: false
+  toolbox:
+    needs: [wallet]
+    note: >-
+      The wallet that signs the self-description.
   workflow:
     runInToolbox: false
     note: >-
@@ -62,6 +66,11 @@ tck:
     kind: input
     scope: engine
     what: Its secret. Supplied when the TCK runs, never written into a file.
+  schemas:
+  - id: verifiable_credential
+    file: verifiable_credential.json
+    what: 'A W3C verifiable credential: context, types, DID issuer, subject, validity dates.'
+    copyFrom: schemas/verifiable_credential.json
 tests:
 - file: legal_person.yaml
   id: legal-person
@@ -79,9 +88,15 @@ tests:
   - do: POST /selfdescription with type LegalParticipant, holder_bpnl and a registration number.
     step: http/http_request
     check:
-    - The answer is 2XX.
-    - The credential subject carries holder_bpnl.
-    - A proof is present.
+    - 'The answer is 202, as the OpenAPI says: the request is accepted for processing.'
+    - No credential is in the answer; the signed credential is delivered later, where the factory is configured to send it.
+  - do: Read the signed credential where the factory delivered it.
+    step: http/http_request
+    check:
+    - credentialSubject names holder_bpnl and the registration number sent.
+    - issuer is the factory's DID.
+    - A proof is present and verifies against the issuer's DID document.
+    - The credential validates against the verifiable_credential schema.
 - file: missing_bpn_is_refused.yaml
   id: missing-bpn-is-refused
   name: A request without a BPN is refused
@@ -97,6 +112,54 @@ tests:
     step: http/http_request
     check:
     - The answer is 400.
+    - The message names the holder field.
+    - No credential is delivered for the request.
+- file: no_token_is_refused.yaml
+  id: no-token-is-refused
+  name: A request without a token is refused
+  kinds:
+  - negative
+  proves: Only an authorised caller can have a self-description signed.
+  execution:
+  - do: POST the request of legal_person.yaml without an Authorization header.
+    step: http/http_request
+    check:
+    - The answer is 401.
+    - No credential is delivered for the request.
+- file: unknown_registration_type_is_refused.yaml
+  id: unknown-registration-type-is-refused
+  name: A registration number of an unknown type is refused
+  kinds:
+  - negative
+  proves: The factory only accepts the registration number types of the API (taxID, vatID, EUID, EORI, leiCode).
+  execution:
+  - do: Get a token with the client credentials.
+    step: security/oauth2/client_credentials
+    check:
+    - An access token is returned.
+  - do: POST the request of legal_person.yaml with registration number type passportID.
+    step: http/http_request
+    check:
+    - The answer is 400.
+    - The message names registrationNumber or its type.
+    - No credential is delivered for the request.
+- file: missing_address_is_refused.yaml
+  id: missing-address-is-refused
+  name: A legal person without its address subdivision codes is refused
+  kinds:
+  - negative
+  proves: The required fields headquarterAddress.countrySubdivisionCode and legalAddress.countrySubdivisionCode are enforced.
+  execution:
+  - do: Get a token with the client credentials.
+    step: security/oauth2/client_credentials
+    check:
+    - An access token is returned.
+  - do: POST the request of legal_person.yaml without the two countrySubdivisionCode fields.
+    step: http/http_request
+    check:
+    - The answer is 400.
+    - The message names the missing countrySubdivisionCode fields.
+    - No credential is delivered for the request.
 breakItOnPurpose:
 - test: legal_person.yaml
   change: Expect another BPN in the subject.
@@ -104,6 +167,7 @@ breakItOnPurpose:
 notInScope:
 - Service offerings.
 - Submitting to the clearing house.
+- 'Provider and consumer sides: the factory exchanges no data in the dataspace, so its tests call its API only.'
 pitfalls:
 - Check the API version in the path of the release you test.
 - 'Signing is asynchronous in some setups: use flow/retry, not flow/delay.'

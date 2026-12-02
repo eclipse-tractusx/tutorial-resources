@@ -1,0 +1,22 @@
+{
+  "name": "search empty (Started)",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/mock/sldt-bpn-discovery/api/v1/administration/connectors/bpnDiscovery/search"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "bpns": []
+    },
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "scenarioName": "entry",
+  "requiredScenarioState": "Started"
+}

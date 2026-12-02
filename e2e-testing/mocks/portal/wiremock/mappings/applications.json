@@ -1,0 +1,23 @@
+{
+  "name": "applications",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/mock/portal/api/registration/applications"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": [
+      {
+        "applicationId": "5e1a0c6e-0000-4000-8000-00000000a991",
+        "applicationStatus": "ADD_COMPANY_DATA"
+      }
+    ],
+    "transformers": [
+      "response-template"
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+meta {
+  name: What did my test call
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{mockAdmin}}/requests
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Every call your TCK made to the application, newest first, with method, URL, body and the mapping that answered. When a test fails, look here first: an unmatched call means a path or body your TCK gets wrong.
+}

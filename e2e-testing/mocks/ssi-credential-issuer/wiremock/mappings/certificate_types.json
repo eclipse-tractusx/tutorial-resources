@@ -1,0 +1,22 @@
+{
+  "name": "certificate types",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/mock/ssi-credential-issuer/api/issuer/certificateTypes"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": [
+      "IATF",
+      "ISO_9001",
+      "ISO_14001"
+    ],
+    "transformers": [
+      "response-template"
+    ]
+  }
+}

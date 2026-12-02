@@ -1,0 +1,23 @@
+{
+  "name": "unknown job",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPathPattern": "/mock/item-relationship-service/irs/jobs/([^/]+)"
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "statusCode": "NOT_FOUND",
+      "error": "job not found"
+    },
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "scenarioName": "job",
+  "requiredScenarioState": "Started"
+}

@@ -1,0 +1,24 @@
+{
+  "name": "roles for technical users",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/mock/portal/api/administration/serviceaccount/user/roles"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": [
+      {
+        "roleId": "5e1a0c6e-0000-4000-8000-0000000000e1",
+        "roleName": "Connector User",
+        "type": "TECHNICAL"
+      }
+    ],
+    "transformers": [
+      "response-template"
+    ]
+  }
+}

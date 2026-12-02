@@ -34,6 +34,10 @@ tck:
     engine: []
     sut: []
   runsInWorkshop: false
+  toolbox:
+    needs: [connector]
+    note: >-
+      The test plays the connector that asks the stub for a token.
   workflow:
     runInToolbox: false
     note: >-
@@ -62,6 +66,23 @@ tck:
     kind: input
     scope: engine
     what: Its secret. Supplied when the TCK runs, never written into a file.
+  schemas:
+  - id: did_document
+    file: did_document.json
+    what: 'A did:web DID document: DID context, verification methods with a public JWK, a CredentialService.'
+    copyFrom: schemas/did_document.json
+  - id: verifiable_presentation
+    file: verifiable_presentation.json
+    what: A verifiable presentation with at least one credential.
+    copyFrom: schemas/verifiable_presentation.json
+  - id: membership_credential
+    file: membership_credential.json
+    what: A Catena-X membership credential, with the member's BPN as holderIdentifier.
+    copyFrom: schemas/membership_credential.json
+  - id: jwt_access_token
+    file: jwt_access_token.json
+    what: An OAuth 2.0 token answer whose access token is a JWT.
+    copyFrom: schemas/jwt_access_token.json
 tests:
 - file: did_document.yaml
   id: did-document
@@ -77,6 +98,7 @@ tests:
     - The answer is 200.
     - id is a did:web that ends with participant_bpnl.
     - verificationMethod is not empty.
+    - 'The document validates against schemas/did_document.json: @context includes https://www.w3.org/ns/did/v1, id is a did:web, every verificationMethod has id, type, controller and a publicKeyJwk, and service has an entry of type CredentialService.'
 - file: sts_token.yaml
   id: sts-token
   name: The STS issues a self-issued token
@@ -93,6 +115,7 @@ tests:
     check:
     - The answer is 2XX.
     - A jwt is returned.
+    - The jwt is a well-formed JWT whose payload names the participant's DID as issuer.
 - file: wrong_secret_is_refused.yaml
   id: wrong-secret-is-refused
   name: A wrong secret is refused
@@ -104,12 +127,56 @@ tests:
     step: http/http_request
     check:
     - The answer is 401.
+- file: bpn_directory_lists_participant.yaml
+  id: bpn-directory-lists-participant
+  name: The stub's BPN directory maps the participant to its DID
+  kinds:
+  - positive
+  - contract
+  proves: 'The stub can stand in for BDRS: the BPN resolves to the DID its own document has.'
+  execution:
+  - &id001
+    do: Get a token with the client credentials.
+    step: security/oauth2/client_credentials
+    check:
+    - An access token is returned.
+  - do: GET /api/v1/directory/bpn-directory.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - participant_bpnl maps to a did:web.
+  - do: GET /{participant_bpnl}/did.json.
+    step: http/http_request
+    check:
+    - id is the DID the directory named.
+    - 'The document validates against schemas/did_document.json: @context includes https://www.w3.org/ns/did/v1, id is a did:web, every verificationMethod has id, type, controller and a publicKeyJwk, and service has an entry of type CredentialService.'
+- file: presentation_with_membership.yaml
+  id: presentation-with-membership
+  name: A presentation query returns the participant's membership credential
+  kinds:
+  - journey
+  - positive
+  proves: A connector asking the stub for credentials gets a presentation it can check, as in a real negotiation.
+  execution:
+  - *id001
+  - do: POST /api/sts for the participant, with the scope for MembershipCredential.
+    step: http/http_request
+    check:
+    - A jwt is returned.
+  - do: POST /api/presentations/query with that token, asking for MembershipCredential.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - The presentation holds a MembershipCredential whose subject is participant_bpnl.
+    - It is signed by the DID of the stub's issuer.
+    - The presentation validates against the verifiable_presentation schema, and its membership credential against membership_credential.
 breakItOnPurpose:
 - test: did_document.yaml
   change: Ask for another BPN's document and expect participant_bpnl in the id.
   expect: The check fails.
 notInScope:
 - Credential issuance flows of the Portal.
+- 'Provider and consumer sides: the service exchanges no data in the dataspace, so its tests call its API only.'
 pitfalls:
 - The stub is for test environments only; never point this TCK at a real wallet.
 sources:

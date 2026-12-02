@@ -1,0 +1,39 @@
+{
+  "name": "submodel schema",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/mock/managed-simple-data-exchanger/api/submodels/serialpart"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "id": "serialpart",
+      "version": "3.0.0",
+      "items": {
+        "required": [
+          "part_instance_id",
+          "manufacturer_part_id",
+          "manufacturing_date"
+        ],
+        "properties": {
+          "part_instance_id": {
+            "type": "string"
+          },
+          "manufacturer_part_id": {
+            "type": "string"
+          },
+          "manufacturing_date": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "transformers": [
+      "response-template"
+    ]
+  }
+}

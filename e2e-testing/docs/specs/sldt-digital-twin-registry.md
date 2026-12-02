@@ -36,7 +36,9 @@ tck/e2e/
 │   ├── register_and_read.yaml
 │   ├── partner_reads_through_connector.yaml
 │   ├── unknown_twin_is_not_found.yaml
-│   └── hidden_twin_stays_hidden.yaml   (optional)
+│   ├── hidden_twin_stays_hidden.yaml   (optional)
+│   ├── deleted_twin_disappears.yaml
+│   └── lookup_answer_matches_the_api.yaml
 └── schemas/
     └── shell_descriptor.json
 
@@ -68,9 +70,29 @@ tck/e2e/
 
 | id | File | What it checks | Copy it from |
 | --- | --- | --- | --- |
-| `shell_descriptor` | `schemas/shell_descriptor.json` | The AAS shell descriptor. Every answer that returns a twin is held to it. | `examples/digital-twin-registry/tck/e2e/schemas/shell_descriptor.json` |
+| `shell_descriptor` | `schemas/shell_descriptor.json` | The AAS shell descriptor. Every answer that returns a twin is held to it. | `schemas/shell_descriptor.json` |
 
 **Runs in the workshop:** ![](../assets/toolbox/toolbox-app-icon-small.png){ width="20" style="vertical-align: middle" } Yes, in the [developer toolbox](../reference/toolbox.md). **Workflow input `run-in-toolbox`:** `true`.
+
+### Systems the run needs
+
+Next to the product itself, a run needs these systems. The [developer toolbox](../reference/toolbox.md) has to provide them.
+
+| System | In the developer toolbox today |
+| --- | --- |
+| Connector | Yes |
+| Wallet | Yes |
+| BDRS | Yes |
+| Digital Twin Registry | Yes |
+
+### Run it in two stages
+
+| Stage | Where | What you do |
+| --- | --- | --- |
+| 1 · Workshop | Workshop environment | The product runs in the workshop environment, next to the connectors, wallets and registry: run your TCK against it in the Test Suite. |
+| 2 · Pull request | Developer toolbox in a GitHub runner, with the product deployed from its Helm chart | In the [Starter Kit configurator](https://eclipse-tractusx.github.io/tractusx-starter-kit/#/configure?target=toolbox), select **sldt-digital-twin-registry** as your application and download the bundle. Its workflow runs every TCK your `.tractusx` names under `e2eTests`. On your machine: `tx-toolbox testlab run tck/e2e/index.yaml`. |
+
+The tests do not change between the stages: only the addresses in the variables do.
 
 ## 4 · The tests
 
@@ -98,7 +120,7 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 
 ### Test 2 · A partner finds and reads the twin through the owner's connector
 
-`tests/partner_reads_through_connector.yaml` · id `partner-reads-through-connector` · **Journey · Positive · Contract**
+`tests/partner_reads_through_connector.yaml` · id `partner-reads-through-connector` · **Journey · Positive · Contract** · **Product as provider**
 
 **Proves:** A partner who knows nothing but a part number reaches the right twin through the dataspace.
 
@@ -145,7 +167,7 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 
 ### Test 4 · A twin the partner may not see is not in its lookup (optional)
 
-`tests/hidden_twin_stays_hidden.yaml` · id `hidden-twin-stays-hidden` · **Negative**
+`tests/hidden_twin_stays_hidden.yaml` · id `hidden-twin-stays-hidden` · **Negative** · **Product as provider**
 
 **Proves:** The registry only shows a partner the part numbers that were shared with its BPN.
 
@@ -169,6 +191,64 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | --- | --- | --- | --- |
 | 1 | Delete the twin, the offer and both policies, in that order. | `digital-twin-registry/provider/delete_shell_descriptor` | – |
 
+### Test 5 · A twin the owner deletes is gone for the partner too
+
+`tests/deleted_twin_disappears.yaml` · id `deleted-twin-disappears` · **Journey · Negative** · **Product as provider**
+
+**Proves:** Deleting a twin really takes it out of the dataspace, not only out of the owner's view.
+
+**setup**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Create both policies, the asset and the contract definition, as in test 2. | `connector/provider/create_policy` | – |
+| 2 | Register a twin whose customerPartId is visible to engine_bpnl. | `digital-twin-registry/provider/wizard/create_shell_descriptor` | – |
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | As the partner, negotiate access to the registry. | `connector/discover/digital-twin-registry/auth` | ☐ A data plane URL and an EDR token are returned. |
+| 2 | Look the twin up by its part number. | `digital-twin-registry/consumer/dataplane/lookup_shell` | ☐ Exactly one shell id is returned, and it is the twin registered in setup. |
+| 3 | As the owner, delete the twin. | `digital-twin-registry/provider/delete_shell_descriptor` | ☐ The registry answers 204. |
+| 4 | As the owner, read the twin back. | `digital-twin-registry/provider/get_shell_descriptor` | ☐ The registry answers 404. |
+| 5 | As the partner, look the part number up again with the same token. | `digital-twin-registry/consumer/dataplane/lookup_shell` | ☐ The list of shell ids is empty. |
+
+**teardown**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Delete the contract definition, the asset and both policies. | `connector/provider/delete_contract_definition` | – |
+
+### Test 6 · The registry's answers match its OpenAPI, success and error alike
+
+`tests/lookup_answer_matches_the_api.yaml` · id `lookup-answer-matches-the-api` · **Contract** · **Product as provider**
+
+**Proves:** A partner's client can rely on the documented shape: every field, status and content type is as the AAS API says.
+
+**setup**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Create both policies, the asset, the contract definition and a twin visible to engine_bpnl, as in test 2. | `digital-twin-registry/provider/wizard/create_shell_descriptor` | – |
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Negotiate access to the registry, as in test 2. | `connector/discover/digital-twin-registry/auth` | – |
+| 2 | Read the twin registered in setup through the data plane. | `digital-twin-registry/consumer/dataplane/get_shell_descriptor` | – |
+| 3 | Check the answer against the registry's OpenAPI. | `labs/validate/api_response` | ☐ The status is documented and is 200.<br/>☐ The content type is documented.<br/>☐ The body validates against the documented schema. |
+| 4 | Read an id the registry never held. | `connector/dataplane/http_request` | – |
+| 5 | Check that error answer against the OpenAPI. | `labs/validate/api_response` | ☐ The status is 404 and documented.<br/>☐ The error body validates against the documented error schema. |
+
+**teardown**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Delete the twin. | `digital-twin-registry/provider/delete_shell_descriptor` | – |
+| 2 | Delete the contract definition, the asset and both policies. | `connector/provider/delete_contract_definition` | – |
+
 ## 5 · Break it on purpose
 
 A check that cannot fail proves nothing. Make each change once, see the test go red for this reason, and change it back.
@@ -189,6 +269,7 @@ A check that cannot fail proves nothing. Make each change once, see the test go 
 
 - Submodel data itself. The registry only points at it; reading it is a test for the submodel server.
 - Paging through many twins.
+- A consumer side: the registry only provides. Partners' registries are TestLab's concern, through mock/dtr.
 
 ## 8 · Give it to your assistant
 
@@ -197,7 +278,7 @@ Attach or paste [the raw spec](sldt-digital-twin-registry.yaml), then send:
 ```text
 Build the E2E test project for Digital Twin Registry in tck/e2e, exactly as the spec
 sldt-digital-twin-registry.yaml describes it. The manifest id is digital-twin-registry-e2e; every test
-file repeats it as namespace. Write the required tests first: register_and_read.yaml, partner_reads_through_connector.yaml, unknown_twin_is_not_found.yaml.
+file repeats it as namespace. Write the required tests first: register_and_read.yaml, partner_reads_through_connector.yaml, unknown_twin_is_not_found.yaml, deleted_twin_disappears.yaml, lookup_answer_matches_the_api.yaml.
 Use only the steps the spec names, and look each one up in the block catalog
 before you write its inputs. Every check in the spec becomes one validate entry.
 Addresses, BPNs and secrets are variables, never values in a test.
@@ -211,6 +292,8 @@ The [definition of done](index.md#done-when) for every product, and:
 - [ ] `tests/register_and_read.yaml` is green.
 - [ ] `tests/partner_reads_through_connector.yaml` is green.
 - [ ] `tests/unknown_twin_is_not_found.yaml` is green.
+- [ ] `tests/deleted_twin_disappears.yaml` is green.
+- [ ] `tests/lookup_answer_matches_the_api.yaml` is green.
 
 ## Sources
 

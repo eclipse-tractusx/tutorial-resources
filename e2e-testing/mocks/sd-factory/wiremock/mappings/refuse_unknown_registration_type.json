@@ -1,0 +1,25 @@
+{
+  "name": "refuse unknown registration type",
+  "priority": 2,
+  "request": {
+    "method": "POST",
+    "urlPath": "/mock/sd-factory/api/v2.0.0/selfdescription",
+    "bodyPatterns": [
+      {
+        "contains": "passportID"
+      }
+    ]
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "error": "registrationNumber.type must be one of taxID, vatID, EUID, EORI, leiCode"
+    },
+    "transformers": [
+      "response-template"
+    ]
+  }
+}

@@ -31,7 +31,10 @@ tck/e2e/
 ├── index.yaml                # the manifest
 └── tests/
     ├── check_connector.yaml
-    └── dead_connector_fails.yaml
+    ├── dead_connector_fails.yaml
+    ├── missing_field_is_refused.yaml
+    ├── wrong_api_key_fails.yaml
+    └── own_connectors_talk.yaml
 
 .tractusx                     # e2eTest: tck/e2e
 .github/workflows/e2e-test.yml
@@ -58,6 +61,28 @@ tck/e2e/
 
 **Runs in the workshop:** No: build, validate and compile today; run where the product is deployed. **Workflow input `run-in-toolbox`:** `false`. Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.
 
+### Systems the run needs
+
+Next to the product itself, a run needs these systems. The [developer toolbox](../reference/toolbox.md) has to provide them.
+
+| System | In the developer toolbox today |
+| --- | --- |
+| Connector | Yes |
+| Wallet | Yes |
+| BDRS | Yes |
+| Portal backend | **No: to add** |
+
+Also: The service checks a participant's connector on behalf of the Portal.
+
+### Run it in two stages
+
+| Stage | Where | What you do |
+| --- | --- | --- |
+| 1 · Workshop | WireMock of the product | The product is a WireMock in the Community Days cluster, next to the real connectors, wallets and registry: its address is on your handout. The [mock and its Bruno collection](https://github.com/eclipse-tractusx/tutorial-resources/tree/main/e2e-testing/mocks/data-exchange-test-service) answer every call of this spec, including the refusals. Click through the collection once to see the API, then build and run your TCK against the mock in the Test Suite. |
+| 2 · Pull request | Developer toolbox in a GitHub runner, with the product deployed from its Helm chart | In the [Starter Kit configurator](https://eclipse-tractusx.github.io/tractusx-starter-kit/#/configure?target=toolbox), select **data-exchange-test-service** as your application and download the bundle. Its workflow runs every TCK your `.tractusx` names under `e2eTests`. On your machine: `tx-toolbox testlab run tck/e2e/index.yaml`. |
+
+The tests do not change between the stages: only the addresses in the variables do.
+
 ## 4 · The tests
 
 Every row is one step. Every ☐ is one `validate` entry. The step names are TestLab's own: look each one up in the IDE's block catalog for its inputs.
@@ -73,7 +98,7 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
 | 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
-| 2 | POST a test for the SUT connector's DSP address and BPN. | `http/http_request` | ☐ The answer is 2XX.<br/>☐ The result reports success. |
+| 2 | POST a test for the SUT connector's DSP address and BPN. | `http/http_request` | ☐ The answer is 200.<br/>☐ message is "Connector is working as a consumer and provider". |
 
 ### Test 2 · An address that does not answer fails the check
 
@@ -86,7 +111,46 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
 | 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
-| 2 | POST a test for an address on a host that does not exist. | `http/http_request` | ☐ The result reports a failure. |
+| 2 | POST a test for an address on a host that does not exist. | `http/http_request` | ☐ The answer is 500.<br/>☐ message is "Connector is not working properly".<br/>☐ The answer comes back within the service's timeout, not hanging. |
+
+### Test 3 · A test request without the connector id is refused
+
+`tests/missing_field_is_refused.yaml` · id `missing-field-is-refused` · **Negative · Contract**
+
+**Proves:** The service checks its input: connector host, id, API key header and API key are all required.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
+| 2 | POST /connector-test without connectorId. | `http/http_request` | ☐ The answer is 400.<br/>☐ The message says "Connector id is mandatory".<br/>☐ No test is started: the SUT connector's management API shows no new negotiation. |
+
+### Test 4 · A connector called with a wrong API key fails the test
+
+`tests/wrong_api_key_fails.yaml` · id `wrong-api-key-fails` · **Negative**
+
+**Proves:** The service really calls the connector's management API, and a refused call makes the test fail.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
+| 2 | POST /connector-test for the SUT connector with a wrong apiKeyValue. | `http/http_request` | ☐ The answer is 500.<br/>☐ message is "Connector is not working properly".<br/>☐ The SUT connector shows no new contract agreement. |
+
+### Test 5 · Two connectors of one's own are tested against each other
+
+`tests/own_connectors_talk.yaml` · id `own-connectors-talk` · **Journey · Positive**
+
+**Proves:** A company can check that two of its own connectors exchange data in both directions.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
+| 2 | POST /own-connector-test with the SUT connector as first and the toolbox's second connector as second connector. | `http/http_request` | ☐ The answer is 200.<br/>☐ message says the connectors work as consumer and provider.<br/>☐ Each connector's management API shows a finalized contract agreement with the other one. |
 
 ## 5 · Break it on purpose
 
@@ -103,6 +167,7 @@ A check that cannot fail proves nothing. Make each change once, see the test go 
 ## 7 · Not in this spec
 
 - The Portal's UI around the service.
+- Separate provider and consumer tests: one call of the service already checks the connector in both roles.
 
 ## 8 · Give it to your assistant
 
@@ -111,7 +176,7 @@ Attach or paste [the raw spec](data-exchange-test-service.yaml), then send:
 ```text
 Build the E2E test project for E2E Data Exchange Test Service in tck/e2e, exactly as the spec
 data-exchange-test-service.yaml describes it. The manifest id is data-exchange-test-service-e2e; every test
-file repeats it as namespace. Write the required tests first: check_connector.yaml, dead_connector_fails.yaml.
+file repeats it as namespace. Write the required tests first: check_connector.yaml, dead_connector_fails.yaml, missing_field_is_refused.yaml, wrong_api_key_fails.yaml, own_connectors_talk.yaml.
 Use only the steps the spec names, and look each one up in the block catalog
 before you write its inputs. Every check in the spec becomes one validate entry.
 Addresses, BPNs and secrets are variables, never values in a test.
@@ -124,6 +189,9 @@ The [definition of done](index.md#done-when) for every product, and:
 
 - [ ] `tests/check_connector.yaml` is green.
 - [ ] `tests/dead_connector_fails.yaml` is green.
+- [ ] `tests/missing_field_is_refused.yaml` is green.
+- [ ] `tests/wrong_api_key_fails.yaml` is green.
+- [ ] `tests/own_connectors_talk.yaml` is green.
 
 ## Sources
 

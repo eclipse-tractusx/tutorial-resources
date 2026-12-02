@@ -1,0 +1,27 @@
+{
+  "name": "partner mapping",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/mock/industry-core-hub/v1/part-management/catalog-part/create-partner-mapping"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "businessPartner": {
+        "name": "Partner",
+        "bpnl": "{{jsonPath request.body '$.businessPartnerNumber'}}"
+      },
+      "customerPartId": "{{jsonPath request.body '$.customerPartId'}}"
+    },
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "scenarioName": "catalog-part",
+  "requiredScenarioState": "Created",
+  "newScenarioState": "Mapped"
+}

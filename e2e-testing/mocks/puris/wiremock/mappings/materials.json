@@ -1,0 +1,23 @@
+{
+  "name": "materials",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/mock/puris/catena/stockView/materials"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": [
+      {
+        "ownMaterialNumber": "MNR-7307-AU340474.001",
+        "name": "Semiconductor"
+      }
+    ],
+    "transformers": [
+      "response-template"
+    ]
+  }
+}

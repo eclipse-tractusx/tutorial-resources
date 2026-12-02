@@ -1,0 +1,25 @@
+meta {
+  name: Prepare: upload is Started
+  type: http
+  seq: 1
+}
+
+put {
+  url: {{mockAdmin}}/scenarios/upload/state
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "state": "Started"
+  }
+}
+
+assert {
+  res.status: lt 300
+}
+
+docs {
+  Upload a good row and one without part_instance_id: one row fails.
+}

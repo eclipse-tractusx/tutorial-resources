@@ -1,0 +1,20 @@
+{
+  "name": "connector works",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/mock/data-exchange-test-service/api/connector-test"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "message": "Connector is working as a consumer and provider"
+    },
+    "transformers": [
+      "response-template"
+    ]
+  }
+}

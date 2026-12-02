@@ -4,22 +4,46 @@
   "title": "E2E test spec of one Eclipse Tractus-X product",
   "description": "What the E2E test of one product must prove, and the shape of the TCK that proves it. Written so that a team that does not know the product, and its AI assistant, can build the test from it.",
   "type": "object",
-  "required": ["product", "specVersion", "status", "inOneSentence", "whatItDoes", "journey", "tck", "tests", "breakItOnPurpose"],
+  "required": [
+    "product",
+    "specVersion",
+    "status",
+    "inOneSentence",
+    "whatItDoes",
+    "journey",
+    "tck",
+    "tests",
+    "breakItOnPurpose"
+  ],
   "additionalProperties": false,
   "properties": {
-    "$schema": { "type": "string" },
+    "$schema": {
+      "type": "string"
+    },
     "product": {
       "description": "The product's id in catalog/products.json.",
       "type": "string",
       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
     },
-    "specVersion": { "type": "string", "pattern": "^\\d+\\.\\d+$" },
+    "specVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+$"
+    },
     "status": {
       "description": "proven: a TCK built from this spec passed in the workflow. draft: not run end to end yet.",
-      "enum": ["proven", "draft"]
+      "enum": [
+        "proven",
+        "draft"
+      ]
     },
-    "statusNote": { "type": "string", "maxLength": 300 },
-    "inOneSentence": { "type": "string", "maxLength": 200 },
+    "statusNote": {
+      "type": "string",
+      "maxLength": 300
+    },
+    "inOneSentence": {
+      "type": "string",
+      "maxLength": 200
+    },
     "whatItDoes": {
       "description": "The product for someone who has never heard of it. Two to four sentences, no jargon that the glossary does not explain.",
       "type": "string",
@@ -28,19 +52,40 @@
     "journey": {
       "description": "The story the test tells, as numbered moves between the two sides.",
       "type": "object",
-      "required": ["yourSide", "partnerSide", "moves"],
+      "required": [
+        "yourSide",
+        "partnerSide",
+        "moves"
+      ],
       "additionalProperties": false,
       "properties": {
-        "yourSide": { "description": "What plays the SUT.", "type": "string" },
-        "partnerSide": { "description": "What plays the engine.", "type": "string" },
-        "moves": { "type": "array", "items": { "type": "string" }, "minItems": 2, "maxItems": 8 }
+        "yourSide": {
+          "description": "What plays the SUT.",
+          "type": "string"
+        },
+        "partnerSide": {
+          "description": "What plays the engine.",
+          "type": "string"
+        },
+        "moves": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 2,
+          "maxItems": 8
+        }
       }
     },
-    "tck": { "$ref": "#/$defs/tck" },
+    "tck": {
+      "$ref": "#/$defs/tck"
+    },
     "tests": {
       "type": "array",
-      "minItems": 2,
-      "items": { "$ref": "#/$defs/test" }
+      "minItems": 5,
+      "items": {
+        "$ref": "#/$defs/test"
+      }
     },
     "breakItOnPurpose": {
       "description": "One way per test to make it fail for the right reason, so the team knows its checks can fail.",
@@ -48,27 +93,55 @@
       "minItems": 1,
       "items": {
         "type": "object",
-        "required": ["test", "change", "expect"],
+        "required": [
+          "test",
+          "change",
+          "expect"
+        ],
         "additionalProperties": false,
         "properties": {
-          "test": { "type": "string" },
-          "change": { "type": "string" },
-          "expect": { "type": "string" }
+          "test": {
+            "type": "string"
+          },
+          "change": {
+            "type": "string"
+          },
+          "expect": {
+            "type": "string"
+          }
         }
       }
     },
-    "notInScope": { "type": "array", "items": { "type": "string" } },
-    "pitfalls": { "type": "array", "items": { "type": "string" } },
+    "notInScope": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "pitfalls": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
     "sources": {
       "description": "Where the facts in this spec come from.",
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["label", "url"],
+        "required": [
+          "label",
+          "url"
+        ],
         "additionalProperties": false,
         "properties": {
-          "label": { "type": "string" },
-          "url": { "type": "string", "pattern": "^https://" }
+          "label": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https://"
+          }
         }
       }
     }
@@ -80,7 +153,13 @@
     },
     "tck": {
       "type": "object",
-      "required": ["id", "folder", "infrastructure", "variables"],
+      "required": [
+        "id",
+        "folder",
+        "infrastructure",
+        "toolbox",
+        "variables"
+      ],
       "additionalProperties": false,
       "properties": {
         "id": {
@@ -88,41 +167,97 @@
           "type": "string",
           "pattern": "^[a-z0-9]+(-[a-z0-9]+)*-e2e$"
         },
-        "folder": { "const": "tck/e2e" },
+        "folder": {
+          "const": "tck/e2e"
+        },
         "standards": {
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["id", "version"],
+            "required": [
+              "id",
+              "version"
+            ],
             "additionalProperties": false,
             "properties": {
-              "id": { "type": "string", "pattern": "^CX-\\d{4}$" },
-              "version": { "type": "string" }
+              "id": {
+                "type": "string",
+                "pattern": "^CX-\\d{4}$"
+              },
+              "version": {
+                "type": "string"
+              }
             }
           }
         },
         "infrastructure": {
           "type": "object",
-          "required": ["engine", "sut"],
+          "required": [
+            "engine",
+            "sut"
+          ],
           "additionalProperties": false,
           "properties": {
-            "engine": { "type": "array", "items": { "enum": ["connector", "dtr"] }, "uniqueItems": true },
-            "sut": { "type": "array", "items": { "enum": ["connector", "dtr"] }, "uniqueItems": true }
+            "engine": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "connector",
+                  "dtr"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "sut": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "connector",
+                  "dtr"
+                ]
+              },
+              "uniqueItems": true
+            }
           }
         },
         "variables": {
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["id", "kind", "what"],
+            "required": [
+              "id",
+              "kind",
+              "what"
+            ],
             "additionalProperties": false,
             "properties": {
-              "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
-              "kind": { "enum": ["input", "asset", "policy"] },
-              "scope": { "enum": ["sut", "engine"] },
-              "what": { "type": "string" },
-              "example": { "type": "string" },
-              "inWorkflow": { "description": "How the shared workflow fills it, when it does.", "type": "string" }
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*$"
+              },
+              "kind": {
+                "enum": [
+                  "input",
+                  "asset",
+                  "policy"
+                ]
+              },
+              "scope": {
+                "enum": [
+                  "sut",
+                  "engine"
+                ]
+              },
+              "what": {
+                "type": "string"
+              },
+              "example": {
+                "type": "string"
+              },
+              "inWorkflow": {
+                "description": "How the shared workflow fills it, when it does.",
+                "type": "string"
+              }
             }
           }
         },
@@ -130,13 +265,26 @@
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["id", "file", "what"],
+            "required": [
+              "id",
+              "file",
+              "what"
+            ],
             "additionalProperties": false,
             "properties": {
-              "id": { "type": "string" },
-              "file": { "type": "string", "pattern": "^[a-z0-9_]+\\.json$" },
-              "what": { "type": "string" },
-              "copyFrom": { "type": "string" }
+              "id": {
+                "type": "string"
+              },
+              "file": {
+                "type": "string",
+                "pattern": "^[a-z0-9_]+\\.json$"
+              },
+              "what": {
+                "type": "string"
+              },
+              "copyFrom": {
+                "type": "string"
+              }
             }
           }
         },
@@ -145,60 +293,170 @@
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["id", "what", "source"],
+            "required": [
+              "id",
+              "what",
+              "source"
+            ],
             "additionalProperties": false,
             "properties": {
-              "id": { "type": "string" },
-              "what": { "type": "string" },
-              "source": { "type": "string", "pattern": "^https://" }
+              "id": {
+                "type": "string"
+              },
+              "what": {
+                "type": "string"
+              },
+              "source": {
+                "type": "string",
+                "pattern": "^https://"
+              }
             }
           }
         },
-        "runsInWorkshop": { "type": "boolean" },
+        "runsInWorkshop": {
+          "type": "boolean"
+        },
+        "toolbox": {
+          "description": "The systems a run needs next to the product, which the developer toolbox has to provide. Empty when the tests only call the product's own API.",
+          "type": "object",
+          "required": [
+            "needs"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "needs": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "connector",
+                  "wallet",
+                  "bdrs",
+                  "dtr",
+                  "submodel-server",
+                  "discovery-finder",
+                  "bpn-discovery",
+                  "irs",
+                  "portal"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "note": {
+              "description": "What else the run needs, in one sentence.",
+              "type": "string",
+              "maxLength": 200
+            }
+          }
+        },
         "workflow": {
           "description": "The inputs of the shared workflow this product needs.",
           "type": "object",
           "additionalProperties": false,
           "properties": {
-            "runInToolbox": { "type": "boolean" },
-            "note": { "type": "string" }
+            "runInToolbox": {
+              "type": "boolean"
+            },
+            "note": {
+              "type": "string"
+            }
           }
         }
       }
     },
     "phaseStep": {
       "type": "object",
-      "required": ["do", "step"],
+      "required": [
+        "do",
+        "step"
+      ],
       "additionalProperties": false,
       "properties": {
-        "do": { "description": "What happens, in plain words.", "type": "string" },
-        "step": { "$ref": "#/$defs/stepName" },
+        "do": {
+          "description": "What happens, in plain words.",
+          "type": "string"
+        },
+        "step": {
+          "$ref": "#/$defs/stepName"
+        },
         "check": {
           "description": "What must be true afterwards. Each line becomes one check.",
           "type": "array",
-          "items": { "type": "string" }
+          "items": {
+            "type": "string"
+          }
         }
       }
     },
     "test": {
       "type": "object",
-      "required": ["file", "id", "name", "kinds", "proves", "execution"],
+      "required": [
+        "file",
+        "id",
+        "name",
+        "kinds",
+        "proves",
+        "execution"
+      ],
       "additionalProperties": false,
       "properties": {
-        "file": { "type": "string", "pattern": "^[a-z0-9_]+\\.yaml$" },
-        "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
-        "name": { "type": "string", "maxLength": 100 },
+        "file": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+\\.yaml$"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 100
+        },
         "kinds": {
           "type": "array",
-          "items": { "enum": ["journey", "positive", "negative", "contract"] },
+          "items": {
+            "enum": [
+              "journey",
+              "positive",
+              "negative",
+              "contract"
+            ]
+          },
           "minItems": 1,
           "uniqueItems": true
         },
-        "proves": { "type": "string" },
-        "optional": { "description": "Nice to have: build it when the others are green.", "type": "boolean" },
-        "setup": { "type": "array", "items": { "$ref": "#/$defs/phaseStep" } },
-        "execution": { "type": "array", "items": { "$ref": "#/$defs/phaseStep" }, "minItems": 1 },
-        "teardown": { "type": "array", "items": { "$ref": "#/$defs/phaseStep" } }
+        "proves": {
+          "type": "string"
+        },
+        "side": {
+          "description": "Which side of the exchange the product plays in this test. provider: the product offers data and TestLab, as the partner, takes it. consumer: TestLab mocks a provider with known data and the product takes it. Leave it out when the test has no exchange.",
+          "enum": [
+            "provider",
+            "consumer"
+          ]
+        },
+        "optional": {
+          "description": "Nice to have: build it when the others are green.",
+          "type": "boolean"
+        },
+        "setup": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/phaseStep"
+          }
+        },
+        "execution": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/phaseStep"
+          },
+          "minItems": 1
+        },
+        "teardown": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/phaseStep"
+          }
+        }
       }
     }
   }

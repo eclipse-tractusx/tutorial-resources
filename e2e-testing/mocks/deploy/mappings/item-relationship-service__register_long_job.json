@@ -1,0 +1,31 @@
+{
+  "name": "register long job",
+  "priority": 3,
+  "request": {
+    "method": "POST",
+    "urlPath": "/mock/item-relationship-service/irs/jobs",
+    "bodyPatterns": [
+      {
+        "matchesJsonPath": {
+          "expression": "$.depth",
+          "equalTo": "10"
+        }
+      }
+    ]
+  },
+  "response": {
+    "status": 201,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "id": "5e1a0c6e-0000-4000-8000-000000000b02"
+    },
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "scenarioName": "job",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "Running"
+}

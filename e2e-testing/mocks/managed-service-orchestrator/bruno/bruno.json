@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "managed-service-orchestrator mock",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

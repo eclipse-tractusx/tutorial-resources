@@ -35,6 +35,10 @@ tck:
     engine: []
     sut: []
   runsInWorkshop: false
+  toolbox:
+    needs: []
+    note: >-
+      None: the tests call the product's API with a token from its own identity provider.
   workflow:
     runInToolbox: false
     note: >-
@@ -105,12 +109,61 @@ tests:
     step: http/http_request
     check:
     - The answer is 401.
+- file: endpoint_round_trip.yaml
+  id: endpoint-round-trip
+  name: A discovery endpoint is registered, found and deleted
+  kinds:
+  - journey
+  - positive
+  - contract
+  proves: The finder returns what was registered and forgets it once deleted.
+  execution:
+  - &id001
+    do: Get a token with the client credentials.
+    step: security/oauth2/client_credentials
+    check:
+    - An access token is returned.
+  - do: Mint a type name that is new in every run.
+    step: util/generate_uuid
+  - do: POST /administration/connectors/discovery with that type and the URL of a test endpoint.
+    step: http/http_request
+    check:
+    - The answer is 201.
+    - resourceId is returned, and type and endpointAddress are the ones sent.
+  - do: POST /administration/connectors/discovery/search with the type.
+    step: http/http_request
+    check:
+    - Exactly one endpoint is returned, with the address sent and the resourceId of the registration.
+  - do: DELETE /administration/connectors/discovery/{resourceId}.
+    step: http/http_request
+    check:
+    - The answer is 204.
+  - do: Search for the type again.
+    step: http/http_request
+    check:
+    - endpoints is empty.
+- file: search_matches_the_api.yaml
+  id: search-matches-the-api
+  name: The search answer matches the finder's OpenAPI
+  kinds:
+  - contract
+  proves: Clients such as the EDC discovery can rely on the documented shape of the answer.
+  execution:
+  - *id001
+  - do: POST the search of test 1.
+    step: http/http_request
+  - do: Check the answer against the finder's OpenAPI.
+    step: labs/validate/api_response
+    check:
+    - The status 200 is documented.
+    - The body validates against the documented schema.
 breakItOnPurpose:
 - test: finds_endpoints.yaml
   change: Expect type manufacturerPartId in every entry.
   expect: The check fails and names the real type.
 notInScope:
 - 'Registering and deleting endpoints: that needs the administrator role.'
+- 'Provider and consumer sides: the service exchanges no data in the dataspace, so its tests call its API only.'
 pitfalls:
 - The secret is an input supplied at run time.
 - >-

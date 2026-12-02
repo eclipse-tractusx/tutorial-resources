@@ -1,0 +1,23 @@
+{
+  "name": "register job",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/mock/item-relationship-service/irs/jobs"
+  },
+  "response": {
+    "status": 201,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "id": "5e1a0c6e-0000-4000-8000-000000000b01"
+    },
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "scenarioName": "job",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "Completed"
+}

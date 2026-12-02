@@ -1,0 +1,26 @@
+{
+  "name": "serialized twin: create",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/mock/industry-core-hub/v1/twin-management/serialized-part-twin"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "globalId": "urn:uuid:5e1a0c6e-0000-4000-8000-00000000e2e0",
+      "dtrAasId": "urn:uuid:5e1a0c6e-0000-4000-8000-00000000e2e1",
+      "createdDate": "{{now}}",
+      "modifiedDate": "{{now}}"
+    },
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "scenarioName": "serialized-twin",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "Created"
+}

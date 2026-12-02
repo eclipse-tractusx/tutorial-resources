@@ -1,0 +1,30 @@
+{
+  "name": "example payload",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPathPattern": "/mock/sldt-semantic-hub/hub/api/v1/models/urn(:|%3A)samm(:|%3A)io\\.catenax\\.serial_part(:|%3A)3\\.0\\.0[^/]*/example-payload"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "catenaXId": "urn:uuid:5e1a0c6e-0000-4000-8000-0000000e2e55",
+      "localIdentifiers": [
+        {
+          "key": "partInstanceId",
+          "value": "E2E-1"
+        }
+      ],
+      "manufacturingInformation": {
+        "date": "2026-11-30T00:00:00Z",
+        "country": "DEU"
+      }
+    },
+    "transformers": [
+      "response-template"
+    ]
+  }
+}

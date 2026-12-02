@@ -1,0 +1,78 @@
+# Mocks for the workshop
+
+For a product that does not run in the workshop, a WireMock behaves like the product. Your TCK
+tests the mock in the workshop, and later the real product in the developer toolbox, with the
+same tests: only the address changes.
+
+| Folder | What it is |
+| --- | --- |
+| `<product>/wiremock/mappings/` | How the mock answers, built from the product's OpenAPI. Stateful: a part you create can be read, changed and deleted, and is then gone (404). |
+| `<product>/bruno/` | A [Bruno](https://www.usebruno.com/) collection that plays the application: it puts the mock into the state a test starts from, shows what your TCK called, and makes the calls the application would make on its own (as a consumer, or when it publishes a twin). It does not test anything: TestLab does. |
+| `<product>/mock.json` | The mock's base path, the address a team's TCK calls. |
+
+## Run it on your machine
+
+```bash
+docker run --rm -p 8089:8080 -v "$PWD/industry-core-hub/wiremock:/home/wiremock" \
+  wiremock/wiremock:3.13.2 --global-response-templating
+```
+
+Then open `industry-core-hub/bruno` in Bruno, pick the environment `mock`, and run
+**0 Mock control / Reset every scenario**.
+
+## Deploy them for the workshop
+
+One WireMock serves every product: `mocks/deploy` (see the [deployment guide](../docs/admin/deploy.md#the-product-mocks)).
+
+## The addresses are already set
+
+Every Bruno collection has two environments:
+
+| Environment | For | What it holds |
+| --- | --- | --- |
+| `mock` | Your machine | The mock on localhost:8089. |
+| `workshop` | Community Days | The mocks on the engine's host (`test-suite-engine-txcd.test.tractus-x.com/mock/…`), our side's connector `AI-Test-Dev-2` and BPN `BPNL000000000MQ6`, TestLab's partner connector `AI-Test-Dev-1` and BPN `BPNL000000000LQV`, and the registry sandbox. Only the secrets are left: the connector's API key and the registry sandbox's client secret; *0 Mock control / Get a registry token* logs in with it. |
+
+When the handouts are built, each team whose product is mocked also gets
+`out/<team>.bruno-workshop.bru`: the same environment with every value from the inventory,
+the API key included. Import it into Bruno as an environment; it stays out of Git.
+
+## How a team works with it
+
+We provide the running mock and the Bruno collection that configures it. The TCK is the team's own work: they write it in the Test Suite, from their spec.
+
+1. **Prepare** the mock with the folder of your test in Bruno.
+2. **Run** your TCK in the Test Suite against the mock's address on your handout.
+3. When a check fails, **look** at *0 Mock control / What did my test call* and *Calls nothing
+   answered*: an unmatched call is a path or body the real product would not accept either.
+4. For a step the application takes on its own (*As the application: …*), run that Bruno
+   request at the point your test waits for it.
+
+## Done
+
+| Product | Mock | Bruno |
+| --- | --- | --- |
+| Industry Core Hub | ✓ | ✓ |
+| SD Factory | ✓ | ✓ |
+| Item Relationship Service | ✓ | ✓ |
+| Managed Service Orchestrator | ✓ | ✓ |
+| Data Exchange Test Service | ✓ | ✓ |
+| Discovery Finder | ✓ | ✓ |
+| BPN Discovery | ✓ | ✓ |
+| Semantic Hub | ✓ | ✓ |
+| SSI DIM Wallet Stub | ✓ | ✓ |
+| SSI Credential Issuer | ✓ | ✓ |
+| Dataspace Management | ✓ | ✓ |
+| Portal | ✓ | ✓ |
+| BPDM | ✓ | ✓ |
+| Traceability FOSS | ✓ | ✓ |
+| PURIS | ✓ | ✓ |
+| Knowledge Agents | ✓ | ✓ |
+| Simple Data Exchanger | ✓ | ✓ |
+
+## NOTICE
+
+This work is licensed under the [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/legalcode).
+
+- SPDX-License-Identifier: CC-BY-4.0
+- SPDX-FileCopyrightText: 2026 Contributors to the Eclipse Foundation

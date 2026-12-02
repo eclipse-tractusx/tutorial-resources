@@ -1,0 +1,28 @@
+{
+  "name": "refuse without connector id",
+  "priority": 2,
+  "request": {
+    "method": "POST",
+    "urlPath": "/mock/data-exchange-test-service/api/connector-test",
+    "bodyPatterns": [
+      {
+        "matchesJsonPath": {
+          "expression": "$.connectorId",
+          "absent": true
+        }
+      }
+    ]
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "connectorId": "Connector id is mandatory"
+    },
+    "transformers": [
+      "response-template"
+    ]
+  }
+}

@@ -25,15 +25,23 @@ The Industry Core Hub is the shortcut to Industry Core: a company registers its 
 3. The partner finds the twin by the manufacturer part id.
 4. The partner reads it through the owner's connector.
 5. A part that was never registered is not found.
+6. A serialized part is shared, found, and gone once unshared.
 
 ## 3 · The TCK you deliver
 
 ```text
 tck/e2e/
 ├── index.yaml                # the manifest
-└── tests/
-    ├── register_and_share.yaml
-    └── unknown_part_is_not_found.yaml
+├── tests/
+│   ├── register_and_share.yaml
+│   ├── unknown_part_is_not_found.yaml
+│   ├── catalog_part_round_trip.yaml
+│   ├── partner_and_mapping.yaml
+│   ├── serialized_part_share_and_unshare.yaml
+│   ├── hub_consumes_partner_twin.yaml
+│   └── hub_misses_unshared_twin.yaml
+└── schemas/
+    └── shell_descriptor.json
 
 .tractusx                     # e2eTest: tck/e2e
 .github/workflows/e2e-test.yml
@@ -56,7 +64,36 @@ tck/e2e/
 | `hub_url` | `variable/type/string`, `source: input`, `scope: sut` | Base URL of the hub's backend API. | `https://ichub.example.org/v1` | Supplied when the TCK runs |
 | `engine_bpnl` | `variable/type/string`, `source: input`, `scope: engine` | BPN of the partner. | `BPNL000000000002` | Supplied when the TCK runs |
 
+**Schemas** (`env.schemas`)
+
+| id | File | What it checks | Copy it from |
+| --- | --- | --- | --- |
+| `shell_descriptor` | `schemas/shell_descriptor.json` | The AAS shell descriptor. Every answer that returns a twin is held to it. | `schemas/shell_descriptor.json` |
+
 **Runs in the workshop:** No: build, validate and compile today; run where the product is deployed. **Workflow input `run-in-toolbox`:** `false`. Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.
+
+### Systems the run needs
+
+Next to the product itself, a run needs these systems. The [developer toolbox](../reference/toolbox.md) has to provide them.
+
+| System | In the developer toolbox today |
+| --- | --- |
+| Connector | Yes |
+| Wallet | Yes |
+| BDRS | Yes |
+| Digital Twin Registry | Yes |
+| Submodel server | **No: to add** |
+
+Also: The hub next to the owner's connector, registry and submodel server.
+
+### Run it in two stages
+
+| Stage | Where | What you do |
+| --- | --- | --- |
+| 1 · Workshop | WireMock of the product | The product is a WireMock in the Community Days cluster, next to the real connectors, wallets and registry: its address is on your handout. The [mock and its Bruno collection](https://github.com/eclipse-tractusx/tutorial-resources/tree/main/e2e-testing/mocks/industry-core-hub) answer every call of this spec, including the refusals. Click through the collection once to see the API, then build and run your TCK against the mock in the Test Suite. |
+| 2 · Pull request | Developer toolbox in a GitHub runner, with the product deployed from its Helm chart | In the [Starter Kit configurator](https://eclipse-tractusx.github.io/tractusx-starter-kit/#/configure?target=toolbox), select **industry-core-hub** as your application and download the bundle. Its workflow runs every TCK your `.tractusx` names under `e2eTests`. On your machine: `tx-toolbox testlab run tck/e2e/index.yaml`. |
+
+The tests do not change between the stages: only the addresses in the variables do.
 
 ## 4 · The tests
 
@@ -64,7 +101,7 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 
 ### Test 1 · A shared catalog part is found and read by the partner
 
-`tests/register_and_share.yaml` · id `register-and-share` · **Journey · Positive · Contract**
+`tests/register_and_share.yaml` · id `register-and-share` · **Journey · Positive · Contract** · **Product as provider**
 
 **Proves:** One call to the hub is enough for a partner to find the part in the dataspace.
 
@@ -73,10 +110,10 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
 | 1 | Mint a manufacturer part id. | `util/generate_uuid` | – |
-| 2 | POST /part-management/catalog-part with the part id and a name. | `http/http_request` | ☐ The answer is 2XX. |
-| 3 | POST /share/catalog-part for the part and engine_bpnl. | `http/http_request` | ☐ The answer is 2XX and names the twin id. |
+| 2 | POST /part-management/catalog-part with the part id and a name. | `http/http_request` | ☐ The answer is 200.<br/>☐ The body matches CatalogPartDetailsReadWithStatus from the hub's OpenAPI, with all its required fields.<br/>☐ manufacturerPartId is the minted id and name is the one sent. |
+| 3 | POST /share/catalog-part for the part and engine_bpnl. | `http/http_request` | ☐ The answer is 200.<br/>☐ The body matches SharedPartBase from the hub's OpenAPI, with all its required fields.<br/>☐ The share names engine_bpnl and a twin id. |
 | 4 | As the partner, negotiate access to the registry. | `connector/discover/digital-twin-registry/auth` | – |
-| 5 | Look the part id up. | `digital-twin-registry/consumer/dataplane/lookup_shell` | ☐ The twin from the share is found. |
+| 5 | Look the part id up. | `digital-twin-registry/consumer/dataplane/lookup_shell` | ☐ Exactly one twin is found.<br/>☐ Its id is the twin id the share named. |
 
 ### Test 2 · A part never registered is not found
 
@@ -90,6 +127,100 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | --- | --- | --- | --- |
 | 1 | As the partner, look up a fresh part id. | `digital-twin-registry/consumer/dataplane/lookup_shell` | ☐ The list is empty. |
 
+### Test 3 · A catalog part is created, read, changed and deleted through the hub's API
+
+`tests/catalog_part_round_trip.yaml` · id `catalog-part-round-trip` · **Contract · Positive**
+
+**Proves:** The hub's part management API keeps what it is given and removes it again on request.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Mint a manufacturer part id. | `util/generate_uuid` | – |
+| 2 | POST /part-management/catalog-part with the owner's BPN as manufacturer id, the part id and a name. | `http/http_request` | ☐ The answer is 200.<br/>☐ The body matches CatalogPartDetailsReadWithStatus from the hub's OpenAPI, with all its required fields.<br/>☐ manufacturerId, manufacturerPartId and name are the ones sent. |
+| 3 | GET /part-management/catalog-part/{manufacturer_id}/{manufacturer_part_id}. | `http/http_request` | ☐ The answer is 200.<br/>☐ The body matches CatalogPartDetailsReadWithStatus from the hub's OpenAPI, with all its required fields.<br/>☐ manufacturerPartId is the minted id.<br/>☐ name is the one sent. |
+| 4 | PUT /part-management/catalog-part/{manufacturer_id}/{manufacturer_part_id} with a new name. | `http/http_request` | ☐ The answer is 200.<br/>☐ name in the answer is the new one. |
+| 5 | GET the part again. | `http/http_request` | ☐ The answer is 200.<br/>☐ name is the new one.<br/>☐ manufacturerId and manufacturerPartId did not change. |
+| 6 | DELETE /part-management/catalog-part/{manufacturer_id}/{manufacturer_part_id}. | `http/http_request` | ☐ The answer is 200. |
+| 7 | GET the part once more. | `http/http_request` | ☐ The answer is 404.<br/>☐ The body matches ErrorDetail. |
+| 8 | GET /part-management/catalog-part. | `http/http_request` | ☐ The answer is 200.<br/>☐ The minted id is not in the list. |
+
+### Test 4 · A business partner is registered and gets its own number for a catalog part
+
+`tests/partner_and_mapping.yaml` · id `partner-and-mapping` · **Contract · Positive**
+
+**Proves:** The hub knows the partner and maps the owner's part to the partner's own part id.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | POST /partner-management/business-partner with a name and engine_bpnl. | `http/http_request` | ☐ The answer is 200, or 409 when the partner already exists.<br/>☐ The body matches BusinessPartnerRead from the hub's OpenAPI, with all its required fields. (on 200) |
+| 2 | GET /partner-management/business-partner/{engine_bpnl}. | `http/http_request` | ☐ The answer is 200.<br/>☐ The body matches BusinessPartnerRead from the hub's OpenAPI, with all its required fields.<br/>☐ bpnl is engine_bpnl. |
+| 3 | Mint a manufacturer part id and POST /part-management/catalog-part with it. | `http/http_request` | ☐ The answer is 200.<br/>☐ manufacturerPartId is the minted id. |
+| 4 | POST /part-management/catalog-part/create-partner-mapping with engine_bpnl and a customer part id. | `http/http_request` | ☐ The answer is 200.<br/>☐ The body matches PartnerCatalogPartRead from the hub's OpenAPI, with all its required fields.<br/>☐ It names engine_bpnl and the customer part id sent. |
+| 5 | GET the catalog part. | `http/http_request` | ☐ customerPartIds maps the customer part id sent to engine_bpnl.<br/>☐ No other partner is mapped to that customer part id. |
+
+### Test 5 · A shared serialized part is found by the partner, and is gone once unshared
+
+`tests/serialized_part_share_and_unshare.yaml` · id `serialized-part-share-and-unshare` · **Journey · Positive · Negative** · **Product as provider**
+
+**Proves:** Sharing a single part instance reaches the partner, and unsharing really takes it back.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Register a catalog part with a partner mapping to engine_bpnl, as in partner_and_mapping.yaml. | `http/http_request` | ☐ The answer is 200.<br/>☐ The partner mapping names engine_bpnl. |
+| 2 | Mint a part instance id and POST /part-management/serialized-part for it. | `http/http_request` | ☐ The answer is 200.<br/>☐ The body matches SerializedPartRead from the hub's OpenAPI, with all its required fields.<br/>☐ partInstanceId is the minted id and businessPartner names engine_bpnl. |
+| 3 | POST /twin-management/serialized-part-twin for the part. | `http/http_request` | ☐ The answer is 200.<br/>☐ The body matches TwinRead from the hub's OpenAPI, with all its required fields.<br/>☐ globalId and dtrAasId are set. |
+| 4 | POST /twin-management/serialized-part-twin/share for engine_bpnl. | `http/http_request` | ☐ The answer is 2XX. |
+| 5 | GET /twin-management/serialized-part-twin/{global_id}. | `http/http_request` | ☐ The answer is 200.<br/>☐ shares lists engine_bpnl. |
+| 6 | As the partner, negotiate access to the registry and look up the part instance id. | `digital-twin-registry/consumer/dataplane/lookup_shell` | ☐ Exactly one twin is found.<br/>☐ Its id is the dtrAasId from the twin creation. |
+| 7 | POST /twin-management/serialized-part-twin/unshare for engine_bpnl. | `http/http_request` | ☐ The answer is 2XX. |
+| 8 | As the partner, look the part instance id up again. | `digital-twin-registry/consumer/dataplane/lookup_shell` | ☐ The list is empty. |
+| 9 | GET /twin-management/serialized-part-twin/{global_id} again. | `http/http_request` | ☐ The answer is 200: the twin still exists for the owner.<br/>☐ shares no longer lists engine_bpnl. |
+
+### Test 6 · The hub finds and reads a twin TestLab offers as a mocked partner
+
+`tests/hub_consumes_partner_twin.yaml` · id `hub-consumes-partner-twin` · **Journey · Positive** · **Product as consumer**
+
+**Proves:** The hub works as a consumer too: it discovers a partner's twin and gets back exactly the data the partner offered.
+
+**setup**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Mint a manufacturer part id and a twin id. | `util/generate_uuid` | – |
+| 2 | As the mocked partner, create a shell descriptor in the registry on TestLab's side with the part id as manufacturerPartId and one submodel whose data is a known JSON body. | `digital-twin-registry/provider/create_shell_descriptor` | – |
+| 3 | Add the submodel descriptor, pointing at the known JSON body behind TestLab's data plane. | `digital-twin-registry/provider/create_submodel_descriptor` | – |
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | POST /discover/shells with the partner's BPN (engine_bpnl) and the part id as query. | `http/http_request` | ☐ The answer is 200.<br/>☐ Exactly one shell is returned, and its id is the minted twin id.<br/>☐ The shell validates against the shell_descriptor schema. |
+| 2 | POST /discover/shell/submodel for that shell and the submodel's id. | `http/http_request` | ☐ The answer is 200.<br/>☐ The body is exactly the known JSON the partner offered: every field and value matches. |
+
+**teardown**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Delete the shell descriptor from the registry on TestLab's side. | `digital-twin-registry/provider/delete_shell_descriptor` | – |
+
+### Test 7 · The hub finds nothing when the partner offers no matching twin
+
+`tests/hub_misses_unshared_twin.yaml` · id `hub-misses-unshared-twin` · **Negative** · **Product as consumer**
+
+**Proves:** The consumer side does not invent data: no offer, no twin.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | POST /discover/shells with engine_bpnl and a fresh, random part id. | `http/http_request` | ☐ The answer is 200, or 404 as the hub reports an empty search.<br/>☐ No shell is returned. |
+
 ## 5 · Break it on purpose
 
 A check that cannot fail proves nothing. Make each change once, see the test go red for this reason, and change it back.
@@ -97,6 +228,7 @@ A check that cannot fail proves nothing. Make each change once, see the test go 
 | Test | Change | Expect |
 | --- | --- | --- |
 | `register_and_share.yaml` | Share with another BPN. | The partner's lookup finds nothing. |
+| `catalog_part_round_trip.yaml` | Expect 200 instead of 404 on the last GET. | The check fails, because the deleted part is gone. |
 
 ## 6 · Watch out
 
@@ -105,7 +237,7 @@ A check that cannot fail proves nothing. Make each change once, see the test go 
 
 ## 7 · Not in this spec
 
-- Serialized parts and JIS parts: next scenarios.
+- JIS parts: next scenario.
 - The hub's UI.
 
 ## 8 · Give it to your assistant
@@ -115,7 +247,7 @@ Attach or paste [the raw spec](industry-core-hub.yaml), then send:
 ```text
 Build the E2E test project for Industry Core Hub in tck/e2e, exactly as the spec
 industry-core-hub.yaml describes it. The manifest id is industry-core-hub-e2e; every test
-file repeats it as namespace. Write the required tests first: register_and_share.yaml, unknown_part_is_not_found.yaml.
+file repeats it as namespace. Write the required tests first: register_and_share.yaml, unknown_part_is_not_found.yaml, catalog_part_round_trip.yaml, partner_and_mapping.yaml, serialized_part_share_and_unshare.yaml, hub_consumes_partner_twin.yaml, hub_misses_unshared_twin.yaml.
 Use only the steps the spec names, and look each one up in the block catalog
 before you write its inputs. Every check in the spec becomes one validate entry.
 Addresses, BPNs and secrets are variables, never values in a test.
@@ -128,6 +260,11 @@ The [definition of done](index.md#done-when) for every product, and:
 
 - [ ] `tests/register_and_share.yaml` is green.
 - [ ] `tests/unknown_part_is_not_found.yaml` is green.
+- [ ] `tests/catalog_part_round_trip.yaml` is green.
+- [ ] `tests/partner_and_mapping.yaml` is green.
+- [ ] `tests/serialized_part_share_and_unshare.yaml` is green.
+- [ ] `tests/hub_consumes_partner_twin.yaml` is green.
+- [ ] `tests/hub_misses_unshared_twin.yaml` is green.
 
 ## Sources
 

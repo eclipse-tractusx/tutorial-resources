@@ -1,0 +1,25 @@
+meta {
+  name: Prepare: catalog-part is Started
+  type: http
+  seq: 1
+}
+
+put {
+  url: {{mockAdmin}}/scenarios/catalog-part/state
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "state": "Started"
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  The hub has no catalog part yet. Your TCK creates one and shares it.
+}

@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "data-exchange-test-service mock",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

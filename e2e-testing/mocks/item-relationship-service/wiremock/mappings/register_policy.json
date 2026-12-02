@@ -1,0 +1,23 @@
+{
+  "name": "register policy",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/mock/item-relationship-service/irs/policies"
+  },
+  "response": {
+    "status": 201,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "policyId": "{{jsonPath request.body '$.payload.@id'}}"
+    },
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "scenarioName": "policy",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "Registered"
+}

@@ -222,26 +222,6 @@
       ]
     },
     {
-      "id": "portal-iam",
-      "name": "Portal IAM (Keycloak instances)",
-      "repository": "https://github.com/eclipse-tractusx/portal-iam",
-      "description": "Reference configuration of the central and the shared Keycloak identity providers that Portal and the core services log in against.",
-      "needs": [
-        "iam",
-        "database"
-      ],
-      "runsInUmbrella": true,
-      "umbrellaChart": "centralidp, sharedidp",
-      "scenario": "A technical user gets a token from the central identity provider and a protected service accepts it, and an unknown client is refused.",
-      "difficulty": "intermediate",
-      "fitsWorkshop": false,
-      "workshopNote": "Needs both Keycloak instances deployed. The token request needs client credentials supplied at run time.",
-      "existingTests": [
-        "centralidp-chart-test.yaml",
-        "sharedidp-chart-test.yaml"
-      ]
-    },
-    {
       "id": "sd-factory",
       "name": "Self-Description Factory",
       "repository": "https://github.com/eclipse-tractusx/sd-factory",

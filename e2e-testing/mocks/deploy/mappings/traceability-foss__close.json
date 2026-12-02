@@ -1,0 +1,17 @@
+{
+  "name": "close",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/mock/traceability-foss/api/notifications/7/close"
+  },
+  "response": {
+    "status": 204,
+    "headers": {
+      "Content-Type": "application/json"
+    }
+  },
+  "scenarioName": "sent",
+  "requiredScenarioState": "Sent",
+  "newScenarioState": "Closed"
+}

@@ -1,0 +1,25 @@
+meta {
+  name: Prepare: received is Started
+  type: http
+  seq: 1
+}
+
+put {
+  url: {{mockAdmin}}/scenarios/received/state
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "state": "Started"
+  }
+}
+
+assert {
+  res.status: lt 300
+}
+
+docs {
+  Nothing received. Run the next request when your TCK starts waiting.
+}

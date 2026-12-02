@@ -1,0 +1,26 @@
+{
+  "name": "upload with a bad row",
+  "priority": 3,
+  "request": {
+    "method": "POST",
+    "urlPath": "/mock/managed-simple-data-exchanger/api/serialpart/manualentry",
+    "bodyPatterns": [
+      {
+        "matchesJsonPath": "$.rowData[?(!@.part_instance_id)]"
+      }
+    ]
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": "5e1a0c6e-0000-4000-8000-000000005de2",
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "scenarioName": "upload",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "Failed"
+}

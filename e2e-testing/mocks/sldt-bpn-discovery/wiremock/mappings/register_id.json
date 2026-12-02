@@ -1,0 +1,26 @@
+{
+  "name": "register id",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/mock/sldt-bpn-discovery/api/v1/administration/connectors/bpnDiscovery"
+  },
+  "response": {
+    "status": 201,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "type": "{{jsonPath request.body '$.type'}}",
+      "key": "{{jsonPath request.body '$.key'}}",
+      "value": "BPNL000000000001",
+      "resourceId": "5e1a0c6e-0000-4000-8000-00000000b9d1"
+    },
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "scenarioName": "entry",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "Registered"
+}

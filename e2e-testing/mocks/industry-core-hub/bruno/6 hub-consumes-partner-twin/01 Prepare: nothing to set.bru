@@ -1,0 +1,19 @@
+meta {
+  name: Prepare: nothing to set
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{mockAdmin}}/mappings?limit=1
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  The mock answers /discover/shells with the partner twin for the part id E2E-PARTNER-PART, and with nothing for any other id. Use exactly that id in your TCK's setup.
+}

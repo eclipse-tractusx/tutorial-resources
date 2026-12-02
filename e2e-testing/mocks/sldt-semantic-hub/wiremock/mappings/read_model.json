@@ -1,0 +1,24 @@
+{
+  "name": "read model",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/mock/sldt-semantic-hub/hub/api/v1/models/urn:samm:io.catenax.serial_part:3.0.0#SerialPart"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "urn": "urn:samm:io.catenax.serial_part:3.0.0#SerialPart",
+      "version": "3.0.0",
+      "name": "SerialPart",
+      "type": "SAMM",
+      "status": "RELEASED"
+    },
+    "transformers": [
+      "response-template"
+    ]
+  }
+}

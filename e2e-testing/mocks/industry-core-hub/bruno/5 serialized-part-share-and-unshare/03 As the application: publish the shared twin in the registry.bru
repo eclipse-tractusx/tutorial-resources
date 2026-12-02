@@ -1,0 +1,50 @@
+meta {
+  name: As the application: publish the shared twin in the registry
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{dtrUrl}}/shell-descriptors
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{dtrToken}}
+}
+
+headers {
+  Edc-Bpn: {{ownerBpnl}}
+}
+
+body:json {
+  {
+    "id": "urn:uuid:5e1a0c6e-0000-4000-8000-00000000e2e1",
+    "idShort": "e2e-hub-serialized-twin",
+    "specificAssetIds": [
+      {
+        "name": "partInstanceId",
+        "value": "{{partId}}",
+        "externalSubjectId": {
+          "type": "ExternalReference",
+          "keys": [
+            {
+              "type": "GlobalReference",
+              "value": "{{partnerBpnl}}"
+            }
+          ]
+        }
+      }
+    ],
+    "submodelDescriptors": []
+  }
+}
+
+assert {
+  res.status: in 201,409
+}
+
+docs {
+  Run after your TCK's share call, so its partner lookup finds the twin. For the unshare part, delete it again with Remove the twin.
+}

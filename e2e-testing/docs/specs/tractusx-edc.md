@@ -32,11 +32,16 @@ The connector is the door of a company to the dataspace. A provider puts data be
 ```text
 tck/e2e/
 ├── index.yaml                # the manifest
-└── tests/
-    ├── partner_pulls_data.yaml
-    ├── unknown_offer_is_not_found.yaml
-    ├── no_token_no_data.yaml
-    └── offer_carries_the_policy.yaml   (optional)
+├── tests/
+│   ├── partner_pulls_data.yaml
+│   ├── unknown_offer_is_not_found.yaml
+│   ├── no_token_no_data.yaml
+│   ├── offer_carries_the_policy.yaml   (optional)
+│   ├── product_consumes_from_partner.yaml
+│   └── retired_agreement_stops_data.yaml
+└── schemas/
+    ├── dcat_catalog.json
+    └── edr.json
 
 .tractusx                     # e2eTest: tck/e2e
 .github/workflows/e2e-test.yml
@@ -61,7 +66,33 @@ tck/e2e/
 | `access_policy` | `config/connector/policy` | Who may see the offer: active members. | – | Written in the manifest |
 | `usage_policy` | `config/connector/policy` | What the data may be used for: active membership, the framework agreement DataExchangeGovernance:1.0 and the usage purpose cx.core.industrycore:1. Copy it from the template. | – | Written in the manifest |
 
+**Schemas** (`env.schemas`)
+
+| id | File | What it checks | Copy it from |
+| --- | --- | --- | --- |
+| `dcat_catalog` | `schemas/dcat_catalog.json` | A connector's DSP catalog: datasets with an id and at least one ODRL offer. | `schemas/dcat_catalog.json` |
+| `edr` | `schemas/edr.json` | The data address of a started transfer: data plane endpoint and token. | `schemas/edr.json` |
+
 **Runs in the workshop:** ![](../assets/toolbox/toolbox-app-icon-small.png){ width="20" style="vertical-align: middle" } Yes, in the [developer toolbox](../reference/toolbox.md). **Workflow input `run-in-toolbox`:** `true`.
+
+### Systems the run needs
+
+Next to the product itself, a run needs these systems. The [developer toolbox](../reference/toolbox.md) has to provide them.
+
+| System | In the developer toolbox today |
+| --- | --- |
+| Connector | Yes |
+| Wallet | Yes |
+| BDRS | Yes |
+
+### Run it in two stages
+
+| Stage | Where | What you do |
+| --- | --- | --- |
+| 1 · Workshop | Workshop environment | The product runs in the workshop environment, next to the connectors, wallets and registry: run your TCK against it in the Test Suite. |
+| 2 · Pull request | Developer toolbox in a GitHub runner, with the product deployed from its Helm chart | In the [Starter Kit configurator](https://eclipse-tractusx.github.io/tractusx-starter-kit/#/configure?target=toolbox), select **tractusx-edc** as your application and download the bundle. Its workflow runs every TCK your `.tractusx` names under `e2eTests`. On your machine: `tx-toolbox testlab run tck/e2e/index.yaml`. |
+
+The tests do not change between the stages: only the addresses in the variables do.
 
 ## 4 · The tests
 
@@ -69,7 +100,7 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 
 ### Test 1 · A partner finds the offer, negotiates a contract and gets the data
 
-`tests/partner_pulls_data.yaml` · id `partner-pulls-data` · **Journey · Positive**
+`tests/partner_pulls_data.yaml` · id `partner-pulls-data` · **Journey · Positive** · **Product as provider**
 
 **Proves:** The whole exchange works between two companies: catalog, negotiation, transfer and the call with the token.
 
@@ -87,7 +118,7 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
 | 1 | As the partner, find the offer by its asset id, negotiate and start the transfer, all in one step. | `connector/consumer/pull_data_filtered` | ☐ The asset id is the one created in setup.<br/>☐ An agreement id is returned.<br/>☐ An EDR token is returned. |
-| 2 | Call GET /api on the data plane with the token. The echo service answers with the request it received, as JSON. | `connector/dataplane/http_request` | ☐ The answer is 200.<br/>☐ The field method in the body is GET. |
+| 2 | Call GET /api on the data plane with the token. The echo service answers with the request it received, as JSON. | `connector/dataplane/http_request` | ☐ The answer is 200.<br/>☐ The field method in the body is GET.<br/>☐ The path the echo service received is /api: the data plane forwarded the call unchanged. |
 
 **teardown**
 
@@ -112,7 +143,7 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 
 ### Test 3 · The data plane refuses a call without a token
 
-`tests/no_token_no_data.yaml` · id `no-token-no-data` · **Negative**
+`tests/no_token_no_data.yaml` · id `no-token-no-data` · **Negative** · **Product as provider**
 
 **Proves:** Data only flows under a contract. A caller without a token is turned away.
 
@@ -137,7 +168,7 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 
 ### Test 4 · The offer in the catalog carries the usage policy (optional)
 
-`tests/offer_carries_the_policy.yaml` · id `offer-carries-the-policy` · **Contract**
+`tests/offer_carries_the_policy.yaml` · id `offer-carries-the-policy` · **Contract** · **Product as provider**
 
 **Proves:** A partner sees the rules of an offer before it signs, exactly as the provider set them.
 
@@ -151,13 +182,69 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
-| 1 | Ask the catalog for the asset by its id. | `connector/consumer/query_catalog_by_asset_id` | ☐ The dataset's asset id is the one created in setup.<br/>☐ The catalog policy is not empty. |
+| 1 | Ask the catalog for the asset by its id. | `connector/consumer/query_catalog_by_asset_id` | ☐ The dataset's asset id is the one created in setup.<br/>☐ The catalog policy is not empty.<br/>☐ The catalog validates against the dcat_catalog schema. |
 
 **teardown**
 
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
 | 1 | Delete the contract definition, the asset and both policies, in that order. | `connector/provider/delete_contract_definition` | – |
+
+### Test 5 · The product's connector negotiates a partner's offer and gets exactly its data
+
+`tests/product_consumes_from_partner.yaml` · id `product-consumes-from-partner` · **Journey · Positive** · **Product as consumer**
+
+**Proves:** The connector works as a consumer too: it finds TestLab's offer, negotiates, transfers, and the call really arrives at the partner's backend.
+
+**setup**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Register a mock backend that answers GET /parts/{id} with a known JSON body. | `mock/api` | – |
+| 2 | Offer the mock as an asset on TestLab's connector, under an access and a usage policy. | `connector/provider/create_mock_asset` | – |
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | POST /v3/catalog/request on the system under test's management API (infrastructure.sut.connector), with TestLab's DSP address and BPN, filtered to the mock asset id. | `http/http_request` | ☐ The answer is 200.<br/>☐ Exactly one dataset is returned, with the mock asset id and an offer.<br/>☐ The catalog validates against the dcat_catalog schema. |
+| 2 | POST /v3/edrs on the system under test's management API (infrastructure.sut.connector) with that offer, to negotiate and start the transfer in one call. | `http/http_request` | ☐ The answer is 200 with a negotiation id. |
+| 3 | GET the EDR for the asset until it is there, at most 2 minutes. | `flow/retry` | ☐ An EDR with a data plane URL and a token is returned.<br/>☐ The EDR validates against the edr schema. |
+| 4 | Call the data plane with the token, on path /parts/42. | `connector/dataplane/http_request` | ☐ The answer is 200.<br/>☐ The body is exactly the known JSON the mock answers with. |
+| 5 | Wait for the call to arrive at the mock through TestLab's data plane. | `mock/wait/dataplane/http_request` | ☐ Exactly one call arrived.<br/>☐ It is GET /parts/42: the product really fetched the data, through the connectors, not around them. |
+
+**teardown**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Delete the mock asset, its contract definition and policies. | `connector/provider/delete_asset` | – |
+
+### Test 6 · Once the partner retires the agreement, the product gets no more data
+
+`tests/retired_agreement_stops_data.yaml` · id `retired-agreement-stops-data` · **Negative** · **Product as consumer**
+
+**Proves:** A provider can stop a contract, and the consumer's old token stops working.
+
+**setup**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Offer the mock as in product_consumes_from_partner.yaml. | `connector/provider/create_mock_asset` | – |
+| 2 | Negotiate and fetch once through the product's connector, as in that test. | `http/http_request` | – |
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Retire the agreement on TestLab's connector. | `connector/provider/retire_contract_agreement` | ☐ The agreement is retired. |
+| 2 | Call the data plane again with the product's token. | `connector/dataplane/http_request` | ☐ The answer is 4XX, never 200. |
+| 3 | Wait 10 seconds for calls at the mock. | `mock/wait/dataplane/http_request` | ☐ No new call arrived after the retirement. |
+
+**teardown**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Delete the mock asset, its contract definition and policies. | `connector/provider/delete_asset` | – |
 
 ## 5 · Break it on purpose
 
@@ -187,7 +274,7 @@ Attach or paste [the raw spec](tractusx-edc.yaml), then send:
 ```text
 Build the E2E test project for Tractus-X EDC (connector) in tck/e2e, exactly as the spec
 tractusx-edc.yaml describes it. The manifest id is tractusx-edc-e2e; every test
-file repeats it as namespace. Write the required tests first: partner_pulls_data.yaml, unknown_offer_is_not_found.yaml, no_token_no_data.yaml.
+file repeats it as namespace. Write the required tests first: partner_pulls_data.yaml, unknown_offer_is_not_found.yaml, no_token_no_data.yaml, product_consumes_from_partner.yaml, retired_agreement_stops_data.yaml.
 Use only the steps the spec names, and look each one up in the block catalog
 before you write its inputs. Every check in the spec becomes one validate entry.
 Addresses, BPNs and secrets are variables, never values in a test.
@@ -201,6 +288,8 @@ The [definition of done](index.md#done-when) for every product, and:
 - [ ] `tests/partner_pulls_data.yaml` is green.
 - [ ] `tests/unknown_offer_is_not_found.yaml` is green.
 - [ ] `tests/no_token_no_data.yaml` is green.
+- [ ] `tests/product_consumes_from_partner.yaml` is green.
+- [ ] `tests/retired_agreement_stops_data.yaml` is green.
 
 ## Sources
 

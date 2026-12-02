@@ -1,0 +1,26 @@
+{
+  "name": "technical user: unknown role",
+  "priority": 2,
+  "request": {
+    "method": "POST",
+    "urlPath": "/mock/portal/api/administration/serviceaccount/owncompany/serviceaccounts",
+    "bodyPatterns": [
+      {
+        "doesNotContain": "5e1a0c6e-0000-4000-8000-0000000000e1"
+      }
+    ]
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "title": "roleIds not found",
+      "status": 400
+    },
+    "transformers": [
+      "response-template"
+    ]
+  }
+}

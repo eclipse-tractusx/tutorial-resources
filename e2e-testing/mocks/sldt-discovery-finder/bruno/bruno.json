@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "sldt-discovery-finder mock",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

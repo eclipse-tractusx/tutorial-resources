@@ -21,7 +21,8 @@
 
     python admin/handouts/build_handouts.py --inventory admin/handouts/inventory.sample.json
 
-Reads catalog/products.json, the assignments (--assignments, by default the
+Reads catalog/products.json, the product's E2E spec (specs/<product>.yaml),
+the assignments (--assignments, by default the
 sample catalog/assignments.json) and a connector
 inventory, and writes out/<team>.html for every team. With a Chrome, Chromium
 or Edge on the machine it also writes out/<team>.pdf (use --browser to name
@@ -37,6 +38,7 @@ import argparse
 import html
 import io
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -44,10 +46,15 @@ from pathlib import Path
 from string import Template
 
 import segno
+import yaml
 from jsonschema import Draft202012Validator
 
 HERE = Path(__file__).resolve().parent
+MOCKS = HERE.parent.parent / "mocks"
 CATALOG = HERE.parent.parent / "catalog"
+SPECS = HERE.parent.parent / "specs"
+sys.path.insert(0, str(SPECS))
+from build_specs import API_ONLY, SYSTEMS  # noqa: E402  one list of systems for specs and handouts
 
 NEEDS = {
     "connector": "connector",
@@ -103,6 +110,68 @@ def load(path: Path, schema_path: Path) -> dict:
             print(f"{path.name}: {where}: {error.message}", file=sys.stderr)
         raise SystemExit(1)
     return data
+
+
+def toolbox_needs(spec: dict | None, product: dict) -> str:
+    """What a run needs next to the product: the spec's list, else the catalog's."""
+    if not spec:
+        return ", ".join(NEEDS[need] for need in product["needs"])
+    needs = spec["tck"]["toolbox"]["needs"]
+    return ", ".join(SYSTEMS[n] for n in SYSTEMS if n in needs) or f"{API_ONLY} against the product"
+
+
+def load_spec(product_id: str) -> dict | None:
+    path = SPECS / f"{product_id}.yaml"
+    return yaml.safe_load(path.read_text(encoding="utf-8")) if path.is_file() else None
+
+
+def mock_url(base: str | None, product_id: str) -> str:
+    """The address of a product's mock: the mocks host plus the base path in its mock.json."""
+    meta = MOCKS / product_id / "mock.json"
+    if not base or not meta.is_file():
+        return ""
+    return base.rstrip("/") + json.loads(meta.read_text(encoding="utf-8"))["basePath"]
+
+
+def bruno_environment(inventory: dict, team: dict, product_id: str) -> str:
+    """The team's Bruno environment for its product's mock: every address filled in, keys included.
+
+    It starts from the committed workshop environment of the collection and puts in what this
+    team's inventory entry knows. The file holds secrets, so it is written to the output folder
+    only, which Git ignores.
+    """
+    workshop = MOCKS / product_id / "bruno" / "environments" / "workshop.bru"
+    if not workshop.is_file():
+        return ""
+    text = workshop.read_text(encoding="utf-8")
+    values = dict(re.findall(r"^  (\w+): ?(.*)$", re.search(r"vars \{\n(.*?)\n\}", text, re.S).group(1), re.M))
+    secrets = re.findall(r"^  (\w+),?$", text.split("vars:secret", 1)[1], re.M) if "vars:secret" in text else []
+    sut, engine = team["sut"], team["engine"]
+    known = {
+        "mocksHost": inventory.get("mocksUrl", "").rstrip("/"),
+        "sutManagementUrl": sut.get("managementUrl"),
+        "sutApiKey": sut.get("apiKey"),
+        "ownerBpnl": sut.get("bpn"),
+        "holderBpnl": sut.get("bpn"),
+        "participantBpnl": sut.get("bpn"),
+        "companyBpnl": sut.get("bpn"),
+        "dtrUrl": sut.get("dtrInternalUrl"),
+        "testlabDspUrl": engine.get("dspUrl"),
+        "testlabBpnl": engine.get("bpn"),
+        "partnerBpnl": engine.get("bpn"),
+        "dtrClientSecret": inventory.get("dtrClientSecret"),
+    }
+    for key in [*values, *secrets]:
+        if known.get(key):
+            values[key] = known[key]
+    for key in secrets:
+        values.setdefault(key, "fill-me-in")
+    lines = "".join(f"  {key}: {value}\n" for key, value in values.items())
+    return f"vars {{\n{lines}}}\n"
+
+
+def one_line(text: str) -> str:
+    return " ".join(text.split())
 
 
 def qr_svg(text: str) -> str:
@@ -175,6 +244,18 @@ def main() -> None:
     for entry in assignments["assignments"]:
         product = products[entry["productId"]]
         team = inventory["teams"][entry["team"]]
+        spec = load_spec(product["id"])
+        spec_url = inventory["tutorialUrl"].rstrip("/") + f"/specs/{product['id']}/" if spec else ""
+        goal = entry.get("scenario") or (one_line(spec["inOneSentence"]) if spec else product["scenario"])
+        mock = mock_url(inventory.get("mocksUrl"), product["id"])
+        runs = (
+            "Yes: run it in the IDE against the workshop's connector and registry"
+            if product["fitsWorkshop"]
+            else f"Yes, against the product's mock at {mock} (Bruno collection: mocks/{product['id']}/bruno); "
+            "later in the developer toolbox with the real product"
+            if mock
+            else "Build and compile it here; run it where the product is deployed"
+        )
         page = args.out / f"{entry['team']}.html"
         page.write_text(
             template.substitute(
@@ -184,8 +265,12 @@ def main() -> None:
                 product_name=html.escape(product["name"]),
                 product_description=html.escape(product["description"]),
                 product_repository=html.escape(product["repository"]),
-                scenario=html.escape(entry.get("scenario") or product["scenario"]),
-                needs=html.escape(", ".join(NEEDS[need] for need in product["needs"])),
+                scenario=html.escape(goal),
+                spec_url=html.escape(spec_url or "no spec yet: see the product catalog"),
+                spec_status=html.escape(f"{spec['status'].capitalize()}, spec {spec['specVersion']}" if spec else "none"),
+                spec_qr=qr_svg(spec_url) if spec else "",
+                runs_here=html.escape(runs),
+                needs=html.escape(toolbox_needs(spec, product)),
                 ide_url=html.escape(inventory["ideUrl"]),
                 hello_url=html.escape(inventory.get("helloUrl") or "see chapter 3 of the tutorial"),
                 tutorial_url=html.escape(inventory["tutorialUrl"]),
@@ -198,6 +283,9 @@ def main() -> None:
             ),
             encoding="utf-8",
         )
+        environment = bruno_environment(inventory, team, product["id"])
+        if environment and not product["fitsWorkshop"]:
+            (args.out / f"{entry['team']}.bruno-workshop.bru").write_text(environment, encoding="utf-8")
         if browser:
             print_pdf(browser, page, args.out / f"{entry['team']}.pdf")
         print(f"{entry['team']}: {page.name}" + (f", {entry['team']}.pdf" if browser else ""))

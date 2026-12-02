@@ -1,0 +1,23 @@
+{
+  "name": "provision",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/mock/managed-service-orchestrator/autosetup"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "executionId": "e2e-exec-1"
+    },
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "scenarioName": "execution",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "Pending"
+}

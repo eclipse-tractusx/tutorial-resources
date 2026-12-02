@@ -1,0 +1,20 @@
+{
+  "name": "search nothing",
+  "priority": 9,
+  "request": {
+    "method": "POST",
+    "urlPath": "/mock/sldt-discovery-finder/api/administration/connectors/discovery/search"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "endpoints": []
+    },
+    "transformers": [
+      "response-template"
+    ]
+  }
+}

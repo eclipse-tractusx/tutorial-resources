@@ -30,10 +30,22 @@ The Portal is where companies register for Catena-X, manage their users, connect
 ```text
 tck/e2e/
 ├── index.yaml                # the manifest
-└── tests/
-    ├── own_company.yaml
-    ├── own_connectors.yaml
-    └── no_token_is_refused.yaml
+├── tests/
+│   ├── own_company.yaml
+│   ├── own_connectors.yaml
+│   ├── no_token_is_refused.yaml
+│   ├── reads_match_the_api.yaml
+│   ├── page_beyond_the_end_is_empty.yaml
+│   ├── onboarding_journey.yaml
+│   ├── submit_without_consents_is_refused.yaml
+│   ├── declined_application.yaml
+│   ├── technical_user_lifecycle.yaml
+│   ├── technical_user_with_unknown_role_is_refused.yaml
+│   ├── company_wallet_and_did.yaml
+│   └── company_pages_backend.yaml
+└── schemas/
+    ├── did_document.json
+    └── jwt_access_token.json
 
 .tractusx                     # e2eTest: tck/e2e
 .github/workflows/e2e-test.yml
@@ -58,8 +70,32 @@ tck/e2e/
 | `token_url` | `variable/type/string`, `source: input`, `scope: sut` | Token endpoint of the identity provider the product trusts. | `https://centralidp.example.org/auth/realms/CX-Central/protocol/openid-connect/token` | Supplied when the TCK runs |
 | `client_id` | `variable/type/string`, `source: input`, `scope: engine` | The technical user the test calls the product as. | – | Supplied when the TCK runs |
 | `client_secret` | `variable/type/string`, `source: input`, `scope: engine` | Its secret. Supplied when the TCK runs, never written into a file. | – | Supplied when the TCK runs |
+| `applicant_username` | `variable/type/string`, `source: input`, `scope: sut` | The user of a company invited to register, as the Portal's invite e-mail created it. | `applicant@example.org` | Supplied when the TCK runs |
+| `applicant_password` | `variable/type/string`, `source: input`, `scope: engine` | Its password. Supplied when the TCK runs, never written into a file. | – | Supplied when the TCK runs |
+| `operator_client_id` | `variable/type/string`, `source: input`, `scope: engine` | A technical user of the operator with the right to approve and decline applications. | – | Supplied when the TCK runs |
+| `operator_client_secret` | `variable/type/string`, `source: input`, `scope: engine` | Its secret. Supplied when the TCK runs, never written into a file. | – | Supplied when the TCK runs |
+
+**Schemas** (`env.schemas`)
+
+| id | File | What it checks | Copy it from |
+| --- | --- | --- | --- |
+| `did_document` | `schemas/did_document.json` | A did:web DID document: DID context, verification methods with a public JWK, a CredentialService. | `schemas/did_document.json` |
+| `jwt_access_token` | `schemas/jwt_access_token.json` | An OAuth 2.0 token answer whose access token is a JWT. | `schemas/jwt_access_token.json` |
 
 **Runs in the workshop:** No: build, validate and compile today; run where the product is deployed. **Workflow input `run-in-toolbox`:** `false`. Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.
+
+### Systems the run needs
+
+**None from the [developer toolbox](../reference/toolbox.md).** The tests call the product's own API with a token from its own identity provider: deploy the product, and nothing else.
+
+### Run it in two stages
+
+| Stage | Where | What you do |
+| --- | --- | --- |
+| 1 · Workshop | WireMock of the product | The product is a WireMock in the Community Days cluster, next to the real connectors, wallets and registry: its address is on your handout. The [mock and its Bruno collection](https://github.com/eclipse-tractusx/tutorial-resources/tree/main/e2e-testing/mocks/portal) answer every call of this spec, including the refusals. Click through the collection once to see the API, then build and run your TCK against the mock in the Test Suite. |
+| 2 · Pull request | Developer toolbox in a GitHub runner, with the product deployed from its Helm chart | In the [Starter Kit configurator](https://eclipse-tractusx.github.io/tractusx-starter-kit/#/configure?target=toolbox), select **portal** as your application and download the bundle. Its workflow runs every TCK your `.tractusx` names under `e2eTests`. On your machine: `tx-toolbox testlab run tck/e2e/index.yaml`. |
+
+The tests do not change between the stages: only the addresses in the variables do.
 
 ## 4 · The tests
 
@@ -76,7 +112,7 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
 | 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
-| 2 | GET /administration/companydata/ownCompanyDetails. | `http/http_request` | ☐ The answer is 200.<br/>☐ bpn is company_bpnl. |
+| 2 | GET /administration/companydata/ownCompanyDetails. | `http/http_request` | ☐ The answer is 200.<br/>☐ bpn is company_bpnl.<br/>☐ companyId and name are set. |
 
 ### Test 2 · A technical user lists its own connectors
 
@@ -103,6 +139,154 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | --- | --- | --- | --- |
 | 1 | GET ownCompanyDetails, without an Authorization header. | `http/http_request` | ☐ The answer is 401. |
 
+### Test 4 · The administration reads answer as the Portal's OpenAPI says
+
+`tests/reads_match_the_api.yaml` · id `reads-match-the-api` · **Contract**
+
+**Proves:** The Portal's documented shapes hold for the reads a partner's tooling uses.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
+| 2 | Sweep the GET operations under /administration/companydata and /administration/Connectors from the Portal's OpenAPI file. | `labs/http/api_sweep` | ☐ Every answer has a documented status and content type.<br/>☐ Every body validates against its documented schema. |
+
+### Test 5 · A page past the last connector is empty, not an error
+
+`tests/page_beyond_the_end_is_empty.yaml` · id `page-beyond-the-end-is-empty` · **Negative · Contract**
+
+**Proves:** Paging is consistent: the totals agree and a client can stop cleanly.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
+| 2 | GET /administration/Connectors?page=0&size=10. | `http/http_request` | ☐ The answer is 200.<br/>☐ meta names totalElements and totalPages. |
+| 3 | GET the page after totalPages. | `http/http_request` | ☐ The answer is 200.<br/>☐ content is empty.<br/>☐ totalElements is the same as on page 0. |
+
+### Test 6 · An invited company registers, the operator approves it, and it becomes a member
+
+`tests/onboarding_journey.yaml` · id `onboarding-journey` · **Journey · Positive · Contract**
+
+**Proves:** The whole onboarding works: from the invitation to an active company with a BPN, a wallet and its membership credential.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Get a token as the invited applicant, with applicant_username and applicant_password. | `security/oauth2/password` | ☐ An access token is returned. |
+| 2 | GET /registration/applications. | `http/http_request` | ☐ The answer is 200.<br/>☐ Exactly one application is listed, with status CREATED or ADD_COMPANY_DATA. |
+| 3 | POST /registration/application/{applicationId}/companyDetailsWithAddress with a name, address and a unique identifier such as a VAT id. | `http/http_request` | ☐ The answer is 2XX. |
+| 4 | GET /registration/companyRoleAgreementData and POST /registration/application/{applicationId}/companyRoleAgreementConsents with the role ACTIVE_PARTICIPANT and every agreement it requires, all ACTIVE. | `http/http_request` | ☐ The answer is 2XX. |
+| 5 | POST /registration/application/{applicationId}/submitRegistration. | `http/http_request` | ☐ The answer is 200. |
+| 6 | GET /registration/application/{applicationId}/status. | `http/http_request` | ☐ The status is SUBMITTED. |
+| 7 | Get a token as the operator, with operator_client_id and operator_client_secret. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
+| 8 | GET /administration/registration/applications/{applicationId}/checklistDetails. | `http/http_request` | ☐ The answer is 200.<br/>☐ The registration verification step is TO_DO. |
+| 9 | POST /administration/registration/applications/{applicationId}/approve. | `http/http_request` | ☐ The answer is 2XX. |
+| 10 | GET /administration/registration/applicationsWithStatus until the application is CONFIRMED, at most 10 minutes. | `flow/retry` | ☐ The status is CONFIRMED. |
+| 11 | GET /administration/registration/applications/{applicationId}/checklistDetails. | `http/http_request` | ☐ The BPN, identity wallet and membership steps are DONE.<br/>☐ The company's BPN is set. |
+
+### Test 7 · An application without the required consents cannot be submitted
+
+`tests/submit_without_consents_is_refused.yaml` · id `submit-without-consents-is-refused` · **Negative**
+
+**Proves:** The Portal enforces the agreements before an application reaches the operator.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Get a token as the invited applicant, with applicant_username and applicant_password. | `security/oauth2/password` | ☐ An access token is returned. |
+| 2 | Enter company details as in the onboarding test, but give no consents. | `http/http_request` | – |
+| 3 | POST /registration/application/{applicationId}/submitRegistration. | `http/http_request` | ☐ The answer is 4XX. |
+| 4 | GET /registration/application/{applicationId}/status. | `http/http_request` | ☐ The status is not SUBMITTED. |
+
+### Test 8 · A declined application is closed and the company does not become a member
+
+`tests/declined_application.yaml` · id `declined-application` · **Negative · Journey**
+
+**Proves:** The operator's decline really stops the onboarding.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Get a token as the invited applicant, with applicant_username and applicant_password. | `security/oauth2/password` | ☐ An access token is returned. |
+| 2 | Fill in and submit an application as in the onboarding test. | `http/http_request` | ☐ The status is SUBMITTED. |
+| 3 | Get a token as the operator, with operator_client_id and operator_client_secret. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
+| 4 | POST /administration/registration/applications/{applicationId}/decline with a reason. | `http/http_request` | ☐ The answer is 2XX. |
+| 5 | GET /administration/registration/applicationsWithStatus. | `http/http_request` | ☐ The application is DECLINED. |
+| 6 | GET the checklist details. | `http/http_request` | ☐ No BPN was assigned and no wallet was created. |
+
+### Test 9 · A technical user is created, gets a token, and loses access once deleted
+
+`tests/technical_user_lifecycle.yaml` · id `technical-user-lifecycle` · **Journey · Positive · Contract**
+
+**Proves:** Technical users work end to end: the secret the Portal hands out is accepted by the identity provider, and deletion really revokes it.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
+| 2 | GET /administration/serviceaccount/user/roles. | `http/http_request` | ☐ The answer is 200.<br/>☐ At least one role is listed. |
+| 3 | Mint a name for the technical user. | `util/generate_uuid` | – |
+| 4 | POST /administration/serviceaccount/owncompany/serviceaccounts with the name, a description, authenticationType SECRET and one role id. | `http/http_request` | ☐ The answer is 2XX.<br/>☐ A clientId and a secret are returned.<br/>☐ The roles are the one sent. |
+| 5 | Check the answer against the Portal's OpenAPI. | `labs/validate/api_response` | ☐ The body validates against the documented schema. |
+| 6 | Get a token with the new clientId and secret. | `security/oauth2/client_credentials` | ☐ An access token is returned.<br/>☐ The token answer validates against the jwt_access_token schema. |
+| 7 | GET /administration/serviceaccount/owncompany/serviceaccounts. | `http/http_request` | ☐ The new technical user is listed with its name. |
+| 8 | DELETE /administration/serviceaccount/owncompany/serviceaccounts/{serviceAccountId}. | `http/http_request` | ☐ The answer is 2XX. |
+| 9 | Try to get a token with the same clientId and secret, until it fails, at most 2 minutes. | `flow/retry` | ☐ The identity provider answers 401: the secret no longer works. |
+
+### Test 10 · A technical user with a role that does not exist is refused
+
+`tests/technical_user_with_unknown_role_is_refused.yaml` · id `technical-user-with-unknown-role-is-refused` · **Negative**
+
+**Proves:** The Portal only hands out roles the company may assign, and a refused request creates nothing.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
+| 2 | POST /administration/serviceaccount/owncompany/serviceaccounts with a fresh name and a role id that is new in every run. | `http/http_request` | ☐ The answer is 4XX. |
+| 3 | GET /administration/serviceaccount/owncompany/serviceaccounts. | `http/http_request` | ☐ No technical user with that name exists. |
+
+### Test 11 · The company's wallet and DID, as the Portal shows them, are real and consistent
+
+`tests/company_wallet_and_did.yaml` · id `company-wallet-and-did` · **Positive · Contract**
+
+**Proves:** The wallet page shows a working identity: the DID resolves and belongs to the company's BPN.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
+| 2 | GET /administration/companydata/decentralidentity/urls. | `http/http_request` | ☐ The answer is 200.<br/>☐ A DID and the wallet's URLs are named. |
+| 3 | Check the answer against the Portal's OpenAPI. | `labs/validate/api_response` | ☐ The body validates against the documented schema. |
+| 4 | Resolve the DID: GET its did.json. | `http/http_request` | ☐ The answer is 200.<br/>☐ The document's id is that DID.<br/>☐ It has at least one verification method and a credential service endpoint.<br/>☐ The document validates against schemas/did_document.json: @context includes https://www.w3.org/ns/did/v1, id is a did:web, every verificationMethod has id, type, controller and a publicKeyJwk, and service has an entry of type CredentialService. |
+| 5 | GET /administration/companydata/ownCompanyDetails. | `http/http_request` | ☐ bpn is company_bpnl, the BPN the DID belongs to. |
+
+### Test 12 · The backend reads behind the company pages answer with the company's own data
+
+`tests/company_pages_backend.yaml` · id `company-pages-backend` · **Positive · Contract**
+
+**Proves:** What the front end shows on the company, roles, users and connector pages comes from consistent backend answers.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
+| 2 | GET /administration/companydata/companyRolesAndConsents. | `http/http_request` | ☐ The answer is 200.<br/>☐ ACTIVE_PARTICIPANT is among the roles, with its agreements ACTIVE. |
+| 3 | GET /administration/companydata/companyCertificates. | `http/http_request` | ☐ The answer is 200.<br/>☐ The body is a list, possibly empty. |
+| 4 | GET /administration/user/owncompany/users?page=0&size=10. | `http/http_request` | ☐ The answer is 200.<br/>☐ At least one user is listed, and every user has an email and a status. |
+| 5 | GET /administration/Connectors?page=0&size=10. | `http/http_request` | ☐ The answer is 200.<br/>☐ Every connector's host BPN is company_bpnl. |
+| 6 | GET /administration/serviceaccount/owncompany/serviceaccounts?page=0&size=10. | `http/http_request` | ☐ The answer is 200.<br/>☐ Every technical user has a clientId and a status. |
+
 ## 5 · Break it on purpose
 
 A check that cannot fail proves nothing. Make each change once, see the test go red for this reason, and change it back.
@@ -120,6 +304,7 @@ A check that cannot fail proves nothing. Make each change once, see the test go 
 
 - Registration of a new company: a long flow with manual approvals.
 - App marketplace and subscriptions.
+- Provider and consumer sides: the service exchanges no data in the dataspace, so its tests call its API only.
 
 ## 8 · Give it to your assistant
 
@@ -128,7 +313,7 @@ Attach or paste [the raw spec](portal.yaml), then send:
 ```text
 Build the E2E test project for Portal in tck/e2e, exactly as the spec
 portal.yaml describes it. The manifest id is portal-e2e; every test
-file repeats it as namespace. Write the required tests first: own_company.yaml, own_connectors.yaml, no_token_is_refused.yaml.
+file repeats it as namespace. Write the required tests first: own_company.yaml, own_connectors.yaml, no_token_is_refused.yaml, reads_match_the_api.yaml, page_beyond_the_end_is_empty.yaml, onboarding_journey.yaml, submit_without_consents_is_refused.yaml, declined_application.yaml, technical_user_lifecycle.yaml, technical_user_with_unknown_role_is_refused.yaml, company_wallet_and_did.yaml, company_pages_backend.yaml.
 Use only the steps the spec names, and look each one up in the block catalog
 before you write its inputs. Every check in the spec becomes one validate entry.
 Addresses, BPNs and secrets are variables, never values in a test.
@@ -142,6 +327,15 @@ The [definition of done](index.md#done-when) for every product, and:
 - [ ] `tests/own_company.yaml` is green.
 - [ ] `tests/own_connectors.yaml` is green.
 - [ ] `tests/no_token_is_refused.yaml` is green.
+- [ ] `tests/reads_match_the_api.yaml` is green.
+- [ ] `tests/page_beyond_the_end_is_empty.yaml` is green.
+- [ ] `tests/onboarding_journey.yaml` is green.
+- [ ] `tests/submit_without_consents_is_refused.yaml` is green.
+- [ ] `tests/declined_application.yaml` is green.
+- [ ] `tests/technical_user_lifecycle.yaml` is green.
+- [ ] `tests/technical_user_with_unknown_role_is_refused.yaml` is green.
+- [ ] `tests/company_wallet_and_did.yaml` is green.
+- [ ] `tests/company_pages_backend.yaml` is green.
 
 ## Sources
 

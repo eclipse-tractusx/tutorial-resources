@@ -1,0 +1,20 @@
+{
+  "name": "catalog part: list after delete",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/mock/industry-core-hub/v1/part-management/catalog-part"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": [],
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "scenarioName": "catalog-part",
+  "requiredScenarioState": "Deleted"
+}

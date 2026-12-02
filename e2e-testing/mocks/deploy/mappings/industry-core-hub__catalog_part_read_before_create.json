@@ -1,0 +1,23 @@
+{
+  "name": "catalog part: read before create",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPathPattern": "/mock/industry-core-hub/v1/part-management/catalog-part/([^/]+)/([^/]+)"
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "message": "Catalog part not found",
+      "validationErrors": []
+    },
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "scenarioName": "catalog-part",
+  "requiredScenarioState": "Started"
+}

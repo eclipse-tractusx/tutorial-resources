@@ -1,0 +1,19 @@
+meta {
+  name: Clear the request log
+  type: http
+  seq: 2
+}
+
+delete {
+  url: {{mockAdmin}}/requests
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: lt 300
+}
+
+docs {
+  Empties the log of calls the mock received.
+}

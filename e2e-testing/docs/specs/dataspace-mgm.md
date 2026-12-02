@@ -29,9 +29,16 @@ The Dataspace Management Services are the backend of the new Portal: participant
 ```text
 tck/e2e/
 ├── index.yaml                # the manifest
-└── tests/
-    ├── own_participant.yaml
-    └── no_token_is_refused.yaml
+├── tests/
+│   ├── own_participant.yaml
+│   ├── no_token_is_refused.yaml
+│   ├── connectors_listed.yaml
+│   ├── own_wallet.yaml
+│   └── own_credentials.yaml
+└── schemas/
+    ├── verifiable_credential.json
+    ├── membership_credential.json
+    └── did_document.json
 
 .tractusx                     # e2eTest: tck/e2e
 .github/workflows/e2e-test.yml
@@ -55,8 +62,30 @@ tck/e2e/
 | `token_url` | `variable/type/string`, `source: input`, `scope: sut` | Token endpoint of the identity provider the product trusts. | `https://centralidp.example.org/auth/realms/CX-Central/protocol/openid-connect/token` | Supplied when the TCK runs |
 | `client_id` | `variable/type/string`, `source: input`, `scope: engine` | The technical user the test calls the product as. | – | Supplied when the TCK runs |
 | `client_secret` | `variable/type/string`, `source: input`, `scope: engine` | Its secret. Supplied when the TCK runs, never written into a file. | – | Supplied when the TCK runs |
+| `company_id` | `variable/type/string`, `source: input`, `scope: sut` | The company id of the participant the token belongs to. | `3fa85f64-5717-4562-b3fc-2c963f66afa6` | Supplied when the TCK runs |
+
+**Schemas** (`env.schemas`)
+
+| id | File | What it checks | Copy it from |
+| --- | --- | --- | --- |
+| `verifiable_credential` | `schemas/verifiable_credential.json` | A W3C verifiable credential: context, types, DID issuer, subject, validity dates. | `schemas/verifiable_credential.json` |
+| `membership_credential` | `schemas/membership_credential.json` | A Catena-X membership credential, with the member's BPN as holderIdentifier. | `schemas/membership_credential.json` |
+| `did_document` | `schemas/did_document.json` | A did:web DID document: DID context, verification methods with a public JWK, a CredentialService. | `schemas/did_document.json` |
 
 **Runs in the workshop:** No: build, validate and compile today; run where the product is deployed. **Workflow input `run-in-toolbox`:** `false`. Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.
+
+### Systems the run needs
+
+**None from the [developer toolbox](../reference/toolbox.md).** The tests call the product's own API with a token from its own identity provider: deploy the product, and nothing else.
+
+### Run it in two stages
+
+| Stage | Where | What you do |
+| --- | --- | --- |
+| 1 · Workshop | WireMock of the product | The product is a WireMock in the Community Days cluster, next to the real connectors, wallets and registry: its address is on your handout. The [mock and its Bruno collection](https://github.com/eclipse-tractusx/tutorial-resources/tree/main/e2e-testing/mocks/dataspace-mgm) answer every call of this spec, including the refusals. Click through the collection once to see the API, then build and run your TCK against the mock in the Test Suite. |
+| 2 · Pull request | Developer toolbox in a GitHub runner, with the product deployed from its Helm chart | In the [Starter Kit configurator](https://eclipse-tractusx.github.io/tractusx-starter-kit/#/configure?target=toolbox), select **dataspace-mgm** as your application and download the bundle. Its workflow runs every TCK your `.tractusx` names under `e2eTests`. On your machine: `tx-toolbox testlab run tck/e2e/index.yaml`. |
+
+The tests do not change between the stages: only the addresses in the variables do.
 
 ## 4 · The tests
 
@@ -85,7 +114,47 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
-| 1 | GET the participant's own record, without an Authorization header. | `http/http_request` | ☐ The answer is 401. |
+| 1 | GET the participant's own record, without an Authorization header. | `http/http_request` | ☐ The answer is 401.<br/>☐ No participant data is in the body. |
+
+### Test 3 · The participant's connectors are listed
+
+`tests/connectors_listed.yaml` · id `connectors-listed` · **Contract · Positive**
+
+**Proves:** A registered connector is visible through the management services.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
+| 2 | GET /connectors. | `http/http_request` | ☐ The answer is 200.<br/>☐ The list is an array, and every entry has an id and a BPN. |
+| 3 | GET /connectors/{connectorId} for the first entry, if there is one. | `http/http_request` | ☐ The answer is 200.<br/>☐ id and BPN are the ones from the list. |
+
+### Test 4 · The company's wallet is reachable
+
+`tests/own_wallet.yaml` · id `own-wallet` · **Contract · Positive**
+
+**Proves:** The management services know the wallet that was created for the company.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
+| 2 | GET /companies/{company_id}/wallet. | `http/http_request` | ☐ The answer is 200.<br/>☐ A DID is named, and it resolves to a DID document. |
+
+### Test 5 · The company's credentials are listed
+
+`tests/own_credentials.yaml` · id `own-credentials` · **Contract · Positive**
+
+**Proves:** The credentials issued during onboarding can be read back.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
+| 2 | GET /companies/{company_id}/credentials. | `http/http_request` | ☐ The answer is 200.<br/>☐ A membership credential is listed.<br/>☐ Every credential names the company's BPN as holder.<br/>☐ Every credential validates against the verifiable_credential schema, and the membership credential against membership_credential. |
 
 ## 5 · Break it on purpose
 
@@ -102,6 +171,7 @@ A check that cannot fail proves nothing. Make each change once, see the test go 
 ## 7 · Not in this spec
 
 - Onboarding a new participant.
+- Provider and consumer sides: the services exchange no data in the dataspace, so the tests call their API only.
 
 ## 8 · Give it to your assistant
 
@@ -110,7 +180,7 @@ Attach or paste [the raw spec](dataspace-mgm.yaml), then send:
 ```text
 Build the E2E test project for Dataspace Management in tck/e2e, exactly as the spec
 dataspace-mgm.yaml describes it. The manifest id is dataspace-mgm-e2e; every test
-file repeats it as namespace. Write the required tests first: own_participant.yaml, no_token_is_refused.yaml.
+file repeats it as namespace. Write the required tests first: own_participant.yaml, no_token_is_refused.yaml, connectors_listed.yaml, own_wallet.yaml, own_credentials.yaml.
 Use only the steps the spec names, and look each one up in the block catalog
 before you write its inputs. Every check in the spec becomes one validate entry.
 Addresses, BPNs and secrets are variables, never values in a test.
@@ -123,6 +193,9 @@ The [definition of done](index.md#done-when) for every product, and:
 
 - [ ] `tests/own_participant.yaml` is green.
 - [ ] `tests/no_token_is_refused.yaml` is green.
+- [ ] `tests/connectors_listed.yaml` is green.
+- [ ] `tests/own_wallet.yaml` is green.
+- [ ] `tests/own_credentials.yaml` is green.
 
 ## Sources
 

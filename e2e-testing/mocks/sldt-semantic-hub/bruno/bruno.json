@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "sldt-semantic-hub mock",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

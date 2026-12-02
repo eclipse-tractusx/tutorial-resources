@@ -1,0 +1,25 @@
+{
+  "name": "cancel job",
+  "priority": 5,
+  "request": {
+    "method": "PUT",
+    "urlPathPattern": "/mock/item-relationship-service/irs/jobs/([^/]+)"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "id": "{{request.pathSegments.[4]}}",
+      "state": "CANCELED",
+      "completedOn": "2026-12-02T00:00:03Z"
+    },
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "scenarioName": "job",
+  "requiredScenarioState": "Running",
+  "newScenarioState": "Canceled"
+}

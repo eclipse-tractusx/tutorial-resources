@@ -27,6 +27,7 @@ journey:
   - The partner finds the twin by the manufacturer part id.
   - The partner reads it through the owner's connector.
   - A part that was never registered is not found.
+  - A serialized part is shared, found, and gone once unshared.
 tck:
   id: industry-core-hub-e2e
   folder: tck/e2e
@@ -40,6 +41,10 @@ tck:
     - connector
     - dtr
   runsInWorkshop: false
+  toolbox:
+    needs: [connector, wallet, bdrs, dtr, submodel-server]
+    note: >-
+      The hub next to the owner's connector, registry and submodel server.
   workflow:
     runInToolbox: false
     note: >-
@@ -55,6 +60,11 @@ tck:
     scope: engine
     what: BPN of the partner.
     example: BPNL000000000002
+  schemas:
+  - id: shell_descriptor
+    file: shell_descriptor.json
+    what: The AAS shell descriptor. Every answer that returns a twin is held to it.
+    copyFrom: schemas/shell_descriptor.json
 tests:
 - file: register_and_share.yaml
   id: register-and-share
@@ -64,23 +74,29 @@ tests:
   - positive
   - contract
   proves: One call to the hub is enough for a partner to find the part in the dataspace.
+  side: provider
   execution:
   - do: Mint a manufacturer part id.
     step: util/generate_uuid
   - do: POST /part-management/catalog-part with the part id and a name.
     step: http/http_request
     check:
-    - The answer is 2XX.
+    - The answer is 200.
+    - The body matches CatalogPartDetailsReadWithStatus from the hub's OpenAPI, with all its required fields.
+    - manufacturerPartId is the minted id and name is the one sent.
   - do: POST /share/catalog-part for the part and engine_bpnl.
     step: http/http_request
     check:
-    - The answer is 2XX and names the twin id.
+    - The answer is 200.
+    - The body matches SharedPartBase from the hub's OpenAPI, with all its required fields.
+    - The share names engine_bpnl and a twin id.
   - do: As the partner, negotiate access to the registry.
     step: connector/discover/digital-twin-registry/auth
   - do: Look the part id up.
     step: digital-twin-registry/consumer/dataplane/lookup_shell
     check:
-    - The twin from the share is found.
+    - Exactly one twin is found.
+    - Its id is the twin id the share named.
 - file: unknown_part_is_not_found.yaml
   id: unknown-part-is-not-found
   name: A part never registered is not found
@@ -92,12 +108,195 @@ tests:
     step: digital-twin-registry/consumer/dataplane/lookup_shell
     check:
     - The list is empty.
+- file: catalog_part_round_trip.yaml
+  id: catalog-part-round-trip
+  name: A catalog part is created, read, changed and deleted through the hub's API
+  kinds:
+  - contract
+  - positive
+  proves: The hub's part management API keeps what it is given and removes it again on request.
+  execution:
+  - do: Mint a manufacturer part id.
+    step: util/generate_uuid
+  - do: POST /part-management/catalog-part with the owner's BPN as manufacturer id, the part id and a name.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - The body matches CatalogPartDetailsReadWithStatus from the hub's OpenAPI, with all its required fields.
+    - manufacturerId, manufacturerPartId and name are the ones sent.
+  - do: GET /part-management/catalog-part/{manufacturer_id}/{manufacturer_part_id}.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - The body matches CatalogPartDetailsReadWithStatus from the hub's OpenAPI, with all its required fields.
+    - manufacturerPartId is the minted id.
+    - name is the one sent.
+  - do: PUT /part-management/catalog-part/{manufacturer_id}/{manufacturer_part_id} with a new name.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - name in the answer is the new one.
+  - do: GET the part again.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - name is the new one.
+    - manufacturerId and manufacturerPartId did not change.
+  - do: DELETE /part-management/catalog-part/{manufacturer_id}/{manufacturer_part_id}.
+    step: http/http_request
+    check:
+    - The answer is 200.
+  - do: GET the part once more.
+    step: http/http_request
+    check:
+    - The answer is 404.
+    - The body matches ErrorDetail.
+  - do: GET /part-management/catalog-part.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - The minted id is not in the list.
+- file: partner_and_mapping.yaml
+  id: partner-and-mapping
+  name: A business partner is registered and gets its own number for a catalog part
+  kinds:
+  - contract
+  - positive
+  proves: The hub knows the partner and maps the owner's part to the partner's own part id.
+  execution:
+  - do: POST /partner-management/business-partner with a name and engine_bpnl.
+    step: http/http_request
+    check:
+    - The answer is 200, or 409 when the partner already exists.
+    - The body matches BusinessPartnerRead from the hub's OpenAPI, with all its required fields. (on 200)
+  - do: GET /partner-management/business-partner/{engine_bpnl}.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - The body matches BusinessPartnerRead from the hub's OpenAPI, with all its required fields.
+    - bpnl is engine_bpnl.
+  - do: Mint a manufacturer part id and POST /part-management/catalog-part with it.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - manufacturerPartId is the minted id.
+  - do: POST /part-management/catalog-part/create-partner-mapping with engine_bpnl and a customer part id.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - The body matches PartnerCatalogPartRead from the hub's OpenAPI, with all its required fields.
+    - It names engine_bpnl and the customer part id sent.
+  - do: GET the catalog part.
+    step: http/http_request
+    check:
+    - customerPartIds maps the customer part id sent to engine_bpnl.
+    - No other partner is mapped to that customer part id.
+- file: serialized_part_share_and_unshare.yaml
+  id: serialized-part-share-and-unshare
+  name: A shared serialized part is found by the partner, and is gone once unshared
+  kinds:
+  - journey
+  - positive
+  - negative
+  proves: Sharing a single part instance reaches the partner, and unsharing really takes it back.
+  side: provider
+  execution:
+  - do: Register a catalog part with a partner mapping to engine_bpnl, as in partner_and_mapping.yaml.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - The partner mapping names engine_bpnl.
+  - do: Mint a part instance id and POST /part-management/serialized-part for it.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - The body matches SerializedPartRead from the hub's OpenAPI, with all its required fields.
+    - partInstanceId is the minted id and businessPartner names engine_bpnl.
+  - do: POST /twin-management/serialized-part-twin for the part.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - The body matches TwinRead from the hub's OpenAPI, with all its required fields.
+    - globalId and dtrAasId are set.
+  - do: POST /twin-management/serialized-part-twin/share for engine_bpnl.
+    step: http/http_request
+    check:
+    - The answer is 2XX.
+  - do: GET /twin-management/serialized-part-twin/{global_id}.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - shares lists engine_bpnl.
+  - do: As the partner, negotiate access to the registry and look up the part instance id.
+    step: digital-twin-registry/consumer/dataplane/lookup_shell
+    check:
+    - Exactly one twin is found.
+    - Its id is the dtrAasId from the twin creation.
+  - do: POST /twin-management/serialized-part-twin/unshare for engine_bpnl.
+    step: http/http_request
+    check:
+    - The answer is 2XX.
+  - do: As the partner, look the part instance id up again.
+    step: digital-twin-registry/consumer/dataplane/lookup_shell
+    check:
+    - The list is empty.
+  - do: GET /twin-management/serialized-part-twin/{global_id} again.
+    step: http/http_request
+    check:
+    - 'The answer is 200: the twin still exists for the owner.'
+    - shares no longer lists engine_bpnl.
+- file: hub_consumes_partner_twin.yaml
+  id: hub-consumes-partner-twin
+  name: The hub finds and reads a twin TestLab offers as a mocked partner
+  kinds:
+  - journey
+  - positive
+  proves: "The hub works as a consumer too: it discovers a partner's twin and gets back exactly the data the partner offered."
+  side: consumer
+  setup:
+  - do: Mint a manufacturer part id and a twin id.
+    step: util/generate_uuid
+  - do: As the mocked partner, create a shell descriptor in the registry on TestLab's side with the part id as manufacturerPartId and one submodel whose data is a known JSON body.
+    step: digital-twin-registry/provider/create_shell_descriptor
+  - do: Add the submodel descriptor, pointing at the known JSON body behind TestLab's data plane.
+    step: digital-twin-registry/provider/create_submodel_descriptor
+  execution:
+  - do: POST /discover/shells with the partner's BPN (engine_bpnl) and the part id as query.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - Exactly one shell is returned, and its id is the minted twin id.
+    - The shell validates against the shell_descriptor schema.
+  - do: POST /discover/shell/submodel for that shell and the submodel's id.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - 'The body is exactly the known JSON the partner offered: every field and value matches.'
+  teardown:
+  - do: Delete the shell descriptor from the registry on TestLab's side.
+    step: digital-twin-registry/provider/delete_shell_descriptor
+- file: hub_misses_unshared_twin.yaml
+  id: hub-misses-unshared-twin
+  name: The hub finds nothing when the partner offers no matching twin
+  kinds:
+  - negative
+  proves: 'The consumer side does not invent data: no offer, no twin.'
+  side: consumer
+  execution:
+  - do: POST /discover/shells with engine_bpnl and a fresh, random part id.
+    step: http/http_request
+    check:
+    - The answer is 200, or 404 as the hub reports an empty search.
+    - No shell is returned.
 breakItOnPurpose:
 - test: register_and_share.yaml
   change: Share with another BPN.
   expect: The partner's lookup finds nothing.
+- test: catalog_part_round_trip.yaml
+  change: Expect 200 instead of 404 on the last GET.
+  expect: The check fails, because the deleted part is gone.
 notInScope:
-- 'Serialized parts and JIS parts: next scenarios.'
+- 'JIS parts: next scenario.'
 - The hub's UI.
 pitfalls:
 - Check the path prefix of the hub release you test (/v1).
