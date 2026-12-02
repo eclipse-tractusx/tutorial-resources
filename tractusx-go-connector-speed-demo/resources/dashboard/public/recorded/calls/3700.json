@@ -1,1 +1,0 @@
-{"id":3700,"race":2,"at":1796156390213,"from":"alice","how":"socket","to":"vault","fromPlane":"control","toPlane":null,"api":"Secrets","method":"DELETE","path":"/v1/secret/metadata/{path}","status":204,"ms":1.0677919999999999,"lane":"edc-go","flow":0,"request":null,"answer":null}

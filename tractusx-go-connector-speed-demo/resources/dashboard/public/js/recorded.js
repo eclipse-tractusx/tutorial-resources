@@ -41,10 +41,22 @@ export async function findRecording() {
 }
 
 // dataURL is where a recording keeps what the server answers on path:
-// /api/calls/totals?x=1 becomes recorded/calls/totals.json.
+// /api/calls/totals?x=1 becomes recorded/calls-totals.json.
 export function dataURL(path) {
   if (!recording) return path;
-  return `${recordedDir}${path.replace(/^\/api\//, '').replace(/\?.*$/, '')}.json`;
+  return `${recordedDir}${path.replace(/^\/api\//, '').replace(/\?.*$/, '').replaceAll('/', '-')}.json`;
+}
+
+// callDetails reads one call's details. A recording keeps them all in one
+// file, and only for one call of each kind (EDC polls the same address
+// thousands of times), so a repeat shows the call it repeats.
+let details = null;
+export async function callDetails(id, query = '') {
+  if (!recording) return fetch(`/api/calls/${encodeURIComponent(id)}${query}`, { cache: 'no-store' }).catch(() => null);
+  details ??= fetch(`${recordedDir}details.json`).then((res) => res.json()).catch(() => ({}));
+  const all = await details;
+  const call = all[recording.sameAs?.[id] ?? id];
+  return new Response(JSON.stringify(call ?? { reason: 'not recorded' }), { status: call ? 200 : 404 });
 }
 
 // runOf turns a recorded race into what js/replay.js plays.

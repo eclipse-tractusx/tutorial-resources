@@ -1,1 +1,0 @@
-{"id":7535,"race":2,"at":1796156520955,"from":"alice","how":"socket","to":"issuer","fromPlane":"control","toPlane":null,"api":"Revocation list","method":"GET","path":"/statuslist/{id}","status":200,"ms":11.857458,"lane":null,"flow":null,"request":null,"answer":{"size":993,"type":"application/vc+jwt","text":"(a signed token, hidden on the page)","cut":false}}

@@ -52,7 +52,7 @@ async function read(path) {
 
 async function save(name, value) {
   const file = join(options.out, `${name}.json`);
-  await mkdir(join(file, '..'), { recursive: true });
+  await mkdir(options.out, { recursive: true });
   await writeFile(file, JSON.stringify(value));
 }
 
@@ -68,8 +68,22 @@ const kept = (await read('/api/calls')).calls.filter((call) => call.race === rac
 await save('state', { ...state, busy: null, history: [race] });
 await save('walkthrough', await read('/api/walkthrough'));
 await save('calls', { calls: kept });
-await save('calls/totals', await read('/api/calls/totals'));
-for (const call of kept) await save(`calls/${call.id}`, await read(`/api/calls/${call.id}`));
+await save('calls-totals', await read('/api/calls/totals'));
+// One call of each kind keeps its details; the repeats (EDC polling the
+// same address thousands of times) point at it in meta.sameAs.
+const firstOfKind = new Map();
+const sameAs = {};
+const details = {};
+for (const call of kept) {
+  const kind = [call.lane, call.from, call.to, call.method, call.path, call.status].join(' ');
+  const first = firstOfKind.get(kind);
+  if (first === undefined) {
+    firstOfKind.set(kind, call.id);
+    details[call.id] = await read(`/api/calls/${call.id}`);
+  } else {
+    sameAs[call.id] = first;
+  }
+}
 
 const recordedAt = new Date(race.at);
 const pairingTimes = race.lanes.map((lane) => `${lane.pairing} ${Math.round(lane.total)} ms`).join(', ');
@@ -81,5 +95,7 @@ await save('meta', {
     + `${race.flows} flows per pairing, ${race.sequential ? 'one pairing at a time' : 'all pairings at once'}. `
     + 'Compare the ratios, not the absolute times.',
   race: pairingTimes,
+  sameAs,
 });
-console.log(`recorded race ${raceNumber}: ${kept.length} calls; ${pairingTimes}`);
+await save('details', details);
+console.log(`recorded race ${raceNumber}: ${kept.length} calls, ${firstOfKind.size} with details; ${pairingTimes}`);

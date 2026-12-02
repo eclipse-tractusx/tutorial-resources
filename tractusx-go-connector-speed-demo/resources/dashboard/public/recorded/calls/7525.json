@@ -1,1 +1,0 @@
-{"id":7525,"race":2,"at":1796156520830,"from":"bdrs","how":"socket","to":"issuer","fromPlane":null,"toPlane":null,"api":"Revocation list","method":"GET","path":"/statuslist/{id}","status":null,"ms":null,"lane":null,"flow":null,"request":null,"answer":null}

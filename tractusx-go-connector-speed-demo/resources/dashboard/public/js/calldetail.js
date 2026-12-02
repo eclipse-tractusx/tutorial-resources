@@ -27,7 +27,7 @@
 // and secret before a body reaches the page (lib/shown.mjs).
 
 import { el, formatMs } from './dom.js';
-import { dataURL } from './recorded.js';
+import { callDetails } from './recorded.js';
 
 const sizeOf = (bytes) => (bytes < 1024 ? `${bytes} bytes` : `${(bytes / 1024).toFixed(1)} KiB`);
 
@@ -91,7 +91,7 @@ export class CallDetail {
 
   async open(id) {
     const query = this.since === undefined ? '' : `?since=${encodeURIComponent(this.since)}`;
-    const res = await fetch(dataURL(`/api/calls/${encodeURIComponent(id)}${query}`), { cache: 'no-store' }).catch(() => null);
+    const res = await callDetails(id, query);
     const answer = res ? await res.json().catch(() => null) : null;
     const call = res?.ok ? answer : null;
     this.body.replaceChildren(...(call ? this.parts(call) : [el('p', { text: missingText(answer?.reason, answer?.kept ?? 0) })]));
