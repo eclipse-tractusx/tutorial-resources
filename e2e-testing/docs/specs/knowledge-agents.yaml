@@ -36,6 +36,10 @@ tck:
     sut:
     - connector
   runsInWorkshop: false
+  toolbox:
+    needs: [connector, wallet, bdrs]
+    note: >-
+      Connectors built with the agent plane, and a provisioning agent.
   workflow:
     runInToolbox: false
     note: >-

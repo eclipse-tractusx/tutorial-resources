@@ -11,8 +11,8 @@ address and where to get help.
 
 | Source | Gives the handout |
 | --- | --- |
-| [`catalog/products.json`](https://github.com/eclipse-tractusx/tutorial-resources/blob/main/e2e-testing/catalog/products.json) | Product, repository, scenario, what a run needs |
-| [`specs/<product>.yaml`](../specs/index.md) | The link to the product's E2E spec (with a QR code), what the test proves and the spec's status |
+| [`catalog/products.json`](https://github.com/eclipse-tractusx/tutorial-resources/blob/main/e2e-testing/catalog/products.json) | Product, repository, scenario |
+| [`specs/<product>.yaml`](../specs/index.md) | The link to the product's E2E spec (with a QR code), what the test proves, the spec's status and what a run needs from the developer toolbox |
 | [`catalog/assignments.json`](https://github.com/eclipse-tractusx/tutorial-resources/blob/main/e2e-testing/catalog/assignments.json) | Which team has which product |
 | Your **connector inventory** | The IDE address, the hello service (`helloUrl`), the account, both connectors of each team |
 

@@ -40,6 +40,10 @@ tck:
     - connector
     - dtr
   runsInWorkshop: false
+  toolbox:
+    needs: [connector, wallet, bdrs, dtr, submodel-server]
+    note: >-
+      The hub next to the owner's connector, registry and submodel server.
   workflow:
     runInToolbox: false
     note: >-

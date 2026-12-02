@@ -61,6 +61,10 @@ tck/e2e/
 
 **Runs in the workshop:** No: build, validate and compile today; run where the product is deployed. **Workflow input `run-in-toolbox`:** `false`. Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.
 
+### Systems the run needs
+
+**None from the [developer toolbox](../reference/toolbox.md).** The tests call the product's own API with a token from its own identity provider: deploy the product, and nothing else.
+
 ## 4 · The tests
 
 Every row is one step. Every ☐ is one `validate` entry. The step names are TestLab's own: look each one up in the IDE's block catalog for its inputs.

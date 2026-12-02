@@ -51,6 +51,8 @@ from jsonschema import Draft202012Validator
 HERE = Path(__file__).resolve().parent
 CATALOG = HERE.parent.parent / "catalog"
 SPECS = HERE.parent.parent / "specs"
+sys.path.insert(0, str(SPECS))
+from build_specs import API_ONLY, SYSTEMS  # noqa: E402  one list of systems for specs and handouts
 
 NEEDS = {
     "connector": "connector",
@@ -106,6 +108,14 @@ def load(path: Path, schema_path: Path) -> dict:
             print(f"{path.name}: {where}: {error.message}", file=sys.stderr)
         raise SystemExit(1)
     return data
+
+
+def toolbox_needs(spec: dict | None, product: dict) -> str:
+    """What a run needs next to the product: the spec's list, else the catalog's."""
+    if not spec:
+        return ", ".join(NEEDS[need] for need in product["needs"])
+    needs = spec["tck"]["toolbox"]["needs"]
+    return ", ".join(SYSTEMS[n] for n in SYSTEMS if n in needs) or f"{API_ONLY} against the product"
 
 
 def load_spec(product_id: str) -> dict | None:
@@ -209,7 +219,7 @@ def main() -> None:
                 spec_status=html.escape(f"{spec['status'].capitalize()}, spec {spec['specVersion']}" if spec else "none"),
                 spec_qr=qr_svg(spec_url) if spec else "",
                 runs_here=html.escape(runs),
-                needs=html.escape(", ".join(NEEDS[need] for need in product["needs"])),
+                needs=html.escape(toolbox_needs(spec, product)),
                 ide_url=html.escape(inventory["ideUrl"]),
                 hello_url=html.escape(inventory.get("helloUrl") or "see chapter 3 of the tutorial"),
                 tutorial_url=html.escape(inventory["tutorialUrl"]),

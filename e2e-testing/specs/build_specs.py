@@ -137,6 +137,55 @@ def check_spec(name: str, spec: dict, products: dict, steps: set[str]) -> list[s
 # next to it says the same.
 TOOLBOX_ICON = '![](../assets/toolbox/toolbox-app-icon-small.png){ width="20" style="vertical-align: middle" }'
 
+# The systems a spec can ask the developer toolbox for (tck.toolbox.needs), in
+# print order, and the ones the toolbox has today (reference/toolbox.md).
+SYSTEMS = {
+    "connector": "Connector",
+    "wallet": "Wallet",
+    "bdrs": "BDRS",
+    "dtr": "Digital Twin Registry",
+    "submodel-server": "Submodel server",
+    "discovery-finder": "Discovery Finder",
+    "bpn-discovery": "BPN Discovery",
+    "irs": "IRS",
+    "portal": "Portal backend",
+}
+IN_TOOLBOX = {"connector", "wallet", "bdrs", "dtr"}
+API_ONLY = "None: API tests"
+
+
+def needs_list(spec: dict) -> str:
+    needs = spec["tck"]["toolbox"]["needs"]
+    return ", ".join(SYSTEMS[n] for n in SYSTEMS if n in needs) or API_ONLY
+
+
+def render_toolbox(spec: dict) -> list[str]:
+    toolbox = spec["tck"]["toolbox"]
+    lines = ["### Systems the run needs", ""]
+    if not toolbox["needs"]:
+        lines += [
+            "**None from the [developer toolbox](../reference/toolbox.md).** The tests call the product's "
+            "own API with a token from its own identity provider: deploy the product, and nothing else.",
+            "",
+        ]
+    else:
+        lines += [
+            "Next to the product itself, a run needs these systems. The "
+            "[developer toolbox](../reference/toolbox.md) has to provide them.",
+            "",
+            "| System | In the developer toolbox today |",
+            "| --- | --- |",
+            *[
+                f"| {SYSTEMS[n]} | " + ("Yes" if n in IN_TOOLBOX else "**No: to add**") + " |"
+                for n in SYSTEMS
+                if n in toolbox["needs"]
+            ],
+            "",
+        ]
+        if toolbox.get("note"):
+            lines += [f"Also: {' '.join(toolbox['note'].split())}", ""]
+    return lines
+
 
 def code(text: str) -> str:
     return f"`{text}`"
@@ -296,6 +345,7 @@ def render_spec(path: Path, spec: dict, product: dict) -> str:
         f"**Workflow input `run-in-toolbox`:** `{str(workflow.get('runInToolbox', True)).lower()}`."
         + (f" {workflow['note']}" if workflow.get("note") else ""),
         "",
+        *render_toolbox(spec),
         "## 4 · The tests",
         "",
         "Every row is one step. Every ☐ is one `validate` entry. The step names are TestLab's own: "
@@ -351,8 +401,16 @@ def render_index(specs: list[tuple[Path, dict]], products: dict) -> str:
         run = f"{TOOLBOX_ICON} Yes" if spec["tck"].get("runsInWorkshop") else "Build and compile only"
         status = "Proven" if spec["status"] == "proven" else "Draft"
         rows.append(
-            f"| [{product['name']}]({path.stem}.md) | {spec['inOneSentence'].strip()} | {tests} | {run} | {status} |"
+            f"| [{product['name']}]({path.stem}.md) | {spec['inOneSentence'].strip()} | {tests} "
+            f"| {needs_list(spec)} | {run} | {status} |"
         )
+    gaps = []
+    for n, label in SYSTEMS.items():
+        users = [products[s["product"]]["name"] for _, s in specs if n in s["tck"]["toolbox"]["needs"]]
+        if users:
+            today = "Yes" if n in IN_TOOLBOX else "**No: to add**"
+            gaps.append(f"| {label} | {today} | {len(users)} | {', '.join(users)} |")
+    api_only = [products[s["product"]]["name"] for _, s in specs if not s["tck"]["toolbox"]["needs"]]
     return "\n".join(
         [
             GENERATED.format(source="*.yaml"),
@@ -367,15 +425,29 @@ def render_index(specs: list[tuple[Path, dict]], products: dict) -> str:
             "",
             "## Pick your product",
             "",
-            "| Product | What the test proves | Tests | Runs in the workshop | Spec |",
-            "| --- | --- | --- | --- | --- |",
+            "| Product | What the test proves | Tests | Needs from the toolbox | Runs in the workshop | Spec |",
+            "| --- | --- | --- | --- | --- | --- |",
             *rows,
+            "",
+            f"**{API_ONLY}:** the tests call the product's own API with a token from its own identity "
+            "provider. A run needs the product and nothing else.",
             "",
             f"{TOOLBOX_ICON} **Yes:** the test runs against the [developer toolbox](../reference/toolbox.md), "
             "the small Eclipse Tractus-X dataspace the workflow starts in the GitHub runner.",
             "",
             "**Proven:** a TCK built from the spec passed in GitHub Actions. **Draft:** not run end to end yet. "
             "If something in a draft does not hold, tell a facilitator: your finding fixes the spec.",
+            "",
+            "## What the developer toolbox has to provide",
+            "",
+            "Each spec lists the systems a run needs next to the product (`tck.toolbox.needs`). "
+            "Together they are the shopping list for the [developer toolbox](../reference/toolbox.md):",
+            "",
+            "| System | In the toolbox today | Specs | Needed by |",
+            "| --- | --- | --- | --- |",
+            *gaps,
+            "",
+            f"No system at all, API tests only: {', '.join(api_only)}.",
             "",
             "## Every spec has the same eight parts",
             "",

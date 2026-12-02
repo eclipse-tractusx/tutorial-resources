@@ -37,6 +37,10 @@ tck:
     - connector
     - dtr
   runsInWorkshop: false
+  toolbox:
+    needs: [connector, wallet, bdrs, dtr]
+    note: >-
+      The exchanger writes its twins and offers into the owner's registry and connector.
   workflow:
     runInToolbox: false
     note: >-

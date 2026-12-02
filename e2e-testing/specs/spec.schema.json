@@ -80,7 +80,7 @@
     },
     "tck": {
       "type": "object",
-      "required": ["id", "folder", "infrastructure", "variables"],
+      "required": ["id", "folder", "infrastructure", "toolbox", "variables"],
       "additionalProperties": false,
       "properties": {
         "id": {
@@ -155,6 +155,20 @@
           }
         },
         "runsInWorkshop": { "type": "boolean" },
+        "toolbox": {
+          "description": "The systems a run needs next to the product, which the developer toolbox has to provide. Empty when the tests only call the product's own API.",
+          "type": "object",
+          "required": ["needs"],
+          "additionalProperties": false,
+          "properties": {
+            "needs": {
+              "type": "array",
+              "items": { "enum": ["connector", "wallet", "bdrs", "dtr", "submodel-server", "discovery-finder", "bpn-discovery", "irs", "portal"] },
+              "uniqueItems": true
+            },
+            "note": { "description": "What else the run needs, in one sentence.", "type": "string", "maxLength": 200 }
+          }
+        },
         "workflow": {
           "description": "The inputs of the shared workflow this product needs.",
           "type": "object",

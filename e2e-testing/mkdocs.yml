@@ -114,7 +114,6 @@ nav:
       - Managed Service Orchestrator: specs/managed-service-orchestrator.md
       - Managed Simple Data Exchanger (SDE): specs/managed-simple-data-exchanger.md
       - Portal: specs/portal.md
-      - Portal IAM (Keycloak instances): specs/portal-iam.md
       - PURIS: specs/puris.md
       - Self-Description Factory: specs/sd-factory.md
       - Semantic Hub: specs/sldt-semantic-hub.md

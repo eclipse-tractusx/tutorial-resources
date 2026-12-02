@@ -34,6 +34,10 @@ tck:
     engine: []
     sut: []
   runsInWorkshop: false
+  toolbox:
+    needs: [connector, wallet, bdrs, dtr, submodel-server, discovery-finder, bpn-discovery]
+    note: >-
+      Linked test twins in the registry, so the IRS has a tree to crawl.
   workflow:
     runInToolbox: false
     note: >-

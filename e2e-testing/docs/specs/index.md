@@ -8,34 +8,53 @@
 
 ## Pick your product
 
-| Product | What the test proves | Tests | Runs in the workshop | Spec |
-| --- | --- | --- | --- | --- |
-| [Business Partner Data Management (BPDM)](bpdm.md) | A business partner a member uploads to the Gate can be read back, and the Gate refuses a caller without a token. | 2 + 1 optional | Build and compile only | Draft |
-| [BPN-DID Resolution Service (BDRS)](bpn-did-resolution-service.md) | A partner is found and its catalog is reached with nothing but its BPN, and it resolves to the right identity. | 3 | ![](../assets/toolbox/toolbox-app-icon-small.png){ width="20" style="vertical-align: middle" } Yes | Draft |
-| [E2E Data Exchange Test Service](data-exchange-test-service.md) | The test service runs a data exchange check against a participant's connector and reports the result. | 2 | Build and compile only | Draft |
-| [Dataspace Management](dataspace-mgm.md) | A participant's data is read through the dataspace management services, and a caller without a token is refused. | 2 | Build and compile only | Draft |
-| [Industry Core Hub](industry-core-hub.md) | A part registered in the hub and shared with a partner becomes a twin the partner finds and reads through the owner's connector. | 2 | Build and compile only | Draft |
-| [Item Relationship Service (IRS)](item-relationship-service.md) | A job for a known part completes and returns its tree of parts; a job for an unknown part ends without relationships; a bad request is refused. | 2 | Build and compile only | Draft |
-| [Knowledge Agents](knowledge-agents.md) | A federated SPARQL query sent to the consumer's agent is answered with data from the provider's graph, and a malformed query is refused. | 2 | Build and compile only | Draft |
-| [Managed Service Orchestrator](managed-service-orchestrator.md) | A request to provision a service for a company is accepted and reported, and a request for an unknown offer is refused. | 2 | Build and compile only | Draft |
-| [Managed Simple Data Exchanger (SDE)](managed-simple-data-exchanger.md) | Serial part data uploaded to the exchanger becomes a twin and an offer that a partner finds and reads through the connector. | 2 | Build and compile only | Draft |
-| [Portal IAM (Keycloak instances)](portal-iam.md) | The central identity provider issues a token to a technical user with the right secret, refuses a wrong secret, and publishes its keys. | 3 | Build and compile only | Draft |
-| [Portal](portal.md) | A company's technical user reads its own company data and its connectors, and cannot read another company's. | 3 | Build and compile only | Draft |
-| [PURIS](puris.md) | A supplier's PURIS offers its stock and forecasts through its connector, and the customer's PURIS finds those offers and reads the item stock for a shared material. | 3 | Build and compile only | Draft |
-| [Self-Description Factory](sd-factory.md) | A self-description requested for a legal person comes back as a signed verifiable credential, and an incomplete request is refused. | 2 | Build and compile only | Draft |
-| [BPN Discovery](sldt-bpn-discovery.md) | A part number a member registers resolves to the member's BPN, and once it is removed it resolves to nothing. | 3 | Build and compile only | Draft |
-| [Digital Twin Registry](sldt-digital-twin-registry.md) | A partner finds a twin by its part number and reads it through the owner's connector, and a twin that does not exist is not found. | 3 + 1 optional | ![](../assets/toolbox/toolbox-app-icon-small.png){ width="20" style="vertical-align: middle" } Yes | Proven |
-| [Discovery Finder](sldt-discovery-finder.md) | A caller asks which discovery services exist for an identifier type and gets their addresses; a caller without a token is refused. | 3 | Build and compile only | Draft |
-| [Semantic Hub](sldt-semantic-hub.md) | A published aspect model can be read by its URN, its JSON schema can be generated, and an unknown URN is not found. | 3 | Build and compile only | Draft |
-| [SSI Credential Issuer](ssi-credential-issuer.md) | A company asks for a framework credential, sees its request, and an unknown credential type is refused. | 2 + 1 optional | Build and compile only | Draft |
-| [SSI DIM Wallet Stub](ssi-dim-wallet-stub.md) | A participant gets a token from the stub's STS, its DID document resolves, and a wrong client secret is refused. | 3 | Build and compile only | Draft |
-| [Trace-X (Traceability FOSS)](traceability-foss.md) | A user reads the company's as-built parts, and a quality notification sent to a supplier arrives there. | 2 + 1 optional | Build and compile only | Draft |
-| [Tractus-X EDC (connector)](tractusx-edc.md) | A partner finds an offer in the catalog, negotiates a contract and gets the data, and without a token it gets nothing. | 3 + 1 optional | ![](../assets/toolbox/toolbox-app-icon-small.png){ width="20" style="vertical-align: middle" } Yes | Draft |
-| [Tractus-X IdentityHub (wallet and IssuerService)](tractusx-identityhub.md) | A partner whose wallet holds the right credentials gets the contract, and an offer meant for another company stays invisible to it. | 2 | ![](../assets/toolbox/toolbox-app-icon-small.png){ width="20" style="vertical-align: middle" } Yes | Draft |
+| Product | What the test proves | Tests | Needs from the toolbox | Runs in the workshop | Spec |
+| --- | --- | --- | --- | --- | --- |
+| [Business Partner Data Management (BPDM)](bpdm.md) | A business partner a member uploads to the Gate can be read back, and the Gate refuses a caller without a token. | 2 + 1 optional | None: API tests | Build and compile only | Draft |
+| [BPN-DID Resolution Service (BDRS)](bpn-did-resolution-service.md) | A partner is found and its catalog is reached with nothing but its BPN, and it resolves to the right identity. | 3 | Connector, Wallet, BDRS | ![](../assets/toolbox/toolbox-app-icon-small.png){ width="20" style="vertical-align: middle" } Yes | Draft |
+| [E2E Data Exchange Test Service](data-exchange-test-service.md) | The test service runs a data exchange check against a participant's connector and reports the result. | 2 | Connector, Wallet, BDRS, Portal backend | Build and compile only | Draft |
+| [Dataspace Management](dataspace-mgm.md) | A participant's data is read through the dataspace management services, and a caller without a token is refused. | 2 | None: API tests | Build and compile only | Draft |
+| [Industry Core Hub](industry-core-hub.md) | A part registered in the hub and shared with a partner becomes a twin the partner finds and reads through the owner's connector. | 2 | Connector, Wallet, BDRS, Digital Twin Registry, Submodel server | Build and compile only | Draft |
+| [Item Relationship Service (IRS)](item-relationship-service.md) | A job for a known part completes and returns its tree of parts; a job for an unknown part ends without relationships; a bad request is refused. | 2 | Connector, Wallet, BDRS, Digital Twin Registry, Submodel server, Discovery Finder, BPN Discovery | Build and compile only | Draft |
+| [Knowledge Agents](knowledge-agents.md) | A federated SPARQL query sent to the consumer's agent is answered with data from the provider's graph, and a malformed query is refused. | 2 | Connector, Wallet, BDRS | Build and compile only | Draft |
+| [Managed Service Orchestrator](managed-service-orchestrator.md) | A request to provision a service for a company is accepted and reported, and a request for an unknown offer is refused. | 2 | None: API tests | Build and compile only | Draft |
+| [Managed Simple Data Exchanger (SDE)](managed-simple-data-exchanger.md) | Serial part data uploaded to the exchanger becomes a twin and an offer that a partner finds and reads through the connector. | 2 | Connector, Wallet, BDRS, Digital Twin Registry | Build and compile only | Draft |
+| [Portal](portal.md) | A company's technical user reads its own company data and its connectors, and cannot read another company's. | 3 | None: API tests | Build and compile only | Draft |
+| [PURIS](puris.md) | A supplier's PURIS offers its stock and forecasts through its connector, and the customer's PURIS finds those offers and reads the item stock for a shared material. | 3 | Connector, Wallet, BDRS, Digital Twin Registry | Build and compile only | Draft |
+| [Self-Description Factory](sd-factory.md) | A self-description requested for a legal person comes back as a signed verifiable credential, and an incomplete request is refused. | 2 | Wallet | Build and compile only | Draft |
+| [BPN Discovery](sldt-bpn-discovery.md) | A part number a member registers resolves to the member's BPN, and once it is removed it resolves to nothing. | 3 | None: API tests | Build and compile only | Draft |
+| [Digital Twin Registry](sldt-digital-twin-registry.md) | A partner finds a twin by its part number and reads it through the owner's connector, and a twin that does not exist is not found. | 3 + 1 optional | Connector, Wallet, BDRS, Digital Twin Registry | ![](../assets/toolbox/toolbox-app-icon-small.png){ width="20" style="vertical-align: middle" } Yes | Proven |
+| [Discovery Finder](sldt-discovery-finder.md) | A caller asks which discovery services exist for an identifier type and gets their addresses; a caller without a token is refused. | 3 | None: API tests | Build and compile only | Draft |
+| [Semantic Hub](sldt-semantic-hub.md) | A published aspect model can be read by its URN, its JSON schema can be generated, and an unknown URN is not found. | 3 | None: API tests | Build and compile only | Draft |
+| [SSI Credential Issuer](ssi-credential-issuer.md) | A company asks for a framework credential, sees its request, and an unknown credential type is refused. | 2 + 1 optional | Wallet, Portal backend | Build and compile only | Draft |
+| [SSI DIM Wallet Stub](ssi-dim-wallet-stub.md) | A participant gets a token from the stub's STS, its DID document resolves, and a wrong client secret is refused. | 3 | Connector | Build and compile only | Draft |
+| [Trace-X (Traceability FOSS)](traceability-foss.md) | A user reads the company's as-built parts, and a quality notification sent to a supplier arrives there. | 2 + 1 optional | Connector, Wallet, BDRS, Digital Twin Registry, Submodel server, IRS | Build and compile only | Draft |
+| [Tractus-X EDC (connector)](tractusx-edc.md) | A partner finds an offer in the catalog, negotiates a contract and gets the data, and without a token it gets nothing. | 3 + 1 optional | Connector, Wallet, BDRS | ![](../assets/toolbox/toolbox-app-icon-small.png){ width="20" style="vertical-align: middle" } Yes | Draft |
+| [Tractus-X IdentityHub (wallet and IssuerService)](tractusx-identityhub.md) | A partner whose wallet holds the right credentials gets the contract, and an offer meant for another company stays invisible to it. | 2 | Connector, Wallet, BDRS | ![](../assets/toolbox/toolbox-app-icon-small.png){ width="20" style="vertical-align: middle" } Yes | Draft |
+
+**None: API tests:** the tests call the product's own API with a token from its own identity provider. A run needs the product and nothing else.
 
 ![](../assets/toolbox/toolbox-app-icon-small.png){ width="20" style="vertical-align: middle" } **Yes:** the test runs against the [developer toolbox](../reference/toolbox.md), the small Eclipse Tractus-X dataspace the workflow starts in the GitHub runner.
 
 **Proven:** a TCK built from the spec passed in GitHub Actions. **Draft:** not run end to end yet. If something in a draft does not hold, tell a facilitator: your finding fixes the spec.
+
+## What the developer toolbox has to provide
+
+Each spec lists the systems a run needs next to the product (`tck.toolbox.needs`). Together they are the shopping list for the [developer toolbox](../reference/toolbox.md):
+
+| System | In the toolbox today | Specs | Needed by |
+| --- | --- | --- | --- |
+| Connector | Yes | 12 | BPN-DID Resolution Service (BDRS), E2E Data Exchange Test Service, Industry Core Hub, Item Relationship Service (IRS), Knowledge Agents, Managed Simple Data Exchanger (SDE), PURIS, Digital Twin Registry, SSI DIM Wallet Stub, Trace-X (Traceability FOSS), Tractus-X EDC (connector), Tractus-X IdentityHub (wallet and IssuerService) |
+| Wallet | Yes | 13 | BPN-DID Resolution Service (BDRS), E2E Data Exchange Test Service, Industry Core Hub, Item Relationship Service (IRS), Knowledge Agents, Managed Simple Data Exchanger (SDE), PURIS, Self-Description Factory, Digital Twin Registry, SSI Credential Issuer, Trace-X (Traceability FOSS), Tractus-X EDC (connector), Tractus-X IdentityHub (wallet and IssuerService) |
+| BDRS | Yes | 11 | BPN-DID Resolution Service (BDRS), E2E Data Exchange Test Service, Industry Core Hub, Item Relationship Service (IRS), Knowledge Agents, Managed Simple Data Exchanger (SDE), PURIS, Digital Twin Registry, Trace-X (Traceability FOSS), Tractus-X EDC (connector), Tractus-X IdentityHub (wallet and IssuerService) |
+| Digital Twin Registry | Yes | 6 | Industry Core Hub, Item Relationship Service (IRS), Managed Simple Data Exchanger (SDE), PURIS, Digital Twin Registry, Trace-X (Traceability FOSS) |
+| Submodel server | **No: to add** | 3 | Industry Core Hub, Item Relationship Service (IRS), Trace-X (Traceability FOSS) |
+| Discovery Finder | **No: to add** | 1 | Item Relationship Service (IRS) |
+| BPN Discovery | **No: to add** | 1 | Item Relationship Service (IRS) |
+| IRS | **No: to add** | 1 | Trace-X (Traceability FOSS) |
+| Portal backend | **No: to add** | 2 | E2E Data Exchange Test Service, SSI Credential Issuer |
+
+No system at all, API tests only: Business Partner Data Management (BPDM), Dataspace Management, Managed Service Orchestrator, Portal, BPN Discovery, Discovery Finder, Semantic Hub.
 
 ## Every spec has the same eight parts
 

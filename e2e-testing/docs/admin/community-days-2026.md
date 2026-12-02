@@ -31,12 +31,18 @@ connector reaches, and the engine only puts them into the offer it creates:
 
 ## Enough products?
 
-Yes: all 22 products with an [E2E spec](../specs/index.md) are handed out, and no product twice
+Yes: all 21 products with an [E2E spec](../specs/index.md) are handed out, and no product twice
 in the same session. Each session has three teams on a product that runs with what ARENA2036
 provides (a connector pair, wallets, a registry, a BDRS: **Digital Twin Registry**, **Tractus-X
 EDC**, **IdentityHub**, **BDRS**) and six on a product that is built and compiled in the
 workshop and run where it is deployed. The Digital Twin Registry, the worked example and the
-only spec proven so far, is in every session; EDC, IdentityHub and BDRS are in two each.
+only spec proven so far, is in every session; EDC, IdentityHub, BDRS and the Portal are in two
+each. Portal IAM has no spec: it is the Portal's Keycloak configuration, tested through the
+Portal.
+
+The column **Needs from the toolbox** is what a run needs next to the product, from each spec's
+`tck.toolbox.needs`; [the specs page](../specs/index.md#what-the-developer-toolbox-has-to-provide)
+adds up what the developer toolbox still lacks.
 
 More teams than nine in a session? Give a second team one of that session's products that
 runs in the workshop.
@@ -48,35 +54,35 @@ Nine teams per session, three people each (Driver, Navigator, Skeptic). The list
 the handouts were built from it with `--assignments`. Each handout links to the team's spec,
 with a QR code for it in box **A**.
 
-| Session | Team | Product and its spec | Runs in the workshop | The test proves |
-| --- | --- | --- | --- | --- |
-| Session 1 | `team-01` | [Digital Twin Registry](../specs/sldt-digital-twin-registry.md) | Yes | A partner finds a twin by its part number and reads it through the owner's connector, and a twin that does not exist is not found. |
-| Session 1 | `team-02` | [Tractus-X EDC (connector)](../specs/tractusx-edc.md) | Yes | A partner finds an offer in the catalog, negotiates a contract and gets the data, and without a token it gets nothing. |
-| Session 1 | `team-03` | [Tractus-X IdentityHub (wallet and IssuerService)](../specs/tractusx-identityhub.md) | Yes | A partner whose wallet holds the right credentials gets the contract, and an offer meant for another company stays invisible to it. |
-| Session 1 | `team-04` | [BPN Discovery](../specs/sldt-bpn-discovery.md) | Build and compile | A part number a member registers resolves to the member's BPN, and once it is removed it resolves to nothing. |
-| Session 1 | `team-05` | [Business Partner Data Management (BPDM)](../specs/bpdm.md) | Build and compile | A business partner a member uploads to the Gate can be read back, and the Gate refuses a caller without a token. |
-| Session 1 | `team-06` | [Portal IAM (Keycloak instances)](../specs/portal-iam.md) | Build and compile | The central identity provider issues a token to a technical user with the right secret, refuses a wrong secret, and publishes its keys. |
-| Session 1 | `team-07` | [Industry Core Hub](../specs/industry-core-hub.md) | Build and compile | A part registered in the hub and shared with a partner becomes a twin the partner finds and reads through the owner's connector. |
-| Session 1 | `team-08` | [Item Relationship Service (IRS)](../specs/item-relationship-service.md) | Build and compile | A job for a known part completes and returns its tree of parts; a job for an unknown part ends without relationships; a bad request is refused. |
-| Session 1 | `team-09` | [PURIS](../specs/puris.md) | Build and compile | A supplier's PURIS offers its stock and forecasts through its connector, and the customer's PURIS finds those offers and reads the item stock for a shared material. |
-| Session 2 | `team-10` | [Digital Twin Registry](../specs/sldt-digital-twin-registry.md) | Yes | A partner finds a twin by its part number and reads it through the owner's connector, and a twin that does not exist is not found. |
-| Session 2 | `team-11` | [Tractus-X EDC (connector)](../specs/tractusx-edc.md) | Yes | A partner finds an offer in the catalog, negotiates a contract and gets the data, and without a token it gets nothing. |
-| Session 2 | `team-12` | [BPN-DID Resolution Service (BDRS)](../specs/bpn-did-resolution-service.md) | Yes | A partner is found and its catalog is reached with nothing but its BPN, and it resolves to the right identity. |
-| Session 2 | `team-13` | [Discovery Finder](../specs/sldt-discovery-finder.md) | Build and compile | A caller asks which discovery services exist for an identifier type and gets their addresses; a caller without a token is refused. |
-| Session 2 | `team-14` | [Self-Description Factory](../specs/sd-factory.md) | Build and compile | A self-description requested for a legal person comes back as a signed verifiable credential, and an incomplete request is refused. |
-| Session 2 | `team-15` | [SSI DIM Wallet Stub](../specs/ssi-dim-wallet-stub.md) | Build and compile | A participant gets a token from the stub's STS, its DID document resolves, and a wrong client secret is refused. |
-| Session 2 | `team-16` | [Portal](../specs/portal.md) | Build and compile | A company's technical user reads its own company data and its connectors, and cannot read another company's. |
-| Session 2 | `team-17` | [Trace-X (Traceability FOSS)](../specs/traceability-foss.md) | Build and compile | A user reads the company's as-built parts, and a quality notification sent to a supplier arrives there. |
-| Session 2 | `team-18` | [Knowledge Agents](../specs/knowledge-agents.md) | Build and compile | A federated SPARQL query sent to the consumer's agent is answered with data from the provider's graph, and a malformed query is refused. |
-| Session 3 | `team-19` | [Digital Twin Registry](../specs/sldt-digital-twin-registry.md) | Yes | A partner finds a twin by its part number and reads it through the owner's connector, and a twin that does not exist is not found. |
-| Session 3 | `team-20` | [Tractus-X IdentityHub (wallet and IssuerService)](../specs/tractusx-identityhub.md) | Yes | A partner whose wallet holds the right credentials gets the contract, and an offer meant for another company stays invisible to it. |
-| Session 3 | `team-21` | [BPN-DID Resolution Service (BDRS)](../specs/bpn-did-resolution-service.md) | Yes | A partner is found and its catalog is reached with nothing but its BPN, and it resolves to the right identity. |
-| Session 3 | `team-22` | [Semantic Hub](../specs/sldt-semantic-hub.md) | Build and compile | A published aspect model can be read by its URN, its JSON schema can be generated, and an unknown URN is not found. |
-| Session 3 | `team-23` | [Dataspace Management](../specs/dataspace-mgm.md) | Build and compile | A participant's data is read through the dataspace management services, and a caller without a token is refused. |
-| Session 3 | `team-24` | [SSI Credential Issuer](../specs/ssi-credential-issuer.md) | Build and compile | A company asks for a framework credential, sees its request, and an unknown credential type is refused. |
-| Session 3 | `team-25` | [Managed Simple Data Exchanger (SDE)](../specs/managed-simple-data-exchanger.md) | Build and compile | Serial part data uploaded to the exchanger becomes a twin and an offer that a partner finds and reads through the connector. |
-| Session 3 | `team-26` | [Managed Service Orchestrator](../specs/managed-service-orchestrator.md) | Build and compile | A request to provision a service for a company is accepted and reported, and a request for an unknown offer is refused. |
-| Session 3 | `team-27` | [E2E Data Exchange Test Service](../specs/data-exchange-test-service.md) | Build and compile | The test service runs a data exchange check against a participant's connector and reports the result. |
+| Session | Team | Product and its spec | Needs from the toolbox | Runs in the workshop | The test proves |
+| --- | --- | --- | --- | --- | --- |
+| Session 1 | `team-01` | [Digital Twin Registry](../specs/sldt-digital-twin-registry.md) | Connector, Wallet, BDRS, Digital Twin Registry | Yes | A partner finds a twin by its part number and reads it through the owner's connector, and a twin that does not exist is not found. |
+| Session 1 | `team-02` | [Tractus-X EDC (connector)](../specs/tractusx-edc.md) | Connector, Wallet, BDRS | Yes | A partner finds an offer in the catalog, negotiates a contract and gets the data, and without a token it gets nothing. |
+| Session 1 | `team-03` | [Tractus-X IdentityHub (wallet and IssuerService)](../specs/tractusx-identityhub.md) | Connector, Wallet, BDRS | Yes | A partner whose wallet holds the right credentials gets the contract, and an offer meant for another company stays invisible to it. |
+| Session 1 | `team-04` | [BPN Discovery](../specs/sldt-bpn-discovery.md) | None: API tests | Build and compile | A part number a member registers resolves to the member's BPN, and once it is removed it resolves to nothing. |
+| Session 1 | `team-05` | [Business Partner Data Management (BPDM)](../specs/bpdm.md) | None: API tests | Build and compile | A business partner a member uploads to the Gate can be read back, and the Gate refuses a caller without a token. |
+| Session 1 | `team-06` | [Portal](../specs/portal.md) | None: API tests | Build and compile | A company's technical user reads its own company data and its connectors, and cannot read another company's. |
+| Session 1 | `team-07` | [Industry Core Hub](../specs/industry-core-hub.md) | Connector, Wallet, BDRS, Digital Twin Registry, Submodel server | Build and compile | A part registered in the hub and shared with a partner becomes a twin the partner finds and reads through the owner's connector. |
+| Session 1 | `team-08` | [Item Relationship Service (IRS)](../specs/item-relationship-service.md) | Connector, Wallet, BDRS, Digital Twin Registry, Submodel server, Discovery Finder, BPN Discovery | Build and compile | A job for a known part completes and returns its tree of parts; a job for an unknown part ends without relationships; a bad request is refused. |
+| Session 1 | `team-09` | [PURIS](../specs/puris.md) | Connector, Wallet, BDRS, Digital Twin Registry | Build and compile | A supplier's PURIS offers its stock and forecasts through its connector, and the customer's PURIS finds those offers and reads the item stock for a shared material. |
+| Session 2 | `team-10` | [Digital Twin Registry](../specs/sldt-digital-twin-registry.md) | Connector, Wallet, BDRS, Digital Twin Registry | Yes | A partner finds a twin by its part number and reads it through the owner's connector, and a twin that does not exist is not found. |
+| Session 2 | `team-11` | [Tractus-X EDC (connector)](../specs/tractusx-edc.md) | Connector, Wallet, BDRS | Yes | A partner finds an offer in the catalog, negotiates a contract and gets the data, and without a token it gets nothing. |
+| Session 2 | `team-12` | [BPN-DID Resolution Service (BDRS)](../specs/bpn-did-resolution-service.md) | Connector, Wallet, BDRS | Yes | A partner is found and its catalog is reached with nothing but its BPN, and it resolves to the right identity. |
+| Session 2 | `team-13` | [Discovery Finder](../specs/sldt-discovery-finder.md) | None: API tests | Build and compile | A caller asks which discovery services exist for an identifier type and gets their addresses; a caller without a token is refused. |
+| Session 2 | `team-14` | [Self-Description Factory](../specs/sd-factory.md) | Wallet | Build and compile | A self-description requested for a legal person comes back as a signed verifiable credential, and an incomplete request is refused. |
+| Session 2 | `team-15` | [SSI DIM Wallet Stub](../specs/ssi-dim-wallet-stub.md) | Connector | Build and compile | A participant gets a token from the stub's STS, its DID document resolves, and a wrong client secret is refused. |
+| Session 2 | `team-16` | [Portal](../specs/portal.md) | None: API tests | Build and compile | A company's technical user reads its own company data and its connectors, and cannot read another company's. |
+| Session 2 | `team-17` | [Trace-X (Traceability FOSS)](../specs/traceability-foss.md) | Connector, Wallet, BDRS, Digital Twin Registry, Submodel server, IRS | Build and compile | A user reads the company's as-built parts, and a quality notification sent to a supplier arrives there. |
+| Session 2 | `team-18` | [Knowledge Agents](../specs/knowledge-agents.md) | Connector, Wallet, BDRS | Build and compile | A federated SPARQL query sent to the consumer's agent is answered with data from the provider's graph, and a malformed query is refused. |
+| Session 3 | `team-19` | [Digital Twin Registry](../specs/sldt-digital-twin-registry.md) | Connector, Wallet, BDRS, Digital Twin Registry | Yes | A partner finds a twin by its part number and reads it through the owner's connector, and a twin that does not exist is not found. |
+| Session 3 | `team-20` | [Tractus-X IdentityHub (wallet and IssuerService)](../specs/tractusx-identityhub.md) | Connector, Wallet, BDRS | Yes | A partner whose wallet holds the right credentials gets the contract, and an offer meant for another company stays invisible to it. |
+| Session 3 | `team-21` | [BPN-DID Resolution Service (BDRS)](../specs/bpn-did-resolution-service.md) | Connector, Wallet, BDRS | Yes | A partner is found and its catalog is reached with nothing but its BPN, and it resolves to the right identity. |
+| Session 3 | `team-22` | [Semantic Hub](../specs/sldt-semantic-hub.md) | None: API tests | Build and compile | A published aspect model can be read by its URN, its JSON schema can be generated, and an unknown URN is not found. |
+| Session 3 | `team-23` | [Dataspace Management](../specs/dataspace-mgm.md) | None: API tests | Build and compile | A participant's data is read through the dataspace management services, and a caller without a token is refused. |
+| Session 3 | `team-24` | [SSI Credential Issuer](../specs/ssi-credential-issuer.md) | Wallet, Portal backend | Build and compile | A company asks for a framework credential, sees its request, and an unknown credential type is refused. |
+| Session 3 | `team-25` | [Managed Simple Data Exchanger (SDE)](../specs/managed-simple-data-exchanger.md) | Connector, Wallet, BDRS, Digital Twin Registry | Build and compile | Serial part data uploaded to the exchanger becomes a twin and an offer that a partner finds and reads through the connector. |
+| Session 3 | `team-26` | [Managed Service Orchestrator](../specs/managed-service-orchestrator.md) | None: API tests | Build and compile | A request to provision a service for a company is accepted and reported, and a request for an unknown offer is refused. |
+| Session 3 | `team-27` | [E2E Data Exchange Test Service](../specs/data-exchange-test-service.md) | Connector, Wallet, BDRS, Portal backend | Build and compile | The test service runs a data exchange check against a participant's connector and reports the result. |
 
 ## The handouts
 

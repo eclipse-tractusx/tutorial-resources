@@ -36,6 +36,10 @@ tck:
     sut:
     - connector
   runsInWorkshop: false
+  toolbox:
+    needs: [connector, wallet, bdrs, dtr, submodel-server, irs]
+    note: >-
+      Trace-X on two sides, the sender's and its supplier's.
   workflow:
     runInToolbox: false
     note: >-

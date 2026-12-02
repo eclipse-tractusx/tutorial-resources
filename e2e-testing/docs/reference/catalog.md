@@ -2,7 +2,7 @@
 
 # Product catalog
 
-22 Eclipse Tractus-X products that should get an E2E test. 4 of them can be built **and run** in the workshop.
+21 Eclipse Tractus-X products that should get an E2E test. 4 of them can be built **and run** in the workshop.
 
 Collected on 2026-11-24 from the `eclipse-tractusx` organization: the repository list, each repository's `.tractusx` metafile and the Umbrella chart.
 
@@ -30,7 +30,6 @@ Build, validate and compile the test in the workshop. Run it where the product i
 | **BPN Discovery**<br/>[`sldt-bpn-discovery`](https://github.com/eclipse-tractusx/sldt-bpn-discovery) | An identifier registered for a BPN is found again by a search, and it is gone after it was deleted. | BPN Discovery, identity provider | Yes | Starter |
 | **Semantic Hub**<br/>[`sldt-semantic-hub`](https://github.com/eclipse-tractusx/sldt-semantic-hub) | A published aspect model is listed, its JSON schema can be generated, and an invalid model is rejected. | Semantic Hub, identity provider | Yes | Starter |
 | **Portal**<br/>[`portal`](https://github.com/eclipse-tractusx/portal) | An invited company completes its registration, is approved by the operator and can create a technical user. | Portal, identity provider, database | Yes | Advanced |
-| **Portal IAM (Keycloak instances)**<br/>[`portal-iam`](https://github.com/eclipse-tractusx/portal-iam) | A technical user gets a token from the central identity provider and a protected service accepts it, and an unknown client is refused. | identity provider, database | Yes | Intermediate |
 | **Self-Description Factory**<br/>[`sd-factory`](https://github.com/eclipse-tractusx/sd-factory) | A self-description requested for a participant is created, and a request with missing mandatory data is rejected. | identity provider, wallet | Yes | Intermediate |
 | **SSI Credential Issuer**<br/>[`ssi-credential-issuer`](https://github.com/eclipse-tractusx/ssi-credential-issuer) | A credential requested for a participant is approved by the operator and arrives in the participant's wallet. | Portal, identity provider, wallet, database | Yes | Advanced |
 | **SSI DIM Wallet Stub**<br/>[`ssi-dim-wallet-stub`](https://github.com/eclipse-tractusx/ssi-dim-wallet-stub) | A wallet is set up for a new participant, and a token it issues is accepted by a connector. | wallet, Portal | Yes | Intermediate |
@@ -53,7 +52,6 @@ Build, validate and compile the test in the workshop. Run it where the product i
 | BPN Discovery | Small REST API with an OpenAPI document: build and compile in the workshop, run where the service and its identity provider are deployed. |
 | Semantic Hub | Small REST API with an OpenAPI document: build and compile in the workshop, run where the service and its identity provider are deployed. |
 | Portal | Needs the Portal backend and both identity providers deployed. A long flow: plan more than one session. |
-| Portal IAM (Keycloak instances) | Needs both Keycloak instances deployed. The token request needs client credentials supplied at run time. |
 | Self-Description Factory | Needs the service, its identity provider and a signing service deployed. |
 | SSI Credential Issuer | Needs the issuer, the Portal backend, an identity provider and a wallet deployed. |
 | SSI DIM Wallet Stub | Needs the stub and the Portal backend deployed. |
@@ -97,7 +95,6 @@ Read them before you write a scenario: they show what the maintainers consider i
 | BPN Discovery | `e2e-tests/`, `bpndiscovery-e2e-test.yml` |
 | Semantic Hub | `e2e-tests/`, `semantic-hub-e2e-test.yml` |
 | Portal | `portal-chart-test.yaml`, `portal-backend: postman/`, `portal-frontend: cypress/` |
-| Portal IAM (Keycloak instances) | `centralidp-chart-test.yaml`, `sharedidp-chart-test.yaml` |
 | Self-Description Factory | `sdfactorypipeline.yml` |
 | SSI Credential Issuer | `chart-test.yml` |
 | Item Relationship Service (IRS) | `irs-cucumber-tests/`, `cucumber-integration-test-UMBRELLA.yaml`, `tavern-UMBRELLA.yml` |
@@ -120,6 +117,7 @@ Read them before you write a scenario: they show what the maintainers consider i
 | [`tutorial-resources`](https://github.com/eclipse-tractusx/tutorial-resources) | Tutorials. |
 | [`engineering-use-case-demonstrator`](https://github.com/eclipse-tractusx/engineering-use-case-demonstrator) | Demonstrator and proposal document. |
 | [`testdata-provider`](https://github.com/eclipse-tractusx/testdata-provider) | Test data helper scripts. |
+| [`portal-iam`](https://github.com/eclipse-tractusx/portal-iam) | Keycloak configuration of the Portal, not a service of its own: its tokens are tested through the Portal's spec. |
 
 ## Change the catalog
 

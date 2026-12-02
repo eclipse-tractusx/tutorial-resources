@@ -72,6 +72,17 @@ tck/e2e/
 
 **Runs in the workshop:** ![](../assets/toolbox/toolbox-app-icon-small.png){ width="20" style="vertical-align: middle" } Yes, in the [developer toolbox](../reference/toolbox.md). **Workflow input `run-in-toolbox`:** `true`.
 
+### Systems the run needs
+
+Next to the product itself, a run needs these systems. The [developer toolbox](../reference/toolbox.md) has to provide them.
+
+| System | In the developer toolbox today |
+| --- | --- |
+| Connector | Yes |
+| Wallet | Yes |
+| BDRS | Yes |
+| Digital Twin Registry | Yes |
+
 ## 4 · The tests
 
 Every row is one step. Every ☐ is one `validate` entry. The step names are TestLab's own: look each one up in the IDE's block catalog for its inputs.

@@ -43,6 +43,8 @@ tck:
     engine: [connector]
     sut: [connector, dtr]
   runsInWorkshop: true
+  toolbox:
+    needs: [connector, wallet, bdrs, dtr]
   workflow:
     runInToolbox: true
   variables:

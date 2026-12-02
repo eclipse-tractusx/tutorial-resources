@@ -34,6 +34,10 @@ tck:
     engine: []
     sut: []
   runsInWorkshop: false
+  toolbox:
+    needs: [connector]
+    note: >-
+      The test plays the connector that asks the stub for a token.
   workflow:
     runInToolbox: false
     note: >-

@@ -34,6 +34,10 @@ tck:
     engine: []
     sut: []
   runsInWorkshop: false
+  toolbox:
+    needs: [wallet]
+    note: >-
+      The wallet that signs the self-description.
   workflow:
     runInToolbox: false
     note: >-
