@@ -44,13 +44,14 @@ step "Home page, at ${base}"
 python "${root}/.github/scripts/stamp_tutorials.py" "${site}/index.html"
 done_step
 
-for folder in e2e-testing tractusx-go-connector-speed-demo; do
+# Every tutorial with its own mkdocs.yml (site_folders.py finds them).
+for folder in $(python "${root}/.github/scripts/site_folders.py" mkdocs); do
   step "${folder}, at ${base}${folder}/"
   (cd "${root}/${folder}" && mkdocs build --strict --site-dir "${site}/${folder}")
   done_step
 done
 
-step "Markdown tutorials, one site each (pages/markdown-sites.yml)"
+step "Markdown tutorials, one site each (every other tutorial folder, pages/markdown-sites.yml)"
 python "${root}/.github/scripts/build_markdown_sites.py" --out "${site}"
 done_step
 

@@ -78,7 +78,7 @@ for attempt in 1 2 3 4 5; do
     cat > "$work/README.md" <<'EOF'
 # Pull request previews
 
-Written by .github/workflows/pages-preview.yml: one folder per pull request,
+Written by .github/workflows/pages-preview-publish.yml: one folder per pull request,
 published by pages.yml at
 https://eclipse-tractusx.github.io/tutorial-resources/pr-preview/<number>/
 and removed when the pull request is closed. Do not edit by hand.

@@ -43,11 +43,26 @@ whenever `main` changes:
 | `/` | [`pages/index.html`](pages/index.html), with MkDocs ([`pages/mkdocs.yml`](pages/mkdocs.yml)) |
 | `/e2e-testing/` | [`e2e-testing/`](e2e-testing/), with MkDocs |
 | `/policy-playground/` | [`edc-policy-playground/`](edc-policy-playground/), with Angular |
-| `/edc-policy-playground/`, `/mxd/`, `/dpp-tutorial/`, `/icc-irs-challenges/`, `/migration-guides/` | The Markdown in those folders, listed in [`pages/markdown-sites.yml`](pages/markdown-sites.yml) |
+| `/tractusx-go-connector-speed-demo/` and any other folder with a `mkdocs.yml` | That folder, with MkDocs |
+| `/edc-policy-playground/`, `/mxd/`, `/dpp-tutorial/`, `/icc-irs-challenges/`, `/migration-guides/` and any other folder with Markdown | The Markdown in that folder, with its settings from [`pages/markdown-sites.yml`](pages/markdown-sites.yml) |
 
-A tutorial that is only Markdown needs no site setup of its own. Add its folder to
-[`pages/markdown-sites.yml`](pages/markdown-sites.yml) and the workflow builds a site from it
-with the Tractus-X look: its `README.md` is the home page (a contents page is made when there
+The tutorials are found, not listed: every top-level folder is one, apart from those under
+`exclude:` in [`pages/markdown-sites.yml`](pages/markdown-sites.yml)
+([`site_folders.py`](.github/scripts/site_folders.py)). So a new tutorial folder is on the
+website, and in its pull request's preview, without changing a workflow.
+
+Every pull request that changes the website, from a branch of this repository or from a fork,
+gets a preview at `https://eclipse-tractusx.github.io/tutorial-resources/pr-preview/<number>/`,
+linked in a comment. [`pages-preview.yml`](.github/workflows/pages-preview.yml) builds it with the
+pull request's code and a read-only token;
+[`pages-preview-publish.yml`](.github/workflows/pages-preview-publish.yml) then publishes it
+from `main`, without running anything from the pull request. Add the `no-preview` label to a
+pull request to take its preview down.
+
+A tutorial that is only Markdown needs no site setup of its own: the workflow builds a site
+from its folder with the Tractus-X look. An entry in
+[`pages/markdown-sites.yml`](pages/markdown-sites.yml) is optional and sets its title and the
+rest; without one, the title is the first heading of its `README.md`. its `README.md` is the home page (a contents page is made when there
 is none), the other Markdown files and pictures become pages, and links to anything else (a
 Postman collection, Terraform, test data) open the file on GitHub. `deprecated: true` puts a
 note on every page; `app:` gives the home page a "Try the app" button for a web app built
@@ -98,10 +113,11 @@ python .github/scripts/build_markdown_sites.py --out _site
    its own `mkdocs.yml`. The card and the tutorial's About panel both show them. Give it
    version 1.0 and add it to [Versions](#versions). Set its [level](#levels) in `data-level`
    and on the card.
-4. If it is only Markdown, add its folder to
-   [`pages/markdown-sites.yml`](pages/markdown-sites.yml) and point the card to `<folder>/`. If it
-   has a site or a web app of its own, build it into its own folder of `_site` in
-   [`pages.yml`](.github/workflows/pages.yml) and point the card there. A MkDocs site starts its
+4. If it is only Markdown, it is published at `<folder>/` as it is; give it an entry in
+   [`pages/markdown-sites.yml`](pages/markdown-sites.yml) for its title, version and authors,
+   and point the card to `<folder>/`. If it has a MkDocs site, its `mkdocs.yml` is built as it
+   is. A web app of its own is built into its own folder of `_site` in
+   [`build_site.sh`](.github/scripts/build_site.sh); point the card there. A MkDocs site starts its
    `mkdocs.yml` with `INHERIT: ../pages/theme/mkdocs-base.yml`, so it gets the same header.
 
 ## Levels
