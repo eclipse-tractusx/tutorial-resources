@@ -32,7 +32,10 @@ tck/e2e/
 ├── index.yaml                # the manifest
 └── tests/
     ├── legal_person.yaml
-    └── missing_bpn_is_refused.yaml
+    ├── missing_bpn_is_refused.yaml
+    ├── no_token_is_refused.yaml
+    ├── unknown_registration_type_is_refused.yaml
+    └── missing_address_is_refused.yaml
 
 .tractusx                     # e2eTest: tck/e2e
 .github/workflows/e2e-test.yml
@@ -100,6 +103,44 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
 | 2 | POST the same request without the BPN. | `http/http_request` | ☐ The answer is 400. |
 
+### Test 3 · A request without a token is refused
+
+`tests/no_token_is_refused.yaml` · id `no-token-is-refused` · **Negative**
+
+**Proves:** Only an authorised caller can have a self-description signed.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | POST the request of legal_person.yaml without an Authorization header. | `http/http_request` | ☐ The answer is 401. |
+
+### Test 4 · A registration number of an unknown type is refused
+
+`tests/unknown_registration_type_is_refused.yaml` · id `unknown-registration-type-is-refused` · **Negative**
+
+**Proves:** The factory only accepts the registration number types of the API (taxID, vatID, EUID, EORI, leiCode).
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
+| 2 | POST the request of legal_person.yaml with registration number type passportID. | `http/http_request` | ☐ The answer is 400. |
+
+### Test 5 · A legal person without its address subdivision codes is refused
+
+`tests/missing_address_is_refused.yaml` · id `missing-address-is-refused` · **Negative**
+
+**Proves:** The required fields headquarterAddress.countrySubdivisionCode and legalAddress.countrySubdivisionCode are enforced.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
+| 2 | POST the request of legal_person.yaml without the two countrySubdivisionCode fields. | `http/http_request` | ☐ The answer is 400. |
+
 ## 5 · Break it on purpose
 
 A check that cannot fail proves nothing. Make each change once, see the test go red for this reason, and change it back.
@@ -125,7 +166,7 @@ Attach or paste [the raw spec](sd-factory.yaml), then send:
 ```text
 Build the E2E test project for Self-Description Factory in tck/e2e, exactly as the spec
 sd-factory.yaml describes it. The manifest id is sd-factory-e2e; every test
-file repeats it as namespace. Write the required tests first: legal_person.yaml, missing_bpn_is_refused.yaml.
+file repeats it as namespace. Write the required tests first: legal_person.yaml, missing_bpn_is_refused.yaml, no_token_is_refused.yaml, unknown_registration_type_is_refused.yaml, missing_address_is_refused.yaml.
 Use only the steps the spec names, and look each one up in the block catalog
 before you write its inputs. Every check in the spec becomes one validate entry.
 Addresses, BPNs and secrets are variables, never values in a test.
@@ -138,6 +179,9 @@ The [definition of done](index.md#done-when) for every product, and:
 
 - [ ] `tests/legal_person.yaml` is green.
 - [ ] `tests/missing_bpn_is_refused.yaml` is green.
+- [ ] `tests/no_token_is_refused.yaml` is green.
+- [ ] `tests/unknown_registration_type_is_refused.yaml` is green.
+- [ ] `tests/missing_address_is_refused.yaml` is green.
 
 ## Sources
 

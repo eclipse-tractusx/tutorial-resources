@@ -32,7 +32,10 @@ tck/e2e/
 ├── index.yaml                # the manifest
 └── tests/
     ├── job_completes.yaml
-    └── malformed_key_is_refused.yaml
+    ├── malformed_key_is_refused.yaml
+    ├── job_is_cancelled.yaml
+    ├── policy_round_trip.yaml
+    └── aspect_models_listed.yaml
 
 .tractusx                     # e2eTest: tck/e2e
 .github/workflows/e2e-test.yml
@@ -109,6 +112,51 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
 | 2 | POST /jobs with a globalAssetId that is not a URN. | `http/http_request` | ☐ The answer is 400. |
 
+### Test 3 · A running job can be cancelled
+
+`tests/job_is_cancelled.yaml` · id `job-is-cancelled` · **Contract · Positive**
+
+**Proves:** A job that is no longer needed stops and stays stopped.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
+| 2 | POST /jobs for global_asset_id and owner_bpnl with depth 10, so that the job runs for a while. | `http/http_request` | ☐ The answer is 201 with a job id. |
+| 3 | PUT /jobs/{id} to cancel it. | `http/http_request` | ☐ The answer is 200. |
+| 4 | GET /jobs/{id}. | `http/http_request` | ☐ state is CANCELED. |
+
+### Test 4 · A policy the IRS accepts in negotiations is registered, listed and removed
+
+`tests/policy_round_trip.yaml` · id `policy-round-trip` · **Contract · Positive**
+
+**Proves:** The policy store decides which offers the IRS accepts, and it can be changed through the API.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
+| 2 | Mint a policy id. | `util/generate_uuid` | – |
+| 3 | POST /policies with the policy id, owner_bpnl as business partner number, a validUntil date in the future and the framework agreement and usage purpose of the test twin's offer. | `http/http_request` | ☐ The answer is 201. |
+| 4 | GET /policies. | `http/http_request` | ☐ The policy id is listed under owner_bpnl. |
+| 5 | DELETE /policies/{policyId}. | `http/http_request` | ☐ The answer is 200. |
+| 6 | GET /policies again. | `http/http_request` | ☐ The policy id is gone. |
+
+### Test 5 · The aspect models a job can ask for are listed
+
+`tests/aspect_models_listed.yaml` · id `aspect-models-listed` · **Contract · Positive**
+
+**Proves:** The IRS reaches the Semantic Hub, or its local models, and knows the aspect the main test asks for.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
+| 2 | GET /aspectmodels. | `http/http_request` | ☐ The answer is 200.<br/>☐ SingleLevelBomAsBuilt is among the models. |
+
 ## 5 · Break it on purpose
 
 A check that cannot fail proves nothing. Make each change once, see the test go red for this reason, and change it back.
@@ -125,7 +173,6 @@ A check that cannot fail proves nothing. Make each change once, see the test go 
 ## 7 · Not in this spec
 
 - Batch jobs and ESS investigations.
-- Policy store administration.
 
 ## 8 · Give it to your assistant
 
@@ -134,7 +181,7 @@ Attach or paste [the raw spec](item-relationship-service.yaml), then send:
 ```text
 Build the E2E test project for Item Relationship Service (IRS) in tck/e2e, exactly as the spec
 item-relationship-service.yaml describes it. The manifest id is item-relationship-service-e2e; every test
-file repeats it as namespace. Write the required tests first: job_completes.yaml, malformed_key_is_refused.yaml.
+file repeats it as namespace. Write the required tests first: job_completes.yaml, malformed_key_is_refused.yaml, job_is_cancelled.yaml, policy_round_trip.yaml, aspect_models_listed.yaml.
 Use only the steps the spec names, and look each one up in the block catalog
 before you write its inputs. Every check in the spec becomes one validate entry.
 Addresses, BPNs and secrets are variables, never values in a test.
@@ -147,6 +194,9 @@ The [definition of done](index.md#done-when) for every product, and:
 
 - [ ] `tests/job_completes.yaml` is green.
 - [ ] `tests/malformed_key_is_refused.yaml` is green.
+- [ ] `tests/job_is_cancelled.yaml` is green.
+- [ ] `tests/policy_round_trip.yaml` is green.
+- [ ] `tests/aspect_models_listed.yaml` is green.
 
 ## Sources
 

@@ -101,6 +101,47 @@ tests:
     step: http/http_request
     check:
     - The answer is 400.
+- file: no_token_is_refused.yaml
+  id: no-token-is-refused
+  name: A request without a token is refused
+  kinds:
+  - negative
+  proves: Only an authorised caller can have a self-description signed.
+  execution:
+  - do: POST the request of legal_person.yaml without an Authorization header.
+    step: http/http_request
+    check:
+    - The answer is 401.
+- file: unknown_registration_type_is_refused.yaml
+  id: unknown-registration-type-is-refused
+  name: A registration number of an unknown type is refused
+  kinds:
+  - negative
+  proves: The factory only accepts the registration number types of the API (taxID, vatID, EUID, EORI, leiCode).
+  execution:
+  - do: Get a token with the client credentials.
+    step: security/oauth2/client_credentials
+    check:
+    - An access token is returned.
+  - do: POST the request of legal_person.yaml with registration number type passportID.
+    step: http/http_request
+    check:
+    - The answer is 400.
+- file: missing_address_is_refused.yaml
+  id: missing-address-is-refused
+  name: A legal person without its address subdivision codes is refused
+  kinds:
+  - negative
+  proves: The required fields headquarterAddress.countrySubdivisionCode and legalAddress.countrySubdivisionCode are enforced.
+  execution:
+  - do: Get a token with the client credentials.
+    step: security/oauth2/client_credentials
+    check:
+    - An access token is returned.
+  - do: POST the request of legal_person.yaml without the two countrySubdivisionCode fields.
+    step: http/http_request
+    check:
+    - The answer is 400.
 breakItOnPurpose:
 - test: legal_person.yaml
   change: Expect another BPN in the subject.
