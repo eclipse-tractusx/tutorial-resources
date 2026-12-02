@@ -1,0 +1,117 @@
+# SPDX-FileCopyrightText: 2026 Contributors to the Eclipse Foundation
+# SPDX-License-Identifier: Apache-2.0
+#
+# E2E test spec. Rendered to docs/specs/ssi-dim-wallet-stub.md by
+# specs/build_specs.py. Edit this file, not the page.
+
+$schema: ./spec.schema.json
+product: ssi-dim-wallet-stub
+specVersion: '1.0'
+status: draft
+statusNote: >-
+  Not run yet. The stub and the Portal backend are not in the workshop environment. Build and
+  compile it in the workshop; run it where the product is deployed. Check each path against the
+  OpenAPI of the release you test.
+inOneSentence: >-
+  A participant gets a token from the stub's STS, its DID document resolves, and a wrong client
+  secret is refused.
+whatItDoes: >-
+  The DIM wallet stub stands in for the managed wallet in test environments: it issues self-issued
+  tokens (STS), serves DID documents and holds the participants' credentials.
+journey:
+  yourSide: The wallet stub
+  partnerSide: The test, acting as a connector that needs a token
+  moves:
+  - The participant gets an OAuth token from the stub.
+  - It asks the STS for a self-issued token.
+  - Its DID document can be resolved.
+  - A wrong secret is refused.
+tck:
+  id: ssi-dim-wallet-stub-e2e
+  folder: tck/e2e
+  standards: []
+  infrastructure:
+    engine: []
+    sut: []
+  runsInWorkshop: false
+  workflow:
+    runInToolbox: false
+    note: >-
+      Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.
+  variables:
+  - id: stub_url
+    kind: input
+    scope: sut
+    what: Base URL of the wallet stub.
+    example: https://wallet-stub.example.org
+  - id: participant_bpnl
+    kind: input
+    scope: sut
+    what: BPN of the participant.
+    example: BPNL000000000001
+  - id: token_url
+    kind: input
+    scope: sut
+    what: Token endpoint of the identity provider the product trusts.
+    example: https://centralidp.example.org/auth/realms/CX-Central/protocol/openid-connect/token
+  - id: client_id
+    kind: input
+    scope: engine
+    what: The technical user the test calls the product as.
+  - id: client_secret
+    kind: input
+    scope: engine
+    what: Its secret. Supplied when the TCK runs, never written into a file.
+tests:
+- file: did_document.yaml
+  id: did-document
+  name: The participant's DID document resolves
+  kinds:
+  - positive
+  - contract
+  proves: Partners can find the participant's keys and service endpoints.
+  execution:
+  - do: GET /{participant_bpnl}/did.json.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - id is a did:web that ends with participant_bpnl.
+    - verificationMethod is not empty.
+- file: sts_token.yaml
+  id: sts-token
+  name: The STS issues a self-issued token
+  kinds:
+  - positive
+  proves: A connector can get the token it presents in a DSP request.
+  execution:
+  - do: Get a token with the client credentials.
+    step: security/oauth2/client_credentials
+    check:
+    - An access token is returned.
+  - do: POST /api/sts with the participant's audience.
+    step: http/http_request
+    check:
+    - The answer is 2XX.
+    - A jwt is returned.
+- file: wrong_secret_is_refused.yaml
+  id: wrong-secret-is-refused
+  name: A wrong secret is refused
+  kinds:
+  - negative
+  proves: The stub does not hand out tokens to anyone.
+  execution:
+  - do: POST /oauth/token with a wrong secret.
+    step: http/http_request
+    check:
+    - The answer is 401.
+breakItOnPurpose:
+- test: did_document.yaml
+  change: Ask for another BPN's document and expect participant_bpnl in the id.
+  expect: The check fails.
+notInScope:
+- Credential issuance flows of the Portal.
+pitfalls:
+- The stub is for test environments only; never point this TCK at a real wallet.
+sources:
+- label: DIM wallet stub repository
+  url: https://github.com/eclipse-tractusx/ssi-dim-wallet-stub
