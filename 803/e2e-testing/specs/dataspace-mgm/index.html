@@ -1435,6 +1435,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#run-it-in-two-stages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run it in two stages
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2857,6 +2868,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#run-it-in-two-stages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run it in two stages
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -3206,6 +3228,29 @@
 <p><strong>Runs in the workshop:</strong> No: build, validate and compile today; run where the product is deployed. <strong>Workflow input <code>run-in-toolbox</code>:</strong> <code>false</code>. Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.</p>
 <h3 id="systems-the-run-needs">Systems the run needs<a class="headerlink" href="#systems-the-run-needs" title="Permanent link">&para;</a></h3>
 <p><strong>None from the <a href="../../reference/toolbox/">developer toolbox</a>.</strong> The tests call the product's own API with a token from its own identity provider: deploy the product, and nothing else.</p>
+<h3 id="run-it-in-two-stages">Run it in two stages<a class="headerlink" href="#run-it-in-two-stages" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Where</th>
+<th>What you do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 · Workshop</td>
+<td>WireMock of the product</td>
+<td>The product is a WireMock in the Community Days cluster, next to the real connectors, wallets and registry: its address is on your handout. The <a href="https://github.com/eclipse-tractusx/tutorial-resources/tree/main/e2e-testing/mocks/dataspace-mgm">mock and its Bruno collection</a> answer every call of this spec, including the refusals. Click through the collection once to see the API, then build and run your TCK against the mock in the Test Suite.</td>
+</tr>
+<tr>
+<td>2 · Pull request</td>
+<td>Developer toolbox in a GitHub runner, with the product deployed from its Helm chart</td>
+<td>In the <a href="https://eclipse-tractusx.github.io/tractusx-starter-kit/#/configure?target=toolbox">Starter Kit configurator</a>, select <strong>dataspace-mgm</strong> as your application and download the bundle. Its workflow runs every TCK your <code>.tractusx</code> names under <code>e2eTests</code>. On your machine: <code>tx-toolbox testlab run tck/e2e/index.yaml</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>The tests do not change between the stages: only the addresses in the variables do.</p>
 <h2 id="4-the-tests">4 · The tests<a class="headerlink" href="#4-the-tests" title="Permanent link">&para;</a></h2>
 <p>Every row is one step. Every ☐ is one <code>validate</code> entry. The step names are TestLab's own: look each one up in the IDE's block catalog for its inputs.</p>
 <h3 id="test-1-a-participant-reads-its-own-data">Test 1 · A participant reads its own data<a class="headerlink" href="#test-1-a-participant-reads-its-own-data" title="Permanent link">&para;</a></h3>
