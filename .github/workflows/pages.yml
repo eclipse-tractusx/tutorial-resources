@@ -89,62 +89,12 @@ jobs:
       - name: Install MkDocs
         run: pip install -r e2e-testing/requirements.txt
 
-      # Every site below is built with the shared theme in pages/theme: one
-      # header and footer for the whole website. The home page first, since
-      # building it clears _site.
-      - name: Home page, at /
-        working-directory: pages
+      # The whole website, the same way as a pull request preview.
+      - name: Build the website
         env:
-          # Read-only: the authors in the home page's About panel (the whole
-          # repository) come from the GitHub API; each tutorial lists its own.
+          # Read-only: the authors in the About panels come from the GitHub API.
           GITHUB_TOKEN: ${{ github.token }}
-          NO_MKDOCS_2_WARNING: "1"
-        run: |
-          mkdocs build --strict --site-dir "${GITHUB_WORKSPACE}/_site"
-          python "${GITHUB_WORKSPACE}/.github/scripts/stamp_tutorials.py" "${GITHUB_WORKSPACE}/_site/index.html"
-
-      - name: E2E testing tutorial, at /e2e-testing/
-        working-directory: e2e-testing
-        env:
-          # Read-only: authors from the GitHub API, for a tutorial that lists none.
-          GITHUB_TOKEN: ${{ github.token }}
-          NO_MKDOCS_2_WARNING: "1"
-        run: mkdocs build --strict --site-dir "${GITHUB_WORKSPACE}/_site/e2e-testing"
-
-      - name: Tractus-X Go Connector Speed Demo, at /tractusx-go-connector-speed-demo/
-        working-directory: tractusx-go-connector-speed-demo
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-          NO_MKDOCS_2_WARNING: "1"
-        run: mkdocs build --strict --site-dir "${GITHUB_WORKSPACE}/_site/tractusx-go-connector-speed-demo"
-
-      - name: Markdown tutorials, one site each (pages/markdown-sites.yml)
-        run: python .github/scripts/build_markdown_sites.py --out _site
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-          NO_MKDOCS_2_WARNING: "1"
-
-      - name: EDC Policy Playground, at /policy-playground/
-        working-directory: edc-policy-playground
-        run: |
-          npm ci
-          npm run build -- --base-href=/tutorial-resources/policy-playground/
-          cp -R dist/policy-playground "${GITHUB_WORKSPACE}/_site/policy-playground"
-
-      - name: Tractus-X Go Connector Speed Demo, a recorded run at /tractusx-go-connector-speed-demo/demo/
-        run: |
-          demo=_site/tractusx-go-connector-speed-demo/demo
-          cp -R tractusx-go-connector-speed-demo/resources/dashboard/public "${demo}"
-          mkdir -p "${demo}/images"
-          cp tractusx-go-connector-speed-demo/resources/images/logo_tractus-x.svg "${demo}/images/"
-
-      - name: Every page the home page links to is there
-        run: |
-          for path in e2e-testing/index.html policy-playground/index.html edc-policy-playground/index.html mxd/index.html \
-                      dpp-tutorial/index.html icc-irs-challenges/index.html migration-guides/index.html \
-                      tractusx-go-connector-speed-demo/index.html tractusx-go-connector-speed-demo/demo/recorded/meta.json; do
-            test -f "_site/${path}" || { echo "::error::_site/${path} is missing"; exit 1; }
-          done
+        run: .github/scripts/build_site.sh
 
       # pages-preview.yml keeps one folder per open pull request on the
       # pr-previews branch and dispatches this workflow on main.
