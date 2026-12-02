@@ -229,6 +229,9 @@ def step_table(steps: list[dict]) -> list[str]:
     return lines
 
 
+SIDE_LABEL = {"provider": "Product as provider", "consumer": "Product as consumer"}
+
+
 def render_test(n: int, test: dict) -> list[str]:
     kinds = " · ".join(KIND_LABEL[k] for k in test["kinds"])
     title = f"### Test {n} · {test['name']}"
@@ -237,7 +240,8 @@ def render_test(n: int, test: dict) -> list[str]:
     lines = [
         title,
         "",
-        f"`tests/{test['file']}` · id `{test['id']}` · **{kinds}**",
+        f"`tests/{test['file']}` · id `{test['id']}` · **{kinds}**"
+        + (f" · **{SIDE_LABEL[test['side']]}**" if test.get("side") else ""),
         "",
         f"**Proves:** {test['proves']}",
         "",
@@ -476,7 +480,11 @@ def render_index(specs: list[tuple[Path, dict]], products: dict) -> str:
             "",
             "| Rule | Why |",
             "| --- | --- |",
-            "| At least one **positive** test and one **negative** test | A test that only ever says yes proves nothing |",
+            "| At least **five tests**, with at least one **positive** and one **negative** | A test that only ever says yes proves nothing, and each person of the team builds at least one |",
+            "| **Both sides** when the product does both: tests as **provider** and tests as **consumer** (`side`) | The team can split: one builds the provider side, one the consumer side |",
+            "| **Provider side**: the product offers known data, the toolbox takes it as the partner, and the checks compare what arrived with what was offered | It proves the data really left the product, unchanged |",
+            "| **Consumer side**: the toolbox mocks the provider with known data, waits for the product to take it, and the checks confirm the product got exactly that data | It proves the product really fetched it, not that it only said so |",
+            "| Checks look at **content, shape and side effects**: the values sent come back, the answer matches the OpenAPI schema, and a refused call leaves nothing behind | A status code alone proves little |",
             "| Each test **file** is listed under `tests:` in the manifest, and repeats its `id` as `namespace` | Otherwise it is not part of the project |",
             "| Only **steps the spec names** | They are TestLab's ready-made steps. An invented step does not compile |",
             "| Every **check** in the spec is a `validate` entry | The checks are what the test proves |",

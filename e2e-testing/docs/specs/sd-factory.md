@@ -159,6 +159,7 @@ A check that cannot fail proves nothing. Make each change once, see the test go 
 
 - Service offerings.
 - Submitting to the clearing house.
+- Provider and consumer sides: the factory exchanges no data in the dataspace, so its tests call its API only.
 
 ## 8 · Give it to your assistant
 

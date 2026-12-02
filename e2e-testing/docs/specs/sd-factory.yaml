@@ -161,6 +161,7 @@ breakItOnPurpose:
 notInScope:
 - Service offerings.
 - Submitting to the clearing house.
+- 'Provider and consumer sides: the factory exchanges no data in the dataspace, so its tests call its API only.'
 pitfalls:
 - Check the API version in the path of the release you test.
 - 'Signing is asynchronous in some setups: use flow/retry, not flow/delay.'

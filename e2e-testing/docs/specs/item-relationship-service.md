@@ -86,7 +86,7 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 
 ### Test 1 · A job for a known part completes with relationships
 
-`tests/job_completes.yaml` · id `job-completes` · **Journey · Positive · Contract**
+`tests/job_completes.yaml` · id `job-completes` · **Journey · Positive · Contract** · **Product as consumer**
 
 **Proves:** The IRS can follow a part through the dataspace and give its children back.
 
@@ -115,7 +115,7 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 
 ### Test 3 · A running job can be cancelled
 
-`tests/job_is_cancelled.yaml` · id `job-is-cancelled` · **Contract · Positive**
+`tests/job_is_cancelled.yaml` · id `job-is-cancelled` · **Contract · Positive** · **Product as consumer**
 
 **Proves:** A job that is no longer needed stops and stays stopped.
 
@@ -175,6 +175,7 @@ A check that cannot fail proves nothing. Make each change once, see the test go 
 ## 7 · Not in this spec
 
 - Batch jobs and ESS investigations.
+- A provider side: the IRS only consumes. Its tests run against twins the toolbox offers as the mocked partner.
 
 ## 8 · Give it to your assistant
 

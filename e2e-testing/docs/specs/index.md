@@ -14,7 +14,7 @@
 | [BPN-DID Resolution Service (BDRS)](bpn-did-resolution-service.md) | A partner is found and its catalog is reached with nothing but its BPN, and it resolves to the right identity. | 3 | Connector, Wallet, BDRS | ![](../assets/toolbox/toolbox-app-icon-small.png){ width="20" style="vertical-align: middle" } Yes | Draft |
 | [E2E Data Exchange Test Service](data-exchange-test-service.md) | The test service runs a data exchange check against a participant's connector and reports the result. | 5 | Connector, Wallet, BDRS, Portal backend | Build and compile only | Draft |
 | [Dataspace Management](dataspace-mgm.md) | A participant's data is read through the dataspace management services, and a caller without a token is refused. | 5 | None: API tests | Build and compile only | Draft |
-| [Industry Core Hub](industry-core-hub.md) | A part registered in the hub and shared with a partner becomes a twin the partner finds and reads through the owner's connector. | 5 | Connector, Wallet, BDRS, Digital Twin Registry, Submodel server | Build and compile only | Draft |
+| [Industry Core Hub](industry-core-hub.md) | A part registered in the hub and shared with a partner becomes a twin the partner finds and reads through the owner's connector. | 7 | Connector, Wallet, BDRS, Digital Twin Registry, Submodel server | Build and compile only | Draft |
 | [Item Relationship Service (IRS)](item-relationship-service.md) | A job for a known part completes and returns its tree of parts; a job for an unknown part ends without relationships; a bad request is refused. | 5 | Connector, Wallet, BDRS, Digital Twin Registry, Submodel server, Discovery Finder, BPN Discovery | Build and compile only | Draft |
 | [Knowledge Agents](knowledge-agents.md) | A federated SPARQL query sent to the consumer's agent is answered with data from the provider's graph, and a malformed query is refused. | 5 | Connector, Wallet, BDRS | Build and compile only | Draft |
 | [Managed Service Orchestrator](managed-service-orchestrator.md) | A request to provision a service for a company is accepted and reported, and a request for an unknown offer is refused. | 5 | None: API tests | Build and compile only | Draft |
@@ -83,7 +83,11 @@ No system at all, API tests only: Business Partner Data Management (BPDM), Datas
 
 | Rule | Why |
 | --- | --- |
-| At least one **positive** test and one **negative** test | A test that only ever says yes proves nothing |
+| At least **five tests**, with at least one **positive** and one **negative** | A test that only ever says yes proves nothing, and each person of the team builds at least one |
+| **Both sides** when the product does both: tests as **provider** and tests as **consumer** (`side`) | The team can split: one builds the provider side, one the consumer side |
+| **Provider side**: the product offers known data, the toolbox takes it as the partner, and the checks compare what arrived with what was offered | It proves the data really left the product, unchanged |
+| **Consumer side**: the toolbox mocks the provider with known data, waits for the product to take it, and the checks confirm the product got exactly that data | It proves the product really fetched it, not that it only said so |
+| Checks look at **content, shape and side effects**: the values sent come back, the answer matches the OpenAPI schema, and a refused call leaves nothing behind | A status code alone proves little |
 | Each test **file** is listed under `tests:` in the manifest, and repeats its `id` as `namespace` | Otherwise it is not part of the project |
 | Only **steps the spec names** | They are TestLab's ready-made steps. An invented step does not compile |
 | Every **check** in the spec is a `validate` entry | The checks are what the test proves |
