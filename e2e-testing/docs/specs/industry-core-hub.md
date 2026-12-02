@@ -25,6 +25,7 @@ The Industry Core Hub is the shortcut to Industry Core: a company registers its 
 3. The partner finds the twin by the manufacturer part id.
 4. The partner reads it through the owner's connector.
 5. A part that was never registered is not found.
+6. A serialized part is shared, found, and gone once unshared.
 
 ## 3 · The TCK you deliver
 
@@ -33,7 +34,10 @@ tck/e2e/
 ├── index.yaml                # the manifest
 └── tests/
     ├── register_and_share.yaml
-    └── unknown_part_is_not_found.yaml
+    ├── unknown_part_is_not_found.yaml
+    ├── catalog_part_round_trip.yaml
+    ├── partner_and_mapping.yaml
+    └── serialized_part_share_and_unshare.yaml
 
 .tractusx                     # e2eTest: tck/e2e
 .github/workflows/e2e-test.yml
@@ -104,6 +108,58 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | --- | --- | --- | --- |
 | 1 | As the partner, look up a fresh part id. | `digital-twin-registry/consumer/dataplane/lookup_shell` | ☐ The list is empty. |
 
+### Test 3 · A catalog part is created, read, changed and deleted through the hub's API
+
+`tests/catalog_part_round_trip.yaml` · id `catalog-part-round-trip` · **Contract · Positive**
+
+**Proves:** The hub's part management API keeps what it is given and removes it again on request.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Mint a manufacturer part id. | `util/generate_uuid` | – |
+| 2 | POST /part-management/catalog-part with the owner's BPN as manufacturer id, the part id and a name. | `http/http_request` | ☐ The answer is 2XX. |
+| 3 | GET /part-management/catalog-part/{manufacturer_id}/{manufacturer_part_id}. | `http/http_request` | ☐ The answer is 200.<br/>☐ The name is the one sent. |
+| 4 | PUT /part-management/catalog-part/{manufacturer_id}/{manufacturer_part_id} with a new name. | `http/http_request` | ☐ The answer is 2XX. |
+| 5 | GET the part again. | `http/http_request` | ☐ The name is the new one. |
+| 6 | DELETE /part-management/catalog-part/{manufacturer_id}/{manufacturer_part_id}. | `http/http_request` | ☐ The answer is 2XX. |
+| 7 | GET the part once more. | `http/http_request` | ☐ The answer is 404. |
+
+### Test 4 · A business partner is registered and gets its own number for a catalog part
+
+`tests/partner_and_mapping.yaml` · id `partner-and-mapping` · **Contract · Positive**
+
+**Proves:** The hub knows the partner and maps the owner's part to the partner's own part id.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | POST /partner-management/business-partner with a name and engine_bpnl. | `http/http_request` | ☐ The answer is 2XX, or the partner already exists. |
+| 2 | GET /partner-management/business-partner/{engine_bpnl}. | `http/http_request` | ☐ The answer is 200 and names engine_bpnl. |
+| 3 | Mint a manufacturer part id and POST /part-management/catalog-part with it. | `http/http_request` | ☐ The answer is 2XX. |
+| 4 | POST /part-management/catalog-part/create-partner-mapping with engine_bpnl and a customer part id. | `http/http_request` | ☐ The answer is 2XX. |
+| 5 | GET the catalog part. | `http/http_request` | ☐ The mapping to engine_bpnl and the customer part id are listed. |
+
+### Test 5 · A shared serialized part is found by the partner, and is gone once unshared
+
+`tests/serialized_part_share_and_unshare.yaml` · id `serialized-part-share-and-unshare` · **Journey · Positive · Negative**
+
+**Proves:** Sharing a single part instance reaches the partner, and unsharing really takes it back.
+
+**execution**
+
+| # | What happens | Step | Must be true |
+| --- | --- | --- | --- |
+| 1 | Register a catalog part with a partner mapping to engine_bpnl, as in partner_and_mapping.yaml. | `http/http_request` | – |
+| 2 | Mint a part instance id and POST /part-management/serialized-part for it. | `http/http_request` | ☐ The answer is 2XX. |
+| 3 | POST /twin-management/serialized-part-twin for the part. | `http/http_request` | ☐ The answer is 2XX and names the twin's global id. |
+| 4 | POST /twin-management/serialized-part-twin/share for engine_bpnl. | `http/http_request` | ☐ The answer is 2XX. |
+| 5 | As the partner, negotiate access to the registry and look up the part instance id. | `digital-twin-registry/consumer/dataplane/lookup_shell` | ☐ The twin's global id is found. |
+| 6 | POST /twin-management/serialized-part-twin/unshare for engine_bpnl. | `http/http_request` | ☐ The answer is 2XX. |
+| 7 | As the partner, look the part instance id up again. | `digital-twin-registry/consumer/dataplane/lookup_shell` | ☐ The list is empty. |
+
 ## 5 · Break it on purpose
 
 A check that cannot fail proves nothing. Make each change once, see the test go red for this reason, and change it back.
@@ -111,6 +167,7 @@ A check that cannot fail proves nothing. Make each change once, see the test go 
 | Test | Change | Expect |
 | --- | --- | --- |
 | `register_and_share.yaml` | Share with another BPN. | The partner's lookup finds nothing. |
+| `catalog_part_round_trip.yaml` | Expect 200 instead of 404 on the last GET. | The check fails, because the deleted part is gone. |
 
 ## 6 · Watch out
 
@@ -119,7 +176,7 @@ A check that cannot fail proves nothing. Make each change once, see the test go 
 
 ## 7 · Not in this spec
 
-- Serialized parts and JIS parts: next scenarios.
+- JIS parts: next scenario.
 - The hub's UI.
 
 ## 8 · Give it to your assistant
@@ -129,7 +186,7 @@ Attach or paste [the raw spec](industry-core-hub.yaml), then send:
 ```text
 Build the E2E test project for Industry Core Hub in tck/e2e, exactly as the spec
 industry-core-hub.yaml describes it. The manifest id is industry-core-hub-e2e; every test
-file repeats it as namespace. Write the required tests first: register_and_share.yaml, unknown_part_is_not_found.yaml.
+file repeats it as namespace. Write the required tests first: register_and_share.yaml, unknown_part_is_not_found.yaml, catalog_part_round_trip.yaml, partner_and_mapping.yaml, serialized_part_share_and_unshare.yaml.
 Use only the steps the spec names, and look each one up in the block catalog
 before you write its inputs. Every check in the spec becomes one validate entry.
 Addresses, BPNs and secrets are variables, never values in a test.
@@ -142,6 +199,9 @@ The [definition of done](index.md#done-when) for every product, and:
 
 - [ ] `tests/register_and_share.yaml` is green.
 - [ ] `tests/unknown_part_is_not_found.yaml` is green.
+- [ ] `tests/catalog_part_round_trip.yaml` is green.
+- [ ] `tests/partner_and_mapping.yaml` is green.
+- [ ] `tests/serialized_part_share_and_unshare.yaml` is green.
 
 ## Sources
 
