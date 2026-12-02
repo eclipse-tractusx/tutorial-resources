@@ -106,6 +106,14 @@ sites:
     history:
       - {version: "1.0", date: Dec 2024, note: "The Community Days challenge, with fixes since."}
 
+  - folder: tracing-game
+    title: Tracing Game
+    description: Play one company in a supply chain and trace a defective part upstream, over REST or your own Tractus-X connector, with a ready-made Bruno collection.
+    version: "1.0"
+    authors: [InRiPa]
+    history:
+      - {version: "1.0", date: Dec 2026, note: The 7th Tractus-X Community Days game.}
+
   - folder: migration-guides
     title: Migration guides
     description: Move the PostgreSQL and Keycloak of a deployment from the Bitnami Helm charts to the CloudPirates charts.
