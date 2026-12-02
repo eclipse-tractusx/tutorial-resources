@@ -117,7 +117,6 @@ Read them before you write a scenario: they show what the maintainers consider i
 | [`tutorial-resources`](https://github.com/eclipse-tractusx/tutorial-resources) | Tutorials. |
 | [`engineering-use-case-demonstrator`](https://github.com/eclipse-tractusx/engineering-use-case-demonstrator) | Demonstrator and proposal document. |
 | [`testdata-provider`](https://github.com/eclipse-tractusx/testdata-provider) | Test data helper scripts. |
-| [`portal-iam`](https://github.com/eclipse-tractusx/portal-iam) | Keycloak configuration of the Portal, not a service of its own: its tokens are tested through the Portal's spec. |
 
 ## Change the catalog
 

@@ -37,8 +37,7 @@ provides (a connector pair, wallets, a registry, a BDRS: **Digital Twin Registry
 EDC**, **IdentityHub**, **BDRS**) and six on a product that is built and compiled in the
 workshop and run where it is deployed. The Digital Twin Registry, the worked example and the
 only spec proven so far, is in every session; EDC, IdentityHub, BDRS and the Portal are in two
-each. Portal IAM has no spec: it is the Portal's Keycloak configuration, tested through the
-Portal.
+each.
 
 The column **Needs from the toolbox** is what a run needs next to the product, from each spec's
 `tck.toolbox.needs`; [the specs page](../specs/index.md#what-the-developer-toolbox-has-to-provide)

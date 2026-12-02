@@ -504,10 +504,6 @@
     {
       "repository": "https://github.com/eclipse-tractusx/testdata-provider",
       "reason": "Test data helper scripts."
-    },
-    {
-      "repository": "https://github.com/eclipse-tractusx/portal-iam",
-      "reason": "Keycloak configuration of the Portal, not a service of its own: its tokens are tested through the Portal's spec."
     }
   ]
 }
