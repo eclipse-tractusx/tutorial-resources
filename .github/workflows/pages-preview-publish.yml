@@ -1,0 +1,235 @@
+#################################################################################
+# Copyright (c) 2026 Contributors to the Eclipse Foundation
+#
+# See the NOTICE file(s) distributed with this work for additional
+# information regarding copyright ownership.
+#
+# This program and the accompanying materials are made available under the
+# terms of the Apache License, Version 2.0 which is available at
+# https://www.apache.org/licenses/LICENSE-2.0.
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+# WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
+# License for the specific language governing permissions and limitations
+# under the License.
+#
+# SPDX-License-Identifier: Apache-2.0
+#################################################################################
+
+# Publishes the pull request previews that pages-preview.yml builds, for
+# pull requests from branches of this repository and from forks alike:
+#
+#   https://eclipse-tractusx.github.io/tutorial-resources/pr-preview/<number>/
+#
+# workflow_run runs this file as it is on main, never as a pull request has it,
+# with a write token. So it trusts nothing it downloads:
+#
+#   - the request (add or remove, number, commit) must match the pull request
+#     as the GitHub API returns it: same number, same head commit, same fork;
+#   - the site is only copied (pr_previews.sh refuses symbolic links) and
+#     served as static files; nothing in it is run;
+#   - the comment only names folders whose names are plain.
+#
+# A preview holds whatever HTML the pull request builds, so it carries a banner
+# and noindex (pages/theme/hooks/preview.py). Maintainers stop one by adding
+# the no-preview label: the next run removes it and publishes nothing.
+
+name: GitHub Pages - publish pull request preview
+
+on:
+  workflow_run:
+    workflows: ["GitHub Pages - pull request preview"]
+    types: [completed]
+
+permissions:
+  contents: read
+
+# One run at a time per pull request branch: a newer run replaces a waiting one.
+concurrency:
+  group: pages-preview-publish-${{ github.event.workflow_run.head_repository.full_name }}-${{ github.event.workflow_run.head_branch }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Publish or remove the preview
+    if: >-
+      github.repository == 'eclipse-tractusx/tutorial-resources' &&
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: write # read the build's artifacts, dispatch pages.yml on main
+      contents: write # the pr-previews branch
+      pull-requests: write # the preview comment
+    env:
+      RUN_ID: ${{ github.event.workflow_run.id }}
+      RUN_HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+      RUN_HEAD_REPO: ${{ github.event.workflow_run.head_repository.full_name }}
+    steps:
+      - name: Download the request
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: pages-preview-request
+          path: ${{ runner.temp }}/request
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+
+      - name: Check the request against the pull request
+        id: request
+        uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7.0.1
+        with:
+          script: |
+            const fs = require('fs');
+            const path = `${process.env.RUNNER_TEMP}/request/request.json`;
+            const request = JSON.parse(fs.readFileSync(path, 'utf8'));
+            const number = request.number;
+            if (!['add', 'remove'].includes(request.mode)) throw new Error(`unknown mode ${request.mode}`);
+            if (!Number.isInteger(number) || number < 1 || number > 9999999) throw new Error(`not a pull request number: ${number}`);
+            if (request.head_sha !== process.env.RUN_HEAD_SHA) throw new Error('the request names another commit than the run');
+
+            const { data: pr } = await github.rest.pulls.get({
+              owner: context.repo.owner, repo: context.repo.repo, pull_number: number,
+            });
+            // A closed pull request may have lost its fork; a removal is harmless.
+            const closedRemoval = request.mode === 'remove' && pr.state === 'closed';
+            if (pr.head.repo?.full_name !== process.env.RUN_HEAD_REPO && !closedRemoval) {
+              throw new Error(`#${number} comes from another repository`);
+            }
+            if (pr.head.sha !== process.env.RUN_HEAD_SHA) {
+              core.notice(`#${number} has a newer commit than ${process.env.RUN_HEAD_SHA}; its own run publishes it.`);
+              core.setOutput('mode', 'none');
+              return;
+            }
+
+            let mode = request.mode;
+            if (mode === 'add' && pr.state !== 'open') mode = 'remove';
+            if (mode === 'add' && pr.labels.some(l => l.name === 'no-preview')) {
+              core.notice(`#${number} has the no-preview label: no preview.`);
+              mode = 'remove';
+            }
+            if (mode === 'remove') {
+              try {
+                await github.rest.repos.getContent({
+                  owner: context.repo.owner, repo: context.repo.repo, path: String(number), ref: 'pr-previews',
+                });
+              } catch (error) {
+                if (error.status !== 404) throw error;
+                core.info(`#${number} has no preview: nothing to remove.`);
+                mode = 'none';
+              }
+            }
+            core.info(`#${number}: ${mode}`);
+            core.setOutput('mode', mode);
+            core.setOutput('number', String(number));
+            core.setOutput('merged', String(Boolean(pr.merged)));
+
+      - name: Download the preview
+        if: steps.request.outputs.mode == 'add'
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: pages-preview
+          path: site
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+
+      # From main: the pull request's own scripts are never run here.
+      - name: Check out the preview script
+        if: steps.request.outputs.mode == 'add' || steps.request.outputs.mode == 'remove'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          path: tools
+          sparse-checkout: .github/scripts
+          persist-credentials: false
+
+      - name: Store the preview on the pr-previews branch
+        if: steps.request.outputs.mode == 'add'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ steps.request.outputs.number }}
+        run: bash tools/.github/scripts/pr_previews.sh add "${PR_NUMBER}" site
+
+      - name: Remove the preview from the pr-previews branch
+        if: steps.request.outputs.mode == 'remove'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ steps.request.outputs.number }}
+        run: bash tools/.github/scripts/pr_previews.sh remove "${PR_NUMBER}"
+
+      # A workflow_dispatch is the one event a GITHUB_TOKEN may start another workflow with.
+      - name: Deploy the website (pages.yml on main)
+        if: steps.request.outputs.mode == 'add' || steps.request.outputs.mode == 'remove'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --repo "${GITHUB_REPOSITORY}" --ref main
+
+      # The tutorials are the preview's folders with a home page, so a new
+      # tutorial is listed as soon as it is built.
+      - name: List the tutorials in the preview
+        id: tutorials
+        if: steps.request.outputs.mode == 'add'
+        run: |
+          folders="$(cd site && for d in */; do
+            d="${d%/}"
+            if [[ "${d}" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ && -f "${d}/index.html" ]]; then echo "${d}"; fi
+          done | paste -sd, -)"
+          echo "folders=${folders}" >> "${GITHUB_OUTPUT}"
+
+      - name: Link the preview in the pull request
+        if: steps.request.outputs.mode == 'add' || steps.request.outputs.mode == 'remove'
+        uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7.0.1
+        env:
+          MODE: ${{ steps.request.outputs.mode }}
+          PR_NUMBER: ${{ steps.request.outputs.number }}
+          MERGED: ${{ steps.request.outputs.merged }}
+          FOLDERS: ${{ steps.tutorials.outputs.folders }}
+        with:
+          script: |
+            const marker = '<!-- pages-preview-comment -->';
+            const issue_number = Number(process.env.PR_NUMBER);
+            const url = `https://eclipse-tractusx.github.io/tutorial-resources/pr-preview/${issue_number}/`;
+            const runs = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/workflows/pages.yml`;
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner: context.repo.owner, repo: context.repo.repo, issue_number, per_page: 100,
+            });
+            const existing = comments.find(c => c.user?.type === 'Bot' && c.body?.includes(marker));
+
+            let body;
+            if (process.env.MODE === 'add') {
+              const sha = process.env.RUN_HEAD_SHA.slice(0, 7);
+              const folders = (process.env.FOLDERS || '').split(',').filter(f => /^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(f));
+              body = [
+                marker,
+                '### 🔎 Website preview',
+                '',
+                `**[Open the preview](${url})**, built from ${sha}.`,
+                '',
+                '| Tutorial | Preview |',
+                '|---|---|',
+                `| Home page | ${url} |`,
+                ...folders.map(f => `| \`${f}\` | ${url}${f}/ |`),
+                '',
+                `It goes online a few minutes after this comment, once the [GitHub Pages run](${runs}) has finished. ` +
+                  'Every push updates it; closing the pull request removes it.',
+              ].join('\n');
+            } else {
+              if (!existing) return;
+              const merged = process.env.MERGED === 'true';
+              body = [
+                marker,
+                '### Website preview',
+                '',
+                'The preview was removed: this pull request was closed, no longer changes the website, or has the `no-preview` label.' +
+                  (merged ? ' The changes appear on https://eclipse-tractusx.github.io/tutorial-resources/ once main is published.' : ''),
+              ].join('\n');
+            }
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner: context.repo.owner, repo: context.repo.repo, comment_id: existing.id, body,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner, repo: context.repo.repo, issue_number, body,
+              });
+            }

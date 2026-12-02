@@ -21,6 +21,12 @@
 # Tutorials written as plain Markdown, published as small sites on
 # https://eclipse-tractusx.github.io/tutorial-resources/<folder>/.
 #
+# Every top-level folder with Markdown files and no mkdocs.yml of its own is
+# one (.github/scripts/site_folders.py finds them): a new tutorial is on the
+# website, and in its pull request's preview, without an entry here. An entry
+# gives it a title, description, version and authors; without one its title
+# is the first heading of its README.md.
+#
 # .github/scripts/build_markdown_sites.py builds one site per entry with the
 # Tractus-X look: the folder's README.md is its home page (a contents page is
 # made when there is none), the other Markdown files and their pictures become
@@ -40,6 +46,10 @@
 #   history      the README); the About panel in the header shows both
 #   authors      the GitHub accounts of its authors, main authors first: the
 #                tutorial's card on the home page and its About panel show them
+
+# Folders that are not tutorials and stay off the website.
+exclude:
+  - mxd-runtimes
 
 sites:
   - folder: edc-policy-playground
