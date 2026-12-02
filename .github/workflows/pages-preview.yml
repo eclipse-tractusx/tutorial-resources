@@ -49,6 +49,7 @@ on:
     paths:
       - "pages/**"
       - "e2e-testing/**"
+      - "tractusx-go-connector-speed-demo/**"
       - ".github/scripts/**"
       - ".github/workflows/pages.yml"
       - ".github/workflows/pages-preview.yml"
@@ -97,6 +98,17 @@ jobs:
       - name: E2E testing tutorial
         working-directory: e2e-testing
         run: mkdocs build --strict --site-dir "${GITHUB_WORKSPACE}/_site/e2e-testing"
+
+      - name: Tractus-X Go Connector Speed Demo
+        working-directory: tractusx-go-connector-speed-demo
+        run: mkdocs build --strict --site-dir "${GITHUB_WORKSPACE}/_site/tractusx-go-connector-speed-demo"
+
+      - name: Tractus-X Go Connector Speed Demo, the recorded run
+        run: |
+          demo=_site/tractusx-go-connector-speed-demo/demo
+          cp -R tractusx-go-connector-speed-demo/resources/dashboard/public "${demo}"
+          mkdir -p "${demo}/images"
+          cp tractusx-go-connector-speed-demo/resources/images/logo_tractus-x.svg "${demo}/images/"
 
       - name: Markdown tutorials (pages/markdown-sites.yml)
         run: python .github/scripts/build_markdown_sites.py --out _site
