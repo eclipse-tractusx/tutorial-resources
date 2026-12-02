@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:testlab:e2e:did-document",
+  "title": "DidDocument",
+  "description": "A did:web document as Catena-X participants publish it (W3C DID Core). Requires the DID context, a did:web id, verification methods with a public JWK, and a CredentialService entry. Anything else is allowed through.",
+  "type": "object",
+  "required": [
+    "@context",
+    "id",
+    "verificationMethod",
+    "service"
+  ],
+  "properties": {
+    "@context": {
+      "anyOf": [
+        {
+          "const": "https://www.w3.org/ns/did/v1"
+        },
+        {
+          "type": "array",
+          "contains": {
+            "const": "https://www.w3.org/ns/did/v1"
+          }
+        }
+      ]
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^did:web:[^\\s]+$"
+    },
+    "verificationMethod": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "controller",
+          "publicKeyJwk"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "controller": {
+            "type": "string",
+            "pattern": "^did:"
+          },
+          "publicKeyJwk": {
+            "type": "object",
+            "required": [
+              "kty"
+            ]
+          }
+        }
+      }
+    },
+    "service": {
+      "type": "array",
+      "contains": {
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "serviceEndpoint"
+        ],
+        "properties": {
+          "type": {
+            "const": "CredentialService"
+          },
+          "serviceEndpoint": {
+            "type": "string",
+            "pattern": "^https?://"
+          }
+        }
+      }
+    }
+  }
+}

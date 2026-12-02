@@ -83,6 +83,15 @@ tck:
     kind: input
     scope: engine
     what: Its secret. Supplied when the TCK runs, never written into a file.
+  schemas:
+  - id: did_document
+    file: did_document.json
+    what: 'A did:web DID document: DID context, verification methods with a public JWK, a CredentialService.'
+    copyFrom: schemas/did_document.json
+  - id: jwt_access_token
+    file: jwt_access_token.json
+    what: An OAuth 2.0 token answer whose access token is a JWT.
+    copyFrom: schemas/jwt_access_token.json
 tests:
 - file: own_company.yaml
   id: own-company
@@ -303,6 +312,7 @@ tests:
     step: security/oauth2/client_credentials
     check:
     - An access token is returned.
+    - The token answer validates against the jwt_access_token schema.
   - do: GET /administration/serviceaccount/owncompany/serviceaccounts.
     step: http/http_request
     check:

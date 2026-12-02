@@ -31,12 +31,15 @@ PURIS (Predictive Unit Real-Time Information Service) lets a customer and a supp
 ```text
 tck/e2e/
 ├── index.yaml                # the manifest
-└── tests/
-    ├── offers_in_catalog.yaml
-    ├── customer_reads_item_stock.yaml
-    ├── puris_backend_needs_key.yaml
-    ├── puris_pulls_partner_stock.yaml
-    └── unknown_material_has_no_stock.yaml
+├── tests/
+│   ├── offers_in_catalog.yaml
+│   ├── customer_reads_item_stock.yaml
+│   ├── puris_backend_needs_key.yaml
+│   ├── puris_pulls_partner_stock.yaml
+│   └── unknown_material_has_no_stock.yaml
+└── schemas/
+    ├── dcat_catalog.json
+    └── shell_descriptor.json
 
 .tractusx                     # e2eTest: tck/e2e
 .github/workflows/e2e-test.yml
@@ -60,6 +63,13 @@ tck/e2e/
 | `puris_api_key` | `variable/type/string`, `source: input`, `scope: sut` | API key of the supplier's PURIS backend. Supplied at run time. | – | Supplied when the TCK runs |
 | `material_number` | `variable/type/string`, `source: input`, `scope: sut` | Material number both sides know, the customer's. | `MNR-7307-AU340474.001` | Supplied when the TCK runs |
 | `supplier_bpnl` | `variable/type/string`, `source: input`, `scope: sut` | BPN of the supplier. | `BPNL000000000002` | Supplied when the TCK runs |
+
+**Schemas** (`env.schemas`)
+
+| id | File | What it checks | Copy it from |
+| --- | --- | --- | --- |
+| `dcat_catalog` | `schemas/dcat_catalog.json` | A connector's DSP catalog: datasets with an id and at least one ODRL offer. | `schemas/dcat_catalog.json` |
+| `shell_descriptor` | `schemas/shell_descriptor.json` | The AAS shell descriptor. Every answer that returns a twin is held to it. | `schemas/shell_descriptor.json` |
 
 **Runs in the workshop:** No: build, validate and compile today; run where the product is deployed. **Workflow input `run-in-toolbox`:** `false`. Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.
 
@@ -104,7 +114,7 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | --- | --- | --- | --- |
 | 1 | Negotiate access to the supplier's registry. | `connector/discover/digital-twin-registry/auth` | ☐ An EDR token is returned. |
 | 2 | Look up the material twin by the customer's material number. | `digital-twin-registry/consumer/dataplane/lookup_shell` | ☐ One twin is found. |
-| 3 | Read the twin and find its ItemStock submodel descriptor. | `digital-twin-registry/consumer/dataplane/get_shell_descriptor` | – |
+| 3 | Read the twin and find its ItemStock submodel descriptor. | `digital-twin-registry/consumer/dataplane/get_shell_descriptor` | ☐ The twin validates against the shell_descriptor schema. |
 | 4 | Negotiate the item stock offer and read the submodel through the data plane. | `connector/dataplane/http_request` | ☐ The answer is 200.<br/>☐ It names material_number.<br/>☐ It holds at least one stock position with a quantity. |
 
 ### Test 3 · The PURIS backend refuses a caller without its API key

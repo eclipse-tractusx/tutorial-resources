@@ -29,12 +29,16 @@ The Dataspace Management Services are the backend of the new Portal: participant
 ```text
 tck/e2e/
 ├── index.yaml                # the manifest
-└── tests/
-    ├── own_participant.yaml
-    ├── no_token_is_refused.yaml
-    ├── connectors_listed.yaml
-    ├── own_wallet.yaml
-    └── own_credentials.yaml
+├── tests/
+│   ├── own_participant.yaml
+│   ├── no_token_is_refused.yaml
+│   ├── connectors_listed.yaml
+│   ├── own_wallet.yaml
+│   └── own_credentials.yaml
+└── schemas/
+    ├── verifiable_credential.json
+    ├── membership_credential.json
+    └── did_document.json
 
 .tractusx                     # e2eTest: tck/e2e
 .github/workflows/e2e-test.yml
@@ -59,6 +63,14 @@ tck/e2e/
 | `client_id` | `variable/type/string`, `source: input`, `scope: engine` | The technical user the test calls the product as. | – | Supplied when the TCK runs |
 | `client_secret` | `variable/type/string`, `source: input`, `scope: engine` | Its secret. Supplied when the TCK runs, never written into a file. | – | Supplied when the TCK runs |
 | `company_id` | `variable/type/string`, `source: input`, `scope: sut` | The company id of the participant the token belongs to. | `3fa85f64-5717-4562-b3fc-2c963f66afa6` | Supplied when the TCK runs |
+
+**Schemas** (`env.schemas`)
+
+| id | File | What it checks | Copy it from |
+| --- | --- | --- | --- |
+| `verifiable_credential` | `schemas/verifiable_credential.json` | A W3C verifiable credential: context, types, DID issuer, subject, validity dates. | `schemas/verifiable_credential.json` |
+| `membership_credential` | `schemas/membership_credential.json` | A Catena-X membership credential, with the member's BPN as holderIdentifier. | `schemas/membership_credential.json` |
+| `did_document` | `schemas/did_document.json` | A did:web DID document: DID context, verification methods with a public JWK, a CredentialService. | `schemas/did_document.json` |
 
 **Runs in the workshop:** No: build, validate and compile today; run where the product is deployed. **Workflow input `run-in-toolbox`:** `false`. Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.
 
@@ -133,7 +145,7 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
 | 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
-| 2 | GET /companies/{company_id}/credentials. | `http/http_request` | ☐ The answer is 200.<br/>☐ A membership credential is listed.<br/>☐ Every credential names the company's BPN as holder. |
+| 2 | GET /companies/{company_id}/credentials. | `http/http_request` | ☐ The answer is 200.<br/>☐ A membership credential is listed.<br/>☐ Every credential names the company's BPN as holder.<br/>☐ Every credential validates against the verifiable_credential schema, and the membership credential against membership_credential. |
 
 ## 5 · Break it on purpose
 

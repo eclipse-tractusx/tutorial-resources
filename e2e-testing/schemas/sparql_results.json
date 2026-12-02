@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:testlab:e2e:sparql-results",
+  "title": "SparqlResults",
+  "description": "SPARQL 1.1 query results in JSON: a head and either bindings (SELECT) or a boolean (ASK).",
+  "type": "object",
+  "required": [
+    "head"
+  ],
+  "properties": {
+    "head": {
+      "type": "object",
+      "properties": {
+        "vars": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "results": {
+      "type": "object",
+      "required": [
+        "bindings"
+      ],
+      "properties": {
+        "bindings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "required": [
+                "type",
+                "value"
+              ],
+              "properties": {
+                "type": {
+                  "enum": [
+                    "uri",
+                    "literal",
+                    "bnode",
+                    "typed-literal"
+                  ]
+                },
+                "value": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "boolean": {
+      "type": "boolean"
+    }
+  },
+  "oneOf": [
+    {
+      "required": [
+        "results"
+      ]
+    },
+    {
+      "required": [
+        "boolean"
+      ]
+    }
+  ]
+}

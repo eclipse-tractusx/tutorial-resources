@@ -30,12 +30,14 @@ The Item Relationship Service builds the bill of material of a part across compa
 ```text
 tck/e2e/
 ├── index.yaml                # the manifest
-└── tests/
-    ├── job_completes.yaml
-    ├── malformed_key_is_refused.yaml
-    ├── job_is_cancelled.yaml
-    ├── policy_round_trip.yaml
-    └── aspect_models_listed.yaml
+├── tests/
+│   ├── job_completes.yaml
+│   ├── malformed_key_is_refused.yaml
+│   ├── job_is_cancelled.yaml
+│   ├── policy_round_trip.yaml
+│   └── aspect_models_listed.yaml
+└── schemas/
+    └── shell_descriptor.json
 
 .tractusx                     # e2eTest: tck/e2e
 .github/workflows/e2e-test.yml
@@ -61,6 +63,12 @@ tck/e2e/
 | `token_url` | `variable/type/string`, `source: input`, `scope: sut` | Token endpoint of the identity provider the product trusts. | `https://centralidp.example.org/auth/realms/CX-Central/protocol/openid-connect/token` | Supplied when the TCK runs |
 | `client_id` | `variable/type/string`, `source: input`, `scope: engine` | The technical user the test calls the product as. | – | Supplied when the TCK runs |
 | `client_secret` | `variable/type/string`, `source: input`, `scope: engine` | Its secret. Supplied when the TCK runs, never written into a file. | – | Supplied when the TCK runs |
+
+**Schemas** (`env.schemas`)
+
+| id | File | What it checks | Copy it from |
+| --- | --- | --- | --- |
+| `shell_descriptor` | `schemas/shell_descriptor.json` | The AAS shell descriptor. Every answer that returns a twin is held to it. | `schemas/shell_descriptor.json` |
 
 **Runs in the workshop:** No: build, validate and compile today; run where the product is deployed. **Workflow input `run-in-toolbox`:** `false`. Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.
 

@@ -30,12 +30,14 @@ The SD Factory creates the Gaia-X self-descriptions of companies and their conne
 ```text
 tck/e2e/
 ├── index.yaml                # the manifest
-└── tests/
-    ├── legal_person.yaml
-    ├── missing_bpn_is_refused.yaml
-    ├── no_token_is_refused.yaml
-    ├── unknown_registration_type_is_refused.yaml
-    └── missing_address_is_refused.yaml
+├── tests/
+│   ├── legal_person.yaml
+│   ├── missing_bpn_is_refused.yaml
+│   ├── no_token_is_refused.yaml
+│   ├── unknown_registration_type_is_refused.yaml
+│   └── missing_address_is_refused.yaml
+└── schemas/
+    └── verifiable_credential.json
 
 .tractusx                     # e2eTest: tck/e2e
 .github/workflows/e2e-test.yml
@@ -60,6 +62,12 @@ tck/e2e/
 | `token_url` | `variable/type/string`, `source: input`, `scope: sut` | Token endpoint of the identity provider the product trusts. | `https://centralidp.example.org/auth/realms/CX-Central/protocol/openid-connect/token` | Supplied when the TCK runs |
 | `client_id` | `variable/type/string`, `source: input`, `scope: engine` | The technical user the test calls the product as. | – | Supplied when the TCK runs |
 | `client_secret` | `variable/type/string`, `source: input`, `scope: engine` | Its secret. Supplied when the TCK runs, never written into a file. | – | Supplied when the TCK runs |
+
+**Schemas** (`env.schemas`)
+
+| id | File | What it checks | Copy it from |
+| --- | --- | --- | --- |
+| `verifiable_credential` | `schemas/verifiable_credential.json` | A W3C verifiable credential: context, types, DID issuer, subject, validity dates. | `schemas/verifiable_credential.json` |
 
 **Runs in the workshop:** No: build, validate and compile today; run where the product is deployed. **Workflow input `run-in-toolbox`:** `false`. Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.
 
@@ -89,7 +97,7 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | --- | --- | --- | --- |
 | 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
 | 2 | POST /selfdescription with type LegalParticipant, holder_bpnl and a registration number. | `http/http_request` | ☐ The answer is 202, as the OpenAPI says: the request is accepted for processing.<br/>☐ No credential is in the answer; the signed credential is delivered later, where the factory is configured to send it. |
-| 3 | Read the signed credential where the factory delivered it. | `http/http_request` | ☐ credentialSubject names holder_bpnl and the registration number sent.<br/>☐ issuer is the factory's DID.<br/>☐ A proof is present and verifies against the issuer's DID document. |
+| 3 | Read the signed credential where the factory delivered it. | `http/http_request` | ☐ credentialSubject names holder_bpnl and the registration number sent.<br/>☐ issuer is the factory's DID.<br/>☐ A proof is present and verifies against the issuer's DID document.<br/>☐ The credential validates against the verifiable_credential schema. |
 
 ### Test 2 · A request without a BPN is refused
 

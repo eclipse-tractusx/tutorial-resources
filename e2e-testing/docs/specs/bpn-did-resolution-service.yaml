@@ -64,6 +64,11 @@ tck:
     kind: policy
     what: Copy it from the template.
 
+  schemas:
+  - id: dcat_catalog
+    file: dcat_catalog.json
+    what: "A connector's DSP catalog: datasets with an id and at least one ODRL offer."
+    copyFrom: schemas/dcat_catalog.json
 tests:
 - file: bpn_resolves_to_the_provider.yaml
   id: bpn-resolves-to-the-provider
@@ -96,6 +101,7 @@ tests:
     step: connector/consumer/query_catalog_by_bpnl
     check:
     - The list of datasets has exactly one entry.
+    - The catalog validates against the dcat_catalog schema.
   teardown:
   - do: Delete the contract definition.
     step: connector/provider/delete_contract_definition

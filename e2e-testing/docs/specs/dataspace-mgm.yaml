@@ -65,6 +65,19 @@ tck:
     scope: sut
     what: The company id of the participant the token belongs to.
     example: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+  schemas:
+  - id: verifiable_credential
+    file: verifiable_credential.json
+    what: 'A W3C verifiable credential: context, types, DID issuer, subject, validity dates.'
+    copyFrom: schemas/verifiable_credential.json
+  - id: membership_credential
+    file: membership_credential.json
+    what: A Catena-X membership credential, with the member's BPN as holderIdentifier.
+    copyFrom: schemas/membership_credential.json
+  - id: did_document
+    file: did_document.json
+    what: 'A did:web DID document: DID context, verification methods with a public JWK, a CredentialService.'
+    copyFrom: schemas/did_document.json
 tests:
 - file: own_participant.yaml
   id: own-participant
@@ -151,6 +164,7 @@ tests:
     - The answer is 200.
     - A membership credential is listed.
     - Every credential names the company's BPN as holder.
+    - Every credential validates against the verifiable_credential schema, and the membership credential against membership_credential.
 breakItOnPurpose:
 - test: own_participant.yaml
   change: Expect another BPN.

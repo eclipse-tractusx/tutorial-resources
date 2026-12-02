@@ -66,6 +66,11 @@ tck:
     kind: input
     scope: engine
     what: Its secret. Supplied when the TCK runs, never written into a file.
+  schemas:
+  - id: verifiable_credential
+    file: verifiable_credential.json
+    what: 'A W3C verifiable credential: context, types, DID issuer, subject, validity dates.'
+    copyFrom: schemas/verifiable_credential.json
 tests:
 - file: legal_person.yaml
   id: legal-person
@@ -91,6 +96,7 @@ tests:
     - credentialSubject names holder_bpnl and the registration number sent.
     - issuer is the factory's DID.
     - A proof is present and verifies against the issuer's DID document.
+    - The credential validates against the verifiable_credential schema.
 - file: missing_bpn_is_refused.yaml
   id: missing-bpn-is-refused
   name: A request without a BPN is refused

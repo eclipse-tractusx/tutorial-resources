@@ -32,14 +32,16 @@ The Industry Core Hub is the shortcut to Industry Core: a company registers its 
 ```text
 tck/e2e/
 ├── index.yaml                # the manifest
-└── tests/
-    ├── register_and_share.yaml
-    ├── unknown_part_is_not_found.yaml
-    ├── catalog_part_round_trip.yaml
-    ├── partner_and_mapping.yaml
-    ├── serialized_part_share_and_unshare.yaml
-    ├── hub_consumes_partner_twin.yaml
-    └── hub_misses_unshared_twin.yaml
+├── tests/
+│   ├── register_and_share.yaml
+│   ├── unknown_part_is_not_found.yaml
+│   ├── catalog_part_round_trip.yaml
+│   ├── partner_and_mapping.yaml
+│   ├── serialized_part_share_and_unshare.yaml
+│   ├── hub_consumes_partner_twin.yaml
+│   └── hub_misses_unshared_twin.yaml
+└── schemas/
+    └── shell_descriptor.json
 
 .tractusx                     # e2eTest: tck/e2e
 .github/workflows/e2e-test.yml
@@ -61,6 +63,12 @@ tck/e2e/
 | --- | --- | --- | --- | --- |
 | `hub_url` | `variable/type/string`, `source: input`, `scope: sut` | Base URL of the hub's backend API. | `https://ichub.example.org/v1` | Supplied when the TCK runs |
 | `engine_bpnl` | `variable/type/string`, `source: input`, `scope: engine` | BPN of the partner. | `BPNL000000000002` | Supplied when the TCK runs |
+
+**Schemas** (`env.schemas`)
+
+| id | File | What it checks | Copy it from |
+| --- | --- | --- | --- |
+| `shell_descriptor` | `schemas/shell_descriptor.json` | The AAS shell descriptor. Every answer that returns a twin is held to it. | `schemas/shell_descriptor.json` |
 
 **Runs in the workshop:** No: build, validate and compile today; run where the product is deployed. **Workflow input `run-in-toolbox`:** `false`. Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.
 
@@ -183,7 +191,7 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
-| 1 | POST /discover/shells with the partner's BPN (engine_bpnl) and the part id as query. | `http/http_request` | ☐ The answer is 200.<br/>☐ Exactly one shell is returned, and its id is the minted twin id. |
+| 1 | POST /discover/shells with the partner's BPN (engine_bpnl) and the part id as query. | `http/http_request` | ☐ The answer is 200.<br/>☐ Exactly one shell is returned, and its id is the minted twin id.<br/>☐ The shell validates against the shell_descriptor schema. |
 | 2 | POST /discover/shell/submodel for that shell and the submodel's id. | `http/http_request` | ☐ The answer is 200.<br/>☐ The body is exactly the known JSON the partner offered: every field and value matches. |
 
 **teardown**

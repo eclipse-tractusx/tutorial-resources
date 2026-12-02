@@ -30,12 +30,17 @@ The DIM wallet stub stands in for the managed wallet in test environments: it is
 ```text
 tck/e2e/
 ├── index.yaml                # the manifest
-└── tests/
-    ├── did_document.yaml
-    ├── sts_token.yaml
-    ├── wrong_secret_is_refused.yaml
-    ├── bpn_directory_lists_participant.yaml
-    └── presentation_with_membership.yaml
+├── tests/
+│   ├── did_document.yaml
+│   ├── sts_token.yaml
+│   ├── wrong_secret_is_refused.yaml
+│   ├── bpn_directory_lists_participant.yaml
+│   └── presentation_with_membership.yaml
+└── schemas/
+    ├── did_document.json
+    ├── verifiable_presentation.json
+    ├── membership_credential.json
+    └── jwt_access_token.json
 
 .tractusx                     # e2eTest: tck/e2e
 .github/workflows/e2e-test.yml
@@ -60,6 +65,15 @@ tck/e2e/
 | `token_url` | `variable/type/string`, `source: input`, `scope: sut` | Token endpoint of the identity provider the product trusts. | `https://centralidp.example.org/auth/realms/CX-Central/protocol/openid-connect/token` | Supplied when the TCK runs |
 | `client_id` | `variable/type/string`, `source: input`, `scope: engine` | The technical user the test calls the product as. | – | Supplied when the TCK runs |
 | `client_secret` | `variable/type/string`, `source: input`, `scope: engine` | Its secret. Supplied when the TCK runs, never written into a file. | – | Supplied when the TCK runs |
+
+**Schemas** (`env.schemas`)
+
+| id | File | What it checks | Copy it from |
+| --- | --- | --- | --- |
+| `did_document` | `schemas/did_document.json` | A did:web DID document: DID context, verification methods with a public JWK, a CredentialService. | `schemas/did_document.json` |
+| `verifiable_presentation` | `schemas/verifiable_presentation.json` | A verifiable presentation with at least one credential. | `schemas/verifiable_presentation.json` |
+| `membership_credential` | `schemas/membership_credential.json` | A Catena-X membership credential, with the member's BPN as holderIdentifier. | `schemas/membership_credential.json` |
+| `jwt_access_token` | `schemas/jwt_access_token.json` | An OAuth 2.0 token answer whose access token is a JWT. | `schemas/jwt_access_token.json` |
 
 **Runs in the workshop:** No: build, validate and compile today; run where the product is deployed. **Workflow input `run-in-toolbox`:** `false`. Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.
 
@@ -100,7 +114,7 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
 | 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
-| 2 | POST /api/sts with the participant's audience. | `http/http_request` | ☐ The answer is 2XX.<br/>☐ A jwt is returned. |
+| 2 | POST /api/sts with the participant's audience. | `http/http_request` | ☐ The answer is 2XX.<br/>☐ A jwt is returned.<br/>☐ The jwt is a well-formed JWT whose payload names the participant's DID as issuer. |
 
 ### Test 3 · A wrong secret is refused
 
@@ -140,7 +154,7 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | --- | --- | --- | --- |
 | 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
 | 2 | POST /api/sts for the participant, with the scope for MembershipCredential. | `http/http_request` | ☐ A jwt is returned. |
-| 3 | POST /api/presentations/query with that token, asking for MembershipCredential. | `http/http_request` | ☐ The answer is 200.<br/>☐ The presentation holds a MembershipCredential whose subject is participant_bpnl.<br/>☐ It is signed by the DID of the stub's issuer. |
+| 3 | POST /api/presentations/query with that token, asking for MembershipCredential. | `http/http_request` | ☐ The answer is 200.<br/>☐ The presentation holds a MembershipCredential whose subject is participant_bpnl.<br/>☐ It is signed by the DID of the stub's issuer.<br/>☐ The presentation validates against the verifiable_presentation schema, and its membership credential against membership_credential. |
 
 ## 5 · Break it on purpose
 

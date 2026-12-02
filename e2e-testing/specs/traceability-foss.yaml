@@ -68,6 +68,11 @@ tck:
     kind: input
     scope: engine
     what: Its secret. Supplied when the TCK runs, never written into a file.
+  schemas:
+  - id: shell_descriptor
+    file: shell_descriptor.json
+    what: The AAS shell descriptor. Every answer that returns a twin is held to it.
+    copyFrom: schemas/shell_descriptor.json
 tests:
 - file: as_built_parts.yaml
   id: as-built-parts

@@ -31,12 +31,15 @@ Every company in the dataspace has a wallet that holds its verifiable credential
 ```text
 tck/e2e/
 ├── index.yaml                # the manifest
-└── tests/
-    ├── credentials_open_the_contract.yaml
-    ├── offer_for_another_company_is_hidden.yaml
-    ├── offer_for_the_partner_is_visible.yaml
-    ├── missing_credential_blocks_the_contract.yaml
-    └── product_wallet_opens_partner_offer.yaml
+├── tests/
+│   ├── credentials_open_the_contract.yaml
+│   ├── offer_for_another_company_is_hidden.yaml
+│   ├── offer_for_the_partner_is_visible.yaml
+│   ├── missing_credential_blocks_the_contract.yaml
+│   └── product_wallet_opens_partner_offer.yaml
+└── schemas/
+    ├── dcat_catalog.json
+    └── edr.json
 
 .tractusx                     # e2eTest: tck/e2e
 .github/workflows/e2e-test.yml
@@ -61,6 +64,13 @@ tck/e2e/
 | `usage_policy` | `config/connector/policy` | Active membership, the framework agreement DataExchangeGovernance:1.0 and the usage purpose cx.core.industrycore:1. Copy it from the template: these are the credentials the toolbox issues to both participants. | – | Written in the manifest |
 | `other_company_policy` | `config/connector/policy` | An access policy with one constraint: BusinessPartnerNumber isAnyOf a BPN that is neither the provider's nor the partner's. | `BPNL0000000000XX` | Written in the manifest |
 | `other_company_bpnl` | `variable/type/string`, `source: input`, `scope: engine` | A made-up BPN that belongs to no participant of the run. The other_company_policy uses it. | `BPNL0000000000XX` | Supplied when the TCK runs |
+
+**Schemas** (`env.schemas`)
+
+| id | File | What it checks | Copy it from |
+| --- | --- | --- | --- |
+| `dcat_catalog` | `schemas/dcat_catalog.json` | A connector's DSP catalog: datasets with an id and at least one ODRL offer. | `schemas/dcat_catalog.json` |
+| `edr` | `schemas/edr.json` | The data address of a started transfer: data plane endpoint and token. | `schemas/edr.json` |
 
 **Runs in the workshop:** ![](../assets/toolbox/toolbox-app-icon-small.png){ width="20" style="vertical-align: middle" } Yes, in the [developer toolbox](../reference/toolbox.md). **Workflow input `run-in-toolbox`:** `true`.
 

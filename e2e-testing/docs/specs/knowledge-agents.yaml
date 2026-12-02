@@ -54,6 +54,11 @@ tck:
     kind: input
     scope: engine
     what: API key of the agent endpoint. Supplied at run time.
+  schemas:
+  - id: sparql_results
+    file: sparql_results.json
+    what: 'SPARQL 1.1 JSON results: bindings for SELECT, a boolean for ASK.'
+    copyFrom: schemas/sparql_results.json
 tests:
 - file: federated_query.yaml
   id: federated-query
@@ -71,6 +76,7 @@ tests:
     check:
     - The answer is 200 in application/sparql-results+json.
     - Exactly one binding is returned, and its values are the ones the provider's graph holds for that part.
+    - The body validates against the sparql_results schema.
 - file: malformed_query.yaml
   id: malformed-query
   name: A malformed query is refused
@@ -111,6 +117,7 @@ tests:
     check:
     - The answer is 200.
     - boolean is true.
+    - The body validates against the sparql_results schema.
 - file: unknown_part_is_empty.yaml
   id: unknown-part-is-empty
   name: A query for a part that does not exist gives no rows

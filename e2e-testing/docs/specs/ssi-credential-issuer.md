@@ -30,12 +30,14 @@ The SSI Credential Issuer issues the Catena-X verifiable credentials (membership
 ```text
 tck/e2e/
 ├── index.yaml                # the manifest
-└── tests/
-    ├── certificate_types.yaml
-    ├── request_framework.yaml   (optional)
-    ├── no_token_is_refused.yaml
-    ├── use_case_participation.yaml
-    └── framework_without_version_is_refused.yaml
+├── tests/
+│   ├── certificate_types.yaml
+│   ├── request_framework.yaml   (optional)
+│   ├── no_token_is_refused.yaml
+│   ├── use_case_participation.yaml
+│   └── framework_without_version_is_refused.yaml
+└── schemas/
+    └── verifiable_credential.json
 
 .tractusx                     # e2eTest: tck/e2e
 .github/workflows/e2e-test.yml
@@ -59,6 +61,12 @@ tck/e2e/
 | `token_url` | `variable/type/string`, `source: input`, `scope: sut` | Token endpoint of the identity provider the product trusts. | `https://centralidp.example.org/auth/realms/CX-Central/protocol/openid-connect/token` | Supplied when the TCK runs |
 | `client_id` | `variable/type/string`, `source: input`, `scope: engine` | The technical user the test calls the product as. | – | Supplied when the TCK runs |
 | `client_secret` | `variable/type/string`, `source: input`, `scope: engine` | Its secret. Supplied when the TCK runs, never written into a file. | – | Supplied when the TCK runs |
+
+**Schemas** (`env.schemas`)
+
+| id | File | What it checks | Copy it from |
+| --- | --- | --- | --- |
+| `verifiable_credential` | `schemas/verifiable_credential.json` | A W3C verifiable credential: context, types, DID issuer, subject, validity dates. | `schemas/verifiable_credential.json` |
 
 **Runs in the workshop:** No: build, validate and compile today; run where the product is deployed. **Workflow input `run-in-toolbox`:** `false`. Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.
 

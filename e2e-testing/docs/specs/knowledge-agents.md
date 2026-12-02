@@ -30,12 +30,14 @@ Knowledge Agents let partners ask questions across companies in SPARQL: the cons
 ```text
 tck/e2e/
 ├── index.yaml                # the manifest
-└── tests/
-    ├── federated_query.yaml
-    ├── malformed_query.yaml
-    ├── query_by_url.yaml
-    ├── ask_query.yaml
-    └── unknown_part_is_empty.yaml
+├── tests/
+│   ├── federated_query.yaml
+│   ├── malformed_query.yaml
+│   ├── query_by_url.yaml
+│   ├── ask_query.yaml
+│   └── unknown_part_is_empty.yaml
+└── schemas/
+    └── sparql_results.json
 
 .tractusx                     # e2eTest: tck/e2e
 .github/workflows/e2e-test.yml
@@ -57,6 +59,12 @@ tck/e2e/
 | --- | --- | --- | --- | --- |
 | `agent_url` | `variable/type/string`, `source: input`, `scope: sut` | SPARQL endpoint of the consumer's agent. | `https://consumer-agent.example.org/api/agent` | Supplied when the TCK runs |
 | `agent_api_key` | `variable/type/string`, `source: input`, `scope: engine` | API key of the agent endpoint. Supplied at run time. | – | Supplied when the TCK runs |
+
+**Schemas** (`env.schemas`)
+
+| id | File | What it checks | Copy it from |
+| --- | --- | --- | --- |
+| `sparql_results` | `schemas/sparql_results.json` | SPARQL 1.1 JSON results: bindings for SELECT, a boolean for ASK. | `schemas/sparql_results.json` |
 
 **Runs in the workshop:** No: build, validate and compile today; run where the product is deployed. **Workflow input `run-in-toolbox`:** `false`. Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.
 
@@ -86,7 +94,7 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
-| 1 | POST a SELECT query (application/sparql-query) that asks the provider's graph for one part. | `http/http_request` | ☐ The answer is 200 in application/sparql-results+json.<br/>☐ Exactly one binding is returned, and its values are the ones the provider's graph holds for that part. |
+| 1 | POST a SELECT query (application/sparql-query) that asks the provider's graph for one part. | `http/http_request` | ☐ The answer is 200 in application/sparql-results+json.<br/>☐ Exactly one binding is returned, and its values are the ones the provider's graph holds for that part.<br/>☐ The body validates against the sparql_results schema. |
 
 ### Test 2 · A malformed query is refused
 
@@ -122,7 +130,7 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
-| 1 | POST an ASK query for the part of federated_query.yaml. | `http/http_request` | ☐ The answer is 200.<br/>☐ boolean is true. |
+| 1 | POST an ASK query for the part of federated_query.yaml. | `http/http_request` | ☐ The answer is 200.<br/>☐ boolean is true.<br/>☐ The body validates against the sparql_results schema. |
 
 ### Test 5 · A query for a part that does not exist gives no rows
 

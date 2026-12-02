@@ -30,19 +30,22 @@ The Portal is where companies register for Catena-X, manage their users, connect
 ```text
 tck/e2e/
 ├── index.yaml                # the manifest
-└── tests/
-    ├── own_company.yaml
-    ├── own_connectors.yaml
-    ├── no_token_is_refused.yaml
-    ├── reads_match_the_api.yaml
-    ├── page_beyond_the_end_is_empty.yaml
-    ├── onboarding_journey.yaml
-    ├── submit_without_consents_is_refused.yaml
-    ├── declined_application.yaml
-    ├── technical_user_lifecycle.yaml
-    ├── technical_user_with_unknown_role_is_refused.yaml
-    ├── company_wallet_and_did.yaml
-    └── company_pages_backend.yaml
+├── tests/
+│   ├── own_company.yaml
+│   ├── own_connectors.yaml
+│   ├── no_token_is_refused.yaml
+│   ├── reads_match_the_api.yaml
+│   ├── page_beyond_the_end_is_empty.yaml
+│   ├── onboarding_journey.yaml
+│   ├── submit_without_consents_is_refused.yaml
+│   ├── declined_application.yaml
+│   ├── technical_user_lifecycle.yaml
+│   ├── technical_user_with_unknown_role_is_refused.yaml
+│   ├── company_wallet_and_did.yaml
+│   └── company_pages_backend.yaml
+└── schemas/
+    ├── did_document.json
+    └── jwt_access_token.json
 
 .tractusx                     # e2eTest: tck/e2e
 .github/workflows/e2e-test.yml
@@ -71,6 +74,13 @@ tck/e2e/
 | `applicant_password` | `variable/type/string`, `source: input`, `scope: engine` | Its password. Supplied when the TCK runs, never written into a file. | – | Supplied when the TCK runs |
 | `operator_client_id` | `variable/type/string`, `source: input`, `scope: engine` | A technical user of the operator with the right to approve and decline applications. | – | Supplied when the TCK runs |
 | `operator_client_secret` | `variable/type/string`, `source: input`, `scope: engine` | Its secret. Supplied when the TCK runs, never written into a file. | – | Supplied when the TCK runs |
+
+**Schemas** (`env.schemas`)
+
+| id | File | What it checks | Copy it from |
+| --- | --- | --- | --- |
+| `did_document` | `schemas/did_document.json` | A did:web DID document: DID context, verification methods with a public JWK, a CredentialService. | `schemas/did_document.json` |
+| `jwt_access_token` | `schemas/jwt_access_token.json` | An OAuth 2.0 token answer whose access token is a JWT. | `schemas/jwt_access_token.json` |
 
 **Runs in the workshop:** No: build, validate and compile today; run where the product is deployed. **Workflow input `run-in-toolbox`:** `false`. Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.
 
@@ -216,7 +226,7 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | 3 | Mint a name for the technical user. | `util/generate_uuid` | – |
 | 4 | POST /administration/serviceaccount/owncompany/serviceaccounts with the name, a description, authenticationType SECRET and one role id. | `http/http_request` | ☐ The answer is 2XX.<br/>☐ A clientId and a secret are returned.<br/>☐ The roles are the one sent. |
 | 5 | Check the answer against the Portal's OpenAPI. | `labs/validate/api_response` | ☐ The body validates against the documented schema. |
-| 6 | Get a token with the new clientId and secret. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
+| 6 | Get a token with the new clientId and secret. | `security/oauth2/client_credentials` | ☐ An access token is returned.<br/>☐ The token answer validates against the jwt_access_token schema. |
 | 7 | GET /administration/serviceaccount/owncompany/serviceaccounts. | `http/http_request` | ☐ The new technical user is listed with its name. |
 | 8 | DELETE /administration/serviceaccount/owncompany/serviceaccounts/{serviceAccountId}. | `http/http_request` | ☐ The answer is 2XX. |
 | 9 | Try to get a token with the same clientId and secret, until it fails, at most 2 minutes. | `flow/retry` | ☐ The identity provider answers 401: the secret no longer works. |

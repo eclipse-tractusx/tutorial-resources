@@ -66,6 +66,23 @@ tck:
     kind: input
     scope: engine
     what: Its secret. Supplied when the TCK runs, never written into a file.
+  schemas:
+  - id: did_document
+    file: did_document.json
+    what: 'A did:web DID document: DID context, verification methods with a public JWK, a CredentialService.'
+    copyFrom: schemas/did_document.json
+  - id: verifiable_presentation
+    file: verifiable_presentation.json
+    what: A verifiable presentation with at least one credential.
+    copyFrom: schemas/verifiable_presentation.json
+  - id: membership_credential
+    file: membership_credential.json
+    what: A Catena-X membership credential, with the member's BPN as holderIdentifier.
+    copyFrom: schemas/membership_credential.json
+  - id: jwt_access_token
+    file: jwt_access_token.json
+    what: An OAuth 2.0 token answer whose access token is a JWT.
+    copyFrom: schemas/jwt_access_token.json
 tests:
 - file: did_document.yaml
   id: did-document
@@ -98,6 +115,7 @@ tests:
     check:
     - The answer is 2XX.
     - A jwt is returned.
+    - The jwt is a well-formed JWT whose payload names the participant's DID as issuer.
 - file: wrong_secret_is_refused.yaml
   id: wrong-secret-is-refused
   name: A wrong secret is refused
@@ -151,6 +169,7 @@ tests:
     - The answer is 200.
     - The presentation holds a MembershipCredential whose subject is participant_bpnl.
     - It is signed by the DID of the stub's issuer.
+    - The presentation validates against the verifiable_presentation schema, and its membership credential against membership_credential.
 breakItOnPurpose:
 - test: did_document.yaml
   change: Ask for another BPN's document and expect participant_bpnl in the id.

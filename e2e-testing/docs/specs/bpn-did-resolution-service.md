@@ -30,12 +30,14 @@ In the dataspace a company is known by its Business Partner Number (BPN), but co
 ```text
 tck/e2e/
 ├── index.yaml                # the manifest
-└── tests/
-    ├── bpn_resolves_to_the_provider.yaml
-    ├── catalog_by_bpn.yaml
-    ├── unknown_offer_by_bpn_is_not_found.yaml
-    ├── full_exchange_by_bpn.yaml
-    └── both_directory_entries_resolve.yaml
+├── tests/
+│   ├── bpn_resolves_to_the_provider.yaml
+│   ├── catalog_by_bpn.yaml
+│   ├── unknown_offer_by_bpn_is_not_found.yaml
+│   ├── full_exchange_by_bpn.yaml
+│   └── both_directory_entries_resolve.yaml
+└── schemas/
+    └── dcat_catalog.json
 
 .tractusx                     # e2eTest: tck/e2e
 .github/workflows/e2e-test.yml
@@ -59,6 +61,12 @@ tck/e2e/
 | `product_internal_url` | `variable/type/string`, `source: input`, `scope: sut` | Any data behind the asset of test 2. | `http://tck-echo` | Filled from product_internal_url, a traefik/whoami echo service. |
 | `access_policy` | `config/connector/policy` | Who may see the offer: active members. | – | Written in the manifest |
 | `usage_policy` | `config/connector/policy` | Copy it from the template. | – | Written in the manifest |
+
+**Schemas** (`env.schemas`)
+
+| id | File | What it checks | Copy it from |
+| --- | --- | --- | --- |
+| `dcat_catalog` | `schemas/dcat_catalog.json` | A connector's DSP catalog: datasets with an id and at least one ODRL offer. | `schemas/dcat_catalog.json` |
 
 **Runs in the workshop:** ![](../assets/toolbox/toolbox-app-icon-small.png){ width="20" style="vertical-align: middle" } Yes, in the [developer toolbox](../reference/toolbox.md). **Workflow input `run-in-toolbox`:** `true`.
 
@@ -107,7 +115,7 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
-| 1 | Ask for the catalog by sut_bpnl, filtered to the asset id. | `connector/consumer/query_catalog_by_bpnl` | ☐ The list of datasets has exactly one entry. |
+| 1 | Ask for the catalog by sut_bpnl, filtered to the asset id. | `connector/consumer/query_catalog_by_bpnl` | ☐ The list of datasets has exactly one entry.<br/>☐ The catalog validates against the dcat_catalog schema. |
 
 **teardown**
 

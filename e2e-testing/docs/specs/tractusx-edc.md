@@ -32,13 +32,16 @@ The connector is the door of a company to the dataspace. A provider puts data be
 ```text
 tck/e2e/
 ├── index.yaml                # the manifest
-└── tests/
-    ├── partner_pulls_data.yaml
-    ├── unknown_offer_is_not_found.yaml
-    ├── no_token_no_data.yaml
-    ├── offer_carries_the_policy.yaml   (optional)
-    ├── product_consumes_from_partner.yaml
-    └── retired_agreement_stops_data.yaml
+├── tests/
+│   ├── partner_pulls_data.yaml
+│   ├── unknown_offer_is_not_found.yaml
+│   ├── no_token_no_data.yaml
+│   ├── offer_carries_the_policy.yaml   (optional)
+│   ├── product_consumes_from_partner.yaml
+│   └── retired_agreement_stops_data.yaml
+└── schemas/
+    ├── dcat_catalog.json
+    └── edr.json
 
 .tractusx                     # e2eTest: tck/e2e
 .github/workflows/e2e-test.yml
@@ -62,6 +65,13 @@ tck/e2e/
 | `product_asset` | `config/connector/asset` | The asset: id tractusx-edc-e2e-asset, base URL product_internal_url, dct_type https://w3id.org/catenax/taxonomy#TestData, and proxy_params with proxyPath "true" so that the path of a call reaches the echo service (the worked example does the same for the registry). | – | Written in the manifest |
 | `access_policy` | `config/connector/policy` | Who may see the offer: active members. | – | Written in the manifest |
 | `usage_policy` | `config/connector/policy` | What the data may be used for: active membership, the framework agreement DataExchangeGovernance:1.0 and the usage purpose cx.core.industrycore:1. Copy it from the template. | – | Written in the manifest |
+
+**Schemas** (`env.schemas`)
+
+| id | File | What it checks | Copy it from |
+| --- | --- | --- | --- |
+| `dcat_catalog` | `schemas/dcat_catalog.json` | A connector's DSP catalog: datasets with an id and at least one ODRL offer. | `schemas/dcat_catalog.json` |
+| `edr` | `schemas/edr.json` | The data address of a started transfer: data plane endpoint and token. | `schemas/edr.json` |
 
 **Runs in the workshop:** ![](../assets/toolbox/toolbox-app-icon-small.png){ width="20" style="vertical-align: middle" } Yes, in the [developer toolbox](../reference/toolbox.md). **Workflow input `run-in-toolbox`:** `true`.
 
@@ -163,7 +173,7 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
-| 1 | Ask the catalog for the asset by its id. | `connector/consumer/query_catalog_by_asset_id` | ☐ The dataset's asset id is the one created in setup.<br/>☐ The catalog policy is not empty. |
+| 1 | Ask the catalog for the asset by its id. | `connector/consumer/query_catalog_by_asset_id` | ☐ The dataset's asset id is the one created in setup.<br/>☐ The catalog policy is not empty.<br/>☐ The catalog validates against the dcat_catalog schema. |
 
 **teardown**
 
@@ -188,9 +198,9 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
-| 1 | POST /v3/catalog/request on the system under test's management API (infrastructure.sut.connector), with TestLab's DSP address and BPN, filtered to the mock asset id. | `http/http_request` | ☐ The answer is 200.<br/>☐ Exactly one dataset is returned, with the mock asset id and an offer. |
+| 1 | POST /v3/catalog/request on the system under test's management API (infrastructure.sut.connector), with TestLab's DSP address and BPN, filtered to the mock asset id. | `http/http_request` | ☐ The answer is 200.<br/>☐ Exactly one dataset is returned, with the mock asset id and an offer.<br/>☐ The catalog validates against the dcat_catalog schema. |
 | 2 | POST /v3/edrs on the system under test's management API (infrastructure.sut.connector) with that offer, to negotiate and start the transfer in one call. | `http/http_request` | ☐ The answer is 200 with a negotiation id. |
-| 3 | GET the EDR for the asset until it is there, at most 2 minutes. | `flow/retry` | ☐ An EDR with a data plane URL and a token is returned. |
+| 3 | GET the EDR for the asset until it is there, at most 2 minutes. | `flow/retry` | ☐ An EDR with a data plane URL and a token is returned.<br/>☐ The EDR validates against the edr schema. |
 | 4 | Call the data plane with the token, on path /parts/42. | `connector/dataplane/http_request` | ☐ The answer is 200.<br/>☐ The body is exactly the known JSON the mock answers with. |
 | 5 | Wait for the call to arrive at the mock through TestLab's data plane. | `mock/wait/dataplane/http_request` | ☐ Exactly one call arrived.<br/>☐ It is GET /parts/42: the product really fetched the data, through the connectors, not around them. |
 
