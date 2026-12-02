@@ -65,7 +65,8 @@ pip install "tractusx-testlab==1.0.0a25"
 testlab --help
 ```
 
-You should see the commands `validate`, `compile`, `inspect` and `run`.
+You should see the commands `validate`, `compile`, `inspect` and `run`. TestLab 1.0.0a25
+runs on the Eclipse Tractus-X SDK (`tractusx-sdk`) 0.8.5, which pip installs with it.
 
 ## Ready?
 
