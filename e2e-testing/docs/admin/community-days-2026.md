@@ -76,12 +76,26 @@ Nine teams per session, three people each (Driver, Navigator, Skeptic). The list
 | Session 3 | `team-26` | Tractus-X IdentityHub (wallet and IssuerService) | A participant presents its membership credential in a contract negotiation and is accepted, and a policy asking for a credential it does not hold is refused. |
 | Session 3 | `team-27` | BPN-DID Resolution Service (BDRS) | A partner's BPN is resolved to its DID, and the partner's catalog is reached with nothing but that BPN. |
 
+## The handouts
+
+Ready to print, one A4 page per team, nine per file:
+
+| Session | Handouts |
+| --- | --- |
+| Session 1 · Thu 3 Dec, 14:15 | [Teams 01–09](https://github.com/eclipse-tractusx/tutorial-resources/blob/main/e2e-testing/admin/handouts/community-days-2026/session-1-teams-01-09.pdf) |
+| Session 2 · Thu 3 Dec, after the coffee break | [Teams 10–18](https://github.com/eclipse-tractusx/tutorial-resources/blob/main/e2e-testing/admin/handouts/community-days-2026/session-2-teams-10-18.pdf) |
+| Session 3 · Fri 4 Dec, 09:30 | [Teams 19–27](https://github.com/eclipse-tractusx/tutorial-resources/blob/main/e2e-testing/admin/handouts/community-days-2026/session-3-teams-19-27.pdf) |
+
+Box **B** says the password is "handed out at the desk": this repository is public, so the
+passwords are not in it. The organisers print them as separate slips, one per team, and put
+each slip with its handout.
+
 ## Accounts and organizations
 
 | Per team | Value |
 | --- | --- |
 | Organization | `CD26 Team NN`, on the plan with the IDE |
-| Account | One, organization administrator. Its name and password are on the printed handout only. |
+| Account | One, organization administrator. Its name is in box **B** of the handout; the password is on the team's slip only. |
 | First sign-in | Accept the privacy policy. No mail is sent, no authenticator app is asked for. |
 | App under test | The team's product, version `workshop` |
 | EDC connector | `AI-Test-Dev-2 (workshop provider)`, registered with its Management API, so the tests create their own offers (option A of [Configure](configure.md#2-tests-that-prepare-their-own-offers)) |
@@ -94,7 +108,7 @@ password file that is never committed. The handouts are built from the same file
 ## After the event
 
 - [ ] Delete the 27 organizations and their accounts.
-- [ ] Shred the printed handouts: they hold the passwords.
+- [ ] Shred the password slips.
 - [ ] Tell the committers of each product how many pull requests are waiting.
 
 ---
