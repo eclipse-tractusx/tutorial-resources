@@ -132,6 +132,12 @@ def check_spec(name: str, spec: dict, products: dict, steps: set[str]) -> list[s
 # --------------------------------------------------------------------------- pages
 
 
+# The developer toolbox's app icon (the logo kit from #791), shown wherever a
+# test runs in the toolbox, as on the workshop slides. Decorative: the text
+# next to it says the same.
+TOOLBOX_ICON = '![](../assets/toolbox/toolbox-app-icon-small.png){ width="20" style="vertical-align: middle" }'
+
+
 def code(text: str) -> str:
     return f"`{text}`"
 
@@ -280,7 +286,11 @@ def render_spec(path: Path, spec: dict, product: dict) -> str:
             lines.append(f"| `{a['id']}` | {' '.join(a['what'].split())} | <{a['source']}> |")
         lines.append("")
     workflow = tck.get("workflow", {})
-    run = "Yes" if tck.get("runsInWorkshop") else "No: build, validate and compile today; run where the product is deployed"
+    run = (
+        f"{TOOLBOX_ICON} Yes, in the [developer toolbox](../reference/toolbox.md)"
+        if tck.get("runsInWorkshop")
+        else "No: build, validate and compile today; run where the product is deployed"
+    )
     lines += [
         f"**Runs in the workshop:** {run}. "
         f"**Workflow input `run-in-toolbox`:** `{str(workflow.get('runInToolbox', True)).lower()}`."
@@ -338,7 +348,7 @@ def render_index(specs: list[tuple[Path, dict]], products: dict) -> str:
         required = [t for t in spec["tests"] if not t.get("optional")]
         optional = len(spec["tests"]) - len(required)
         tests = f"{len(required)}" + (f" + {optional} optional" if optional else "")
-        run = "Yes" if spec["tck"].get("runsInWorkshop") else "Build and compile only"
+        run = f"{TOOLBOX_ICON} Yes" if spec["tck"].get("runsInWorkshop") else "Build and compile only"
         status = "Proven" if spec["status"] == "proven" else "Draft"
         rows.append(
             f"| [{product['name']}]({path.stem}.md) | {spec['inOneSentence'].strip()} | {tests} | {run} | {status} |"
@@ -360,6 +370,9 @@ def render_index(specs: list[tuple[Path, dict]], products: dict) -> str:
             "| Product | What the test proves | Tests | Runs in the workshop | Spec |",
             "| --- | --- | --- | --- | --- |",
             *rows,
+            "",
+            f"{TOOLBOX_ICON} **Yes:** the test runs against the [developer toolbox](../reference/toolbox.md), "
+            "the small Eclipse Tractus-X dataspace the workflow starts in the GitHub runner.",
             "",
             "**Proven:** a TCK built from the spec passed in GitHub Actions. **Draft:** not run end to end yet. "
             "If something in a draft does not hold, tell a facilitator: your finding fixes the spec.",

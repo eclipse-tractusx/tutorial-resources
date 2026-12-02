@@ -70,7 +70,7 @@ tck/e2e/
 | --- | --- | --- | --- |
 | `shell_descriptor` | `schemas/shell_descriptor.json` | The AAS shell descriptor. Every answer that returns a twin is held to it. | `examples/digital-twin-registry/tck/e2e/schemas/shell_descriptor.json` |
 
-**Runs in the workshop:** Yes. **Workflow input `run-in-toolbox`:** `true`.
+**Runs in the workshop:** ![](../assets/toolbox/toolbox-app-icon-small.png){ width="20" style="vertical-align: middle" } Yes, in the [developer toolbox](../reference/toolbox.md). **Workflow input `run-in-toolbox`:** `true`.
 
 ## 4 · The tests
 

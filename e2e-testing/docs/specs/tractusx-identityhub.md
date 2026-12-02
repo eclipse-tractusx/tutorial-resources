@@ -59,7 +59,7 @@ tck/e2e/
 | `other_company_policy` | `config/connector/policy` | An access policy with one constraint: BusinessPartnerNumber isAnyOf a BPN that is neither the provider's nor the partner's. | `BPNL0000000000XX` | Written in the manifest |
 | `other_company_bpnl` | `variable/type/string`, `source: input`, `scope: engine` | A made-up BPN that belongs to no participant of the run. The other_company_policy uses it. | `BPNL0000000000XX` | Supplied when the TCK runs |
 
-**Runs in the workshop:** Yes. **Workflow input `run-in-toolbox`:** `true`.
+**Runs in the workshop:** ![](../assets/toolbox/toolbox-app-icon-small.png){ width="20" style="vertical-align: middle" } Yes, in the [developer toolbox](../reference/toolbox.md). **Workflow input `run-in-toolbox`:** `true`.
 
 ## 4 · The tests
 
