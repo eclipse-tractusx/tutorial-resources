@@ -95,9 +95,9 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
 | 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
-| 2 | POST /jobs with key {globalAssetId, bpn}, aspects [SingleLevelBomAsBuilt], depth 1. | `http/http_request` | ☐ The answer is 201 with a job id. |
+| 2 | POST /jobs with key {globalAssetId, bpn}, aspects [SingleLevelBomAsBuilt], depth 1. | `http/http_request` | ☐ The answer is 201.<br/>☐ The body matches JobHandle from the IRS OpenAPI.<br/>☐ id is a UUID. |
 | 3 | GET /jobs/{id} until its state is COMPLETED or ERROR, at most 5 minutes. | `flow/retry` | – |
-| 4 | Read the job. | `http/http_request` | ☐ state is COMPLETED.<br/>☐ relationships is not empty.<br/>☐ Every relationship's catenaXId is global_asset_id. |
+| 4 | Read the job. | `http/http_request` | ☐ The body matches Jobs from the IRS OpenAPI.<br/>☐ job.state is COMPLETED and job.exception is empty.<br/>☐ job.globalAssetId is global_asset_id.<br/>☐ relationships is not empty, and every relationship's catenaXId is global_asset_id.<br/>☐ Every relationship has a linkedItem with a childCatenaXId.<br/>☐ tombstones is empty: no part of the tree failed. |
 
 ### Test 2 · A job with a malformed key is refused
 
@@ -110,7 +110,8 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
 | 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
-| 2 | POST /jobs with a globalAssetId that is not a URN. | `http/http_request` | ☐ The answer is 400. |
+| 2 | POST /jobs with a globalAssetId that is not a URN. | `http/http_request` | ☐ The answer is 400.<br/>☐ The body matches ErrorResponse from the IRS OpenAPI.<br/>☐ The message names globalAssetId. |
+| 3 | GET /jobs. | `http/http_request` | ☐ No job with the malformed globalAssetId is listed: nothing was registered. |
 
 ### Test 3 · A running job can be cancelled
 
@@ -123,9 +124,10 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
 | 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
-| 2 | POST /jobs for global_asset_id and owner_bpnl with depth 10, so that the job runs for a while. | `http/http_request` | ☐ The answer is 201 with a job id. |
-| 3 | PUT /jobs/{id} to cancel it. | `http/http_request` | ☐ The answer is 200. |
-| 4 | GET /jobs/{id}. | `http/http_request` | ☐ state is CANCELED. |
+| 2 | POST /jobs for global_asset_id and owner_bpnl with depth 10, so that the job runs for a while. | `http/http_request` | ☐ The answer is 201.<br/>☐ The body matches JobHandle from the IRS OpenAPI. |
+| 3 | PUT /jobs/{id} to cancel it. | `http/http_request` | ☐ The answer is 200.<br/>☐ The body matches Job from the IRS OpenAPI.<br/>☐ id is the job's id. |
+| 4 | GET /jobs/{id}. | `http/http_request` | ☐ job.state is CANCELED.<br/>☐ job.completedOn is set. |
+| 5 | Wait 30 seconds and GET /jobs/{id} again. | `http/http_request` | ☐ job.state is still CANCELED: the job did not resume. |
 
 ### Test 4 · A policy the IRS accepts in negotiations is registered, listed and removed
 
@@ -139,10 +141,10 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | --- | --- | --- | --- |
 | 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
 | 2 | Mint a policy id. | `util/generate_uuid` | – |
-| 3 | POST /policies with the policy id, owner_bpnl as business partner number, a validUntil date in the future and the framework agreement and usage purpose of the test twin's offer. | `http/http_request` | ☐ The answer is 201. |
-| 4 | GET /policies. | `http/http_request` | ☐ The policy id is listed under owner_bpnl. |
+| 3 | POST /policies with the policy id, owner_bpnl as business partner number, a validUntil date in the future and the framework agreement and usage purpose of the test twin's offer. | `http/http_request` | ☐ The answer is 201.<br/>☐ The body matches CreatePoliciesResponse from the IRS OpenAPI.<br/>☐ policyId is the minted id. |
+| 4 | GET /policies. | `http/http_request` | ☐ The answer is 200.<br/>☐ The policy id is listed under owner_bpnl.<br/>☐ Its validUntil is the date sent. |
 | 5 | DELETE /policies/{policyId}. | `http/http_request` | ☐ The answer is 200. |
-| 6 | GET /policies again. | `http/http_request` | ☐ The policy id is gone. |
+| 6 | GET /policies again. | `http/http_request` | ☐ The answer is 200.<br/>☐ The policy id is not listed under any BPN. |
 
 ### Test 5 · The aspect models a job can ask for are listed
 
@@ -155,7 +157,7 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
 | 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
-| 2 | GET /aspectmodels. | `http/http_request` | ☐ The answer is 200.<br/>☐ SingleLevelBomAsBuilt is among the models. |
+| 2 | GET /aspectmodels. | `http/http_request` | ☐ The answer is 200.<br/>☐ The body matches AspectModels from the IRS OpenAPI.<br/>☐ models holds an entry named SingleLevelBomAsBuilt with a urn and a version.<br/>☐ Every model has a urn. |
 
 ## 5 · Break it on purpose
 

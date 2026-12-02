@@ -83,9 +83,14 @@ tests:
   - do: POST /selfdescription with type LegalParticipant, holder_bpnl and a registration number.
     step: http/http_request
     check:
-    - The answer is 2XX.
-    - The credential subject carries holder_bpnl.
-    - A proof is present.
+    - 'The answer is 202, as the OpenAPI says: the request is accepted for processing.'
+    - No credential is in the answer; the signed credential is delivered later, where the factory is configured to send it.
+  - do: Read the signed credential where the factory delivered it.
+    step: http/http_request
+    check:
+    - credentialSubject names holder_bpnl and the registration number sent.
+    - issuer is the factory's DID.
+    - A proof is present and verifies against the issuer's DID document.
 - file: missing_bpn_is_refused.yaml
   id: missing-bpn-is-refused
   name: A request without a BPN is refused
@@ -101,6 +106,8 @@ tests:
     step: http/http_request
     check:
     - The answer is 400.
+    - The message names the holder field.
+    - No credential is delivered for the request.
 - file: no_token_is_refused.yaml
   id: no-token-is-refused
   name: A request without a token is refused
@@ -112,6 +119,7 @@ tests:
     step: http/http_request
     check:
     - The answer is 401.
+    - No credential is delivered for the request.
 - file: unknown_registration_type_is_refused.yaml
   id: unknown-registration-type-is-refused
   name: A registration number of an unknown type is refused
@@ -127,6 +135,8 @@ tests:
     step: http/http_request
     check:
     - The answer is 400.
+    - The message names registrationNumber or its type.
+    - No credential is delivered for the request.
 - file: missing_address_is_refused.yaml
   id: missing-address-is-refused
   name: A legal person without its address subdivision codes is refused
@@ -142,6 +152,8 @@ tests:
     step: http/http_request
     check:
     - The answer is 400.
+    - The message names the missing countrySubdivisionCode fields.
+    - No credential is delivered for the request.
 breakItOnPurpose:
 - test: legal_person.yaml
   change: Expect another BPN in the subject.

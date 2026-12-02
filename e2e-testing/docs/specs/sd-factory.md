@@ -88,7 +88,8 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
 | 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
-| 2 | POST /selfdescription with type LegalParticipant, holder_bpnl and a registration number. | `http/http_request` | ☐ The answer is 2XX.<br/>☐ The credential subject carries holder_bpnl.<br/>☐ A proof is present. |
+| 2 | POST /selfdescription with type LegalParticipant, holder_bpnl and a registration number. | `http/http_request` | ☐ The answer is 202, as the OpenAPI says: the request is accepted for processing.<br/>☐ No credential is in the answer; the signed credential is delivered later, where the factory is configured to send it. |
+| 3 | Read the signed credential where the factory delivered it. | `http/http_request` | ☐ credentialSubject names holder_bpnl and the registration number sent.<br/>☐ issuer is the factory's DID.<br/>☐ A proof is present and verifies against the issuer's DID document. |
 
 ### Test 2 · A request without a BPN is refused
 
@@ -101,7 +102,7 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
 | 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
-| 2 | POST the same request without the BPN. | `http/http_request` | ☐ The answer is 400. |
+| 2 | POST the same request without the BPN. | `http/http_request` | ☐ The answer is 400.<br/>☐ The message names the holder field.<br/>☐ No credential is delivered for the request. |
 
 ### Test 3 · A request without a token is refused
 
@@ -113,7 +114,7 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
-| 1 | POST the request of legal_person.yaml without an Authorization header. | `http/http_request` | ☐ The answer is 401. |
+| 1 | POST the request of legal_person.yaml without an Authorization header. | `http/http_request` | ☐ The answer is 401.<br/>☐ No credential is delivered for the request. |
 
 ### Test 4 · A registration number of an unknown type is refused
 
@@ -126,7 +127,7 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
 | 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
-| 2 | POST the request of legal_person.yaml with registration number type passportID. | `http/http_request` | ☐ The answer is 400. |
+| 2 | POST the request of legal_person.yaml with registration number type passportID. | `http/http_request` | ☐ The answer is 400.<br/>☐ The message names registrationNumber or its type.<br/>☐ No credential is delivered for the request. |
 
 ### Test 5 · A legal person without its address subdivision codes is refused
 
@@ -139,7 +140,7 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
 | 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
-| 2 | POST the request of legal_person.yaml without the two countrySubdivisionCode fields. | `http/http_request` | ☐ The answer is 400. |
+| 2 | POST the request of legal_person.yaml without the two countrySubdivisionCode fields. | `http/http_request` | ☐ The answer is 400.<br/>☐ The message names the missing countrySubdivisionCode fields.<br/>☐ No credential is delivered for the request. |
 
 ## 5 · Break it on purpose
 
