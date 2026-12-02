@@ -11,10 +11,12 @@
 | Product | What the test proves | Tests | Runs in the workshop | Spec |
 | --- | --- | --- | --- | --- |
 | [Business Partner Data Management (BPDM)](bpdm.md) | A business partner a member uploads to the Gate can be read back, and the Gate refuses a caller without a token. | 2 + 1 optional | Build and compile only | Draft |
-| [BPN-DID Resolution Service (BDRS)](bpn-did-resolution-service.md) | A partner is found and its catalog is reached with nothing but its BPN, and it resolves to the right identity. | 3 | Yes | Draft |
-| [Digital Twin Registry](sldt-digital-twin-registry.md) | A partner finds a twin by its part number and reads it through the owner's connector, and a twin that does not exist is not found. | 3 + 1 optional | Yes | Proven |
-| [Tractus-X EDC (connector)](tractusx-edc.md) | A partner finds an offer in the catalog, negotiates a contract and gets the data, and without a token it gets nothing. | 3 + 1 optional | Yes | Draft |
-| [Tractus-X IdentityHub (wallet and IssuerService)](tractusx-identityhub.md) | A partner whose wallet holds the right credentials gets the contract, and an offer meant for another company stays invisible to it. | 2 | Yes | Draft |
+| [BPN-DID Resolution Service (BDRS)](bpn-did-resolution-service.md) | A partner is found and its catalog is reached with nothing but its BPN, and it resolves to the right identity. | 3 | ![](../assets/toolbox/toolbox-app-icon-small.png){ width="20" style="vertical-align: middle" } Yes | Draft |
+| [Digital Twin Registry](sldt-digital-twin-registry.md) | A partner finds a twin by its part number and reads it through the owner's connector, and a twin that does not exist is not found. | 3 + 1 optional | ![](../assets/toolbox/toolbox-app-icon-small.png){ width="20" style="vertical-align: middle" } Yes | Proven |
+| [Tractus-X EDC (connector)](tractusx-edc.md) | A partner finds an offer in the catalog, negotiates a contract and gets the data, and without a token it gets nothing. | 3 + 1 optional | ![](../assets/toolbox/toolbox-app-icon-small.png){ width="20" style="vertical-align: middle" } Yes | Draft |
+| [Tractus-X IdentityHub (wallet and IssuerService)](tractusx-identityhub.md) | A partner whose wallet holds the right credentials gets the contract, and an offer meant for another company stays invisible to it. | 2 | ![](../assets/toolbox/toolbox-app-icon-small.png){ width="20" style="vertical-align: middle" } Yes | Draft |
+
+![](../assets/toolbox/toolbox-app-icon-small.png){ width="20" style="vertical-align: middle" } **Yes:** the test runs against the [developer toolbox](../reference/toolbox.md), the small Eclipse Tractus-X dataspace the workflow starts in the GitHub runner.
 
 **Proven:** a TCK built from the spec passed in GitHub Actions. **Draft:** not run end to end yet. If something in a draft does not hold, tell a facilitator: your finding fixes the spec.
 
