@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "ssi-dim-wallet-stub mock",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "name": "search finds batch",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/mock/sldt-bpn-discovery/api/v1/administration/connectors/bpnDiscovery/search"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "bpns": [
+        {
+          "type": "manufacturerPartId",
+          "key": "E2E-1",
+          "value": "BPNL000000000001"
+        },
+        {
+          "type": "manufacturerPartId",
+          "key": "E2E-2",
+          "value": "BPNL000000000001"
+        },
+        {
+          "type": "manufacturerPartId",
+          "key": "E2E-3",
+          "value": "BPNL000000000001"
+        }
+      ]
+    },
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "scenarioName": "entry",
+  "requiredScenarioState": "Batch"
+}

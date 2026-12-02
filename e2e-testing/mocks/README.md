@@ -42,6 +42,12 @@ cd industry-core-hub/tck-sample && testlab run index.yaml --yes
 | Item Relationship Service | ✓ | ✓ | – |
 | Managed Service Orchestrator | ✓ | ✓ | – |
 | Data Exchange Test Service | ✓ | ✓ | – |
+| Discovery Finder | ✓ | ✓ | – |
+| BPN Discovery | ✓ | ✓ | – |
+| Semantic Hub | ✓ | ✓ | – |
+| SSI DIM Wallet Stub | ✓ | ✓ | – |
+| SSI Credential Issuer | ✓ | ✓ | – |
+| Dataspace Management | ✓ | ✓ | – |
 
 ## NOTICE
 

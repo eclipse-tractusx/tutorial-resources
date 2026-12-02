@@ -1,0 +1,25 @@
+meta {
+  name: Prepare: endpoint is Started
+  type: http
+  seq: 1
+}
+
+put {
+  url: {{mockAdmin}}/scenarios/endpoint/state
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "state": "Started"
+  }
+}
+
+assert {
+  res.status: lt 300
+}
+
+docs {
+  Register with the type e2e-type: the search then finds it until your TCK deletes it.
+}

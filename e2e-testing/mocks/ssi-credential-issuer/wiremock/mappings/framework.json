@@ -1,0 +1,21 @@
+{
+  "name": "framework",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/mock/ssi-credential-issuer/api/issuer/framework"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": "5e1a0c6e-0000-4000-8000-0000000e2e90",
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "scenarioName": "credential",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "Pending"
+}

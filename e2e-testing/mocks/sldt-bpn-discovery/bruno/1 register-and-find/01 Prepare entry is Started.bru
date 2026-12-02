@@ -1,0 +1,25 @@
+meta {
+  name: Prepare: entry is Started
+  type: http
+  seq: 1
+}
+
+put {
+  url: {{mockAdmin}}/scenarios/entry/state
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "state": "Started"
+  }
+}
+
+assert {
+  res.status: lt 300
+}
+
+docs {
+  Register the part id E2E-1: the search finds it for BPNL000000000001.
+}

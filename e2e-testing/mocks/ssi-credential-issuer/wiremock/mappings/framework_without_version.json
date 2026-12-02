@@ -1,0 +1,29 @@
+{
+  "name": "framework without version",
+  "priority": 2,
+  "request": {
+    "method": "POST",
+    "urlPath": "/mock/ssi-credential-issuer/api/issuer/framework",
+    "bodyPatterns": [
+      {
+        "matchesJsonPath": {
+          "expression": "$.useCaseFrameworkVersionId",
+          "absent": true
+        }
+      }
+    ]
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "type": "ValidationError",
+      "title": "versionId is required"
+    },
+    "transformers": [
+      "response-template"
+    ]
+  }
+}

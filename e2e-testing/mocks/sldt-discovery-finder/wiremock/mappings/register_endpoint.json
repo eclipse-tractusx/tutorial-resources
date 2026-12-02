@@ -1,0 +1,27 @@
+{
+  "name": "register endpoint",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/mock/sldt-discovery-finder/api/administration/connectors/discovery"
+  },
+  "response": {
+    "status": 201,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "type": "{{jsonPath request.body '$.type'}}",
+      "description": "{{jsonPath request.body '$.description'}}",
+      "endpointAddress": "{{jsonPath request.body '$.endpointAddress'}}",
+      "documentation": "",
+      "resourceId": "5e1a0c6e-0000-4000-8000-0000000d15c1"
+    },
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "scenarioName": "endpoint",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "Registered"
+}

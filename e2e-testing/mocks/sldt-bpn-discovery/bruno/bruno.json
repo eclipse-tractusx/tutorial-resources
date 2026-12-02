@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "sldt-bpn-discovery mock",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

@@ -1,0 +1,19 @@
+meta {
+  name: Show the application's state
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{mockAdmin}}/scenarios
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: lt 300
+}
+
+docs {
+  The state of each scenario.
+}
