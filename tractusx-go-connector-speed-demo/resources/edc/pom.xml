@@ -1,0 +1,133 @@
+<!--
+  Copyright (c) 2026 Catena-X Automotive Network e.V.
+  Copyright (c) 2026 Contributors to the Eclipse Foundation
+
+  See the NOTICE file(s) distributed with this work for additional
+  information regarding copyright ownership.
+
+  This program and the accompanying materials are made available under the
+  terms of the Apache License, Version 2.0 which is available at
+  https://www.apache.org/licenses/LICENSE-2.0.
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+  WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
+  License for the specific language governing permissions and limitations
+  under the License.
+
+  AI Disclosure: This file was entirely AI-generated.
+  The AI-generated portions are made available under CC0-1.0 and not subject
+  to the project's license. The human contributor has reviewed and verified
+  that the code is correct.
+
+  SPDX-License-Identifier: Apache-2.0 AND CC0-1.0
+  Assisted-By: Claude Code (claude-opus-5-5)
+-->
+
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>bench</groupId><artifactId>edc-bench-runtime</artifactId><version>1</version>
+  <properties>
+    <edc.version>0.17.0</edc.version>
+    <tx.version>0.13.0</tx.version>
+    <maven.compiler.release>17</maven.compiler.release>
+    <!-- An artifact a profile keeps out of the jar; none by default. -->
+    <shade.leftOut>none:none</shade.leftOut>
+  </properties>
+  <!-- EDC 0.17 brings opentelemetry-api 1.32.0 (CVE-2026-118259, CVE-2026-45292).
+       This runtime only exists for benchmarks, but we pin the fixed version anyway. -->
+  <dependencyManagement>
+    <dependencies>
+      <dependency><groupId>io.opentelemetry</groupId><artifactId>opentelemetry-api</artifactId><version>1.67.0</version></dependency>
+      <dependency><groupId>io.opentelemetry</groupId><artifactId>opentelemetry-context</artifactId><version>1.67.0</version></dependency>
+    </dependencies>
+  </dependencyManagement>
+  <dependencies>
+    <dependency><groupId>org.eclipse.edc</groupId><artifactId>controlplane-base-bom</artifactId><version>${edc.version}</version><type>pom</type><exclusions><exclusion><groupId>org.eclipse.jetty.websocket</groupId><artifactId>jetty-websocket</artifactId></exclusion></exclusions></dependency>
+    <dependency><groupId>org.eclipse.edc</groupId><artifactId>dataplane-base-bom</artifactId><version>${edc.version}</version><type>pom</type><exclusions><exclusion><groupId>org.eclipse.jetty.websocket</groupId><artifactId>jetty-websocket</artifactId></exclusion></exclusions></dependency>
+  <dependency><groupId>org.eclipse.tractusx.edc</groupId><artifactId>dataplane-public-api-v2</artifactId><version>0.13.0</version><exclusions><exclusion><groupId>org.eclipse.jetty.websocket</groupId><artifactId>jetty-websocket</artifactId></exclusion></exclusions></dependency>
+  </dependencies>
+  <!-- Identity: EDC's mock by default (benchmarks, the quick interop check);
+       -Pdcp for real DCP against a wallet's STS and credential service
+       (Tractus-X IdentityHub in the interop check with -dcp). -->
+  <profiles>
+    <profile>
+      <id>mock</id>
+      <activation><activeByDefault>true</activeByDefault></activation>
+      <dependencies>
+        <dependency><groupId>org.eclipse.edc</groupId><artifactId>iam-mock</artifactId><version>${edc.version}</version><exclusions><exclusion><groupId>org.eclipse.jetty.websocket</groupId><artifactId>jetty-websocket</artifactId></exclusion></exclusions></dependency>
+      </dependencies>
+    </profile>
+    <profile>
+      <id>dcp</id>
+      <build><finalName>edc-bench-runtime-dcp</finalName></build>
+      <dependencies>
+        <dependency><groupId>org.eclipse.edc</groupId><artifactId>controlplane-dcp-bom</artifactId><version>${edc.version}</version><type>pom</type><exclusions><exclusion><groupId>org.eclipse.jetty.websocket</groupId><artifactId>jetty-websocket</artifactId></exclusion></exclusions></dependency>
+        <!-- To hand EDC its STS client secret through the management API. -->
+        <dependency><groupId>org.eclipse.edc</groupId><artifactId>secrets-api</artifactId><version>${edc.version}</version></dependency>
+      </dependencies>
+    </profile>
+    <!-- -Pcx: the DCP runtime plus the Tractus-X EDC modules a Catena-X
+         control plane has for policies and identity (cx-policy, BPN groups,
+         BDRS client, BPN agreement log, Catena-X DCP scopes), so that the
+         interop check meets Tractus-X EDC's policy behaviour. -->
+    <profile>
+      <id>cx</id>
+      <build><finalName>edc-bench-runtime-cx</finalName></build>
+      <dependencies>
+        <dependency><groupId>org.eclipse.edc</groupId><artifactId>controlplane-dcp-bom</artifactId><version>${edc.version}</version><type>pom</type><exclusions><exclusion><groupId>org.eclipse.jetty.websocket</groupId><artifactId>jetty-websocket</artifactId></exclusion></exclusions></dependency>
+        <dependency><groupId>org.eclipse.edc</groupId><artifactId>secrets-api</artifactId><version>${edc.version}</version></dependency>
+        <dependency><groupId>org.eclipse.tractusx.edc</groupId><artifactId>cx-policy</artifactId><version>${tx.version}</version><exclusions><exclusion><groupId>org.eclipse.jetty.websocket</groupId><artifactId>jetty-websocket</artifactId></exclusion></exclusions></dependency>
+        <dependency><groupId>org.eclipse.tractusx.edc</groupId><artifactId>cx-policy-legacy</artifactId><version>${tx.version}</version><exclusions><exclusion><groupId>org.eclipse.jetty.websocket</groupId><artifactId>jetty-websocket</artifactId></exclusion></exclusions></dependency>
+        <dependency><groupId>org.eclipse.tractusx.edc</groupId><artifactId>bpn-validation</artifactId><version>${tx.version}</version><exclusions><exclusion><groupId>org.eclipse.jetty.websocket</groupId><artifactId>jetty-websocket</artifactId></exclusion></exclusions></dependency>
+        <dependency><groupId>org.eclipse.tractusx.edc</groupId><artifactId>bdrs-client</artifactId><version>${tx.version}</version><exclusions><exclusion><groupId>org.eclipse.jetty.websocket</groupId><artifactId>jetty-websocket</artifactId></exclusion></exclusions></dependency>
+        <dependency><groupId>org.eclipse.tractusx.edc</groupId><artifactId>agreements-bpns</artifactId><version>${tx.version}</version><exclusions><exclusion><groupId>org.eclipse.jetty.websocket</groupId><artifactId>jetty-websocket</artifactId></exclusion></exclusions></dependency>
+        <dependency><groupId>org.eclipse.tractusx.edc</groupId><artifactId>json-ld-cx</artifactId><version>${tx.version}</version><exclusions><exclusion><groupId>org.eclipse.jetty.websocket</groupId><artifactId>jetty-websocket</artifactId></exclusion></exclusions></dependency>
+        <dependency><groupId>org.eclipse.tractusx.edc</groupId><artifactId>tx-dcp</artifactId><version>${tx.version}</version><exclusions><exclusion><groupId>org.eclipse.jetty.websocket</groupId><artifactId>jetty-websocket</artifactId></exclusion></exclusions></dependency>
+        <!-- File exchange (CX-0018) as Tractus-X EDC 0.13's data plane has it: S3 and Azure Blob pushes and provisioning. -->
+        <dependency><groupId>org.eclipse.edc.aws</groupId><artifactId>data-plane-aws-s3</artifactId><version>${edc.version}</version><exclusions><exclusion><groupId>org.eclipse.jetty.websocket</groupId><artifactId>jetty-websocket</artifactId></exclusion></exclusions></dependency>
+        <dependency><groupId>org.eclipse.edc.aws</groupId><artifactId>data-plane-provision-aws-s3</artifactId><version>${edc.version}</version><exclusions><exclusion><groupId>org.eclipse.jetty.websocket</groupId><artifactId>jetty-websocket</artifactId></exclusion></exclusions></dependency>
+        <dependency><groupId>org.eclipse.edc.aws</groupId><artifactId>validator-data-address-s3</artifactId><version>${edc.version}</version><exclusions><exclusion><groupId>org.eclipse.jetty.websocket</groupId><artifactId>jetty-websocket</artifactId></exclusion></exclusions></dependency>
+        <dependency><groupId>org.eclipse.edc.azure</groupId><artifactId>data-plane-azure-storage</artifactId><version>${edc.version}</version><exclusions><exclusion><groupId>org.eclipse.jetty.websocket</groupId><artifactId>jetty-websocket</artifactId></exclusion></exclusions></dependency>
+        <dependency><groupId>org.eclipse.edc.azure</groupId><artifactId>data-plane-provision-blob</artifactId><version>${edc.version}</version><exclusions><exclusion><groupId>org.eclipse.jetty.websocket</groupId><artifactId>jetty-websocket</artifactId></exclusion></exclusions></dependency>
+        <!-- Non-finite provider push and its trigger (POST /v3/dataflows/{id}/trigger), as in Tractus-X's data plane -->
+        <dependency><groupId>org.eclipse.tractusx.edc</groupId><artifactId>non-finite-provider-push-core</artifactId><version>${tx.version}</version><exclusions><exclusion><groupId>org.eclipse.jetty.websocket</groupId><artifactId>jetty-websocket</artifactId></exclusion></exclusions></dependency>
+        <dependency><groupId>org.eclipse.tractusx.edc</groupId><artifactId>dataflow-api</artifactId><version>${tx.version}</version><exclusions><exclusion><groupId>org.eclipse.jetty.websocket</groupId><artifactId>jetty-websocket</artifactId></exclusion></exclusions></dependency>
+        <dependency><groupId>org.eclipse.tractusx.edc</groupId><artifactId>dataflow-service</artifactId><version>${tx.version}</version><exclusions><exclusion><groupId>org.eclipse.jetty.websocket</groupId><artifactId>jetty-websocket</artifactId></exclusion></exclusions></dependency>
+        <!-- KafkaBroker-PULL: opt-in in Tractus-X EDC, not in its released runtimes -->
+        <dependency><groupId>org.eclipse.tractusx.edc</groupId><artifactId>kafka-broker-extension</artifactId><version>${tx.version}</version><exclusions><exclusion><groupId>org.eclipse.jetty.websocket</groupId><artifactId>jetty-websocket</artifactId></exclusion></exclusions></dependency>
+        <dependency><groupId>org.eclipse.tractusx.edc</groupId><artifactId>validator-data-address-kafka</artifactId><version>${tx.version}</version><exclusions><exclusion><groupId>org.eclipse.jetty.websocket</groupId><artifactId>jetty-websocket</artifactId></exclusion></exclusions></dependency>
+        <dependency><groupId>org.eclipse.tractusx.edc</groupId><artifactId>cx-dcp</artifactId><version>${tx.version}</version><exclusions><exclusion><groupId>org.eclipse.jetty.websocket</groupId><artifactId>jetty-websocket</artifactId></exclusion></exclusions></dependency>
+        <!-- Tractus-X's EDR API (POST /v3/edrs negotiates and, through the
+             callback, starts the pull transfer itself), as in
+             edc-controlplane-base. It replaces EDC's edr-cache-api, whose
+             controller has the same paths, so the jar leaves that one out
+             (shade.leftOut). -->
+        <dependency><groupId>org.eclipse.tractusx.edc</groupId><artifactId>edr-core</artifactId><version>${tx.version}</version><exclusions><exclusion><groupId>org.eclipse.jetty.websocket</groupId><artifactId>jetty-websocket</artifactId></exclusion></exclusions></dependency>
+        <dependency><groupId>org.eclipse.tractusx.edc</groupId><artifactId>edr-api-v2</artifactId><version>${tx.version}</version><exclusions><exclusion><groupId>org.eclipse.jetty.websocket</groupId><artifactId>jetty-websocket</artifactId></exclusion></exclusions></dependency>
+        <dependency><groupId>org.eclipse.tractusx.edc</groupId><artifactId>tokenrefresh-handler</artifactId><version>${tx.version}</version><exclusions><exclusion><groupId>org.eclipse.jetty.websocket</groupId><artifactId>jetty-websocket</artifactId></exclusion></exclusions></dependency>
+        <dependency><groupId>org.eclipse.tractusx.edc</groupId><artifactId>edr-callback</artifactId><version>${tx.version}</version><exclusions><exclusion><groupId>org.eclipse.jetty.websocket</groupId><artifactId>jetty-websocket</artifactId></exclusion></exclusions></dependency>
+      </dependencies>
+      <properties><shade.leftOut>org.eclipse.edc:edr-cache-api</shade.leftOut></properties>
+    </profile>
+  </profiles>
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId><artifactId>maven-shade-plugin</artifactId><version>3.6.0</version>
+        <executions><execution><phase>package</phase><goals><goal>shade</goal></goals>
+          <configuration>
+            <createDependencyReducedPom>false</createDependencyReducedPom>
+            <artifactSet><excludes><exclude>${shade.leftOut}</exclude></excludes></artifactSet>
+            <transformers>
+              <transformer implementation="org.apache.maven.plugins.shade.resource.ServicesResourceTransformer"/>
+              <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
+                <mainClass>org.eclipse.edc.boot.system.runtime.BaseRuntime</mainClass>
+              </transformer>
+            </transformers>
+            <filters><filter><artifact>org.eclipse.edc:data-plane-util</artifact><excludes><exclude>org/eclipse/edc/connector/dataplane/util/sink/AsyncStreamingDataSink*</exclude></excludes></filter><filter><artifact>*:*</artifact><excludes><exclude>META-INF/*.SF</exclude><exclude>META-INF/*.DSA</exclude><exclude>META-INF/*.RSA</exclude></excludes></filter></filters>
+          </configuration></execution></executions>
+      </plugin>
+    </plugins>
+  </build>
+</project>

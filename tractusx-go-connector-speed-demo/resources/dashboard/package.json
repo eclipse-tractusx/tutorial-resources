@@ -1,0 +1,11 @@
+{
+  "name": "speed-demo-dashboard",
+  "private": true,
+  "description": "The speed demo's dashboard: no dependencies, Node's standard library only.",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/*.test.mjs"
+  }
+}

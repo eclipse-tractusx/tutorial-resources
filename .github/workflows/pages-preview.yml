@@ -32,8 +32,8 @@
 # (.github/scripts/pr_previews.sh), and pages.yml is dispatched on main, which
 # copies that branch to /pr-preview/ in the site it deploys.
 #
-# The preview holds the home page, the E2E testing tutorial and the Markdown
-# tutorials; the EDC Policy Playground (an Angular build) is left out.
+# The preview holds the whole website: it is built by the same script as the
+# real site (.github/scripts/build_site.sh).
 #
 # Pull requests from branches of this repository are published: their authors
 # can push already, so the write token gives them nothing new. Pull requests
@@ -49,6 +49,12 @@ on:
     paths:
       - "pages/**"
       - "e2e-testing/**"
+      - "edc-policy-playground/**"
+      - "mxd/**"
+      - "dpp-tutorial/**"
+      - "icc-irs-challenges/**"
+      - "migration-guides/**"
+      - "tractusx-go-connector-speed-demo/**"
       - ".github/scripts/**"
       - ".github/workflows/pages.yml"
       - ".github/workflows/pages-preview.yml"
@@ -85,21 +91,16 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Set up Node.js 18
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 18
+
       - name: Install MkDocs
         run: pip install -r e2e-testing/requirements.txt
 
-      - name: Home page
-        working-directory: pages
-        run: |
-          mkdocs build --strict --site-dir "${GITHUB_WORKSPACE}/_site"
-          python "${GITHUB_WORKSPACE}/.github/scripts/stamp_tutorials.py" "${GITHUB_WORKSPACE}/_site/index.html"
-
-      - name: E2E testing tutorial
-        working-directory: e2e-testing
-        run: mkdocs build --strict --site-dir "${GITHUB_WORKSPACE}/_site/e2e-testing"
-
-      - name: Markdown tutorials (pages/markdown-sites.yml)
-        run: python .github/scripts/build_markdown_sites.py --out _site
+      - name: Build the website
+        run: .github/scripts/build_site.sh
 
       - name: Upload the preview
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -176,16 +177,28 @@ jobs:
           script: |
             const marker = '<!-- pages-preview-comment -->';
             const runs = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/workflows/pages.yml`;
+            const url = process.env.PREVIEW_URL;
+            const sha = process.env.HEAD_SHA.slice(0, 7);
             const body = [
               marker,
-              '### Website preview',
+              '### 🔎 Website preview',
               '',
-              `The website of this pull request is published at **${process.env.PREVIEW_URL}**`,
-              `(E2E testing tutorial: ${process.env.PREVIEW_URL}e2e-testing/).`,
+              `**[Open the preview](${url})**, built from ${sha}.`,
               '',
-              `Built from ${process.env.HEAD_SHA.slice(0, 7)}. It is online once the [GitHub Pages run](${runs}) ` +
-                'has finished, usually in a few minutes. The preview is updated on every push that changes the ' +
-                'website and removed when the pull request is closed.',
+              '| Tutorial | Preview |',
+              '|---|---|',
+              `| Home page | ${url} |`,
+              `| E2E testing | ${url}e2e-testing/ |`,
+              `| Tractus-X Go Connector Speed Demo | ${url}tractusx-go-connector-speed-demo/ |`,
+              `| Speed demo, recorded run | ${url}tractusx-go-connector-speed-demo/demo/ |`,
+              `| EDC Policy Playground | ${url}policy-playground/ |`,
+              `| Minimum Tractus-X Dataspace (MXD) | ${url}mxd/ |`,
+              `| Digital Product Passport | ${url}dpp-tutorial/ |`,
+              `| IRS frontend challenge with GenAI | ${url}icc-irs-challenges/ |`,
+              `| Migration guides | ${url}migration-guides/ |`,
+              '',
+              `It goes online a few minutes after this comment, once the [GitHub Pages run](${runs}) has finished. ` +
+                'Every push updates it; closing the pull request removes it.',
             ].join('\n');
             const issue_number = Number(process.env.PR_NUMBER);
             const comments = await github.paginate(github.rest.issues.listComments, {
