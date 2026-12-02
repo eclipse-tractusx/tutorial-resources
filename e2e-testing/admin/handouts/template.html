@@ -39,6 +39,10 @@
   dd { margin: 0; font-family: "JetBrains Mono", Menlo, Consolas, monospace; font-size: 8pt; overflow-wrap: anywhere; }
   dl.two { grid-template-columns: 31mm 1fr 31mm 1fr; }
   dd.text { font-family: inherit; font-size: 9pt; }
+  .spec { display: flex; gap: 4mm; align-items: flex-start; }
+  .spec dl { flex: 1; }
+  .spec .qr { line-height: 0; text-align: center; font-size: 7pt; color: #555; }
+  .spec .qr svg { width: 22mm; height: 22mm; margin-bottom: 1mm; }
   footer { margin-top: 4mm; font-size: 7.5pt; color: #666; display: flex; justify-content: space-between; }
 </style>
 </head>
@@ -51,18 +55,25 @@
   <div class="qr">$qr_svg</div>
 </header>
 
-<p class="mission"><strong>Your mission:</strong> in this session, build an E2E test for <strong>$product_name</strong>,
-commit it to the product's repository and open a pull request. The QR code opens the tutorial.</p>
+<p class="mission"><strong>Your mission:</strong> in this session, build the E2E test for <strong>$product_name</strong>
+that its spec describes, commit it to the product's repository and open a pull request. The QR code at the top
+opens the tutorial, the one in box A your product's spec.</p>
 
 <div class="grid">
   <section class="wide">
     <h2><span>A</span>Your team and your product</h2>
+    <div class="spec">
     <dl>
       <dt>Product</dt><dd class="text"><strong>$product_name</strong>: $product_description</dd>
       <dt>Repository</dt><dd>$product_repository</dd>
-      <dt>Suggested scenario</dt><dd class="text">$scenario</dd>
+      <dt>Your E2E spec</dt><dd>$spec_url</dd>
+      <dt>The test proves</dt><dd class="text">$scenario</dd>
+      <dt>Spec status</dt><dd class="text">$spec_status</dd>
+      <dt>Runs in the workshop</dt><dd class="text">$runs_here</dd>
       <dt>A run needs</dt><dd class="text">$needs</dd>
     </dl>
+    <div class="qr">$spec_qr<br>Your spec</div>
+    </div>
   </section>
 
   <section class="wide">

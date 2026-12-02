@@ -21,7 +21,8 @@
 
     python admin/handouts/build_handouts.py --inventory admin/handouts/inventory.sample.json
 
-Reads catalog/products.json, the assignments (--assignments, by default the
+Reads catalog/products.json, the product's E2E spec (specs/<product>.yaml),
+the assignments (--assignments, by default the
 sample catalog/assignments.json) and a connector
 inventory, and writes out/<team>.html for every team. With a Chrome, Chromium
 or Edge on the machine it also writes out/<team>.pdf (use --browser to name
@@ -44,10 +45,12 @@ from pathlib import Path
 from string import Template
 
 import segno
+import yaml
 from jsonschema import Draft202012Validator
 
 HERE = Path(__file__).resolve().parent
 CATALOG = HERE.parent.parent / "catalog"
+SPECS = HERE.parent.parent / "specs"
 
 NEEDS = {
     "connector": "connector",
@@ -103,6 +106,15 @@ def load(path: Path, schema_path: Path) -> dict:
             print(f"{path.name}: {where}: {error.message}", file=sys.stderr)
         raise SystemExit(1)
     return data
+
+
+def load_spec(product_id: str) -> dict | None:
+    path = SPECS / f"{product_id}.yaml"
+    return yaml.safe_load(path.read_text(encoding="utf-8")) if path.is_file() else None
+
+
+def one_line(text: str) -> str:
+    return " ".join(text.split())
 
 
 def qr_svg(text: str) -> str:
@@ -175,6 +187,14 @@ def main() -> None:
     for entry in assignments["assignments"]:
         product = products[entry["productId"]]
         team = inventory["teams"][entry["team"]]
+        spec = load_spec(product["id"])
+        spec_url = inventory["tutorialUrl"].rstrip("/") + f"/specs/{product['id']}/" if spec else ""
+        goal = entry.get("scenario") or (one_line(spec["inOneSentence"]) if spec else product["scenario"])
+        runs = (
+            "Yes: run it in the IDE against the workshop's connector and registry"
+            if product["fitsWorkshop"]
+            else "Build and compile it here; run it where the product is deployed"
+        )
         page = args.out / f"{entry['team']}.html"
         page.write_text(
             template.substitute(
@@ -184,7 +204,11 @@ def main() -> None:
                 product_name=html.escape(product["name"]),
                 product_description=html.escape(product["description"]),
                 product_repository=html.escape(product["repository"]),
-                scenario=html.escape(entry.get("scenario") or product["scenario"]),
+                scenario=html.escape(goal),
+                spec_url=html.escape(spec_url or "no spec yet: see the product catalog"),
+                spec_status=html.escape(f"{spec['status'].capitalize()}, spec {spec['specVersion']}" if spec else "none"),
+                spec_qr=qr_svg(spec_url) if spec else "",
+                runs_here=html.escape(runs),
                 needs=html.escape(", ".join(NEEDS[need] for need in product["needs"])),
                 ide_url=html.escape(inventory["ideUrl"]),
                 hello_url=html.escape(inventory.get("helloUrl") or "see chapter 3 of the tutorial"),

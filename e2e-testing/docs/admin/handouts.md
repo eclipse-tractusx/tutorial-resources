@@ -12,6 +12,7 @@ address and where to get help.
 | Source | Gives the handout |
 | --- | --- |
 | [`catalog/products.json`](https://github.com/eclipse-tractusx/tutorial-resources/blob/main/e2e-testing/catalog/products.json) | Product, repository, scenario, what a run needs |
+| [`specs/<product>.yaml`](../specs/index.md) | The link to the product's E2E spec (with a QR code), what the test proves and the spec's status |
 | [`catalog/assignments.json`](https://github.com/eclipse-tractusx/tutorial-resources/blob/main/e2e-testing/catalog/assignments.json) | Which team has which product |
 | Your **connector inventory** | The IDE address, the hello service (`helloUrl`), the account, both connectors of each team |
 
@@ -52,7 +53,7 @@ and print them yourself.
 
 | Box | Holds | Used in |
 | --- | --- | --- |
-| **A** | Team, product, repository, scenario, and room for the team's sentence | Chapters 1 and 2 |
+| **A** | Team, product, repository, the product's E2E spec (link and QR code), what the test proves, whether it runs in the workshop | Chapters 1 and 2 |
 | **B** | IDE address, account and the hello service | Chapters 3 and 4 |
 | **C** | Your side: the provider connector, its registry and the product behind it | Chapter 6 |
 | **D** | Partner side: the connector the test runs from | Chapter 6, for reference |
