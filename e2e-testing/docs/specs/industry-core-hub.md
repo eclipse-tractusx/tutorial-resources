@@ -91,10 +91,10 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
 | 1 | Mint a manufacturer part id. | `util/generate_uuid` | – |
-| 2 | POST /part-management/catalog-part with the part id and a name. | `http/http_request` | ☐ The answer is 2XX. |
-| 3 | POST /share/catalog-part for the part and engine_bpnl. | `http/http_request` | ☐ The answer is 2XX and names the twin id. |
+| 2 | POST /part-management/catalog-part with the part id and a name. | `http/http_request` | ☐ The answer is 200.<br/>☐ The body matches CatalogPartDetailsReadWithStatus from the hub's OpenAPI, with all its required fields.<br/>☐ manufacturerPartId is the minted id and name is the one sent. |
+| 3 | POST /share/catalog-part for the part and engine_bpnl. | `http/http_request` | ☐ The answer is 200.<br/>☐ The body matches SharedPartBase from the hub's OpenAPI, with all its required fields.<br/>☐ The share names engine_bpnl and a twin id. |
 | 4 | As the partner, negotiate access to the registry. | `connector/discover/digital-twin-registry/auth` | – |
-| 5 | Look the part id up. | `digital-twin-registry/consumer/dataplane/lookup_shell` | ☐ The twin from the share is found. |
+| 5 | Look the part id up. | `digital-twin-registry/consumer/dataplane/lookup_shell` | ☐ Exactly one twin is found.<br/>☐ Its id is the twin id the share named. |
 
 ### Test 2 · A part never registered is not found
 
@@ -119,12 +119,13 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
 | 1 | Mint a manufacturer part id. | `util/generate_uuid` | – |
-| 2 | POST /part-management/catalog-part with the owner's BPN as manufacturer id, the part id and a name. | `http/http_request` | ☐ The answer is 2XX. |
-| 3 | GET /part-management/catalog-part/{manufacturer_id}/{manufacturer_part_id}. | `http/http_request` | ☐ The answer is 200.<br/>☐ The name is the one sent. |
-| 4 | PUT /part-management/catalog-part/{manufacturer_id}/{manufacturer_part_id} with a new name. | `http/http_request` | ☐ The answer is 2XX. |
-| 5 | GET the part again. | `http/http_request` | ☐ The name is the new one. |
-| 6 | DELETE /part-management/catalog-part/{manufacturer_id}/{manufacturer_part_id}. | `http/http_request` | ☐ The answer is 2XX. |
-| 7 | GET the part once more. | `http/http_request` | ☐ The answer is 404. |
+| 2 | POST /part-management/catalog-part with the owner's BPN as manufacturer id, the part id and a name. | `http/http_request` | ☐ The answer is 200.<br/>☐ The body matches CatalogPartDetailsReadWithStatus from the hub's OpenAPI, with all its required fields.<br/>☐ manufacturerId, manufacturerPartId and name are the ones sent. |
+| 3 | GET /part-management/catalog-part/{manufacturer_id}/{manufacturer_part_id}. | `http/http_request` | ☐ The answer is 200.<br/>☐ The body matches CatalogPartDetailsReadWithStatus from the hub's OpenAPI, with all its required fields.<br/>☐ manufacturerPartId is the minted id.<br/>☐ name is the one sent. |
+| 4 | PUT /part-management/catalog-part/{manufacturer_id}/{manufacturer_part_id} with a new name. | `http/http_request` | ☐ The answer is 200.<br/>☐ name in the answer is the new one. |
+| 5 | GET the part again. | `http/http_request` | ☐ The answer is 200.<br/>☐ name is the new one.<br/>☐ manufacturerId and manufacturerPartId did not change. |
+| 6 | DELETE /part-management/catalog-part/{manufacturer_id}/{manufacturer_part_id}. | `http/http_request` | ☐ The answer is 200. |
+| 7 | GET the part once more. | `http/http_request` | ☐ The answer is 404.<br/>☐ The body matches ErrorDetail. |
+| 8 | GET /part-management/catalog-part. | `http/http_request` | ☐ The answer is 200.<br/>☐ The minted id is not in the list. |
 
 ### Test 4 · A business partner is registered and gets its own number for a catalog part
 
@@ -136,11 +137,11 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
-| 1 | POST /partner-management/business-partner with a name and engine_bpnl. | `http/http_request` | ☐ The answer is 2XX, or the partner already exists. |
-| 2 | GET /partner-management/business-partner/{engine_bpnl}. | `http/http_request` | ☐ The answer is 200 and names engine_bpnl. |
-| 3 | Mint a manufacturer part id and POST /part-management/catalog-part with it. | `http/http_request` | ☐ The answer is 2XX. |
-| 4 | POST /part-management/catalog-part/create-partner-mapping with engine_bpnl and a customer part id. | `http/http_request` | ☐ The answer is 2XX. |
-| 5 | GET the catalog part. | `http/http_request` | ☐ The mapping to engine_bpnl and the customer part id are listed. |
+| 1 | POST /partner-management/business-partner with a name and engine_bpnl. | `http/http_request` | ☐ The answer is 200, or 409 when the partner already exists.<br/>☐ The body matches BusinessPartnerRead from the hub's OpenAPI, with all its required fields. (on 200) |
+| 2 | GET /partner-management/business-partner/{engine_bpnl}. | `http/http_request` | ☐ The answer is 200.<br/>☐ The body matches BusinessPartnerRead from the hub's OpenAPI, with all its required fields.<br/>☐ bpnl is engine_bpnl. |
+| 3 | Mint a manufacturer part id and POST /part-management/catalog-part with it. | `http/http_request` | ☐ The answer is 200.<br/>☐ manufacturerPartId is the minted id. |
+| 4 | POST /part-management/catalog-part/create-partner-mapping with engine_bpnl and a customer part id. | `http/http_request` | ☐ The answer is 200.<br/>☐ The body matches PartnerCatalogPartRead from the hub's OpenAPI, with all its required fields.<br/>☐ It names engine_bpnl and the customer part id sent. |
+| 5 | GET the catalog part. | `http/http_request` | ☐ customerPartIds maps the customer part id sent to engine_bpnl.<br/>☐ No other partner is mapped to that customer part id. |
 
 ### Test 5 · A shared serialized part is found by the partner, and is gone once unshared
 
@@ -152,13 +153,15 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
-| 1 | Register a catalog part with a partner mapping to engine_bpnl, as in partner_and_mapping.yaml. | `http/http_request` | – |
-| 2 | Mint a part instance id and POST /part-management/serialized-part for it. | `http/http_request` | ☐ The answer is 2XX. |
-| 3 | POST /twin-management/serialized-part-twin for the part. | `http/http_request` | ☐ The answer is 2XX and names the twin's global id. |
+| 1 | Register a catalog part with a partner mapping to engine_bpnl, as in partner_and_mapping.yaml. | `http/http_request` | ☐ The answer is 200.<br/>☐ The partner mapping names engine_bpnl. |
+| 2 | Mint a part instance id and POST /part-management/serialized-part for it. | `http/http_request` | ☐ The answer is 200.<br/>☐ The body matches SerializedPartRead from the hub's OpenAPI, with all its required fields.<br/>☐ partInstanceId is the minted id and businessPartner names engine_bpnl. |
+| 3 | POST /twin-management/serialized-part-twin for the part. | `http/http_request` | ☐ The answer is 200.<br/>☐ The body matches TwinRead from the hub's OpenAPI, with all its required fields.<br/>☐ globalId and dtrAasId are set. |
 | 4 | POST /twin-management/serialized-part-twin/share for engine_bpnl. | `http/http_request` | ☐ The answer is 2XX. |
-| 5 | As the partner, negotiate access to the registry and look up the part instance id. | `digital-twin-registry/consumer/dataplane/lookup_shell` | ☐ The twin's global id is found. |
-| 6 | POST /twin-management/serialized-part-twin/unshare for engine_bpnl. | `http/http_request` | ☐ The answer is 2XX. |
-| 7 | As the partner, look the part instance id up again. | `digital-twin-registry/consumer/dataplane/lookup_shell` | ☐ The list is empty. |
+| 5 | GET /twin-management/serialized-part-twin/{global_id}. | `http/http_request` | ☐ The answer is 200.<br/>☐ shares lists engine_bpnl. |
+| 6 | As the partner, negotiate access to the registry and look up the part instance id. | `digital-twin-registry/consumer/dataplane/lookup_shell` | ☐ Exactly one twin is found.<br/>☐ Its id is the dtrAasId from the twin creation. |
+| 7 | POST /twin-management/serialized-part-twin/unshare for engine_bpnl. | `http/http_request` | ☐ The answer is 2XX. |
+| 8 | As the partner, look the part instance id up again. | `digital-twin-registry/consumer/dataplane/lookup_shell` | ☐ The list is empty. |
+| 9 | GET /twin-management/serialized-part-twin/{global_id} again. | `http/http_request` | ☐ The answer is 200: the twin still exists for the owner.<br/>☐ shares no longer lists engine_bpnl. |
 
 ## 5 · Break it on purpose
 
