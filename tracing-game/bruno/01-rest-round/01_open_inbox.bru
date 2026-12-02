@@ -1,0 +1,29 @@
+meta {
+  name: 01_open_inbox
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{base_url}}/inbox
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{company_token}}
+}
+
+docs {
+  Your messages, oldest first. The entry with "current": true is the one you
+  act on. Copy its integer id into message_id.
+
+  An empty list means you have not been addressed yet — only one company is
+  addressed at a time, and a new round starts empty: a moderator reset clears
+  the stack's list, so an old id answers 404. Wait for the new round's first
+  delivery. 423 inactive means your stack is a spare.
+}
+
+settings {
+  encodeUrl: true
+}

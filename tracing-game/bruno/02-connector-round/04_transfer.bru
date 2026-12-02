@@ -1,0 +1,39 @@
+meta {
+  name: 04_transfer
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{mgmt_url}}/management/v3/transferprocesses
+  body: json
+  auth: none
+}
+
+headers {
+  X-Api-Key: {{mgmt_api_key}}
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "@context": { "@vocab": "https://w3id.org/edc/v0.0.1/ns/" },
+    "@type": "TransferRequestDto",
+    "counterPartyId": "{{provider_did}}",
+    "counterPartyAddress": "{{provider_dsp}}",
+    "protocol": "dataspace-protocol-http:2025-1",
+    "contractId": "{{contract_id}}",
+    "assetId": "{{provider_asset_id}}",
+    "transferType": "HttpData-PULL",
+    "dataDestination": { "type": "HttpProxy" }
+  }
+}
+
+docs {
+  Start the pull transfer on the finalized agreement. Copy the returned @id into
+  transfer_id, then poll 05_fetch_edr.
+}
+
+settings {
+  encodeUrl: true
+}

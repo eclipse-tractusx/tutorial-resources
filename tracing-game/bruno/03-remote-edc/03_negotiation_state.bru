@@ -1,0 +1,28 @@
+meta {
+  name: 03_negotiation_state
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{mgmt_url}}/management/v3/contractnegotiations/{{negotiation_id}}
+  body: none
+  auth: none
+}
+
+headers {
+  X-Api-Key: {{mgmt_api_key}}
+}
+
+docs {
+  Poll this until the state is FINALIZED, then copy `contractAgreementId` into
+  contract_id. A TERMINATED negotiation carries its `errorDetail` — read it and
+  start over at 03 rather than retrying the transfer.
+
+  negotiation_id is the @id of 02_negotiate's answer. Do not confuse it with
+  the agreement id: the transfer needs the agreement.
+}
+
+settings {
+  encodeUrl: true
+}

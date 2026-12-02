@@ -1,0 +1,43 @@
+meta {
+  name: 07_admit_fault
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{base_url}}/investigate/admit-fault?token={{company_token}}
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{company_token}}
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "company_code": "{{company_code}}",
+    "component_code": "{{component_code}}",
+    "admit_code": "{{admit_code}}"
+  }
+}
+
+docs {
+  Final move after an our_fault answer. component_code is the part you
+  investigated, admit_code is from that answer.
+
+  Your own stack carries the call: POST /investigate/admit-fault with the
+  company token in the query. It relays to the game backend and passes the
+  refusal back. Over a connector, use the same body on the EDR root of your
+  `admit` offer with ?token= instead.
+
+  On 403 admission_denied nothing is lost but clock: re-read the answer and
+  check that part and code are exactly its values. A wrong part answers the same
+  admission_denied; 409 not_running while the round is paused, 410 game_over
+  once it is terminal.
+}
+
+settings {
+  encodeUrl: true
+}

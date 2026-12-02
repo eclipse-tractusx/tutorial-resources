@@ -1,0 +1,58 @@
+meta {
+  name: 06_post_recall
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{edr_endpoint_remote}}
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: {{edr_auth}}
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "trace_token": "{{next_trace_token}}",
+    "from_company_code": "{{company_code}}",
+    "from_company_name": "{{company_name}}",
+    "recall_url": "{{next_recall_url}}",
+    "recall_dsp": "{{next_recall_dsp}}",
+    "recall_did": "{{next_recall_did}}",
+    "recall_asset": "{{next_recall_asset}}",
+    "reject_url": "{{seat_url}}/api/v2/company/recall/reject",
+    "reject_dsp": "{{own_reject_dsp}}",
+    "reject_did": "{{own_reject_did}}",
+    "reject_asset": "{{own_reject_asset}}",
+    "component_code": "{{next_component_code}}",
+    "component_name": "{{next_component_name}}",
+    "failure_text": "{{next_failure_text}}"
+  }
+}
+
+vars:pre-request {
+  edr_endpoint_remote: https://c06-edc-dataplane.tg.semix-int4.kubernetes.htw-dresden.de/api/public
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  The forward, straight into the receiver's data plane. Run 01-05 first with
+  peer_dsp = next_recall_dsp, peer_did = next_recall_did, peer_asset =
+  next_recall_asset. The receiver's `recall` route is tokenless, so no ?token=
+  goes on the URL.
+  
+  The body is the same as `../01-rest-round/04_forward_recall` — the whole
+  next_* block, the receiver's `recall_*` pair and your own `reject_*` pair. The
+  item lands in the receiver's inbox and the turn moves with it.
+  
+  A refusal shows as `500`; the receiver's status sits in the connector's own
+  log. A 502 moved nothing: post the same body again.
+}

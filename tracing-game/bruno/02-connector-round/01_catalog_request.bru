@@ -1,0 +1,38 @@
+meta {
+  name: 01_catalog_request
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{mgmt_url}}/management/v3/catalog/request
+  body: json
+  auth: none
+}
+
+headers {
+  X-Api-Key: {{mgmt_api_key}}
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "@context": { "@vocab": "https://w3id.org/edc/v0.0.1/ns/" },
+    "@type": "CatalogRequest",
+    "counterPartyId": "{{provider_did}}",
+    "counterPartyAddress": "{{provider_dsp}}",
+    "protocol": "dataspace-protocol-http:2025-1"
+  }
+}
+
+docs {
+  Ask a connector for its catalog. It is named by its DID (the 2025-1 profile
+  compares identities) and provider_dsp is its full DSP URL. For a call on your
+  own seat the counterparty is yourself: both values are the `Your DSP` and
+  `Your DID` lines of your plate, never another seat's. Copy the dataset @id
+  into provider_asset_id and the @id of its odrl:hasPolicy offer into offer_id.
+}
+
+settings {
+  encodeUrl: true
+}

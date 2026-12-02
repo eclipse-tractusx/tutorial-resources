@@ -1,0 +1,47 @@
+meta {
+  name: 02_negotiate
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{mgmt_url}}/management/v3/contractnegotiations
+  body: json
+  auth: none
+}
+
+headers {
+  X-Api-Key: {{mgmt_api_key}}
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "@context": { "@vocab": "https://w3id.org/edc/v0.0.1/ns/" },
+    "@type": "ContractRequest",
+    "counterPartyId": "{{provider_did}}",
+    "counterPartyAddress": "{{provider_dsp}}",
+    "protocol": "dataspace-protocol-http:2025-1",
+    "policy": {
+      "@context": "http://www.w3.org/ns/odrl.jsonld",
+      "@type": "odrl:Offer",
+      "@id": "{{offer_id}}",
+      "assigner": "{{provider_did}}",
+      "target": "{{provider_asset_id}}",
+      "permission": [],
+      "prohibition": [],
+      "obligation": []
+    }
+  }
+}
+
+docs {
+  Negotiate the offer. The catalog delivers the offer compactly; the management
+  API needs the odrl shell around it — this body rebuilds that from offer_id,
+  provider_did and provider_asset_id. Copy the returned @id into
+  negotiation_id and poll 03_negotiation_state.
+}
+
+settings {
+  encodeUrl: true
+}

@@ -1,0 +1,57 @@
+meta {
+  name: 03_investigate
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{base_url}}/investigate/?token={{company_token}}
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{company_token}}
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "company_code": "{{company_code}}",
+    "component_code": "{{component_code}}",
+    "trace_token": "{{trace_token}}"
+  }
+}
+
+docs {
+  Investigate the part the item names. trace_token is the current item's hop
+  token — without it the backend answers 403 not_turn_owner. Refusals:
+
+  403 foreign_company     the body company is not the token's company
+  403 not_turn_owner      no token, or it does not name this hop
+  409 superseded          the token is already spent
+  409 component_mismatch  the component is not the hop's component
+  410 game_over           the round is terminal
+  423 inactive            the stack is not part of the round
+
+  The answer is one verdict:
+
+  our_fault       copy admit_code, then run 07_admit_fault
+  not_our_fault   copy the answer's notification into the next_* vars
+                  (trace_token, component_code, component_name, failure_text,
+                  recall_url), then run 04_forward_recall
+  not_our_product the item is for the named producer: copy the same fields
+                  (its token is the new, producer-bound one), then run
+                  04_forward_recall. Or reject the item **instead of
+                  investigating** — 05_report_bounce then 06_reject_bounce,
+                  before this call: the report needs the item's live token and
+                  answers 409 superseded once it is spent.
+
+  The answer also lands as the current `result` message in your inbox. If it
+  scrolled away, read that message — the item below it is the one you already
+  investigated and carries the spent token.
+}
+
+settings {
+  encodeUrl: true
+}
