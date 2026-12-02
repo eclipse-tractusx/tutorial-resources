@@ -172,6 +172,9 @@ jobs:
         uses: eclipse-tractusx/tractusx-starter-kit/developer-toolbox@main
         with:
           extra-values: ${{ inputs.toolbox-values }}
+          # The toolbox installs TestLab too; without this it installs its own
+          # default over the version above.
+          testlab-version: ${{ inputs.testlab-version }}
 
       # ------------------------------------------------------------------
       # 3. Run the E2E test project against the live dataspace
