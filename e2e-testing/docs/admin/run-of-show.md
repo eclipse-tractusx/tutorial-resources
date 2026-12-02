@@ -40,8 +40,9 @@ chapters 5 and 6, and keep the two checkpoints.
 | 30 | [5 · Build](../tutorial/05-build-the-test.md) | "Plan first. Do not let it write before you agree with the plan." | Teams whose compile stays red after three rounds |
 | 45 | [6 · Run](../tutorial/06-run-it.md) | **Checkpoint:** "Who has a green compile?" | Runs that wait: check the connectors at the Desk |
 | 55 | [7 · Repository](../tutorial/07-add-to-repository.md) | **Checkpoint:** "Who has seen a green run? Who has seen a red one and knows why?" | Git push problems, missing sign-off |
-| 65 | [8 · Pull request](../tutorial/08-link-and-pull-request.md) | "Open it as a draft. Then come and ring the bell." | ECA check red: the commit email is wrong |
-| 70 | [9 · Next](../tutorial/09-what-comes-next.md) | "Two teams: what did the assistant get wrong?" | Collect the answers |
+| | [8 · Toolbox](../tutorial/08-configure-the-toolbox.md) *(optional)* | "Only if the two default connectors are not enough. Everyone else goes on to 9." | Teams that change the participants and break the test's roles |
+| 65 | [9 · Pull request](../tutorial/09-link-and-pull-request.md) | "Open it as a draft. Then come and ring the bell." | ECA check red: the commit email is wrong |
+| 70 | [10 · Next](../tutorial/10-what-comes-next.md) | "Two teams: what did the assistant get wrong?" | Collect the answers |
 | 75 | Done | "Count the pull requests on the wall." | |
 
 ## Keep it fun

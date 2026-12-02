@@ -1,6 +1,6 @@
-<span class="route">Getting Started · chapter 9 of 9 · ● ● ● ● ● ● ● ● ●</span>
+<span class="route">Getting Started · chapter 10 of 10 · ● ● ● ● ● ● ● ● ● ●</span>
 
-# 9 · What comes next
+# 10 · What comes next
 
 > **Goal:** you know what you built, and what your second test will be.
 > **Time:** 5 minutes
@@ -53,12 +53,12 @@ Twenty-nine products are in the catalog. Count how many have a pull request toni
 
 > [!TIP]
 > **Stuck?** Nothing to be stuck on here. If your pull request is not open yet, go back to
-> [chapter 8](08-link-and-pull-request.md): a draft with a red check still counts, and a
+> [chapter 9](09-link-and-pull-request.md): a draft with a red check still counts, and a
 > facilitator will help you turn it green.
 
 ---
 
-[← 8 · Link it and open the pull request](08-link-and-pull-request.md) · [Home](../index.md)
+[← 9 · Link it and open the pull request](09-link-and-pull-request.md) · [Home](../index.md)
 
 ## NOTICE
 

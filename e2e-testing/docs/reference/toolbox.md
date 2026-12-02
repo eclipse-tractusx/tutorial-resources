@@ -52,6 +52,13 @@ You can use it in any workflow, not only this one:
 - run: testlab run my.tck --config "${{ steps.toolbox.outputs.variables-file }}"
 ```
 
+## Shape it for your test
+
+Two participants are the default. A `toolbox.yaml` in your repository, named in the
+workflow's `toolbox-config` input, adds participants, registries, credentials and your own
+Helm charts. The [Starter Kit configurator](https://eclipse-tractusx.github.io/tractusx-starter-kit/#/configure?target=toolbox)
+writes one for you; [chapter 8](../tutorial/08-configure-the-toolbox.md) walks through it.
+
 ## How a run works
 
 ```mermaid
@@ -79,7 +86,8 @@ the same test runs in the toolbox, at the workshop and in your own environment.
 
 ## Limits
 
-- It runs released images. To test your pull request's code, see
+- It runs released images. To test your pull request's code, add your chart to
+  `applications` in a [toolbox configuration](../tutorial/08-configure-the-toolbox.md), or see
   [the workflow](workflow.md#test-the-image-from-your-pull-request).
 - Only products in the Umbrella chart run there. Others set `run-in-toolbox: false`.
 

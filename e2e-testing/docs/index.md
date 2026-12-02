@@ -41,7 +41,8 @@ Today you write the first one for your product.
 %%{init: {"flowchart": {"rankSpacing": 22, "nodeSpacing": 20}}}%%
 flowchart TD
     A["1 Start"] --> B["2 Your product"] --> H0["3 Hello, TestLab"] --> C["4 Choose your AI"] --> D["5 Build"]
-    D --> E["6 Run"] --> F["7 Repository"] --> G["8 Pull request"] --> H["9 Next"]
+    D --> E["6 Run"] --> F["7 Repository"] -.-> T["8 Toolbox<br/>(optional)"] -.-> G["9 Pull request"]
+    F --> G --> H["10 Next"]
 ```
 
 | | Chapter | Minutes | At the end you have |
@@ -54,8 +55,9 @@ flowchart TD
 | 5 | [Build the test with the assistant](tutorial/05-build-the-test.md) | 15 | A test project that compiles |
 | 6 | [Run it against your connectors](tutorial/06-run-it.md) | 10 | A green run, for the right reasons |
 | 7 | [Add it to your repository](tutorial/07-add-to-repository.md) | 10 | The test and its workflow, committed |
-| 8 | [Link it and open the pull request](tutorial/08-link-and-pull-request.md) | 5 | A pull request with a green check |
-| 9 | [What comes next](tutorial/09-what-comes-next.md) | 5 | A plan for the second test |
+| 8 | [Configure the developer toolbox](tutorial/08-configure-the-toolbox.md) *(optional)* | 10 | A dataspace shaped like your product's: more partners, your own chart |
+| 9 | [Link it and open the pull request](tutorial/09-link-and-pull-request.md) | 5 | A pull request with a green check |
+| 10 | [What comes next](tutorial/10-what-comes-next.md) | 5 | A plan for the second test |
 | | | **about 75** | | |
 
 The minutes are a guide for a team that has done it before. A first-time reader in our dry

@@ -59,7 +59,7 @@ for registering a connector does accept a management address and a key.
 >   connector yourself, before the session. The **SUT Setup** step of the run dialog lists
 >   exactly what is expected, with **Copy** and **Download** for each definition.
 > - **C.** Skip the run in the IDE, and let every team see its green run in GitHub Actions
->   in chapter 8. This always works.
+>   in chapter 9. This always works.
 
 ### 3 · Addresses must be public host names
 

@@ -1,4 +1,4 @@
-<span class="route">Getting Started · chapter 4 of 9 · ● ● ● ● ○ ○ ○ ○ ○</span>
+<span class="route">Getting Started · chapter 4 of 10 · ● ● ● ● ○ ○ ○ ○ ○ ○</span>
 
 # 4 · Choose your AI
 
