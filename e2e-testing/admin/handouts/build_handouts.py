@@ -38,6 +38,7 @@ import argparse
 import html
 import io
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -49,6 +50,7 @@ import yaml
 from jsonschema import Draft202012Validator
 
 HERE = Path(__file__).resolve().parent
+MOCKS = HERE.parent.parent / "mocks"
 CATALOG = HERE.parent.parent / "catalog"
 SPECS = HERE.parent.parent / "specs"
 sys.path.insert(0, str(SPECS))
@@ -121,6 +123,15 @@ def toolbox_needs(spec: dict | None, product: dict) -> str:
 def load_spec(product_id: str) -> dict | None:
     path = SPECS / f"{product_id}.yaml"
     return yaml.safe_load(path.read_text(encoding="utf-8")) if path.is_file() else None
+
+
+def mock_url(base: str | None, product_id: str) -> str:
+    """The address of a product's mock: the mocks host plus the base path its sample TCK uses."""
+    index = MOCKS / product_id / "tck-sample" / "index.yaml"
+    if not base or not index.is_file():
+        return ""
+    match = re.search(r"/mock/" + re.escape(product_id) + r"[^\"\s]*", index.read_text(encoding="utf-8"))
+    return base.rstrip("/") + match.group(0) if match else ""
 
 
 def one_line(text: str) -> str:
@@ -200,9 +211,13 @@ def main() -> None:
         spec = load_spec(product["id"])
         spec_url = inventory["tutorialUrl"].rstrip("/") + f"/specs/{product['id']}/" if spec else ""
         goal = entry.get("scenario") or (one_line(spec["inOneSentence"]) if spec else product["scenario"])
+        mock = mock_url(inventory.get("mocksUrl"), product["id"])
         runs = (
             "Yes: run it in the IDE against the workshop's connector and registry"
             if product["fitsWorkshop"]
+            else f"Yes, against the product's mock at {mock} (Bruno collection: mocks/{product['id']}/bruno); "
+            "later in the developer toolbox with the real product"
+            if mock
             else "Build and compile it here; run it where the product is deployed"
         )
         page = args.out / f"{entry['team']}.html"
