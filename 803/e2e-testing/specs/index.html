@@ -2692,7 +2692,7 @@
 <tr>
 <td><a href="bpn-did-resolution-service/">BPN-DID Resolution Service (BDRS)</a></td>
 <td>A partner is found and its catalog is reached with nothing but its BPN, and it resolves to the right identity.</td>
-<td>3</td>
+<td>5</td>
 <td>Connector, Wallet, BDRS</td>
 <td><img alt="" src="../assets/toolbox/toolbox-app-icon-small.png" style="vertical-align: middle" width="20" /> Yes</td>
 <td>Draft</td>
@@ -2788,7 +2788,7 @@
 <tr>
 <td><a href="sldt-digital-twin-registry/">Digital Twin Registry</a></td>
 <td>A partner finds a twin by its part number and reads it through the owner's connector, and a twin that does not exist is not found.</td>
-<td>3 + 1 optional</td>
+<td>5 + 1 optional</td>
 <td>Connector, Wallet, BDRS, Digital Twin Registry</td>
 <td><img alt="" src="../assets/toolbox/toolbox-app-icon-small.png" style="vertical-align: middle" width="20" /> Yes</td>
 <td>Proven</td>
@@ -2836,7 +2836,7 @@
 <tr>
 <td><a href="tractusx-edc/">Tractus-X EDC (connector)</a></td>
 <td>A partner finds an offer in the catalog, negotiates a contract and gets the data, and without a token it gets nothing.</td>
-<td>3 + 1 optional</td>
+<td>5 + 1 optional</td>
 <td>Connector, Wallet, BDRS</td>
 <td><img alt="" src="../assets/toolbox/toolbox-app-icon-small.png" style="vertical-align: middle" width="20" /> Yes</td>
 <td>Draft</td>
@@ -2844,7 +2844,7 @@
 <tr>
 <td><a href="tractusx-identityhub/">Tractus-X IdentityHub (wallet and IssuerService)</a></td>
 <td>A partner whose wallet holds the right credentials gets the contract, and an offer meant for another company stays invisible to it.</td>
-<td>2</td>
+<td>5</td>
 <td>Connector, Wallet, BDRS</td>
 <td><img alt="" src="../assets/toolbox/toolbox-app-icon-small.png" style="vertical-align: middle" width="20" /> Yes</td>
 <td>Draft</td>
@@ -2996,11 +2996,11 @@
 <td>It proves the data really left the product, unchanged</td>
 </tr>
 <tr>
-<td><strong>Consumer side</strong>: TestLab mocks the provider with known data, waits for the product to take it, and the checks confirm the product got exactly that data</td>
+<td><strong>Consumer side</strong>: TestLab mocks the provider with known data (<code>mock/api</code>, <code>mock/dtr</code>, offered with <code>connector/provider/create_mock_asset</code>), waits for the product to take it (<code>mock/wait/*</code>), and the checks confirm the product got exactly that data</td>
 <td>It proves the product really fetched it, not that it only said so</td>
 </tr>
 <tr>
-<td>Checks look at <strong>content, shape and side effects</strong>: the values sent come back, the answer matches the OpenAPI schema, and a refused call leaves nothing behind</td>
+<td>Checks look at <strong>content, shape and side effects</strong>: the values sent come back, the answer matches the OpenAPI (<code>labs/validate/api_response</code>), and a refused call leaves nothing behind</td>
 <td>A status code alone proves little</td>
 </tr>
 <tr>

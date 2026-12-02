@@ -1429,6 +1429,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#test-4-a-partner-who-knows-only-a-bpn-gets-the-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 4 · A partner who knows only a BPN gets the data
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-5-every-participants-bpn-resolves-to-its-own-connector" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 5 · Every participant's BPN resolves to its own connector
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2885,6 +2907,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#test-4-a-partner-who-knows-only-a-bpn-gets-the-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 4 · A partner who knows only a BPN gets the data
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-5-every-participants-bpn-resolves-to-its-own-connector" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 5 · Every participant's BPN resolves to its own connector
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -3031,10 +3075,12 @@
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>└── tests/
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    ├── bpn_resolves_to_the_provider.yaml
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    ├── catalog_by_bpn.yaml
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    └── unknown_offer_by_bpn_is_not_found.yaml
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>.tractusx                     # e2eTest: tck/e2e
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>.github/workflows/e2e-test.yml
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    ├── unknown_offer_by_bpn_is_not_found.yaml
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    ├── full_exchange_by_bpn.yaml
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    └── both_directory_entries_resolve.yaml
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>.tractusx                     # e2eTest: tck/e2e
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>.github/workflows/e2e-test.yml
 </code></pre></div>
 <table>
 <thead>
@@ -3283,6 +3329,100 @@
 </tr>
 </tbody>
 </table>
+<h3 id="test-4-a-partner-who-knows-only-a-bpn-gets-the-data">Test 4 · A partner who knows only a BPN gets the data<a class="headerlink" href="#test-4-a-partner-who-knows-only-a-bpn-gets-the-data" title="Permanent link">&para;</a></h3>
+<p><code>tests/full_exchange_by_bpn.yaml</code> · id <code>full-exchange-by-bpn</code> · <strong>Journey · Positive</strong></p>
+<p><strong>Proves:</strong> BDRS resolves the BPN to the right DID so that negotiation and transfer succeed end to end, not only the catalog.</p>
+<p><strong>setup</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>What happens</th>
+<th>Step</th>
+<th>Must be true</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Create both policies, an asset behind product_internal_url, and the contract definition.</td>
+<td><code>connector/provider/create_contract_definition</code></td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<p><strong>execution</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>What happens</th>
+<th>Step</th>
+<th>Must be true</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Run catalog, negotiation and transfer from sut_bpnl alone.</td>
+<td><code>connector/consumer/do_dsp_with_bpnl</code></td>
+<td>☐ An agreement id and an EDR token are returned.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Call the data plane with the token.</td>
+<td><code>connector/dataplane/http_request</code></td>
+<td>☐ The answer is 200 and comes from product_internal_url.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>teardown</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>What happens</th>
+<th>Step</th>
+<th>Must be true</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Delete the contract definition, the asset and both policies.</td>
+<td><code>connector/provider/delete_contract_definition</code></td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<h3 id="test-5-every-participants-bpn-resolves-to-its-own-connector">Test 5 · Every participant's BPN resolves to its own connector<a class="headerlink" href="#test-5-every-participants-bpn-resolves-to-its-own-connector" title="Permanent link">&para;</a></h3>
+<p><code>tests/both_directory_entries_resolve.yaml</code> · id <code>both-directory-entries-resolve</code> · <strong>Positive · Contract</strong></p>
+<p><strong>Proves:</strong> The directory holds a correct entry for each participant, not one shared or swapped entry.</p>
+<p><strong>execution</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>What happens</th>
+<th>Step</th>
+<th>Must be true</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Discover the connector for sut_bpnl.</td>
+<td><code>connector/consumer/discover_connector</code></td>
+<td>☐ counter_party_id is infrastructure.sut.connector.participant_id.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Discover the connector for the engine's own BPN.</td>
+<td><code>connector/consumer/discover_connector</code></td>
+<td>☐ counter_party_id is infrastructure.engine.connector.participant_id.<br/>☐ The two addresses differ.</td>
+</tr>
+</tbody>
+</table>
 <h2 id="5-break-it-on-purpose">5 · Break it on purpose<a class="headerlink" href="#5-break-it-on-purpose" title="Permanent link">&para;</a></h2>
 <p>A check that cannot fail proves nothing. Make each change once, see the test go red for this reason, and change it back.</p>
 <table>
@@ -3321,7 +3461,7 @@
 <p>Attach or paste <a href="../bpn-did-resolution-service.yaml">the raw spec</a>, then send:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Build the E2E test project for BPN-DID Resolution Service (BDRS) in tck/e2e, exactly as the spec
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>bpn-did-resolution-service.yaml describes it. The manifest id is bpn-did-resolution-service-e2e; every test
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>file repeats it as namespace. Write the required tests first: bpn_resolves_to_the_provider.yaml, catalog_by_bpn.yaml, unknown_offer_by_bpn_is_not_found.yaml.
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>file repeats it as namespace. Write the required tests first: bpn_resolves_to_the_provider.yaml, catalog_by_bpn.yaml, unknown_offer_by_bpn_is_not_found.yaml, full_exchange_by_bpn.yaml, both_directory_entries_resolve.yaml.
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>Use only the steps the spec names, and look each one up in the block catalog
 <a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>before you write its inputs. Every check in the spec becomes one validate entry.
 <a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>Addresses, BPNs and secrets are variables, never values in a test.
@@ -3333,6 +3473,8 @@
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/bpn_resolves_to_the_provider.yaml</code> is green.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/catalog_by_bpn.yaml</code> is green.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/unknown_offer_by_bpn_is_not_found.yaml</code> is green.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/full_exchange_by_bpn.yaml</code> is green.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/both_directory_entries_resolve.yaml</code> is green.</li>
 </ul>
 <h2 id="sources">Sources<a class="headerlink" href="#sources" title="Permanent link">&para;</a></h2>
 <ul>

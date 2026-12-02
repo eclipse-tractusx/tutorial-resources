@@ -1944,6 +1944,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#test-5-the-products-connector-negotiates-a-partners-offer-and-gets-exactly-its-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 5 · The product's connector negotiates a partner's offer and gets exactly its data
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-6-once-the-partner-retires-the-agreement-the-product-gets-no-more-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 6 · Once the partner retires the agreement, the product gets no more data
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2907,6 +2929,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#test-5-the-products-connector-negotiates-a-partners-offer-and-gets-exactly-its-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 5 · The product's connector negotiates a partner's offer and gets exactly its data
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-6-once-the-partner-retires-the-agreement-the-product-gets-no-more-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 6 · Once the partner retires the agreement, the product gets no more data
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -3056,10 +3100,12 @@
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    ├── partner_pulls_data.yaml
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    ├── unknown_offer_is_not_found.yaml
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    ├── no_token_no_data.yaml
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    └── offer_carries_the_policy.yaml   (optional)
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>.tractusx                     # e2eTest: tck/e2e
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>.github/workflows/e2e-test.yml
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    ├── offer_carries_the_policy.yaml   (optional)
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    ├── product_consumes_from_partner.yaml
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    └── retired_agreement_stops_data.yaml
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>.tractusx                     # e2eTest: tck/e2e
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>.github/workflows/e2e-test.yml
 </code></pre></div>
 <table>
 <thead>
@@ -3169,7 +3215,7 @@
 <h2 id="4-the-tests">4 · The tests<a class="headerlink" href="#4-the-tests" title="Permanent link">&para;</a></h2>
 <p>Every row is one step. Every ☐ is one <code>validate</code> entry. The step names are TestLab's own: look each one up in the IDE's block catalog for its inputs.</p>
 <h3 id="test-1-a-partner-finds-the-offer-negotiates-a-contract-and-gets-the-data">Test 1 · A partner finds the offer, negotiates a contract and gets the data<a class="headerlink" href="#test-1-a-partner-finds-the-offer-negotiates-a-contract-and-gets-the-data" title="Permanent link">&para;</a></h3>
-<p><code>tests/partner_pulls_data.yaml</code> · id <code>partner-pulls-data</code> · <strong>Journey · Positive</strong></p>
+<p><code>tests/partner_pulls_data.yaml</code> · id <code>partner-pulls-data</code> · <strong>Journey · Positive</strong> · <strong>Product as provider</strong></p>
 <p><strong>Proves:</strong> The whole exchange works between two companies: catalog, negotiation, transfer and the call with the token.</p>
 <p><strong>setup</strong></p>
 <table>
@@ -3229,7 +3275,7 @@
 <td>2</td>
 <td>Call GET /api on the data plane with the token. The echo service answers with the request it received, as JSON.</td>
 <td><code>connector/dataplane/http_request</code></td>
-<td>☐ The answer is 200.<br/>☐ The field method in the body is GET.</td>
+<td>☐ The answer is 200.<br/>☐ The field method in the body is GET.<br/>☐ The path the echo service received is /api: the data plane forwarded the call unchanged.</td>
 </tr>
 </tbody>
 </table>
@@ -3293,7 +3339,7 @@
 </tbody>
 </table>
 <h3 id="test-3-the-data-plane-refuses-a-call-without-a-token">Test 3 · The data plane refuses a call without a token<a class="headerlink" href="#test-3-the-data-plane-refuses-a-call-without-a-token" title="Permanent link">&para;</a></h3>
-<p><code>tests/no_token_no_data.yaml</code> · id <code>no-token-no-data</code> · <strong>Negative</strong></p>
+<p><code>tests/no_token_no_data.yaml</code> · id <code>no-token-no-data</code> · <strong>Negative</strong> · <strong>Product as provider</strong></p>
 <p><strong>Proves:</strong> Data only flows under a contract. A caller without a token is turned away.</p>
 <p><strong>setup</strong></p>
 <table>
@@ -3359,7 +3405,7 @@
 </tbody>
 </table>
 <h3 id="test-4-the-offer-in-the-catalog-carries-the-usage-policy-optional">Test 4 · The offer in the catalog carries the usage policy (optional)<a class="headerlink" href="#test-4-the-offer-in-the-catalog-carries-the-usage-policy-optional" title="Permanent link">&para;</a></h3>
-<p><code>tests/offer_carries_the_policy.yaml</code> · id <code>offer-carries-the-policy</code> · <strong>Contract</strong></p>
+<p><code>tests/offer_carries_the_policy.yaml</code> · id <code>offer-carries-the-policy</code> · <strong>Contract</strong> · <strong>Product as provider</strong></p>
 <p><strong>Proves:</strong> A partner sees the rules of an offer before it signs, exactly as the provider set them.</p>
 <p><strong>setup</strong></p>
 <table>
@@ -3418,6 +3464,174 @@
 </tr>
 </tbody>
 </table>
+<h3 id="test-5-the-products-connector-negotiates-a-partners-offer-and-gets-exactly-its-data">Test 5 · The product's connector negotiates a partner's offer and gets exactly its data<a class="headerlink" href="#test-5-the-products-connector-negotiates-a-partners-offer-and-gets-exactly-its-data" title="Permanent link">&para;</a></h3>
+<p><code>tests/product_consumes_from_partner.yaml</code> · id <code>product-consumes-from-partner</code> · <strong>Journey · Positive</strong> · <strong>Product as consumer</strong></p>
+<p><strong>Proves:</strong> The connector works as a consumer too: it finds TestLab's offer, negotiates, transfers, and the call really arrives at the partner's backend.</p>
+<p><strong>setup</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>What happens</th>
+<th>Step</th>
+<th>Must be true</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Register a mock backend that answers GET /parts/{id} with a known JSON body.</td>
+<td><code>mock/api</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Offer the mock as an asset on TestLab's connector, under an access and a usage policy.</td>
+<td><code>connector/provider/create_mock_asset</code></td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<p><strong>execution</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>What happens</th>
+<th>Step</th>
+<th>Must be true</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>POST /v3/catalog/request on the system under test's management API (infrastructure.sut.connector), with TestLab's DSP address and BPN, filtered to the mock asset id.</td>
+<td><code>http/http_request</code></td>
+<td>☐ The answer is 200.<br/>☐ Exactly one dataset is returned, with the mock asset id and an offer.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>POST /v3/edrs on the system under test's management API (infrastructure.sut.connector) with that offer, to negotiate and start the transfer in one call.</td>
+<td><code>http/http_request</code></td>
+<td>☐ The answer is 200 with a negotiation id.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>GET the EDR for the asset until it is there, at most 2 minutes.</td>
+<td><code>flow/retry</code></td>
+<td>☐ An EDR with a data plane URL and a token is returned.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Call the data plane with the token, on path /parts/42.</td>
+<td><code>connector/dataplane/http_request</code></td>
+<td>☐ The answer is 200.<br/>☐ The body is exactly the known JSON the mock answers with.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Wait for the call to arrive at the mock through TestLab's data plane.</td>
+<td><code>mock/wait/dataplane/http_request</code></td>
+<td>☐ Exactly one call arrived.<br/>☐ It is GET /parts/42: the product really fetched the data, through the connectors, not around them.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>teardown</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>What happens</th>
+<th>Step</th>
+<th>Must be true</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Delete the mock asset, its contract definition and policies.</td>
+<td><code>connector/provider/delete_asset</code></td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<h3 id="test-6-once-the-partner-retires-the-agreement-the-product-gets-no-more-data">Test 6 · Once the partner retires the agreement, the product gets no more data<a class="headerlink" href="#test-6-once-the-partner-retires-the-agreement-the-product-gets-no-more-data" title="Permanent link">&para;</a></h3>
+<p><code>tests/retired_agreement_stops_data.yaml</code> · id <code>retired-agreement-stops-data</code> · <strong>Negative</strong> · <strong>Product as consumer</strong></p>
+<p><strong>Proves:</strong> A provider can stop a contract, and the consumer's old token stops working.</p>
+<p><strong>setup</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>What happens</th>
+<th>Step</th>
+<th>Must be true</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Offer the mock as in product_consumes_from_partner.yaml.</td>
+<td><code>connector/provider/create_mock_asset</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Negotiate and fetch once through the product's connector, as in that test.</td>
+<td><code>http/http_request</code></td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<p><strong>execution</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>What happens</th>
+<th>Step</th>
+<th>Must be true</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Retire the agreement on TestLab's connector.</td>
+<td><code>connector/provider/retire_contract_agreement</code></td>
+<td>☐ The agreement is retired.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Call the data plane again with the product's token.</td>
+<td><code>connector/dataplane/http_request</code></td>
+<td>☐ The answer is 4XX, never 200.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Wait 10 seconds for calls at the mock.</td>
+<td><code>mock/wait/dataplane/http_request</code></td>
+<td>☐ No new call arrived after the retirement.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>teardown</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>What happens</th>
+<th>Step</th>
+<th>Must be true</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Delete the mock asset, its contract definition and policies.</td>
+<td><code>connector/provider/delete_asset</code></td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
 <h2 id="5-break-it-on-purpose">5 · Break it on purpose<a class="headerlink" href="#5-break-it-on-purpose" title="Permanent link">&para;</a></h2>
 <p>A check that cannot fail proves nothing. Make each change once, see the test go red for this reason, and change it back.</p>
 <table>
@@ -3461,7 +3675,7 @@
 <p>Attach or paste <a href="../tractusx-edc.yaml">the raw spec</a>, then send:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Build the E2E test project for Tractus-X EDC (connector) in tck/e2e, exactly as the spec
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>tractusx-edc.yaml describes it. The manifest id is tractusx-edc-e2e; every test
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>file repeats it as namespace. Write the required tests first: partner_pulls_data.yaml, unknown_offer_is_not_found.yaml, no_token_no_data.yaml.
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>file repeats it as namespace. Write the required tests first: partner_pulls_data.yaml, unknown_offer_is_not_found.yaml, no_token_no_data.yaml, product_consumes_from_partner.yaml, retired_agreement_stops_data.yaml.
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>Use only the steps the spec names, and look each one up in the block catalog
 <a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>before you write its inputs. Every check in the spec becomes one validate entry.
 <a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>Addresses, BPNs and secrets are variables, never values in a test.
@@ -3473,6 +3687,8 @@
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/partner_pulls_data.yaml</code> is green.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/unknown_offer_is_not_found.yaml</code> is green.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/no_token_no_data.yaml</code> is green.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/product_consumes_from_partner.yaml</code> is green.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/retired_agreement_stops_data.yaml</code> is green.</li>
 </ul>
 <h2 id="sources">Sources<a class="headerlink" href="#sources" title="Permanent link">&para;</a></h2>
 <ul>

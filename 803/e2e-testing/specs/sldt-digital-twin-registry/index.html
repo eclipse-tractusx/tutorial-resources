@@ -1524,6 +1524,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#test-5-a-twin-the-owner-deletes-is-gone-for-the-partner-too" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 5 · A twin the owner deletes is gone for the partner too
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-6-the-registrys-answers-match-its-openapi-success-and-error-alike" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 6 · The registry's answers match its OpenAPI, success and error alike
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2907,6 +2929,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#test-5-a-twin-the-owner-deletes-is-gone-for-the-partner-too" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 5 · A twin the owner deletes is gone for the partner too
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-6-the-registrys-answers-match-its-openapi-success-and-error-alike" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 6 · The registry's answers match its OpenAPI, success and error alike
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -3056,12 +3100,14 @@
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>│   ├── register_and_read.yaml
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>│   ├── partner_reads_through_connector.yaml
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>│   ├── unknown_twin_is_not_found.yaml
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>│   └── hidden_twin_stays_hidden.yaml   (optional)
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>└── schemas/
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    └── shell_descriptor.json
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>.tractusx                     # e2eTest: tck/e2e
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>.github/workflows/e2e-test.yml
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>│   ├── hidden_twin_stays_hidden.yaml   (optional)
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>│   ├── deleted_twin_disappears.yaml
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>│   └── lookup_answer_matches_the_api.yaml
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>└── schemas/
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    └── shell_descriptor.json
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>.tractusx                     # e2eTest: tck/e2e
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>.github/workflows/e2e-test.yml
 </code></pre></div>
 <table>
 <thead>
@@ -3254,7 +3300,7 @@
 </tbody>
 </table>
 <h3 id="test-2-a-partner-finds-and-reads-the-twin-through-the-owners-connector">Test 2 · A partner finds and reads the twin through the owner's connector<a class="headerlink" href="#test-2-a-partner-finds-and-reads-the-twin-through-the-owners-connector" title="Permanent link">&para;</a></h3>
-<p><code>tests/partner_reads_through_connector.yaml</code> · id <code>partner-reads-through-connector</code> · <strong>Journey · Positive · Contract</strong></p>
+<p><code>tests/partner_reads_through_connector.yaml</code> · id <code>partner-reads-through-connector</code> · <strong>Journey · Positive · Contract</strong> · <strong>Product as provider</strong></p>
 <p><strong>Proves:</strong> A partner who knows nothing but a part number reaches the right twin through the dataspace.</p>
 <p><strong>setup</strong></p>
 <table>
@@ -3402,7 +3448,7 @@
 </tbody>
 </table>
 <h3 id="test-4-a-twin-the-partner-may-not-see-is-not-in-its-lookup-optional">Test 4 · A twin the partner may not see is not in its lookup (optional)<a class="headerlink" href="#test-4-a-twin-the-partner-may-not-see-is-not-in-its-lookup-optional" title="Permanent link">&para;</a></h3>
-<p><code>tests/hidden_twin_stays_hidden.yaml</code> · id <code>hidden-twin-stays-hidden</code> · <strong>Negative</strong></p>
+<p><code>tests/hidden_twin_stays_hidden.yaml</code> · id <code>hidden-twin-stays-hidden</code> · <strong>Negative</strong> · <strong>Product as provider</strong></p>
 <p><strong>Proves:</strong> The registry only shows a partner the part numbers that were shared with its BPN.</p>
 <p><strong>setup</strong></p>
 <table>
@@ -3473,6 +3519,186 @@
 </tr>
 </tbody>
 </table>
+<h3 id="test-5-a-twin-the-owner-deletes-is-gone-for-the-partner-too">Test 5 · A twin the owner deletes is gone for the partner too<a class="headerlink" href="#test-5-a-twin-the-owner-deletes-is-gone-for-the-partner-too" title="Permanent link">&para;</a></h3>
+<p><code>tests/deleted_twin_disappears.yaml</code> · id <code>deleted-twin-disappears</code> · <strong>Journey · Negative</strong> · <strong>Product as provider</strong></p>
+<p><strong>Proves:</strong> Deleting a twin really takes it out of the dataspace, not only out of the owner's view.</p>
+<p><strong>setup</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>What happens</th>
+<th>Step</th>
+<th>Must be true</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Create both policies, the asset and the contract definition, as in test 2.</td>
+<td><code>connector/provider/create_policy</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Register a twin whose customerPartId is visible to engine_bpnl.</td>
+<td><code>digital-twin-registry/provider/wizard/create_shell_descriptor</code></td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<p><strong>execution</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>What happens</th>
+<th>Step</th>
+<th>Must be true</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>As the partner, negotiate access to the registry.</td>
+<td><code>connector/discover/digital-twin-registry/auth</code></td>
+<td>☐ A data plane URL and an EDR token are returned.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Look the twin up by its part number.</td>
+<td><code>digital-twin-registry/consumer/dataplane/lookup_shell</code></td>
+<td>☐ Exactly one shell id is returned, and it is the twin registered in setup.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>As the owner, delete the twin.</td>
+<td><code>digital-twin-registry/provider/delete_shell_descriptor</code></td>
+<td>☐ The registry answers 204.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>As the owner, read the twin back.</td>
+<td><code>digital-twin-registry/provider/get_shell_descriptor</code></td>
+<td>☐ The registry answers 404.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>As the partner, look the part number up again with the same token.</td>
+<td><code>digital-twin-registry/consumer/dataplane/lookup_shell</code></td>
+<td>☐ The list of shell ids is empty.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>teardown</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>What happens</th>
+<th>Step</th>
+<th>Must be true</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Delete the contract definition, the asset and both policies.</td>
+<td><code>connector/provider/delete_contract_definition</code></td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<h3 id="test-6-the-registrys-answers-match-its-openapi-success-and-error-alike">Test 6 · The registry's answers match its OpenAPI, success and error alike<a class="headerlink" href="#test-6-the-registrys-answers-match-its-openapi-success-and-error-alike" title="Permanent link">&para;</a></h3>
+<p><code>tests/lookup_answer_matches_the_api.yaml</code> · id <code>lookup-answer-matches-the-api</code> · <strong>Contract</strong> · <strong>Product as provider</strong></p>
+<p><strong>Proves:</strong> A partner's client can rely on the documented shape: every field, status and content type is as the AAS API says.</p>
+<p><strong>setup</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>What happens</th>
+<th>Step</th>
+<th>Must be true</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Create both policies, the asset, the contract definition and a twin visible to engine_bpnl, as in test 2.</td>
+<td><code>digital-twin-registry/provider/wizard/create_shell_descriptor</code></td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<p><strong>execution</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>What happens</th>
+<th>Step</th>
+<th>Must be true</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Negotiate access to the registry, as in test 2.</td>
+<td><code>connector/discover/digital-twin-registry/auth</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Read the twin registered in setup through the data plane.</td>
+<td><code>digital-twin-registry/consumer/dataplane/get_shell_descriptor</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Check the answer against the registry's OpenAPI.</td>
+<td><code>labs/validate/api_response</code></td>
+<td>☐ The status is documented and is 200.<br/>☐ The content type is documented.<br/>☐ The body validates against the documented schema.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Read an id the registry never held.</td>
+<td><code>connector/dataplane/http_request</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Check that error answer against the OpenAPI.</td>
+<td><code>labs/validate/api_response</code></td>
+<td>☐ The status is 404 and documented.<br/>☐ The error body validates against the documented error schema.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>teardown</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>What happens</th>
+<th>Step</th>
+<th>Must be true</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Delete the twin.</td>
+<td><code>digital-twin-registry/provider/delete_shell_descriptor</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Delete the contract definition, the asset and both policies.</td>
+<td><code>connector/provider/delete_contract_definition</code></td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
 <h2 id="5-break-it-on-purpose">5 · Break it on purpose<a class="headerlink" href="#5-break-it-on-purpose" title="Permanent link">&para;</a></h2>
 <p>A check that cannot fail proves nothing. Make each change once, see the test go red for this reason, and change it back.</p>
 <table>
@@ -3511,12 +3737,13 @@
 <ul>
 <li>Submodel data itself. The registry only points at it; reading it is a test for the submodel server.</li>
 <li>Paging through many twins.</li>
+<li>A consumer side: the registry only provides. Partners' registries are TestLab's concern, through mock/dtr.</li>
 </ul>
 <h2 id="8-give-it-to-your-assistant">8 · Give it to your assistant<a class="headerlink" href="#8-give-it-to-your-assistant" title="Permanent link">&para;</a></h2>
 <p>Attach or paste <a href="../sldt-digital-twin-registry.yaml">the raw spec</a>, then send:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Build the E2E test project for Digital Twin Registry in tck/e2e, exactly as the spec
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>sldt-digital-twin-registry.yaml describes it. The manifest id is digital-twin-registry-e2e; every test
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>file repeats it as namespace. Write the required tests first: register_and_read.yaml, partner_reads_through_connector.yaml, unknown_twin_is_not_found.yaml.
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>file repeats it as namespace. Write the required tests first: register_and_read.yaml, partner_reads_through_connector.yaml, unknown_twin_is_not_found.yaml, deleted_twin_disappears.yaml, lookup_answer_matches_the_api.yaml.
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>Use only the steps the spec names, and look each one up in the block catalog
 <a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>before you write its inputs. Every check in the spec becomes one validate entry.
 <a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>Addresses, BPNs and secrets are variables, never values in a test.
@@ -3528,6 +3755,8 @@
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/register_and_read.yaml</code> is green.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/partner_reads_through_connector.yaml</code> is green.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/unknown_twin_is_not_found.yaml</code> is green.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/deleted_twin_disappears.yaml</code> is green.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/lookup_answer_matches_the_api.yaml</code> is green.</li>
 </ul>
 <h2 id="sources">Sources<a class="headerlink" href="#sources" title="Permanent link">&para;</a></h2>
 <ul>

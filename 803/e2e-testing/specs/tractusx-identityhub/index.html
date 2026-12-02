@@ -1950,6 +1950,39 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#test-3-an-offer-restricted-to-the-partners-bpn-is-visible-to-the-partner" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 3 · An offer restricted to the partner's BPN is visible to the partner
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-4-a-usage-policy-that-needs-a-credential-the-partner-lacks-blocks-the-contract" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 4 · A usage policy that needs a credential the partner lacks blocks the contract
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-5-the-products-wallet-gets-its-company-a-partners-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 5 · The product's wallet gets its company a partner's data
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2863,6 +2896,39 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#test-3-an-offer-restricted-to-the-partners-bpn-is-visible-to-the-partner" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 3 · An offer restricted to the partner's BPN is visible to the partner
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-4-a-usage-policy-that-needs-a-credential-the-partner-lacks-blocks-the-contract" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 4 · A usage policy that needs a credential the partner lacks blocks the contract
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-5-the-products-wallet-gets-its-company-a-partners-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 5 · The product's wallet gets its company a partner's data
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -3009,10 +3075,13 @@
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>├── index.yaml                # the manifest
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>└── tests/
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    ├── credentials_open_the_contract.yaml
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    └── offer_for_another_company_is_hidden.yaml
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>.tractusx                     # e2eTest: tck/e2e
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>.github/workflows/e2e-test.yml
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    ├── offer_for_another_company_is_hidden.yaml
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    ├── offer_for_the_partner_is_visible.yaml
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    ├── missing_credential_blocks_the_contract.yaml
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    └── product_wallet_opens_partner_offer.yaml
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>.tractusx                     # e2eTest: tck/e2e
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>.github/workflows/e2e-test.yml
 </code></pre></div>
 <table>
 <thead>
@@ -3129,7 +3198,7 @@
 <h2 id="4-the-tests">4 · The tests<a class="headerlink" href="#4-the-tests" title="Permanent link">&para;</a></h2>
 <p>Every row is one step. Every ☐ is one <code>validate</code> entry. The step names are TestLab's own: look each one up in the IDE's block catalog for its inputs.</p>
 <h3 id="test-1-the-partners-credentials-are-accepted-and-the-contract-is-agreed">Test 1 · The partner's credentials are accepted and the contract is agreed<a class="headerlink" href="#test-1-the-partners-credentials-are-accepted-and-the-contract-is-agreed" title="Permanent link">&para;</a></h3>
-<p><code>tests/credentials_open_the_contract.yaml</code> · id <code>credentials-open-the-contract</code> · <strong>Journey · Positive</strong></p>
+<p><code>tests/credentials_open_the_contract.yaml</code> · id <code>credentials-open-the-contract</code> · <strong>Journey · Positive</strong> · <strong>Product as provider</strong></p>
 <p><strong>Proves:</strong> Wallet, credentials and the policy check work together. Without them no contract is agreed.</p>
 <p><strong>setup</strong></p>
 <table>
@@ -3185,6 +3254,12 @@
 <td><code>connector/consumer/pull_data_filtered</code></td>
 <td>☐ The asset id is the one created in setup.<br/>☐ An agreement id is returned.<br/>☐ An EDR token is returned.</td>
 </tr>
+<tr>
+<td>2</td>
+<td>Call the data plane with the token.</td>
+<td><code>connector/dataplane/http_request</code></td>
+<td>☐ The answer is 200.<br/>☐ The echo body shows the call the partner made: the data came through under the agreement.</td>
+</tr>
 </tbody>
 </table>
 <p><strong>teardown</strong></p>
@@ -3225,7 +3300,7 @@
 </tbody>
 </table>
 <h3 id="test-2-an-offer-meant-for-another-bpn-is-not-in-the-partners-catalog">Test 2 · An offer meant for another BPN is not in the partner's catalog<a class="headerlink" href="#test-2-an-offer-meant-for-another-bpn-is-not-in-the-partners-catalog" title="Permanent link">&para;</a></h3>
-<p><code>tests/offer_for_another_company_is_hidden.yaml</code> · id <code>offer-for-another-company-is-hidden</code> · <strong>Negative</strong></p>
+<p><code>tests/offer_for_another_company_is_hidden.yaml</code> · id <code>offer-for-another-company-is-hidden</code> · <strong>Negative</strong> · <strong>Product as provider</strong></p>
 <p><strong>Proves:</strong> The provider reads the partner's identity from its credentials and hides what is not meant for it.</p>
 <p><strong>setup</strong></p>
 <table>
@@ -3296,6 +3371,228 @@
 </tr>
 </tbody>
 </table>
+<h3 id="test-3-an-offer-restricted-to-the-partners-bpn-is-visible-to-the-partner">Test 3 · An offer restricted to the partner's BPN is visible to the partner<a class="headerlink" href="#test-3-an-offer-restricted-to-the-partners-bpn-is-visible-to-the-partner" title="Permanent link">&para;</a></h3>
+<p><code>tests/offer_for_the_partner_is_visible.yaml</code> · id <code>offer-for-the-partner-is-visible</code> · <strong>Positive · Contract</strong> · <strong>Product as provider</strong></p>
+<p><strong>Proves:</strong> The BPN the provider reads from the partner's membership credential is the right one: an offer for exactly that BPN shows up.</p>
+<p><strong>setup</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>What happens</th>
+<th>Step</th>
+<th>Must be true</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Create an access policy that allows only engine_bpnl, and the usage policy.</td>
+<td><code>connector/provider/create_policy</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Create an asset with id tractusx-identityhub-e2e-partner-asset.</td>
+<td><code>connector/provider/create_asset</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Publish the offer under both policies.</td>
+<td><code>connector/provider/create_contract_definition</code></td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<p><strong>execution</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>What happens</th>
+<th>Step</th>
+<th>Must be true</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>As the partner, ask the catalog for the asset by its id.</td>
+<td><code>connector/consumer/query_catalog_by_asset_id</code></td>
+<td>☐ Exactly one dataset is returned.<br/>☐ Its asset id is tractusx-identityhub-e2e-partner-asset.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>teardown</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>What happens</th>
+<th>Step</th>
+<th>Must be true</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Delete the contract definition, the asset and both policies.</td>
+<td><code>connector/provider/delete_contract_definition</code></td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<h3 id="test-4-a-usage-policy-that-needs-a-credential-the-partner-lacks-blocks-the-contract">Test 4 · A usage policy that needs a credential the partner lacks blocks the contract<a class="headerlink" href="#test-4-a-usage-policy-that-needs-a-credential-the-partner-lacks-blocks-the-contract" title="Permanent link">&para;</a></h3>
+<p><code>tests/missing_credential_blocks_the_contract.yaml</code> · id <code>missing-credential-blocks-the-contract</code> · <strong>Negative</strong> · <strong>Product as provider</strong></p>
+<p><strong>Proves:</strong> The policy check really reads the partner's credentials: without the required one, no agreement and no token.</p>
+<p><strong>setup</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>What happens</th>
+<th>Step</th>
+<th>Must be true</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Create the access policy, and a usage policy that requires a framework agreement credential the toolbox does not issue to the partner.</td>
+<td><code>connector/provider/create_policy</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Create an asset and publish it under both policies.</td>
+<td><code>connector/provider/create_contract_definition</code></td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<p><strong>execution</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>What happens</th>
+<th>Step</th>
+<th>Must be true</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>As the partner, negotiate and start the transfer.</td>
+<td><code>connector/consumer/pull_data_filtered</code></td>
+<td>☐ The negotiation ends TERMINATED, or the step reports it failed.<br/>☐ No agreement id and no EDR token are returned.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>teardown</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>What happens</th>
+<th>Step</th>
+<th>Must be true</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Delete the contract definition, the asset and both policies.</td>
+<td><code>connector/provider/delete_contract_definition</code></td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<h3 id="test-5-the-products-wallet-gets-its-company-a-partners-data">Test 5 · The product's wallet gets its company a partner's data<a class="headerlink" href="#test-5-the-products-wallet-gets-its-company-a-partners-data" title="Permanent link">&para;</a></h3>
+<p><code>tests/product_wallet_opens_partner_offer.yaml</code> · id <code>product-wallet-opens-partner-offer</code> · <strong>Journey · Positive</strong> · <strong>Product as consumer</strong></p>
+<p><strong>Proves:</strong> The wallet works on the consumer side too: its credentials satisfy TestLab's membership policy and the data arrives.</p>
+<p><strong>setup</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>What happens</th>
+<th>Step</th>
+<th>Must be true</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Register a mock backend with a known JSON body.</td>
+<td><code>mock/api</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Offer it on TestLab's connector under a membership access policy and the usage policy.</td>
+<td><code>connector/provider/create_mock_asset</code></td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<p><strong>execution</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>What happens</th>
+<th>Step</th>
+<th>Must be true</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>POST /v3/edrs on the system under test's management API (infrastructure.sut.connector) for the mock asset at TestLab's DSP address.</td>
+<td><code>http/http_request</code></td>
+<td>☐ The answer is 200.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>GET the EDR until it is there, at most 2 minutes.</td>
+<td><code>flow/retry</code></td>
+<td>☐ An EDR with a token is returned: the provider accepted the product's credentials.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Call the data plane with the token.</td>
+<td><code>connector/dataplane/http_request</code></td>
+<td>☐ The body is exactly the mock's known JSON.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Wait for the call at the mock.</td>
+<td><code>mock/wait/dataplane/http_request</code></td>
+<td>☐ Exactly one call arrived through TestLab's data plane.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>teardown</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>What happens</th>
+<th>Step</th>
+<th>Must be true</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Delete the mock asset, its contract definition and policies.</td>
+<td><code>connector/provider/delete_asset</code></td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
 <h2 id="5-break-it-on-purpose">5 · Break it on purpose<a class="headerlink" href="#5-break-it-on-purpose" title="Permanent link">&para;</a></h2>
 <p>A check that cannot fail proves nothing. Make each change once, see the test go red for this reason, and change it back.</p>
 <table>
@@ -3328,13 +3625,13 @@
 <h2 id="7-not-in-this-spec">7 · Not in this spec<a class="headerlink" href="#7-not-in-this-spec" title="Permanent link">&para;</a></h2>
 <ul>
 <li>The wallet's own APIs (creating participants, storing credentials). The toolbox does that before the tests run.</li>
-<li>Issuing a credential during the test.</li>
+<li>Issuing a credential during the test: the toolbox issues them before the run.</li>
 </ul>
 <h2 id="8-give-it-to-your-assistant">8 · Give it to your assistant<a class="headerlink" href="#8-give-it-to-your-assistant" title="Permanent link">&para;</a></h2>
 <p>Attach or paste <a href="../tractusx-identityhub.yaml">the raw spec</a>, then send:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Build the E2E test project for Tractus-X IdentityHub (wallet and IssuerService) in tck/e2e, exactly as the spec
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>tractusx-identityhub.yaml describes it. The manifest id is tractusx-identityhub-e2e; every test
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>file repeats it as namespace. Write the required tests first: credentials_open_the_contract.yaml, offer_for_another_company_is_hidden.yaml.
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>file repeats it as namespace. Write the required tests first: credentials_open_the_contract.yaml, offer_for_another_company_is_hidden.yaml, offer_for_the_partner_is_visible.yaml, missing_credential_blocks_the_contract.yaml, product_wallet_opens_partner_offer.yaml.
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>Use only the steps the spec names, and look each one up in the block catalog
 <a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>before you write its inputs. Every check in the spec becomes one validate entry.
 <a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>Addresses, BPNs and secrets are variables, never values in a test.
@@ -3345,6 +3642,9 @@
 <ul class="task-list">
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/credentials_open_the_contract.yaml</code> is green.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/offer_for_another_company_is_hidden.yaml</code> is green.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/offer_for_the_partner_is_visible.yaml</code> is green.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/missing_credential_blocks_the_contract.yaml</code> is green.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/product_wallet_opens_partner_offer.yaml</code> is green.</li>
 </ul>
 <h2 id="sources">Sources<a class="headerlink" href="#sources" title="Permanent link">&para;</a></h2>
 <ul>
