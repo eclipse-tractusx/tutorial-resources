@@ -14,6 +14,7 @@ gets which product, what to print, and the session itself.
 | [Assign products](assign.md) | Decide which team works on which product |
 | [Handouts](handouts.md) | Print one page per team from the catalog, the assignments and your connector list |
 | [Run of show](run-of-show.md) | Run the session, minute by minute |
+| [Community Days 2026](community-days-2026.md) | The addresses, teams and accounts at ARENA2036, 3–4 December 2026 |
 
 ## What a team needs in the room
 
@@ -75,10 +76,10 @@ From a laptop on the **venue's guest network**:
 
 | Decision | Default used in this kit |
 | --- | --- |
-| Address of the IDE at ARENA2036 | Placeholder `https://ide.example.org` |
-| Team list | Five invented teams in `catalog/assignments.json` |
-| One connector pair per team, or one shared pair | One pair per team |
-| Whether participants get personal accounts | One account per team |
+| Address of the IDE at ARENA2036 | `https://test-suite-txcd.test.tractus-x.com`. See [Community Days 2026](community-days-2026.md). |
+| Team list | 27 teams, nine per session, in `catalog/assignments.json` |
+| One connector pair per team, or one shared pair | One shared pair: ARENA2036's `AI-Test-Dev-2` (your side) and `AI-Test-Dev-1` (partner side) |
+| Whether participants get personal accounts | One account per team, one organization per team |
 
 ---
 

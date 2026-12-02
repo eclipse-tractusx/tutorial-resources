@@ -29,6 +29,12 @@ You win when your pull request shows a green check.
 
 6. Raise your hand if a box on the handout is empty. Do not start without it.
 
+> [!NOTE]
+> **At the Tractus-X Community Days 2026, ARENA2036.** The IDE is the workshop's Test Suite,
+> <https://test-suite-txcd.test.tractus-x.com>. Sign in with the account in box **B**: the
+> first sign-in asks you to accept the privacy policy. One account per team; every
+> teammate may sign in with it.
+
 ## You should now see
 
 A handout like this one, with your team's values in every box.

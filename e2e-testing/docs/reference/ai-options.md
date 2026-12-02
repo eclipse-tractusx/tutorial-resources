@@ -94,7 +94,7 @@ The limits:
     ```
 
     ```bash
-    OLLAMA_ORIGINS="https://ide.example.org" OLLAMA_CONTEXT_LENGTH=8192 ollama serve
+    OLLAMA_ORIGINS="https://test-suite-txcd.test.tractus-x.com" OLLAMA_CONTEXT_LENGTH=8192 ollama serve
     ```
 
 3. In the IDE: **Ask AI** › **Local / self-hosted LLM** › **Connect**. Pick your model.
