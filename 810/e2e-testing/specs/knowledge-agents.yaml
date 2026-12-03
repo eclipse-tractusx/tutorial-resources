@@ -1,0 +1,146 @@
+# SPDX-FileCopyrightText: 2026 Contributors to the Eclipse Foundation
+# SPDX-License-Identifier: Apache-2.0
+#
+# E2E test spec. Rendered to docs/specs/knowledge-agents.md by
+# specs/build_specs.py. Edit this file, not the page.
+
+$schema: ./spec.schema.json
+product: knowledge-agents
+specVersion: '1.0'
+status: draft
+statusNote: >-
+  Not run yet. Connectors built with the agent extensions and a provisioning agent are not in
+  the workshop environment. Build and compile it in the workshop; run it where the product is
+  deployed. Check each path against the OpenAPI of the release you test.
+inOneSentence: >-
+  A federated SPARQL query sent to the consumer's agent is answered with data from the provider's
+  graph, and a malformed query is refused.
+whatItDoes: >-
+  Knowledge Agents let partners ask questions across companies in SPARQL: the consumer's agent
+  splits the query, sends the parts as skills through the connectors, and joins the answers.
+journey:
+  yourSide: The provider's connector with the agent plane and a provisioning agent
+  partnerSide: The consumer's agent, where the query starts
+  moves:
+  - The provider offers a graph asset.
+  - The consumer sends a SPARQL query to its agent.
+  - The answer contains bindings from the provider's graph.
+  - A malformed query is refused.
+tck:
+  id: knowledge-agents-e2e
+  folder: tck/e2e
+  standards: []
+  infrastructure:
+    engine:
+    - connector
+    sut:
+    - connector
+  runsInWorkshop: false
+  toolbox:
+    needs: [connector, wallet, bdrs]
+    note: >-
+      Connectors built with the agent plane, and a provisioning agent.
+  workflow:
+    runInToolbox: false
+    note: >-
+      Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.
+  variables:
+  - id: agent_url
+    kind: input
+    scope: sut
+    what: SPARQL endpoint of the consumer's agent.
+    example: https://consumer-agent.example.org/api/agent
+  - id: agent_api_key
+    kind: input
+    scope: engine
+    what: API key of the agent endpoint. Supplied at run time.
+  schemas:
+  - id: sparql_results
+    file: sparql_results.json
+    what: 'SPARQL 1.1 JSON results: bindings for SELECT, a boolean for ASK.'
+    copyFrom: schemas/sparql_results.json
+tests:
+- file: federated_query.yaml
+  id: federated-query
+  name: A federated query is answered
+  kinds:
+  - journey
+  - positive
+  - contract
+  proves: A question crosses the dataspace and comes back with the partner's facts.
+  side: consumer
+  execution:
+  - do: >-
+      POST a SELECT query (application/sparql-query) that asks the provider's graph for one part.
+    step: http/http_request
+    check:
+    - The answer is 200 in application/sparql-results+json.
+    - Exactly one binding is returned, and its values are the ones the provider's graph holds for that part.
+    - The body validates against the sparql_results schema.
+- file: malformed_query.yaml
+  id: malformed-query
+  name: A malformed query is refused
+  kinds:
+  - negative
+  proves: Garbage does not reach the partners.
+  execution:
+  - do: POST a query with a syntax error.
+    step: http/http_request
+    check:
+    - The answer is 400.
+    - No result bindings are in the body.
+- file: query_by_url.yaml
+  id: query-by-url
+  name: A query sent in the URL gets the same answer
+  kinds:
+  - contract
+  - positive
+  proves: The agent takes a query both as a request body and as a URL parameter.
+  side: consumer
+  execution:
+  - do: GET the agent with the query of federated_query.yaml as the query URL parameter, and the API key.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - The bindings are exactly the same as in federated_query.yaml.
+- file: ask_query.yaml
+  id: ask-query
+  name: An ASK query answers yes for a part that exists
+  kinds:
+  - contract
+  - positive
+  proves: The agent answers yes-or-no questions, not only SELECT queries.
+  side: consumer
+  execution:
+  - do: POST an ASK query for the part of federated_query.yaml.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - boolean is true.
+    - The body validates against the sparql_results schema.
+- file: unknown_part_is_empty.yaml
+  id: unknown-part-is-empty
+  name: A query for a part that does not exist gives no rows
+  kinds:
+  - negative
+  proves: The agent returns nothing rather than inventing data.
+  execution:
+  - do: POST the query of federated_query.yaml for a fresh, random part id.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - bindings is an empty list, not an error.
+breakItOnPurpose:
+- test: federated_query.yaml
+  change: Ask for a part that does not exist.
+  expect: bindings is empty and the check fails.
+notInScope:
+- Skill registration and the ontology itself.
+- "The provider side, where the product's own graph is queried by a partner agent: next scenario."
+pitfalls:
+- 'The connector must be built with the agent extensions: a stock EDC does not answer.'
+sources:
+- label: Knowledge Agents repository
+  url: https://github.com/eclipse-tractusx/knowledge-agents
+- label: CX-0084 Federated queries in data spaces
+  url: https://catenax-ev.github.io/docs/standards/overview
