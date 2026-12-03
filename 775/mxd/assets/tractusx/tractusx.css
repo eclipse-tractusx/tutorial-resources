@@ -47,6 +47,21 @@
   border-bottom: 1px solid rgb(255 255 255 / 14%);
 }
 
+/* Each tab link fills its item, so the whole tab is clickable and shows the
+   hand cursor, not just the line of text Material leaves under a top margin. */
+.md-tabs__item {
+  height: 2.4rem;
+  padding: 0;
+}
+
+.md-tabs__link {
+  height: 100%;
+  margin-top: 0;
+  padding: 0 0.6rem;
+  align-items: center;
+  cursor: pointer;
+}
+
 .md-tabs__link--active,
 .md-nav__link--active {
   color: var(--tx-orange) !important;
@@ -192,9 +207,10 @@
   cursor: default;
 }
 
+/* At 100% the frame is not a scroll box: browsers keep the wheel inside an
+   overflow:auto box even when it has nothing to scroll, which stopped the page
+   from scrolling under the pointer. It scrolls once zoomed or full screen. */
 .tx-diagram__viewport {
-  overflow: auto;
-  overscroll-behavior: contain;
   padding: 0.6rem 0.8rem 0.8rem;
   text-align: center;
   cursor: default;
@@ -208,6 +224,12 @@
 .md-typeset .tx-diagram__viewport > img {
   vertical-align: top;
   border: 0;
+}
+
+.tx-diagram--zoomed .tx-diagram__viewport,
+.tx-diagram--full .tx-diagram__viewport {
+  overflow: auto;
+  overscroll-behavior: contain;
 }
 
 .tx-diagram--zoomed .tx-diagram__viewport {
@@ -494,7 +516,6 @@
   opacity: 1;
 }
 
-.tx-about-button:popover-open,
 .tx-about-button[aria-expanded="true"] {
   color: var(--tx-orange);
 }
@@ -594,6 +615,15 @@
 
 .tx-about::backdrop {
   background: transparent;
+}
+
+/* A browser without popovers: the script opens the panel with a class. */
+.tx-about:not([popover]):not(.tx-about--open) {
+  display: none;
+}
+
+.tx-about:not([popover]) {
+  z-index: 10;
 }
 
 .tx-about__head {
@@ -770,7 +800,7 @@
 }
 .md-header__option[data-md-component="palette"] .md-header__button.tx-about-button:hover,
 .md-header__option[data-md-component="palette"] .md-header__button.tx-about-button:focus-visible,
-.tx-about-button:popover-open {
+.tx-about-button[aria-expanded="true"] {
   border-color: var(--tx-orange);
 }
 

@@ -13,10 +13,10 @@
         <link rel="canonical" href="https://eclipse-tractusx.github.io/tutorial-resources/pr-preview/775/e2e-testing/specs/sldt-digital-twin-registry/">
       
       
-        <link rel="prev" href="../bpn-did-resolution-service/">
+        <link rel="prev" href="../dataspace-mgm/">
       
       
-        <link rel="next" href="../tractusx-edc/">
+        <link rel="next" href="../sldt-discovery-finder/">
       
       
         
@@ -150,7 +150,7 @@
     </div>
     
       
-        <form class="md-header__option" data-md-component="palette"><button type="button" class="md-header__button md-icon tx-about-button" popovertarget="tx-about" title="About this tutorial" aria-label="About this tutorial">About</button>
+        <form class="md-header__option" data-md-component="palette"><button type="button" class="md-header__button md-icon tx-about-button" popovertarget="tx-about" aria-controls="tx-about" aria-expanded="false" title="About this tutorial" aria-label="About this tutorial">About</button>
   
     
     
@@ -657,6 +657,8 @@
       
         
       
+        
+      
     
     
     
@@ -1042,14 +1044,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tutorial/08-link-and-pull-request/" class="md-nav__link">
+      <a href="../../tutorial/08-configure-the-toolbox/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    8 · Link it and open the pull request
+    8 · Configure the developer toolbox
   
 
     
@@ -1070,14 +1072,42 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tutorial/09-what-comes-next/" class="md-nav__link">
+      <a href="../../tutorial/09-link-and-pull-request/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    9 · What comes next
+    9 · Link it and open the pull request
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/10-what-comes-next/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10 · What comes next
   
 
     
@@ -1111,6 +1141,38 @@
       
         
           
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
         
       
         
@@ -1185,14 +1247,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../bpdm/" class="md-nav__link">
+      <a href="../sldt-bpn-discovery/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    BPDM
+    BPN Discovery
   
 
     
@@ -1220,7 +1282,63 @@
   <span class="md-ellipsis">
     
   
-    BPN-DID Resolution Service
+    BPN-DID Resolution Service (BDRS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bpdm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Business Partner Data Management (BPDM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dataspace-mgm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dataspace Management
   
 
     
@@ -1331,6 +1449,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="3 · The TCK you deliver">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#systems-the-run-needs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Systems the run needs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#run-it-in-two-stages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run it in two stages
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1383,6 +1529,28 @@
     <span class="md-ellipsis">
       
         Test 4 · A twin the partner may not see is not in its lookup (optional)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-5-a-twin-the-owner-deletes-is-gone-for-the-partner-too" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 5 · A twin the owner deletes is gone for the partner too
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-6-the-registrys-answers-match-its-openapi-success-and-error-alike" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 6 · The registry's answers match its OpenAPI, success and error alike
       
     </span>
   </a>
@@ -1487,6 +1655,398 @@
   
   
     <li class="md-nav__item">
+      <a href="../sldt-discovery-finder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Discovery Finder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data-exchange-test-service/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    E2E Data Exchange Test Service
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../industry-core-hub/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Industry Core Hub
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../item-relationship-service/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Item Relationship Service (IRS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../knowledge-agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Knowledge Agents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../managed-service-orchestrator/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Managed Service Orchestrator
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../managed-simple-data-exchanger/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Managed Simple Data Exchanger (SDE)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../portal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Portal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../puris/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PURIS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sd-factory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Self-Description Factory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sldt-semantic-hub/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Semantic Hub
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ssi-credential-issuer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SSI Credential Issuer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ssi-dim-wallet-stub/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SSI DIM Wallet Stub
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../traceability-foss/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trace-X (Traceability FOSS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../tractusx-edc/" class="md-nav__link">
         
   
@@ -1494,7 +2054,7 @@
   <span class="md-ellipsis">
     
   
-    Tractus-X EDC
+    Tractus-X EDC (connector)
   
 
     
@@ -1522,7 +2082,7 @@
   <span class="md-ellipsis">
     
   
-    Tractus-X IdentityHub
+    Tractus-X IdentityHub (wallet and IssuerService)
   
 
     
@@ -2017,6 +2577,8 @@
       
         
       
+        
+      
     
     
     
@@ -2211,6 +2773,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../admin/community-days-2026/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Community Days 2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2275,6 +2865,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="3 · The TCK you deliver">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#systems-the-run-needs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Systems the run needs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#run-it-in-two-stages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run it in two stages
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2327,6 +2945,28 @@
     <span class="md-ellipsis">
       
         Test 4 · A twin the partner may not see is not in its lookup (optional)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-5-a-twin-the-owner-deletes-is-gone-for-the-partner-too" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 5 · A twin the owner deletes is gone for the partner too
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-6-the-registrys-answers-match-its-openapi-success-and-error-alike" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 6 · The registry's answers match its OpenAPI, success and error alike
       
     </span>
   </a>
@@ -2482,12 +3122,14 @@
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>│   ├── register_and_read.yaml
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>│   ├── partner_reads_through_connector.yaml
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>│   ├── unknown_twin_is_not_found.yaml
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>│   └── hidden_twin_stays_hidden.yaml   (optional)
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>└── schemas/
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    └── shell_descriptor.json
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>.tractusx                     # e2eTest: tck/e2e
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>.github/workflows/e2e-test.yml
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>│   ├── hidden_twin_stays_hidden.yaml   (optional)
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>│   ├── deleted_twin_disappears.yaml
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>│   └── lookup_answer_matches_the_api.yaml
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>└── schemas/
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    └── shell_descriptor.json
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>.tractusx                     # e2eTest: tck/e2e
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>.github/workflows/e2e-test.yml
 </code></pre></div>
 <table>
 <thead>
@@ -2591,11 +3233,62 @@
 <td><code>shell_descriptor</code></td>
 <td><code>schemas/shell_descriptor.json</code></td>
 <td>The AAS shell descriptor. Every answer that returns a twin is held to it.</td>
-<td><code>examples/digital-twin-registry/tck/e2e/schemas/shell_descriptor.json</code></td>
+<td><code>schemas/shell_descriptor.json</code></td>
 </tr>
 </tbody>
 </table>
-<p><strong>Runs in the workshop:</strong> Yes. <strong>Workflow input <code>run-in-toolbox</code>:</strong> <code>true</code>.</p>
+<p><strong>Runs in the workshop:</strong> <img alt="" src="../../assets/toolbox/toolbox-app-icon-small.png" style="vertical-align: middle" width="20" /> Yes, in the <a href="../../reference/toolbox/">developer toolbox</a>. <strong>Workflow input <code>run-in-toolbox</code>:</strong> <code>true</code>.</p>
+<h3 id="systems-the-run-needs">Systems the run needs<a class="headerlink" href="#systems-the-run-needs" title="Permanent link">&para;</a></h3>
+<p>Next to the product itself, a run needs these systems. The <a href="../../reference/toolbox/">developer toolbox</a> has to provide them.</p>
+<table>
+<thead>
+<tr>
+<th>System</th>
+<th>In the developer toolbox today</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Connector</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Wallet</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>BDRS</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Digital Twin Registry</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<h3 id="run-it-in-two-stages">Run it in two stages<a class="headerlink" href="#run-it-in-two-stages" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Where</th>
+<th>What you do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 · Workshop</td>
+<td>Workshop environment</td>
+<td>The product runs in the workshop environment, next to the connectors, wallets and registry: run your TCK against it in the Test Suite.</td>
+</tr>
+<tr>
+<td>2 · Pull request</td>
+<td>Developer toolbox in a GitHub runner, with the product deployed from its Helm chart</td>
+<td>In the <a href="https://eclipse-tractusx.github.io/tractusx-starter-kit/#/configure?target=toolbox">Starter Kit configurator</a>, select <strong>sldt-digital-twin-registry</strong> as your application and download the bundle. Its workflow runs every TCK your <code>.tractusx</code> names under <code>e2eTests</code>. On your machine: <code>tx-toolbox testlab run tck/e2e/index.yaml</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>The tests do not change between the stages: only the addresses in the variables do.</p>
 <h2 id="4-the-tests">4 · The tests<a class="headerlink" href="#4-the-tests" title="Permanent link">&para;</a></h2>
 <p>Every row is one step. Every ☐ is one <code>validate</code> entry. The step names are TestLab's own: look each one up in the IDE's block catalog for its inputs.</p>
 <h3 id="test-1-a-registered-twin-can-be-read-back-and-matches-the-aas-schema">Test 1 · A registered twin can be read back and matches the AAS schema<a class="headerlink" href="#test-1-a-registered-twin-can-be-read-back-and-matches-the-aas-schema" title="Permanent link">&para;</a></h3>
@@ -2652,7 +3345,7 @@
 </tbody>
 </table>
 <h3 id="test-2-a-partner-finds-and-reads-the-twin-through-the-owners-connector">Test 2 · A partner finds and reads the twin through the owner's connector<a class="headerlink" href="#test-2-a-partner-finds-and-reads-the-twin-through-the-owners-connector" title="Permanent link">&para;</a></h3>
-<p><code>tests/partner_reads_through_connector.yaml</code> · id <code>partner-reads-through-connector</code> · <strong>Journey · Positive · Contract</strong></p>
+<p><code>tests/partner_reads_through_connector.yaml</code> · id <code>partner-reads-through-connector</code> · <strong>Journey · Positive · Contract</strong> · <strong>Product as provider</strong></p>
 <p><strong>Proves:</strong> A partner who knows nothing but a part number reaches the right twin through the dataspace.</p>
 <p><strong>setup</strong></p>
 <table>
@@ -2800,7 +3493,7 @@
 </tbody>
 </table>
 <h3 id="test-4-a-twin-the-partner-may-not-see-is-not-in-its-lookup-optional">Test 4 · A twin the partner may not see is not in its lookup (optional)<a class="headerlink" href="#test-4-a-twin-the-partner-may-not-see-is-not-in-its-lookup-optional" title="Permanent link">&para;</a></h3>
-<p><code>tests/hidden_twin_stays_hidden.yaml</code> · id <code>hidden-twin-stays-hidden</code> · <strong>Negative</strong></p>
+<p><code>tests/hidden_twin_stays_hidden.yaml</code> · id <code>hidden-twin-stays-hidden</code> · <strong>Negative</strong> · <strong>Product as provider</strong></p>
 <p><strong>Proves:</strong> The registry only shows a partner the part numbers that were shared with its BPN.</p>
 <p><strong>setup</strong></p>
 <table>
@@ -2871,6 +3564,186 @@
 </tr>
 </tbody>
 </table>
+<h3 id="test-5-a-twin-the-owner-deletes-is-gone-for-the-partner-too">Test 5 · A twin the owner deletes is gone for the partner too<a class="headerlink" href="#test-5-a-twin-the-owner-deletes-is-gone-for-the-partner-too" title="Permanent link">&para;</a></h3>
+<p><code>tests/deleted_twin_disappears.yaml</code> · id <code>deleted-twin-disappears</code> · <strong>Journey · Negative</strong> · <strong>Product as provider</strong></p>
+<p><strong>Proves:</strong> Deleting a twin really takes it out of the dataspace, not only out of the owner's view.</p>
+<p><strong>setup</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>What happens</th>
+<th>Step</th>
+<th>Must be true</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Create both policies, the asset and the contract definition, as in test 2.</td>
+<td><code>connector/provider/create_policy</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Register a twin whose customerPartId is visible to engine_bpnl.</td>
+<td><code>digital-twin-registry/provider/wizard/create_shell_descriptor</code></td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<p><strong>execution</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>What happens</th>
+<th>Step</th>
+<th>Must be true</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>As the partner, negotiate access to the registry.</td>
+<td><code>connector/discover/digital-twin-registry/auth</code></td>
+<td>☐ A data plane URL and an EDR token are returned.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Look the twin up by its part number.</td>
+<td><code>digital-twin-registry/consumer/dataplane/lookup_shell</code></td>
+<td>☐ Exactly one shell id is returned, and it is the twin registered in setup.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>As the owner, delete the twin.</td>
+<td><code>digital-twin-registry/provider/delete_shell_descriptor</code></td>
+<td>☐ The registry answers 204.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>As the owner, read the twin back.</td>
+<td><code>digital-twin-registry/provider/get_shell_descriptor</code></td>
+<td>☐ The registry answers 404.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>As the partner, look the part number up again with the same token.</td>
+<td><code>digital-twin-registry/consumer/dataplane/lookup_shell</code></td>
+<td>☐ The list of shell ids is empty.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>teardown</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>What happens</th>
+<th>Step</th>
+<th>Must be true</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Delete the contract definition, the asset and both policies.</td>
+<td><code>connector/provider/delete_contract_definition</code></td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<h3 id="test-6-the-registrys-answers-match-its-openapi-success-and-error-alike">Test 6 · The registry's answers match its OpenAPI, success and error alike<a class="headerlink" href="#test-6-the-registrys-answers-match-its-openapi-success-and-error-alike" title="Permanent link">&para;</a></h3>
+<p><code>tests/lookup_answer_matches_the_api.yaml</code> · id <code>lookup-answer-matches-the-api</code> · <strong>Contract</strong> · <strong>Product as provider</strong></p>
+<p><strong>Proves:</strong> A partner's client can rely on the documented shape: every field, status and content type is as the AAS API says.</p>
+<p><strong>setup</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>What happens</th>
+<th>Step</th>
+<th>Must be true</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Create both policies, the asset, the contract definition and a twin visible to engine_bpnl, as in test 2.</td>
+<td><code>digital-twin-registry/provider/wizard/create_shell_descriptor</code></td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<p><strong>execution</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>What happens</th>
+<th>Step</th>
+<th>Must be true</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Negotiate access to the registry, as in test 2.</td>
+<td><code>connector/discover/digital-twin-registry/auth</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Read the twin registered in setup through the data plane.</td>
+<td><code>digital-twin-registry/consumer/dataplane/get_shell_descriptor</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Check the answer against the registry's OpenAPI.</td>
+<td><code>labs/validate/api_response</code></td>
+<td>☐ The status is documented and is 200.<br/>☐ The content type is documented.<br/>☐ The body validates against the documented schema.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Read an id the registry never held.</td>
+<td><code>connector/dataplane/http_request</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Check that error answer against the OpenAPI.</td>
+<td><code>labs/validate/api_response</code></td>
+<td>☐ The status is 404 and documented.<br/>☐ The error body validates against the documented error schema.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>teardown</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>What happens</th>
+<th>Step</th>
+<th>Must be true</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Delete the twin.</td>
+<td><code>digital-twin-registry/provider/delete_shell_descriptor</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Delete the contract definition, the asset and both policies.</td>
+<td><code>connector/provider/delete_contract_definition</code></td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
 <h2 id="5-break-it-on-purpose">5 · Break it on purpose<a class="headerlink" href="#5-break-it-on-purpose" title="Permanent link">&para;</a></h2>
 <p>A check that cannot fail proves nothing. Make each change once, see the test go red for this reason, and change it back.</p>
 <table>
@@ -2909,12 +3782,13 @@
 <ul>
 <li>Submodel data itself. The registry only points at it; reading it is a test for the submodel server.</li>
 <li>Paging through many twins.</li>
+<li>A consumer side: the registry only provides. Partners' registries are TestLab's concern, through mock/dtr.</li>
 </ul>
 <h2 id="8-give-it-to-your-assistant">8 · Give it to your assistant<a class="headerlink" href="#8-give-it-to-your-assistant" title="Permanent link">&para;</a></h2>
 <p>Attach or paste <a href="../sldt-digital-twin-registry.yaml">the raw spec</a>, then send:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Build the E2E test project for Digital Twin Registry in tck/e2e, exactly as the spec
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>sldt-digital-twin-registry.yaml describes it. The manifest id is digital-twin-registry-e2e; every test
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>file repeats it as namespace. Write the required tests first: register_and_read.yaml, partner_reads_through_connector.yaml, unknown_twin_is_not_found.yaml.
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>file repeats it as namespace. Write the required tests first: register_and_read.yaml, partner_reads_through_connector.yaml, unknown_twin_is_not_found.yaml, deleted_twin_disappears.yaml, lookup_answer_matches_the_api.yaml.
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>Use only the steps the spec names, and look each one up in the block catalog
 <a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>before you write its inputs. Every check in the spec becomes one validate entry.
 <a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>Addresses, BPNs and secrets are variables, never values in a test.
@@ -2926,6 +3800,8 @@
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/register_and_read.yaml</code> is green.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/partner_reads_through_connector.yaml</code> is green.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/unknown_twin_is_not_found.yaml</code> is green.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/deleted_twin_disappears.yaml</code> is green.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/lookup_answer_matches_the_api.yaml</code> is green.</li>
 </ul>
 <h2 id="sources">Sources<a class="headerlink" href="#sources" title="Permanent link">&para;</a></h2>
 <ul>
@@ -3006,5 +3882,51 @@
         <script src="../../assets/javascripts/diagrams.js"></script>
       
     
-  <div id="tx-about" class="tx-about" popover><div class="tx-about__head"><h2>About this tutorial</h2><button type="button" class="tx-about__close" popovertarget="tx-about" popovertargetaction="hide" aria-label="Close">&times;</button></div><dl class="tx-about__facts"><div><dt>Version</dt><dd>v1.0</dd></div><div><dt>Added</dt><dd>Nov 2026</dd></div><div><dt>Updated</dt><dd>Dec 2026</dd></div></dl><h3>Authors</h3><ul class="tx-about__authors"><li><a href="https://github.com/matbmoser"><img src="https://github.com/matbmoser.png?size=56" alt="" width="28" height="28" loading="lazy">matbmoser</a></li></ul><h3>Versions</h3><ol class="tx-about__history" reversed><li><b>1.0</b> <span>Nov 2026</span> First published, for the Tractus-X Community Days 2026.</li></ol><p class="tx-about__links"><a href="https://github.com/eclipse-tractusx/tutorial-resources/tree/main/e2e-testing">Source on GitHub</a> · <a href="https://eclipse-tractusx.github.io/tutorial-resources/pr-preview/775/">All tutorials</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC-BY-4.0</a></p></div></body>
+  <div id="tx-about" class="tx-about" popover><div class="tx-about__head"><h2>About this tutorial</h2><button type="button" class="tx-about__close" popovertarget="tx-about" popovertargetaction="hide" aria-label="Close">&times;</button></div><dl class="tx-about__facts"><div><dt>Version</dt><dd>v1.0</dd></div><div><dt>Added</dt><dd>Nov 2026</dd></div><div><dt>Updated</dt><dd>Dec 2026</dd></div></dl><h3>Authors</h3><ul class="tx-about__authors"><li><a href="https://github.com/matbmoser"><img src="https://github.com/matbmoser.png?size=56" alt="" width="28" height="28" loading="lazy">matbmoser</a></li><li><a href="https://github.com/CDiezRodriguez"><img src="https://github.com/CDiezRodriguez.png?size=56" alt="" width="28" height="28" loading="lazy">CDiezRodriguez</a></li><li><a href="https://github.com/axkluge"><img src="https://github.com/axkluge.png?size=56" alt="" width="28" height="28" loading="lazy">axkluge</a></li><li><a href="https://github.com/MonikaJacobsen"><img src="https://github.com/MonikaJacobsen.png?size=56" alt="" width="28" height="28" loading="lazy">MonikaJacobsen</a></li></ul><h3>Versions</h3><ol class="tx-about__history" reversed><li><b>1.0</b> <span>Nov 2026</span> First published, for the Tractus-X Community Days 2026.</li></ol><p class="tx-about__links"><a href="https://github.com/eclipse-tractusx/tutorial-resources/tree/main/e2e-testing">Source on GitHub</a> · <a href="https://eclipse-tractusx.github.io/tutorial-resources/pr-preview/775/">All tutorials</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC-BY-4.0</a></p></div><script>
+(() => {
+  const panel = document.getElementById("tx-about");
+  const button = document.querySelector(".tx-about-button");
+  if (!panel || !button) return;
+  const close = panel.querySelector(".tx-about__close");
+  const popover = typeof panel.showPopover === "function";
+  for (const el of [button, close]) {
+    el?.removeAttribute("popovertarget");
+    el?.removeAttribute("popovertargetaction");
+  }
+  if (!popover) panel.removeAttribute("popover");
+  const isOpen = () => (popover ? panel.matches(":popover-open") : panel.classList.contains("tx-about--open"));
+  const sync = () => button.setAttribute("aria-expanded", String(isOpen()));
+  const show = () => {
+    if (!isOpen()) popover ? panel.showPopover() : panel.classList.add("tx-about--open");
+    sync();
+  };
+  const hide = () => {
+    if (isOpen()) popover ? panel.hidePopover() : panel.classList.remove("tx-about--open");
+    sync();
+  };
+  // A click on the button of an open panel first closes it (light dismiss on
+  // pointerdown): remember that, so the click does not open it again.
+  let wasOpen = false;
+  button.addEventListener("pointerdown", () => { wasOpen = isOpen(); });
+  button.addEventListener("click", (event) => {
+    event.preventDefault();
+    const open = event.detail === 0 ? isOpen() : wasOpen || isOpen();
+    wasOpen = false;
+    open ? hide() : show();
+  });
+  // The light/dark switch turns Enter anywhere in its form into a theme
+  // change and moves the focus away: keep Enter on this button for the button.
+  button.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") event.stopPropagation();
+  });
+  close?.addEventListener("click", hide);
+  panel.addEventListener("toggle", sync);
+  if (!popover) {
+    document.addEventListener("keydown", (event) => { if (event.key === "Escape") hide(); });
+    document.addEventListener("click", (event) => {
+      if (!panel.contains(event.target) && !button.contains(event.target)) hide();
+    });
+  }
+})();
+</script></body>
 </html>
