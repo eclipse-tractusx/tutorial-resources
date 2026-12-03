@@ -175,14 +175,25 @@ def one_line(text: str) -> str:
 
 
 def qr_svg(text: str) -> str:
+    """The QR code as an SVG that scales to the box the page gives it, linked to its address.
+
+    omitsize gives the SVG a viewBox instead of a fixed width and height: with a fixed
+    size the CSS box cut the code off instead of scaling it, and it did not scan.
+    """
     buffer = io.BytesIO()
-    segno.make(text, error="m").save(buffer, kind="svg", xmldecl=False, svgns=True, border=0, scale=4)
-    return buffer.getvalue().decode("utf-8")
+    segno.make(text, error="m").save(buffer, kind="svg", xmldecl=False, svgns=True, border=2, scale=4, omitsize=True)
+    return f'<a href="{html.escape(text)}">{buffer.getvalue().decode("utf-8")}</a>'
+
+
+def link(value: str) -> str:
+    """A web address as a link the PDF keeps; anything else as plain text."""
+    text = html.escape(value)
+    return f'<a href="{text}">{text}</a>' if value.startswith("https://") else text
 
 
 def rows(side: dict) -> str:
     return "".join(
-        f"<dt>{html.escape(label)}</dt><dd>{html.escape(str(side[key]))}</dd>"
+        f"<dt>{html.escape(label)}</dt><dd>{link(str(side[key]))}</dd>"
         for label, key in SIDE_FIELDS
         if key in side
     )
@@ -264,16 +275,16 @@ def main() -> None:
                 event=html.escape(assignments["event"]),
                 product_name=html.escape(product["name"]),
                 product_description=html.escape(product["description"]),
-                product_repository=html.escape(product["repository"]),
+                product_repository=link(product["repository"]),
                 scenario=html.escape(goal),
-                spec_url=html.escape(spec_url or "no spec yet: see the product catalog"),
+                spec_url=link(spec_url or "no spec yet: see the product catalog"),
                 spec_status=html.escape(f"{spec['status'].capitalize()}, spec {spec['specVersion']}" if spec else "none"),
                 spec_qr=qr_svg(spec_url) if spec else "",
                 runs_here=html.escape(runs),
                 needs=html.escape(toolbox_needs(spec, product)),
-                ide_url=html.escape(inventory["ideUrl"]),
-                hello_url=html.escape(inventory.get("helloUrl") or "see chapter 3 of the tutorial"),
-                tutorial_url=html.escape(inventory["tutorialUrl"]),
+                ide_url=link(inventory["ideUrl"]),
+                hello_url=link(inventory.get("helloUrl") or "see chapter 3 of the tutorial"),
+                tutorial_url=link(inventory["tutorialUrl"]),
                 username=html.escape(team["account"]["username"]),
                 password=html.escape(team["account"].get("password") or "handed out at the desk"),
                 sut_rows=rows(team["sut"]),
