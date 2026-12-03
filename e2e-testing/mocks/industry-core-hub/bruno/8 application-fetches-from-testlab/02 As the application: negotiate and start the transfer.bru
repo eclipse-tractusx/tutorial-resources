@@ -16,29 +16,62 @@ headers {
 
 body:json {
   {
-    "@context": [
-      "https://w3id.org/tractusx/policy/v1.0.0",
-      "http://www.w3.org/ns/odrl.jsonld",
-      {
-        "@vocab": "https://w3id.org/edc/v0.0.1/ns/"
-      }
-    ],
-    "@type": "ContractRequest",
-    "counterPartyAddress": "{{testlabDspUrl}}",
-    "protocol": "dataspace-protocol-http",
-    "policy": {
-      "@id": "{{offerId}}",
-      "@type": "Offer",
-      "assigner": "{{testlabBpnl}}",
-      "target": "{{mockAssetId}}"
-    }
+    "note": "The body is built from the offer of the previous request, in the pre-request script."
   }
+}
+
+script:pre-request {
+  const offerText = bru.getVar("offer");
+  if (!offerText) {
+    throw new Error("No offer yet: run 'As the application: ask TestLab's catalog for the offer' first.");
+  }
+  const testlabDid = bru.getEnvVar("testlabDid");
+  const assetId = bru.getEnvVar("mockAssetId");
+
+  // The offer goes back in the vocabulary it came in. A DSP 2025-1 answer
+  // carries the DSP context, which the management API does not read: swap it
+  // for the DSP ODRL profile and keep the other contexts, among them
+  // Tractus-X's policy context that shortens the Catena-X terms.
+  const dspContext = "https://w3id.org/dspace/2025/1/context.jsonld";
+  const dspOdrlProfile = "https://w3id.org/dspace/2025/1/odrl-profile.jsonld";
+  const came = [].concat(JSON.parse(bru.getVar("offerContext") || "[]"));
+  const policy = JSON.parse(offerText);
+  policy["@context"] = came.includes(dspContext)
+    ? [dspOdrlProfile, ...came.filter((context) => context !== dspContext)]
+    : "http://www.w3.org/ns/odrl.jsonld";
+  policy.assigner = policy.assigner ?? testlabDid;
+  policy.target = assetId;
+
+  req.setBody({
+    "@context": { "@vocab": "https://w3id.org/edc/v0.0.1/ns/" },
+    "@type": "ContractRequest",
+    counterPartyAddress: bru.getEnvVar("testlabDspUrl"),
+    counterPartyId: testlabDid,
+    protocol: "dataspace-protocol-http:2025-1",
+    policy,
+  });
 }
 
 assert {
   res.status: eq 200
 }
 
+script:post-response {
+  bru.setVar("negotiationId", res.getBody()["@id"]);
+}
+
+tests {
+  test("a negotiation id is returned", function () {
+    expect(res.getBody()["@id"]).to.be.a("string").and.not.empty;
+  });
+}
+
 docs {
-  The negotiation and transfer the hub would start. Your TCK's mock/wait step sees the call once the data arrives.
+  The negotiation the hub starts. Tractus-X's EDR API starts the pull transfer by itself once the
+  agreement is final.
+
+  The policy is the offer from the catalog, unchanged, with TestLab's DID as assigner and the mock
+  asset as target. EDC compares the agreement with the offer term by term: an offer with its
+  permissions left out, or the BPN as assigner, is accepted here (200) and then TERMINATED. A 200
+  only means the negotiation started, so check the next request.
 }

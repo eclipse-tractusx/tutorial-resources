@@ -1,0 +1,33 @@
+meta {
+  name: List the policies
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{sutManagementUrl}}/v3/policydefinitions/request
+  body: json
+  auth: none
+}
+
+headers {
+  X-Api-Key: {{sutApiKey}}
+}
+
+body:json {
+  {
+    "@context": {
+      "@vocab": "https://w3id.org/edc/v0.0.1/ns/"
+    },
+    "@type": "QuerySpec",
+    "limit": 50
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Every policy definition on your connector.
+}

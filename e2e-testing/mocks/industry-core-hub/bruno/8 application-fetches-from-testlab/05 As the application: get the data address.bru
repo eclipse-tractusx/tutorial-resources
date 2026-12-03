@@ -1,0 +1,38 @@
+meta {
+  name: As the application: get the data address
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{sutManagementUrl}}/v3/edrs/{{transferProcessId}}/dataaddress?auto_refresh=true
+  body: none
+  auth: none
+}
+
+headers {
+  X-Api-Key: {{sutApiKey}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:post-response {
+  const body = res.getBody();
+  bru.setVar("edrEndpoint", body.endpoint);
+  bru.setVar("edrToken", body.authorization);
+}
+
+tests {
+  test("the data address has a data plane URL and a token", function () {
+    const body = res.getBody();
+    expect(body.endpoint).to.be.a("string").and.not.empty;
+    expect(body.authorization).to.be.a("string").and.not.empty;
+  });
+}
+
+docs {
+  The address of TestLab's data plane and the token that opens it. auto_refresh renews the token
+  when it has expired.
+}

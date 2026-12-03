@@ -1,0 +1,64 @@
+meta {
+  name: As the application: ask TestLab's catalog for the offer
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{sutManagementUrl}}/v3/catalog/dataset/request
+  body: json
+  auth: none
+}
+
+headers {
+  X-Api-Key: {{sutApiKey}}
+}
+
+body:json {
+  {
+    "@context": {
+      "@vocab": "https://w3id.org/edc/v0.0.1/ns/"
+    },
+    "@type": "DatasetRequest",
+    "@id": "{{mockAssetId}}",
+    "counterPartyAddress": "{{testlabDspUrl}}",
+    "counterPartyId": "{{testlabDid}}",
+    "protocol": "dataspace-protocol-http:2025-1"
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:post-response {
+  // Keep the offer as it came, with the contexts of the answer: the next
+  // request signs exactly this offer, and EDC compares the two term by term.
+  const body = res.getBody();
+  const offers = [].concat(body["hasPolicy"] ?? body["odrl:hasPolicy"] ?? []);
+  if (offers.length > 0) {
+    bru.setVar("offer", JSON.stringify(offers[0]));
+    bru.setVar("offerContext", JSON.stringify(body["@context"] ?? []));
+  }
+}
+
+tests {
+  test("the dataset is the mock asset", function () {
+    expect(res.getBody()["@id"]).to.equal(bru.getEnvVar("mockAssetId"));
+  });
+  test("the dataset carries an offer", function () {
+    const body = res.getBody();
+    expect([].concat(body["hasPolicy"] ?? body["odrl:hasPolicy"] ?? [])).to.have.length.above(0);
+  });
+}
+
+docs {
+  When the application is the consumer, nobody is there to make its calls: you do. Run this after
+  your TCK has offered its mock asset with create_mock_asset and is waiting in mock/wait. It is the
+  request the hub sends through its own connector (AI-Test-Dev-2 in the workshop) to TestLab's.
+
+  DSP 2025-1 names a connector by its DID, not its BPN: counterPartyId is testlabDid. A BPN here
+  fails the identity check, and the answer is an error rather than the dataset.
+
+  The offer is kept for the next request.
+}
