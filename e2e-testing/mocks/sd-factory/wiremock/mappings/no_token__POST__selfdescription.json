@@ -1,0 +1,25 @@
+{
+  "name": "no token: POST /selfdescription",
+  "priority": 1,
+  "request": {
+    "method": "POST",
+    "urlPathPattern": "/mock/sd-factory/api/v2.0.0/selfdescription",
+    "headers": {
+      "Authorization": {
+        "absent": true
+      }
+    }
+  },
+  "response": {
+    "status": 401,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "error": "unauthorized"
+    },
+    "transformers": [
+      "response-template"
+    ]
+  }
+}

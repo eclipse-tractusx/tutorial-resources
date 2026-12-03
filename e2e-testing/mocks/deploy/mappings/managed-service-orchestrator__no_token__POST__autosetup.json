@@ -1,0 +1,25 @@
+{
+  "name": "no token: POST /autosetup",
+  "priority": 1,
+  "request": {
+    "method": "POST",
+    "urlPathPattern": "/mock/managed-service-orchestrator/autosetup",
+    "headers": {
+      "Authorization": {
+        "absent": true
+      }
+    }
+  },
+  "response": {
+    "status": 401,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "error": "unauthorized"
+    },
+    "transformers": [
+      "response-template"
+    ]
+  }
+}

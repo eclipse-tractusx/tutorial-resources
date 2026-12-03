@@ -1,0 +1,25 @@
+{
+  "name": "no token: POST /administration/connectors/discovery/search",
+  "priority": 1,
+  "request": {
+    "method": "POST",
+    "urlPathPattern": "/mock/sldt-discovery-finder/api/administration/connectors/discovery/search",
+    "headers": {
+      "Authorization": {
+        "absent": true
+      }
+    }
+  },
+  "response": {
+    "status": 401,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "error": "unauthorized"
+    },
+    "transformers": [
+      "response-template"
+    ]
+  }
+}
