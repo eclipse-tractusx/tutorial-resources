@@ -1,0 +1,25 @@
+{
+  "name": "v7 no token",
+  "priority": 1,
+  "request": {
+    "method": "ANY",
+    "urlPathPattern": "/mock/bpdm/gate/v7/.*",
+    "headers": {
+      "Authorization": {
+        "absent": true
+      }
+    }
+  },
+  "response": {
+    "status": 401,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "transformers": [
+      "response-template"
+    ],
+    "jsonBody": {
+      "error": "unauthorized"
+    }
+  }
+}

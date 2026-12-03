@@ -40,19 +40,57 @@ configMapGenerator:
       - mappings/bpdm__sharing_state__SharedRenamed_.json
       - mappings/bpdm__sharing_state__Shared_.json
       - mappings/bpdm__sharing_state__Uploaded_.json
+      - mappings/bpdm__token.json
+      - mappings/bpdm__token_wrong_secret.json
       - mappings/bpdm__upsert.json
       - mappings/bpdm__upsert_renamed.json
+      - mappings/bpdm__v7__input_changelog.json
+      - mappings/bpdm__v7__input_relations.json
+      - mappings/bpdm__v7__input_relations_changelog.json
+      - mappings/bpdm__v7__no_token.json
+      - mappings/bpdm__v7__output.json
+      - mappings/bpdm__v7__output__empty_search.json
+      - mappings/bpdm__v7__output__not_shared_yet.json
+      - mappings/bpdm__v7__output_changelog.json
+      - mappings/bpdm__v7__output_relations.json
+      - mappings/bpdm__v7__output_relations_changelog.json
+      - mappings/bpdm__v7__output_renamed.json
+      - mappings/bpdm__v7__partner_upload_template.json
+      - mappings/bpdm__v7__read_input.json
+      - mappings/bpdm__v7__read_input__empty_search.json
+      - mappings/bpdm__v7__ready.json
+      - mappings/bpdm__v7__ready__any_other_state.json
+      - mappings/bpdm__v7__ready_again.json
+      - mappings/bpdm__v7__relation_sharing_states.json
+      - mappings/bpdm__v7__sharing_state__Pending.json
+      - mappings/bpdm__v7__sharing_state__PendingRenamed.json
+      - mappings/bpdm__v7__sharing_state__Renamed.json
+      - mappings/bpdm__v7__sharing_state__Shared.json
+      - mappings/bpdm__v7__sharing_state__SharedRenamed.json
+      - mappings/bpdm__v7__sharing_state__Started.json
+      - mappings/bpdm__v7__sharing_state__Uploaded.json
+      - mappings/bpdm__v7__sharing_states__no_ids.json
+      - mappings/bpdm__v7__stats_address_types.json
+      - mappings/bpdm__v7__stats_confidence_criteria.json
+      - mappings/bpdm__v7__stats_sharing_states.json
+      - mappings/bpdm__v7__stats_stages.json
+      - mappings/bpdm__v7__upsert.json
+      - mappings/bpdm__v7__upsert_renamed.json
       - mappings/data-exchange-test-service__connector_works.json
       - mappings/data-exchange-test-service__dead_connector.json
       - mappings/data-exchange-test-service__no_token__POST__connector-test.json
       - mappings/data-exchange-test-service__own_connectors_work.json
       - mappings/data-exchange-test-service__refuse_without_connector_id.json
+      - mappings/data-exchange-test-service__token.json
+      - mappings/data-exchange-test-service__token_wrong_secret.json
       - mappings/data-exchange-test-service__wrong_api_key.json
       - mappings/dataspace-mgm__connector.json
       - mappings/dataspace-mgm__connectors.json
       - mappings/dataspace-mgm__credentials.json
       - mappings/dataspace-mgm__no_token__GET____.json
       - mappings/dataspace-mgm__own_company.json
+      - mappings/dataspace-mgm__token.json
+      - mappings/dataspace-mgm__token_wrong_secret.json
       - mappings/dataspace-mgm__unknown_connector.json
       - mappings/dataspace-mgm__wallet.json
       - mappings/industry-core-hub__business_partner_create.json
@@ -75,6 +113,7 @@ configMapGenerator:
       - mappings/industry-core-hub__discover_shells_unknown_part.json
       - mappings/industry-core-hub__discover_submodel.json
       - mappings/industry-core-hub__partner_mapping.json
+      - mappings/industry-core-hub__registry_token_local_only.json
       - mappings/industry-core-hub__serialized_part_create.json
       - mappings/industry-core-hub__serialized_twin_create.json
       - mappings/industry-core-hub__serialized_twin_read_when_shared.json
@@ -98,6 +137,8 @@ configMapGenerator:
       - mappings/item-relationship-service__register_job.json
       - mappings/item-relationship-service__register_long_job.json
       - mappings/item-relationship-service__register_policy.json
+      - mappings/item-relationship-service__token.json
+      - mappings/item-relationship-service__token_wrong_secret.json
       - mappings/item-relationship-service__unknown_job.json
       - mappings/knowledge-agents__ask.json
       - mappings/knowledge-agents__malformed_query.json
@@ -113,6 +154,8 @@ configMapGenerator:
       - mappings/managed-service-orchestrator__status_removed.json
       - mappings/managed-service-orchestrator__status_removing__then_removed.json
       - mappings/managed-service-orchestrator__status_success.json
+      - mappings/managed-service-orchestrator__token.json
+      - mappings/managed-service-orchestrator__token_wrong_secret.json
       - mappings/managed-service-orchestrator__unknown_execution.json
       - mappings/managed-simple-data-exchanger__delete_upload.json
       - mappings/managed-simple-data-exchanger__download_history__done.json
@@ -127,6 +170,8 @@ configMapGenerator:
       - mappings/managed-simple-data-exchanger__submodel_schema.json
       - mappings/managed-simple-data-exchanger__submodels.json
       - mappings/managed-simple-data-exchanger__subscribe_download.json
+      - mappings/managed-simple-data-exchanger__token.json
+      - mappings/managed-simple-data-exchanger__token_wrong_secret.json
       - mappings/managed-simple-data-exchanger__upload.json
       - mappings/managed-simple-data-exchanger__upload_with_a_bad_row.json
       - mappings/portal__agreement_data.json
@@ -164,6 +209,7 @@ configMapGenerator:
       - mappings/portal__technical_users__none__Deleted_.json
       - mappings/portal__technical_users__none__Started_.json
       - mappings/portal__token_after_delete.json
+      - mappings/portal__token_for_any_client.json
       - mappings/portal__token_for_technical_user.json
       - mappings/portal__users.json
       - mappings/puris__materials.json
@@ -179,6 +225,8 @@ configMapGenerator:
       - mappings/sd-factory__refuse_unknown_registration_type.json
       - mappings/sd-factory__refuse_without_holder.json
       - mappings/sd-factory__refuse_without_subdivision_codes.json
+      - mappings/sd-factory__token.json
+      - mappings/sd-factory__token_wrong_secret.json
       - mappings/sldt-bpn-discovery__delete_id.json
       - mappings/sldt-bpn-discovery__no_token__POST__administration_connectors_bpnDiscovery_search.json
       - mappings/sldt-bpn-discovery__register_batch.json
@@ -187,18 +235,24 @@ configMapGenerator:
       - mappings/sldt-bpn-discovery__search_empty__Started_.json
       - mappings/sldt-bpn-discovery__search_finds.json
       - mappings/sldt-bpn-discovery__search_finds_batch.json
+      - mappings/sldt-bpn-discovery__token.json
+      - mappings/sldt-bpn-discovery__token_wrong_secret.json
       - mappings/sldt-discovery-finder__delete_endpoint.json
       - mappings/sldt-discovery-finder__no_token__POST__administration_connectors_discovery_search.json
       - mappings/sldt-discovery-finder__register_endpoint.json
       - mappings/sldt-discovery-finder__search_bpn.json
       - mappings/sldt-discovery-finder__search_finds_registered.json
       - mappings/sldt-discovery-finder__search_nothing.json
+      - mappings/sldt-discovery-finder__token.json
+      - mappings/sldt-discovery-finder__token_wrong_secret.json
       - mappings/sldt-semantic-hub__example_payload.json
       - mappings/sldt-semantic-hub__json_schema.json
       - mappings/sldt-semantic-hub__lookup.json
       - mappings/sldt-semantic-hub__no_token__GET__models__.json
       - mappings/sldt-semantic-hub__read_model.json
       - mappings/sldt-semantic-hub__read_model__encoded_.json
+      - mappings/sldt-semantic-hub__token.json
+      - mappings/sldt-semantic-hub__token_wrong_secret.json
       - mappings/sldt-semantic-hub__unknown_model.json
       - mappings/ssi-credential-issuer__certificate_types.json
       - mappings/ssi-credential-issuer__framework.json
@@ -206,6 +260,8 @@ configMapGenerator:
       - mappings/ssi-credential-issuer__no_token__GET____.json
       - mappings/ssi-credential-issuer__owned_credentials__none.json
       - mappings/ssi-credential-issuer__owned_credentials__pending.json
+      - mappings/ssi-credential-issuer__token.json
+      - mappings/ssi-credential-issuer__token_wrong_secret.json
       - mappings/ssi-credential-issuer__use_case_participation.json
       - mappings/ssi-dim-wallet-stub__bpn_directory.json
       - mappings/ssi-dim-wallet-stub__did_document.json
@@ -222,6 +278,8 @@ configMapGenerator:
       - mappings/traceability-foss__no_token__GET__assets_as-built.json
       - mappings/traceability-foss__received__investigation_from_supplier.json
       - mappings/traceability-foss__received__none.json
+      - mappings/traceability-foss__token.json
+      - mappings/traceability-foss__token_wrong_secret.json
       # mappings: end
 
 patches:

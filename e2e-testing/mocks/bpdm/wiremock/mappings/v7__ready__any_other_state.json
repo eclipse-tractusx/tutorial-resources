@@ -1,0 +1,22 @@
+{
+  "name": "v7 ready (any other state)",
+  "priority": 6,
+  "request": {
+    "method": "POST",
+    "urlPath": "/mock/bpdm/gate/v7/business-partners/sharing-state/ready",
+    "headers": {
+      "Authorization": {
+        "matches": "Bearer .+"
+      }
+    }
+  },
+  "response": {
+    "status": 204,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "transformers": [
+      "response-template"
+    ]
+  }
+}

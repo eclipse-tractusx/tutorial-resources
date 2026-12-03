@@ -1,0 +1,27 @@
+meta {
+  name: Get a token
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{tokenUrl}}
+  body: formUrlEncoded
+  auth: none
+}
+
+body:form-urlencoded {
+  grant_type: client_credentials
+  client_id: {{clientId}}
+  client_secret: {{clientSecret}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  The token your TCK gets with security/oauth2/client_credentials. Use {{tokenUrl}} as
+  token_url, and {{clientId}} and {{clientSecret}} as client_id and client_secret.
+  The mock gives any client a token; a secret containing "wrong" gets 401.
+}
