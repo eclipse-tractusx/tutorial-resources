@@ -183,6 +183,9 @@ def bruno_environment(inventory: dict, team: dict, product_id: str) -> str:
         "dtrUrl": sut.get("dtrInternalUrl"),
         "testlabDspUrl": engine.get("dspUrl"),
         "testlabBpnl": engine.get("bpn"),
+        "testlabDid": engine.get("participantId"),
+        "sutDid": sut.get("participantId"),
+        "productInternalUrl": sut.get("productInternalUrl"),
         "partnerBpnl": engine.get("bpn"),
         "dtrClientSecret": sut.get("dtrClientSecret") or inventory.get("dtrClientSecret"),
     }
@@ -342,7 +345,7 @@ def main() -> None:
             encoding="utf-8",
         )
         environment = bruno_environment(inventory, team, product["id"])
-        if environment and not product["fitsWorkshop"]:
+        if environment:
             (args.out / f"{entry['team']}.bruno-workshop.bru").write_text(environment, encoding="utf-8")
         if browser:
             print_pdf(browser, page, args.out / f"{entry['team']}.pdf")

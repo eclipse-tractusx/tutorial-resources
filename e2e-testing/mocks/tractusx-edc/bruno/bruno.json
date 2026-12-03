@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "Tractus-X EDC",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

@@ -1,0 +1,33 @@
+meta {
+  name: List the negotiations
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{sutManagementUrl}}/v3/contractnegotiations/request
+  body: json
+  auth: none
+}
+
+headers {
+  X-Api-Key: {{sutApiKey}}
+}
+
+body:json {
+  {
+    "@context": {
+      "@vocab": "https://w3id.org/edc/v0.0.1/ns/"
+    },
+    "@type": "QuerySpec",
+    "limit": 50
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  The negotiations your connector took part in, newest last. A TERMINATED one carries errorDetail: why the contract was refused.
+}

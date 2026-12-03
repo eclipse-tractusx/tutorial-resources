@@ -1,0 +1,48 @@
+meta {
+  name: Create the asset
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{sutManagementUrl}}/v3/assets
+  body: json
+  auth: none
+}
+
+headers {
+  X-Api-Key: {{sutApiKey}}
+}
+
+body:json {
+  {
+    "@context": {
+      "@vocab": "https://w3id.org/edc/v0.0.1/ns/",
+      "dct": "http://purl.org/dc/terms/",
+      "cx-common": "https://w3id.org/catenax/ontology/common#"
+    },
+    "@id": "{{assetId}}",
+    "properties": {
+      "dct:type": { "@id": "https://w3id.org/catenax/taxonomy#TestData" },
+      "cx-common:version": "1.0"
+    },
+    "dataAddress": {
+      "@type": "DataAddress",
+      "type": "HttpData",
+      "baseUrl": "{{productInternalUrl}}",
+      "proxyPath": "true",
+      "proxyQueryParams": "true",
+      "proxyMethod": "true"
+    }
+  }
+}
+
+assert {
+  res.status: in 200,409
+}
+
+docs {
+  product_asset from the spec: the echo service (productInternalUrl) as the data, offered as
+  TestData. proxyPath lets the path of a call through, so a partner's GET /api reaches the echo
+  service as /api. productInternalUrl is the address as your connector's data plane reaches it.
+}

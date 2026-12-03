@@ -1,0 +1,55 @@
+meta {
+  name: Create the registry asset
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{sutManagementUrl}}/v3/assets
+  body: json
+  auth: none
+}
+
+headers {
+  X-Api-Key: {{sutApiKey}}
+}
+
+body:json {
+  {
+    "@context": {
+      "@vocab": "https://w3id.org/edc/v0.0.1/ns/",
+      "dct": "http://purl.org/dc/terms/",
+      "cx-common": "https://w3id.org/catenax/ontology/common#"
+    },
+    "@id": "{{dtrAssetId}}",
+    "properties": {
+      "dct:type": { "@id": "https://w3id.org/catenax/taxonomy#DigitalTwinRegistry" },
+      "cx-common:version": "3.0"
+    },
+    "dataAddress": {
+      "@type": "DataAddress",
+      "type": "HttpData",
+      "baseUrl": "{{dtrUrl}}",
+      "proxyPath": "true",
+      "proxyQueryParams": "true",
+      "proxyMethod": "true",
+      "proxyBody": "true",
+      "https://w3id.org/edc/v0.0.1/ns/oauth2:tokenUrl": "{{dtrTokenUrl}}",
+      "https://w3id.org/edc/v0.0.1/ns/oauth2:clientId": "{{dtrClientId}}",
+      "https://w3id.org/edc/v0.0.1/ns/oauth2:clientSecretKey": "{{dtrSecretAlias}}"
+    }
+  }
+}
+
+assert {
+  res.status: in 200,409
+}
+
+docs {
+  The registry as an asset. dct:type DigitalTwinRegistry is how a partner finds it
+  (connector/discover/digital-twin-registry in the Test Suite looks for exactly this type), and the
+  proxy flags let a lookup's path, query and body through to the registry. The connector logs in to
+  the registry with the client from 01.
+
+  409: the asset is already there. To change it, run 08 first.
+}
