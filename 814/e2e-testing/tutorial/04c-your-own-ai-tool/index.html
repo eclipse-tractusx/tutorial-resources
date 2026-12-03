@@ -2702,105 +2702,66 @@
 <p><span class="route">Getting Started · chapter 4, route C · ● ● ● ● ○ ○ ○ ○ ○</span></p>
 <h1 id="4c-build-with-your-own-ai-tool">4C · Build with your own AI tool<a class="headerlink" href="#4c-build-with-your-own-ai-tool" title="Permanent link">&para;</a></h1>
 <blockquote>
-<p><strong>Goal:</strong> a test project for your product that compiles, built on your laptop with the
-AI coding assistant you already have.
-<strong>Time:</strong> 20 minutes. It replaces chapters 4 and 5.</p>
+<p><strong>Goal:</strong> a test project for your product that compiles, built in the IDE by the AI
+assistant you already have.
+<strong>Time:</strong> 15 minutes. It replaces chapters 4 and 5.</p>
 </blockquote>
 <p>Take this route when you have <strong>no API key</strong> for the assistant in the IDE, but you do have
-an assistant of your own: Claude Code, GitHub Copilot in VS Code, Cursor, Codex or a chat
-app. A subscription is enough here, because you use the vendor's own tool.</p>
-<p>The assistant does not know the <a href="../../reference/glossary/#tck">TCK</a> format. The
-<strong>agent kit</strong> teaches it: a skill with the syntax, the patterns, the template and a review
-checklist. Expect a little less comfort than in the IDE. It works.</p>
+an assistant of your own that speaks <a href="../../reference/glossary/#mcp">MCP</a>: Claude (desktop
+or claude.ai), Claude Code, GitHub Copilot in VS Code, Cursor or Codex. A subscription is
+enough. Nothing to install: your assistant works straight in your open IDE, and you watch
+every step it takes.</p>
 <h2 id="steps">Steps<a class="headerlink" href="#steps" title="Permanent link">&para;</a></h2>
 <ol>
+<li>Open the IDE: the address and the account are in box <strong>B</strong> of your handout. Click the
+   <strong>TestLab IDE</strong> icon in the bar on the left and open your project as in chapter 3.</li>
+<li>Open the assistant panel on the right. In the card <strong>Your own AI</strong>, press <strong>Connect</strong>.
+   The status turns orange, <strong>Waiting for your AI</strong>, and a link appears.</li>
+<li>Press the copy button next to the link.</li>
+<li>Add the link to your assistant as a remote MCP server (a "custom connector" in Claude).
+   See <a href="../../reference/ai-tool-setup/#connect-over-mcp">Set up your AI tool</a> for each tool.
+   When it connects, the status turns green and shows your assistant's name.</li>
 <li>
-<p>Install the <a href="../../reference/glossary/#testlab">TestLab</a> command line. Your assistant
-   uses it to check its own work:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"tractusx-testlab==1.0.0a25"</span>
+<p>Start a <strong>new</strong> chat in your assistant and send this, with your product and the
+   scenario from the handout, box <strong>A</strong>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Use the testlab-ide tools. They act on my open TestLab IDE project.
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>My product is "&lt;product name&gt;" (&lt;repository URL&gt;).
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>The test must prove: "&lt;the scenario&gt;"
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>Read the project first, then show me your plan and wait for my yes.
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>Compile the project after every change.
 </code></pre></div>
 </li>
 <li>
-<p>Clone the <a href="../../reference/glossary/#fork-and-pull-request">fork</a> you made in chapter 2
-   and start a branch:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/&lt;your-user&gt;/&lt;your-product&gt;.git
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nb">cd</span><span class="w"> </span>&lt;your-product&gt;
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>git<span class="w"> </span>switch<span class="w"> </span>-c<span class="w"> </span>test/e2e-test
-</code></pre></div>
+<p>Read the plan. The Skeptic asks: does each test prove a promise, and is the negative
+   test a real refusal? Correct it in plain words, then say yes.</p>
 </li>
-<li>
-<p>Get the tutorial's files next to it, and install the skill for your tool. Use
-   <code>claude</code>, <code>copilot</code>, <code>cursor</code> or <code>codex</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>git<span class="w"> </span>clone<span class="w"> </span>--depth<span class="w"> </span><span class="m">1</span><span class="w"> </span>https://github.com/eclipse-tractusx/tutorial-resources.git<span class="w"> </span>../tutorial-resources
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>../tutorial-resources/e2e-testing/agent-kit/install.sh<span class="w"> </span>claude
-</code></pre></div>
-<p>Another tool, or a chat app? See <a href="../../reference/ai-tool-setup/">Set up your AI tool</a>.</p>
-</li>
-<li>
-<p>Copy the template into your repository:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>tck<span class="w"> </span>.github/workflows
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>cp<span class="w"> </span>-R<span class="w"> </span>../tutorial-resources/e2e-testing/template/tck/e2e<span class="w"> </span>tck/e2e
-</code></pre></div>
-</li>
-<li>
-<p>Open the repository folder in your assistant, start a <strong>new</strong> chat and send this, with
-   your product and the scenario from the handout, box <strong>A</strong>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>Use the tractusx-e2e-test skill.
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>My product is "&lt;product name&gt;" (&lt;repository URL&gt;).
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>The test must prove: "&lt;the scenario&gt;"
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>The project is in tck/e2e. It is the template: turn it into this test.
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>Show me your plan first and wait for my yes.
-</code></pre></div>
-</li>
-<li>
-<p>Read the plan. The Skeptic asks: does each test prove a promise, is the negative test a
-   real refusal, and is nothing from the handout written into a file? Correct it in plain
-   words, then say yes.</p>
-</li>
-<li>
-<p>Let the assistant write. It runs <code>testlab validate</code> after every file. When it says it is
-   done, check for yourself:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>testlab<span class="w"> </span>validate<span class="w"> </span>tck/e2e/index.yaml
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>testlab<span class="w"> </span>compile<span class="w"> </span>tck/e2e/index.yaml<span class="w"> </span>-o<span class="w"> </span>/tmp/e2e-test.tck
-</code></pre></div>
-</li>
-<li>
-<p>Open the IDE: the address and the account are in box <strong>B</strong> of your handout. Click the
-   <strong>TestLab IDE</strong> icon in the bar on the left.</p>
-</li>
-<li>On the welcome screen, click <strong>Open Folder</strong> and choose the folder <code>tck/e2e</code> of your
-   repository.</li>
-<li>Press <strong>Compile</strong>.</li>
+<li>Watch the card in the IDE while your assistant works: every call appears there, with
+   the file it changed and whether it worked. The changed files open in the editor as
+   usual, and you can undo them from the changes bar.</li>
+<li>When it says it is done, press <strong>Compile</strong> yourself.</li>
 </ol>
-<p>Now continue with <a href="../06-run-it/">chapter 6</a>. In <a href="../07-add-to-repository/">chapter 7</a>,
-skip steps 1, 2, 3 and 5: your files are already in your repository, with their licence
-headers.</p>
+<p>Now continue with <a href="../06-run-it/">chapter 6</a>.</p>
 <h2 id="you-should-now-see">You should now see<a class="headerlink" href="#you-should-now-see" title="Permanent link">&para;</a></h2>
-<p>In the terminal:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>OK — index.yaml is valid (no issues)
-</code></pre></div>
-<p>In the IDE, your tests in the explorer on the left and the message <strong>Compilation passed</strong>.</p>
-<p><img alt="The IDE with a project opened from a folder and the message &quot;Compilation passed&quot;" src="../../assets/screenshots/03-alt-open-folder.png" /></p>
+<p>In the card <strong>Your own AI</strong>: a green status, and a list of calls with check marks.
+In the IDE: your tests in the explorer on the left and the message <strong>Compilation passed</strong>.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>You changed something in the IDE afterwards? Then the IDE has the newest version, not
-your folder. Export it as in chapter 7, step 1, and unpack it over <code>tck/e2e</code>. The export
-drops comments, so add the licence headers again as in chapter 7, step 5.</p>
+<p>The link is personal and only works while your IDE tab is open. Closing the tab, or
+pressing <strong>Disconnect</strong>, ends it. Press <strong>Connect</strong> again for a new link.</p>
 </div>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
 <p><strong>Stuck?</strong></p>
 <ul>
-<li><strong>The assistant does not seem to know the skill:</strong> start a new chat, or point it at
-  the file: <code>Read ../tutorial-resources/e2e-testing/agent-kit/AGENTS.md and follow it.</code></li>
-<li><strong>It invents steps:</strong> say <code>Use only steps that testlab docs lists.</code></li>
-<li><strong><code>testlab</code> is not found:</strong> the <code>pip install</code> went into another Python. Try
-  <code>python3 -m pip install "tractusx-testlab==1.0.0a25"</code> and open a new terminal.</li>
-<li><strong><code>validate</code> stays red after three rounds:</strong> copy the template again (step 4) and ask
-  for one test at a time.</li>
-<li><strong>Your assistant cannot run commands:</strong> run <code>testlab validate</code> yourself and paste the
-  output back to it.</li>
+<li><strong>The status stays orange:</strong> the link was not added, or your assistant has not used
+  it yet. Ask it: <code>List the tools of the testlab-ide server.</code></li>
+<li><strong>"Another tab took over this session":</strong> the IDE is open twice. Close the other tab
+  and press <strong>Connect</strong> again.</li>
+<li><strong>A call shows a red mark "changed after this request started":</strong> you edited the
+  same file meanwhile. Ask your assistant to read the file again and retry.</li>
+<li><strong>Your assistant cannot add MCP servers:</strong> take <a href="../04a-api-key/">route A</a>, or build
+  on your laptop as in <a href="../../reference/ai-tool-setup/">Set up your AI tool</a>.</li>
 </ul>
 </div>
 <nav class="tx-pager" aria-label="Page navigation"><a class="tx-pager__link tx-pager__link--prev" href="../04-choose-your-ai/" rel="prev"><svg class="tx-pager__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20z"/></svg><span class="tx-pager__text"><span class="tx-pager__dir">Previous</span><span class="tx-pager__title">4 · Choose your AI</span></span></a><div class="tx-pager__middle"><a class="tx-pager__home" href="../../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg><span>Home</span></a></div><a class="tx-pager__link tx-pager__link--next" href="../06-run-it/" rel="next"><svg class="tx-pager__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h12.17l-5.59-5.59L12 4l8 8-8 8-1.41-1.41L16.17 13H4z"/></svg><span class="tx-pager__text"><span class="tx-pager__dir">Next</span><span class="tx-pager__title">6 · Run it against your connectors</span></span></a></nav><h2 id="notice">NOTICE<a class="headerlink" href="#notice" title="Permanent link">&para;</a></h2>
