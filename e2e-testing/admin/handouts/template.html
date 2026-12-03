@@ -18,7 +18,8 @@
 <meta charset="utf-8">
 <title>$team_name · E2E test handout</title>
 <style>
-  @page { size: A4; margin: 12mm; }
+  /* Wide margins: printers leave 4-6 mm unprinted at the edges, more on some models. */
+  @page { size: A4; margin: 12mm 16mm; }
   * { box-sizing: border-box; }
   /* One page: long addresses wrap, so the page is drawn a little smaller. */
   body { zoom: 0.86; margin: 0; font-family: "Manrope", "Helvetica Neue", Arial, sans-serif; font-size: 9pt; color: #111; }
@@ -32,16 +33,22 @@
   dd a { color: inherit; text-decoration: none; }
   .mission { margin: 3mm 0; padding: 2.5mm 4mm; background: #fff6e8; border-left: 1.2mm solid #faa023; font-size: 10pt; }
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
-  section { border: 0.3mm solid #bbb; border-radius: 1.5mm; padding: 2.5mm 3.5mm; }
+  section { border: 0.4mm solid #888; border-radius: 1.5mm; padding: 2.5mm 3.5mm; }
   section.wide { grid-column: 1 / -1; }
+  section.mock { border-color: #faa023; border-width: 0.6mm; }
   h2 { margin: 0 0 2mm; font-size: 11pt; }
   h2 span { display: inline-block; width: 6.5mm; height: 6.5mm; margin-right: 1.5mm; border-radius: 50%; background: #faa023; color: #000; text-align: center; line-height: 6.5mm; font-weight: 800; }
   h2 small { font-weight: 400; color: #555; font-size: 8.5pt; }
   dl { margin: 0; display: grid; grid-template-columns: 31mm 1fr; row-gap: 1mm; column-gap: 2mm; }
   dt { color: #555; }
-  dd { margin: 0; font-family: "JetBrains Mono", Menlo, Consolas, monospace; font-size: 8pt; overflow-wrap: anywhere; }
+  /* Values stay on one line, so they copy from the PDF without line breaks: each gets a whole row. */
+  dd { margin: 0; font-family: "JetBrains Mono", Menlo, Consolas, monospace; font-size: 7.4pt; white-space: nowrap; }
   dl.two { grid-template-columns: 31mm 1fr 31mm 1fr; }
-  dd.text { font-family: inherit; font-size: 9pt; }
+  dd.text { font-family: inherit; font-size: 9pt; white-space: normal; }
+  dd.text code { font-family: "JetBrains Mono", Menlo, Consolas, monospace; font-size: 7.4pt; }
+  dl.stack { grid-template-columns: 1fr; row-gap: 0; }
+  dl.stack dt { font-size: 7.5pt; margin-top: 1mm; }
+  dl.stack dt:first-child { margin-top: 0; }
   .spec { display: flex; gap: 4mm; align-items: flex-start; }
   .spec dl { flex: 1; }
   .spec .qr { line-height: 0; text-align: center; font-size: 7pt; color: #555; }
@@ -74,6 +81,7 @@ opens the tutorial, the one in box A your product's spec.</p>
       <dt>Spec status</dt><dd class="text">$spec_status</dd>
       <dt>Runs in the workshop</dt><dd class="text">$runs_here</dd>
       <dt>Needs from the toolbox</dt><dd class="text">$needs</dd>
+      <dt>Developer toolbox</dt><dd class="text">$toolbox</dd>
     </dl>
     <div class="qr">$spec_qr<br>Your spec</div>
     </div>
@@ -81,23 +89,25 @@ opens the tutorial, the one in box A your product's spec.</p>
 
   <section class="wide">
     <h2><span>B</span>The IDE</h2>
-    <dl class="two">
+    <dl>
       <dt>Address</dt><dd>$ide_url</dd>
-      <dt>Hello service</dt><dd>$hello_url</dd>
       <dt>Sign in as</dt><dd>$username</dd>
       <dt>Password</dt><dd>$password</dd>
+      <dt>Hello service</dt><dd>$hello_url</dd>
       <dt>Assistant</dt><dd class="text">Your own model. No key is on this handout.</dd>
     </dl>
   </section>
 
+  $mock_section
+
   <section>
     <h2><span>C</span>Your side <small>· system under test</small></h2>
-    <dl>$sut_rows</dl>
+    <dl class="stack">$sut_rows</dl>
   </section>
 
   <section>
     <h2><span>D</span>Partner side <small>· where the test runs from</small></h2>
-    <dl>$engine_rows</dl>
+    <dl class="stack">$engine_rows</dl>
   </section>
 
   <section class="wide">
