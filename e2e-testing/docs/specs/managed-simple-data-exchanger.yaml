@@ -47,21 +47,21 @@ tck:
       Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.
   variables:
   - id: sde_url
-    kind: input
+    kind: value
     scope: sut
     what: Base URL of the exchanger's API.
     example: https://sde.example.org/api
   - id: token_url
-    kind: input
+    kind: value
     scope: sut
     what: Token endpoint of the identity provider the product trusts.
     example: https://centralidp.example.org/auth/realms/CX-Central/protocol/openid-connect/token
   - id: client_id
-    kind: input
+    kind: value
     scope: engine
     what: The technical user the test calls the product as.
   - id: client_secret
-    kind: input
+    kind: value
     scope: engine
     what: Its secret. Filled in by the AI in the TCK's environment; the participant never types it.
   schemas:

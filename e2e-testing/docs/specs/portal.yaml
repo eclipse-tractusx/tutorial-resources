@@ -44,43 +44,43 @@ tck:
       Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.
   variables:
   - id: portal_url
-    kind: input
+    kind: value
     scope: sut
     what: Base URL of the Portal backend.
     example: https://portal-backend.example.org/api
   - id: company_bpnl
-    kind: input
+    kind: value
     scope: sut
     what: BPN of the company the technical user belongs to.
     example: BPNL000000000001
   - id: token_url
-    kind: input
+    kind: value
     scope: sut
     what: Token endpoint of the identity provider the product trusts.
     example: https://centralidp.example.org/auth/realms/CX-Central/protocol/openid-connect/token
   - id: client_id
-    kind: input
+    kind: value
     scope: engine
     what: The technical user the test calls the product as.
   - id: client_secret
-    kind: input
+    kind: value
     scope: engine
     what: Its secret. Filled in by the AI in the TCK's environment; the participant never types it.
   - id: applicant_username
-    kind: input
+    kind: value
     scope: sut
     what: The user of a company invited to register, as the Portal's invite e-mail created it.
     example: applicant@example.org
   - id: applicant_password
-    kind: input
+    kind: value
     scope: engine
     what: Its password. Filled in by the AI in the TCK's environment; the participant never types it.
   - id: operator_client_id
-    kind: input
+    kind: value
     scope: engine
     what: A technical user of the operator with the right to approve and decline applications.
   - id: operator_client_secret
-    kind: input
+    kind: value
     scope: engine
     what: Its secret. Filled in by the AI in the TCK's environment; the participant never types it.
   schemas:

@@ -51,21 +51,21 @@ tck:
       Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.
   variables:
   - id: puris_url
-    kind: input
+    kind: value
     scope: sut
     what: Base URL of the supplier's PURIS backend.
     example: https://puris-supplier.example.org/catena
   - id: puris_api_key
-    kind: input
+    kind: value
     scope: sut
     what: API key of the supplier's PURIS backend. Pre-filled in the environment by the AI; the participant never types it.
   - id: material_number
-    kind: input
+    kind: value
     scope: sut
     what: Material number both sides know, the customer's.
     example: MNR-7307-AU340474.001
   - id: supplier_bpnl
-    kind: input
+    kind: value
     scope: sut
     what: BPN of the supplier.
     example: BPNL000000000002

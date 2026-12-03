@@ -48,7 +48,7 @@ tck:
     runInToolbox: true
   variables:
   - id: product_internal_url
-    kind: input
+    kind: value
     scope: sut
     what: The data behind the asset, as the provider's connector reaches it.
     example: http://tck-echo
