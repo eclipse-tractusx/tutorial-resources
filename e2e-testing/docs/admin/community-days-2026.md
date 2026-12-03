@@ -29,6 +29,19 @@ connector reaches, and the engine only puts them into the offer it creates:
 | Product, as the connector reaches it | The hello service | A stand-in API for the template, for every product that is not a registry |
 | Registry, as the connector reaches it | `http://dtr-sandbox-internal:8080/dtr-sandbox/api/v3` | The sandbox registry without sign-in, inside the cluster. The engine allows exactly this host. |
 
+The sandbox registry's public address needs a sign-in. Box C prints it, so a team that has
+to register the registry itself (chapter 6) can:
+
+| Handout, box C | Value | Enter it in the IDE as |
+| --- | --- | --- |
+| Registry auth server URL | `https://test-suite-auth-txcd.test.tractus-x.com` | Auth server URL |
+| Registry realm | `dtr-sandbox` | Realm |
+| Registry client ID | `dtr-sandbox` | Client ID |
+| Registry client secret | Cluster Secret `dtr-sandbox`, key `client-secret` | Client secret |
+
+In the inventory these are `dtrAuthUrl`, `dtrRealm`, `dtrClientId` and `dtrClientSecret`, set
+once at the top for every team.
+
 ## Enough products?
 
 Yes: all 21 products with an [E2E spec](../specs/index.md) are handed out, and no product twice
@@ -104,10 +117,12 @@ Ready to print, one A4 page per team, nine per file:
 | Session 2 · Thu 3 Dec, after the coffee break | [Teams 10–18](https://github.com/eclipse-tractusx/tutorial-resources/blob/main/e2e-testing/admin/handouts/community-days-2026/session-2-teams-10-18.pdf) |
 | Session 3 · Fri 4 Dec, 09:30 | [Teams 19–27](https://github.com/eclipse-tractusx/tutorial-resources/blob/main/e2e-testing/admin/handouts/community-days-2026/session-3-teams-19-27.pdf) |
 
-Box **B** holds the team's account and password, so a handout is all a team needs.
+Box **B** holds the team's account and password, and box **C** the registry sandbox's client
+secret, so a handout is all a team needs.
 
 > [!WARNING]
-> These passwords are public in this repository, by the organisers' choice: the accounts
+> These passwords and the registry's client secret are public in this repository, by the
+> organisers' choice: the accounts
 > exist only for the workshop and run nothing but TCKs against the workshop's sandbox. They
 > are deleted after the event (below).
 
@@ -130,6 +145,7 @@ password file that is never committed. The handouts are built from the same file
 
 - [ ] Delete the 27 organizations and their accounts.
 - [ ] Delete the accounts before anything else: their passwords are in the handouts here.
+- [ ] Rotate the client secret of the Keycloak client `dtr-sandbox`: it is in the handouts too.
 - [ ] Tell the committers of each product how many pull requests are waiting.
 
 ---

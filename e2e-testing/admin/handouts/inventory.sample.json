@@ -3,6 +3,10 @@
   "ideUrl": "https://ide.example.org",
   "helloUrl": "https://hello.example.org",
   "mocksUrl": "https://test-suite-engine-txcd.test.tractus-x.com",
+  "dtrAuthUrl": "https://auth.example.org",
+  "dtrRealm": "dtr-sandbox",
+  "dtrClientId": "dtr-sandbox",
+  "dtrClientSecret": "sample-dtr-client-secret",
   "tutorialUrl": "https://eclipse-tractusx.github.io/tutorial-resources/e2e-testing/",
   "help": "Raise your hand, or go to the Desk at the front of the room.",
   "teams": {

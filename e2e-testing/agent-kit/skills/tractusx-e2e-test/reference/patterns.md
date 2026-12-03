@@ -80,6 +80,23 @@ For a service that is not behind a connector, call it with `http/http_request` a
 input variable for its address. Declare only `engine` and `sut` capabilities the tests
 really use.
 
+## 7 · A product behind a sign-in
+
+The product answers only a caller with a token from its identity provider. Most central
+services do: BPDM, the Discovery Finder, the Portal, Dataspace Management.
+
+| Phase | Steps |
+| --- | --- |
+| `execution` | `security/oauth2/client_credentials` (token URL, client ID, client secret: all input variables, the secret with `secret: true`) → `http/http_request` with the header `Authorization: "Bearer ${{ execution.get_token.access_token }}"` |
+| negative test | The same `http/http_request` without the header, expecting status 401 |
+
+The exact YAML is under "A product behind a sign-in" in `reference/syntax.md`. Never write a
+client ID, secret or token into a file. Say this to the human: the run asks for the client's
+values, which the product's operator has to give them.
+
+The Digital Twin Registry is not this pattern: in the IDE its steps sign in with the client
+the registry is registered with.
+
 ## What does not fit
 
 - **A product none of the patterns reaches.** Say so before you write. Propose the closest
