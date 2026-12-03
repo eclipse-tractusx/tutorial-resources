@@ -3158,31 +3158,31 @@
 <tbody>
 <tr>
 <td><code>issuer_url</code></td>
-<td><code>variable/type/string</code>, <code>source: input</code>, <code>scope: sut</code></td>
+<td><code>variable/type/string</code>, <code>source: value</code>, <code>scope: sut</code></td>
 <td>Base URL of the issuer API.</td>
 <td><code>https://ssi-credential-issuer.example.org/api/issuer</code></td>
-<td>Supplied when the TCK runs</td>
+<td>Pre-filled in the environment</td>
 </tr>
 <tr>
 <td><code>token_url</code></td>
-<td><code>variable/type/string</code>, <code>source: input</code>, <code>scope: sut</code></td>
+<td><code>variable/type/string</code>, <code>source: value</code>, <code>scope: sut</code></td>
 <td>Token endpoint of the identity provider the product trusts.</td>
 <td><code>https://centralidp.example.org/auth/realms/CX-Central/protocol/openid-connect/token</code></td>
-<td>Supplied when the TCK runs</td>
+<td>Pre-filled in the environment</td>
 </tr>
 <tr>
 <td><code>client_id</code></td>
-<td><code>variable/type/string</code>, <code>source: input</code>, <code>scope: engine</code></td>
+<td><code>variable/type/string</code>, <code>source: value</code>, <code>scope: engine</code></td>
 <td>The technical user the test calls the product as.</td>
 <td>–</td>
-<td>Supplied when the TCK runs</td>
+<td>Pre-filled in the environment</td>
 </tr>
 <tr>
 <td><code>client_secret</code></td>
-<td><code>variable/type/string</code>, <code>source: input</code>, <code>scope: engine</code></td>
-<td>Its secret. Supplied when the TCK runs, never written into a file.</td>
+<td><code>variable/type/string</code>, <code>source: value</code>, <code>scope: engine</code></td>
+<td>Its secret. Filled in by the AI in the TCK's environment; the participant never types it.</td>
 <td>–</td>
-<td>Supplied when the TCK runs</td>
+<td>Pre-filled in the environment</td>
 </tr>
 </tbody>
 </table>

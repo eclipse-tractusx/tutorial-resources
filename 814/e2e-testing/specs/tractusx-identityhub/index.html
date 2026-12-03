@@ -3160,7 +3160,7 @@
 <tbody>
 <tr>
 <td><code>product_internal_url</code></td>
-<td><code>variable/type/string</code>, <code>source: input</code>, <code>scope: sut</code></td>
+<td><code>variable/type/string</code>, <code>source: value</code>, <code>scope: sut</code></td>
 <td>Any data behind the asset. The test is about the credentials, not the data.</td>
 <td><code>http://tck-echo</code></td>
 <td>Filled from product_internal_url, a traefik/whoami echo service.</td>
@@ -3188,10 +3188,10 @@
 </tr>
 <tr>
 <td><code>other_company_bpnl</code></td>
-<td><code>variable/type/string</code>, <code>source: input</code>, <code>scope: engine</code></td>
+<td><code>variable/type/string</code>, <code>source: value</code>, <code>scope: engine</code></td>
 <td>A made-up BPN that belongs to no participant of the run. The other_company_policy uses it.</td>
 <td><code>BPNL0000000000XX</code></td>
-<td>Supplied when the TCK runs</td>
+<td>Pre-filled in the environment</td>
 </tr>
 </tbody>
 </table>

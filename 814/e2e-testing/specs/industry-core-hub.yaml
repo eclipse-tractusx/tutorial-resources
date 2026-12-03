@@ -51,12 +51,12 @@ tck:
       Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.
   variables:
   - id: hub_url
-    kind: input
+    kind: value
     scope: sut
     what: Base URL of the hub's backend API.
     example: https://ichub.example.org/v1
   - id: engine_bpnl
-    kind: input
+    kind: value
     scope: engine
     what: BPN of the partner.
     example: BPNL000000000002
