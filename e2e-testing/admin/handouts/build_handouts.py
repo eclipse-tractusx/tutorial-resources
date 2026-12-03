@@ -87,6 +87,11 @@ SIDE_FIELDS = [
     ("Product, as the connector reaches it", "productInternalUrl"),
 ]
 
+# The mocks' Bruno collections, as the teams open them.
+BRUNO_BASE = "https://github.com/eclipse-tractusx/tutorial-resources/tree/main/e2e-testing/mocks"
+# The Starter Kit configurator: the developer toolbox's workflow and bundle for a product.
+TOOLBOX_CONFIGURATOR = "https://eclipse-tractusx.github.io/tractusx-starter-kit/#/configure?target=toolbox&app="
+
 BROWSERS = [
     "google-chrome",
     "chromium",
@@ -175,16 +180,45 @@ def one_line(text: str) -> str:
 
 
 def qr_svg(text: str) -> str:
+    """The QR code as an SVG that scales to the box the page gives it, linked to its address.
+
+    omitsize gives the SVG a viewBox instead of a fixed width and height: with a fixed
+    size the CSS box cut the code off instead of scaling it, and it did not scan.
+    """
     buffer = io.BytesIO()
-    segno.make(text, error="m").save(buffer, kind="svg", xmldecl=False, svgns=True, border=0, scale=4)
-    return buffer.getvalue().decode("utf-8")
+    segno.make(text, error="m").save(buffer, kind="svg", xmldecl=False, svgns=True, border=2, scale=4, omitsize=True)
+    return f'<a href="{html.escape(text)}">{buffer.getvalue().decode("utf-8")}</a>'
+
+
+def link(value: str, label: str | None = None) -> str:
+    """A web address as a link the PDF keeps; anything else as plain text."""
+    text = html.escape(value)
+    shown = html.escape(label) if label else text
+    return f'<a href="{text}">{shown}</a>' if value.startswith("https://") else text
 
 
 def rows(side: dict) -> str:
     return "".join(
-        f"<dt>{html.escape(label)}</dt><dd>{html.escape(str(side[key]))}</dd>"
+        f"<dt>{html.escape(label)}</dt><dd>{link(str(side[key]))}</dd>"
         for label, key in SIDE_FIELDS
         if key in side
+    )
+
+
+def mock_section(mock: str, product_id: str, team_id: str) -> str:
+    """The box for a team whose product runs against its mock: where the mock is and how the
+    team drives it. Empty for a product that runs for real."""
+    if not mock:
+        return ""
+    collection = f"{BRUNO_BASE}/{product_id}/bruno"
+    return (
+        '<section class="wide mock"><h2><span>M</span>Your product\'s mock '
+        "<small>· the product your test talks to in this workshop</small></h2><dl>"
+        f"<dt>Address</dt><dd>{link(mock)}</dd>"
+        f"<dt>Bruno collection</dt><dd>{link(collection)}</dd>"
+        f"<dt>Bruno environment</dt><dd class=\"text\"><code>{html.escape(team_id)}.bruno-workshop.bru</code>, "
+        "from the desk. It holds keys: never commit it.</dd>"
+        "</dl></section>"
     )
 
 
@@ -251,8 +285,7 @@ def main() -> None:
         runs = (
             "Yes: run it in the IDE against the workshop's connector and registry"
             if product["fitsWorkshop"]
-            else f"Yes, against the product's mock at {mock} (Bruno collection: mocks/{product['id']}/bruno); "
-            "later in the developer toolbox with the real product"
+            else "Yes, against the product's mock (box M); later in the developer toolbox with the real product"
             if mock
             else "Build and compile it here; run it where the product is deployed"
         )
@@ -264,19 +297,23 @@ def main() -> None:
                 event=html.escape(assignments["event"]),
                 product_name=html.escape(product["name"]),
                 product_description=html.escape(product["description"]),
-                product_repository=html.escape(product["repository"]),
+                product_repository=link(product["repository"]),
                 scenario=html.escape(goal),
-                spec_url=html.escape(spec_url or "no spec yet: see the product catalog"),
+                spec_url=link(spec_url or "no spec yet: see the product catalog"),
                 spec_status=html.escape(f"{spec['status'].capitalize()}, spec {spec['specVersion']}" if spec else "none"),
                 spec_qr=qr_svg(spec_url) if spec else "",
                 runs_here=html.escape(runs),
                 needs=html.escape(toolbox_needs(spec, product)),
-                ide_url=html.escape(inventory["ideUrl"]),
-                hello_url=html.escape(inventory.get("helloUrl") or "see chapter 3 of the tutorial"),
-                tutorial_url=html.escape(inventory["tutorialUrl"]),
+                ide_url=link(inventory["ideUrl"]),
+                hello_url=link(inventory.get("helloUrl") or "see chapter 3 of the tutorial"),
+                tutorial_url=link(inventory["tutorialUrl"]),
+                toolbox=link(TOOLBOX_CONFIGURATOR + product["id"], f"Starter Kit configurator, {product['id']} selected")
+                + " · "
+                + link(inventory["tutorialUrl"].rstrip("/") + "/reference/toolbox/", "how the toolbox works"),
                 username=html.escape(team["account"]["username"]),
                 password=html.escape(team["account"].get("password") or "handed out at the desk"),
                 sut_rows=rows(team["sut"]),
+                mock_section=mock_section(mock, product["id"], entry["team"]),
                 engine_rows=rows(team["engine"]),
                 help=html.escape(inventory["help"]),
                 qr_svg=code,
