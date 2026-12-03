@@ -1,0 +1,29 @@
+{
+  "name": "v7 output (not shared yet)",
+  "priority": 7,
+  "request": {
+    "method": "POST",
+    "urlPath": "/mock/bpdm/gate/v7/output/business-partners/search",
+    "headers": {
+      "Authorization": {
+        "matches": "Bearer .+"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "transformers": [
+      "response-template"
+    ],
+    "jsonBody": {
+      "totalElements": 0,
+      "totalPages": 0,
+      "page": 0,
+      "contentSize": 0,
+      "content": []
+    }
+  }
+}

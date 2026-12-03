@@ -1,0 +1,23 @@
+{
+  "name": "v7 input relations",
+  "priority": 6,
+  "request": {
+    "method": "POST",
+    "urlPath": "/mock/bpdm/gate/v7/input/relations/search",
+    "headers": {
+      "Authorization": {
+        "matches": "Bearer .+"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "transformers": [
+      "response-template"
+    ],
+    "jsonBody": {}
+  }
+}

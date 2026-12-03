@@ -1,0 +1,29 @@
+{
+  "name": "v7 stats confidence criteria",
+  "priority": 6,
+  "request": {
+    "method": "GET",
+    "urlPath": "/mock/bpdm/gate/v7/stats/confidence-criteria",
+    "headers": {
+      "Authorization": {
+        "matches": "Bearer .+"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "transformers": [
+      "response-template"
+    ],
+    "jsonBody": {
+      "checkedByExternalDataSourceTotal": 0,
+      "confidenceLevelAverage": 0.0,
+      "numberOfBusinessPartnersAverage": 0.0,
+      "sharedByOwnerTotal": 0,
+      "uniqueTotal": 0
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "name": "v7 stats address types",
+  "priority": 6,
+  "request": {
+    "method": "GET",
+    "urlPathPattern": "/mock/bpdm/gate/v7/stats/[^/]+/address-types",
+    "headers": {
+      "Authorization": {
+        "matches": "Bearer .+"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "transformers": [
+      "response-template"
+    ],
+    "jsonBody": {
+      "additionalTotal": 0,
+      "legalAndSiteTotal": 0,
+      "legalTotal": 0,
+      "siteTotal": 0
+    }
+  }
+}

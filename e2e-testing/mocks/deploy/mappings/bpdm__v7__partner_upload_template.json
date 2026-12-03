@@ -1,0 +1,23 @@
+{
+  "name": "v7 partner upload template",
+  "priority": 6,
+  "request": {
+    "method": "GET",
+    "urlPath": "/mock/bpdm/gate/v7/input/partner-upload-template",
+    "headers": {
+      "Authorization": {
+        "matches": "Bearer .+"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "transformers": [
+      "response-template"
+    ],
+    "body": "\"externalId;nameParts1;legalName\""
+  }
+}

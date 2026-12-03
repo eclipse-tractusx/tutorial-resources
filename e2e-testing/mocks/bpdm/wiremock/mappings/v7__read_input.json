@@ -1,0 +1,49 @@
+{
+  "name": "v7 read input",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/mock/bpdm/gate/v7/input/business-partners/search",
+    "headers": {
+      "Authorization": {
+        "matches": "Bearer .+"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "transformers": [
+      "response-template"
+    ],
+    "jsonBody": {
+      "totalElements": 1,
+      "totalPages": 1,
+      "page": 0,
+      "contentSize": 1,
+      "content": [
+        {
+          "additionalSites": [],
+          "address": {},
+          "createdAt": "2026-12-03T00:00:00Z",
+          "externalId": "{{jsonPath request.body '$[0]'}}",
+          "identifiers": [],
+          "isOwnCompanyData": false,
+          "legalEntity": {
+            "legalName": "E2E Supplier GmbH"
+          },
+          "nameParts": [
+            "E2E Supplier GmbH"
+          ],
+          "roles": [],
+          "scriptVariants": [],
+          "site": {},
+          "states": [],
+          "updatedAt": "2026-12-03T00:00:00Z"
+        }
+      ]
+    }
+  }
+}

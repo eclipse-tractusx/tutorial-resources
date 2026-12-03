@@ -1,0 +1,31 @@
+{
+  "name": "v7 output changelog",
+  "priority": 6,
+  "request": {
+    "method": "POST",
+    "urlPath": "/mock/bpdm/gate/v7/output/business-partners/changelog/search",
+    "headers": {
+      "Authorization": {
+        "matches": "Bearer .+"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "transformers": [
+      "response-template"
+    ],
+    "jsonBody": {
+      "content": [],
+      "contentSize": 0,
+      "errors": [],
+      "invalidEntries": 0,
+      "page": 0,
+      "totalElements": 0,
+      "totalPages": 0
+    }
+  }
+}
