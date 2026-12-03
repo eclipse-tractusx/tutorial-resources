@@ -57,12 +57,12 @@ tck/e2e/
 
 | id | Kind | What it is | Example | In the workflow |
 | --- | --- | --- | --- | --- |
-| `irs_url` | `variable/type/string`, `source: input`, `scope: sut` | Base URL of the IRS API. | `https://irs.example.org/irs` | Supplied when the TCK runs |
-| `global_asset_id` | `variable/type/string`, `source: input`, `scope: sut` | Global asset id of a test twin with children. | `urn:uuid:...` | Supplied when the TCK runs |
-| `owner_bpnl` | `variable/type/string`, `source: input`, `scope: sut` | BPN of the twin's owner. | `BPNL000000000001` | Supplied when the TCK runs |
-| `token_url` | `variable/type/string`, `source: input`, `scope: sut` | Token endpoint of the identity provider the product trusts. | `https://centralidp.example.org/auth/realms/CX-Central/protocol/openid-connect/token` | Supplied when the TCK runs |
-| `client_id` | `variable/type/string`, `source: input`, `scope: engine` | The technical user the test calls the product as. | – | Supplied when the TCK runs |
-| `client_secret` | `variable/type/string`, `source: input`, `scope: engine` | Its secret. Supplied when the TCK runs, never written into a file. | – | Supplied when the TCK runs |
+| `irs_url` | `variable/type/string`, `source: input`, `scope: sut` | Base URL of the IRS API. | `https://irs.example.org/irs` | Pre-filled in the environment |
+| `global_asset_id` | `variable/type/string`, `source: input`, `scope: sut` | Global asset id of a test twin with children. | `urn:uuid:...` | Pre-filled in the environment |
+| `owner_bpnl` | `variable/type/string`, `source: input`, `scope: sut` | BPN of the twin's owner. | `BPNL000000000001` | Pre-filled in the environment |
+| `token_url` | `variable/type/string`, `source: input`, `scope: sut` | Token endpoint of the identity provider the product trusts. | `https://centralidp.example.org/auth/realms/CX-Central/protocol/openid-connect/token` | Pre-filled in the environment |
+| `client_id` | `variable/type/string`, `source: input`, `scope: engine` | The technical user the test calls the product as. | – | Pre-filled in the environment |
+| `client_secret` | `variable/type/string`, `source: input`, `scope: engine` | Its secret. Filled in by the AI in the TCK's environment; the participant never types it. | – | Pre-filled in the environment |
 
 **Schemas** (`env.schemas`)
 

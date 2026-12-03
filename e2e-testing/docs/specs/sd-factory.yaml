@@ -65,7 +65,7 @@ tck:
   - id: client_secret
     kind: input
     scope: engine
-    what: Its secret. Supplied when the TCK runs, never written into a file.
+    what: Its secret. Filled in by the AI in the TCK's environment; the participant never types it.
   schemas:
   - id: verifiable_credential
     file: verifiable_credential.json

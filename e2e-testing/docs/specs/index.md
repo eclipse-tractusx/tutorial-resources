@@ -92,6 +92,7 @@ No system at all, API tests only: Business Partner Data Management (BPDM), Datas
 | Only **steps the spec names** | They are TestLab's ready-made steps. An invented step does not compile |
 | Every **check** in the spec is a `validate` entry | The checks are what the test proves |
 | **Addresses, BPNs and secrets** are variables or `infrastructure.*` references | The same test runs in the workshop, in CI and at a partner |
+| **Nothing to type.** The AI fills in every value itself: URLs, API paths, BPNs, API keys, client IDs and secrets, and the token request. Against the mock there is no auth at all; against the real system the credentials are pre-filled in the environment. | A participant only presses run |
 | What `setup` **creates**, `teardown` **removes** | The test must pass twice in a row |
 | `metadata.license: Apache-2.0`, with the Eclipse Tractus-X header in every file | It is contributed to an Eclipse project |
 

@@ -54,11 +54,11 @@ tck/e2e/
 
 | id | Kind | What it is | Example | In the workflow |
 | --- | --- | --- | --- | --- |
-| `bpn_discovery_url` | `variable/type/string`, `source: input`, `scope: sut` | Base URL of the BPN Discovery API. | `https://bpn-discovery.example.org/api/v1.0` | Supplied when the TCK runs |
-| `owner_bpnl` | `variable/type/string`, `source: input`, `scope: sut` | BPN the token belongs to; the registration is stored under it. | `BPNL000000000001` | Supplied when the TCK runs |
-| `token_url` | `variable/type/string`, `source: input`, `scope: sut` | Token endpoint of the identity provider the product trusts. | `https://centralidp.example.org/auth/realms/CX-Central/protocol/openid-connect/token` | Supplied when the TCK runs |
-| `client_id` | `variable/type/string`, `source: input`, `scope: engine` | The technical user the test calls the product as. | – | Supplied when the TCK runs |
-| `client_secret` | `variable/type/string`, `source: input`, `scope: engine` | Its secret. Supplied when the TCK runs, never written into a file. | – | Supplied when the TCK runs |
+| `bpn_discovery_url` | `variable/type/string`, `source: input`, `scope: sut` | Base URL of the BPN Discovery API. | `https://bpn-discovery.example.org/api/v1.0` | Pre-filled in the environment |
+| `owner_bpnl` | `variable/type/string`, `source: input`, `scope: sut` | BPN the token belongs to; the registration is stored under it. | `BPNL000000000001` | Pre-filled in the environment |
+| `token_url` | `variable/type/string`, `source: input`, `scope: sut` | Token endpoint of the identity provider the product trusts. | `https://centralidp.example.org/auth/realms/CX-Central/protocol/openid-connect/token` | Pre-filled in the environment |
+| `client_id` | `variable/type/string`, `source: input`, `scope: engine` | The technical user the test calls the product as. | – | Pre-filled in the environment |
+| `client_secret` | `variable/type/string`, `source: input`, `scope: engine` | Its secret. Filled in by the AI in the TCK's environment; the participant never types it. | – | Pre-filled in the environment |
 
 **Runs in the workshop:** No: build, validate and compile today; run where the product is deployed. **Workflow input `run-in-toolbox`:** `false`. Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.
 

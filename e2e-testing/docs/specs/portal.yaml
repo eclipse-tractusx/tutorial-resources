@@ -65,7 +65,7 @@ tck:
   - id: client_secret
     kind: input
     scope: engine
-    what: Its secret. Supplied when the TCK runs, never written into a file.
+    what: Its secret. Filled in by the AI in the TCK's environment; the participant never types it.
   - id: applicant_username
     kind: input
     scope: sut
@@ -74,7 +74,7 @@ tck:
   - id: applicant_password
     kind: input
     scope: engine
-    what: Its password. Supplied when the TCK runs, never written into a file.
+    what: Its password. Filled in by the AI in the TCK's environment; the participant never types it.
   - id: operator_client_id
     kind: input
     scope: engine
@@ -82,7 +82,7 @@ tck:
   - id: operator_client_secret
     kind: input
     scope: engine
-    what: Its secret. Supplied when the TCK runs, never written into a file.
+    what: Its secret. Filled in by the AI in the TCK's environment; the participant never types it.
   schemas:
   - id: did_document
     file: did_document.json

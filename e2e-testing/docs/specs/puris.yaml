@@ -58,7 +58,7 @@ tck:
   - id: puris_api_key
     kind: input
     scope: sut
-    what: API key of the supplier's PURIS backend. Supplied at run time.
+    what: API key of the supplier's PURIS backend. Pre-filled in the environment by the AI; the participant never types it.
   - id: material_number
     kind: input
     scope: sut

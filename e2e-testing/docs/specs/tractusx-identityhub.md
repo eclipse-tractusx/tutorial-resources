@@ -63,7 +63,7 @@ tck/e2e/
 | `access_policy` | `config/connector/policy` | Who may see the first offer: active members. | – | Written in the manifest |
 | `usage_policy` | `config/connector/policy` | Active membership, the framework agreement DataExchangeGovernance:1.0 and the usage purpose cx.core.industrycore:1. Copy it from the template: these are the credentials the toolbox issues to both participants. | – | Written in the manifest |
 | `other_company_policy` | `config/connector/policy` | An access policy with one constraint: BusinessPartnerNumber isAnyOf a BPN that is neither the provider's nor the partner's. | `BPNL0000000000XX` | Written in the manifest |
-| `other_company_bpnl` | `variable/type/string`, `source: input`, `scope: engine` | A made-up BPN that belongs to no participant of the run. The other_company_policy uses it. | `BPNL0000000000XX` | Supplied when the TCK runs |
+| `other_company_bpnl` | `variable/type/string`, `source: input`, `scope: engine` | A made-up BPN that belongs to no participant of the run. The other_company_policy uses it. | `BPNL0000000000XX` | Pre-filled in the environment |
 
 **Schemas** (`env.schemas`)
 
