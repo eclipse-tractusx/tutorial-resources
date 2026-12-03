@@ -14,7 +14,7 @@ address and where to get help.
 | [`catalog/products.json`](https://github.com/eclipse-tractusx/tutorial-resources/blob/main/e2e-testing/catalog/products.json) | Product, repository, scenario |
 | [`specs/<product>.yaml`](../specs/index.md) | The link to the product's E2E spec (with a QR code), what the test proves, the spec's status and what a run needs from the developer toolbox |
 | [`catalog/assignments.json`](https://github.com/eclipse-tractusx/tutorial-resources/blob/main/e2e-testing/catalog/assignments.json) | Which team has which product |
-| Your **connector inventory** | The IDE address, the hello service (`helloUrl`), the account, both connectors of each team |
+| Your **connector inventory** | The IDE address, the hello service (`helloUrl`), the account, both connectors of each team, and the sign-in of the registry (`dtrAuthUrl`, `dtrRealm`, `dtrClientId`, `dtrClientSecret`) |
 
 The inventory is a JSON file you write. Start from the sample:
 [`admin/handouts/inventory.sample.json`](https://github.com/eclipse-tractusx/tutorial-resources/blob/main/e2e-testing/admin/handouts/inventory.sample.json).
@@ -55,7 +55,7 @@ and print them yourself.
 | --- | --- | --- |
 | **A** | Team, product, repository, the product's E2E spec (link and QR code), what the test proves, whether it runs in the workshop | Chapters 1 and 2 |
 | **B** | IDE address, account and the hello service | Chapters 3 and 4 |
-| **C** | Your side: the provider connector, its registry and the product behind it | Chapter 6 |
+| **C** | Your side: the provider connector, its registry with the registry's OAuth2 sign-in, and the product behind it | Chapter 6 |
 | **D** | Partner side: the connector the test runs from | Chapter 6, for reference |
 | **E** | Help | Always |
 
@@ -68,6 +68,13 @@ and print them yourself.
 > - The repository only ever holds `inventory.sample.json`, with invented hosts under
 >   `example.org` and invented keys.
 > - Use keys that exist only for the event, and revoke them afterwards.
+
+A registry needs a sign-in to be tested, so box C prints its OAuth2 client: auth server URL,
+realm, client ID and client secret, in the fields of the IDE's **Register a registry** form.
+For a sandbox every team shares, set `dtrAuthUrl`, `dtrRealm`, `dtrClientId` and
+`dtrClientSecret` once at the top of the inventory. A team whose registry has its own client
+sets the same keys on its `sut` side, and they win. A side without `dtrUrl` gets none.
+Use a client that can reach only the sandbox, and rotate its secret after the event.
 
 ## The sample
 

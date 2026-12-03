@@ -94,7 +94,8 @@ Read these when you need them:
   whether a green run would really exercise the product, say that before you write, and
   propose the closest honest test.
 - **Nothing from an environment in a file.** No addresses, no BPNs, no DIDs, no keys.
-  Use `${{ infrastructure.* }}` references or declare an input variable.
+  Use `${{ infrastructure.* }}` references or declare an input variable. A client secret
+  or a password is an input variable with `secret: true` (pattern 7).
 - **Two sides.** `sut` is the product and the connector in front of it. `engine` is the
   partner the test runs from. A test acts as the partner.
 - **Every test checks a value the product returned.** "It answered" is not a check.

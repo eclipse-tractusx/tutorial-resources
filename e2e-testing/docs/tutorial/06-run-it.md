@@ -13,7 +13,7 @@
     | --- | --- |
     | **Build** | Nothing. It ends with "Compiled — ready to run." Press **Next**. |
     | **Infrastructure** | Choose your product under **App under test** and your connector under **EDC Connector**. If your test uses a registry, choose it under **Digital Twin Registry**. Press **Next**. |
-    | **Variables** | Click each value in the list. Fill in what is empty from box **C** of your handout: `product_internal_url` is "Product, as the connector reaches it", `dtr_internal_url` is "Registry, as the connector reaches it". Where the dialog offers a list, choose from it. Press **Next**. |
+    | **Variables** | Click each value in the list. Fill in what is empty from box **C** of your handout: `product_internal_url` is "Product, as the connector reaches it", `dtr_internal_url` is "Registry, as the connector reaches it". A value named like a secret (`client_secret`, `…_token`, `…_password`) is shown as `***` once you paste it: that is right. Where the dialog offers a list, choose from it. Press **Next**. |
     | **SUT Setup** | Press **Start review**, then **Accept all** and **Confirm all**. Your test creates these offers itself, in its setup. Press **Next**. |
     | **Summary & Launch** | Check the list of tests. Press **Run** at the bottom right. |
 
@@ -43,6 +43,19 @@ The second step, **Infrastructure**, looks like this when your components are re
 > Nothing to choose under **Infrastructure**? Register it yourself, with the values of box
 > **C**: **Register an app** (name and version of your product), **Register a connector**
 > (name, DSP URL, Participant ID and DID) and **Register a registry** (name and base URL).
+>
+> A registry needs a sign-in to be tested: the Digital Twin Registry answers nobody without
+> a token. When you register it, open **Authentication**, set **Method** to **OAuth2** and
+> copy the four "Registry …" lines of box **C**:
+>
+> | Field | From box C |
+> | --- | --- |
+> | **Auth server URL** | Registry auth server URL |
+> | **Realm** | Registry realm |
+> | **Client ID** | Registry client ID |
+> | **Client secret** | Registry client secret |
+>
+> The engine signs in with them before each call to the registry.
 
 > [!TIP]
 > **Stuck?**
@@ -52,6 +65,11 @@ The second step, **Infrastructure**, looks like this when your components are re
 > - **The run waits:** give it a minute, then ask at the Desk whether your connectors are up.
 > - **A value is refused as "not a public host name":** use the address from box **C**
 >   exactly as printed.
+> - **The registry answers 401 or 403:** it was registered without its sign-in, or with a
+>   wrong one. Edit the registry, set **Authentication** to **OAuth2** and enter the four
+>   "Registry …" lines of box **C** again. A secret copied from the PDF must not end in a space.
+> - **Your product answers 401 and it is not a registry:** your test has to fetch a token
+>   itself. See [A product behind a sign-in](../reference/syntax.md#a-product-behind-a-sign-in).
 > - **A step is red:** open it and read the request and the answer. Decide which it is:
 >     - **The environment.** Nothing answered, or a value is wrong. Fix the value or ask.
 >     - **A finding.** The product answered, and not as your check expects. Either your

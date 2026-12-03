@@ -83,6 +83,10 @@ SIDE_FIELDS = [
     ("Participant ID", "participantId"),
     ("BPN", "bpn"),
     ("Digital Twin Registry", "dtrUrl"),
+    ("Registry auth server URL", "dtrAuthUrl"),
+    ("Registry realm", "dtrRealm"),
+    ("Registry client ID", "dtrClientId"),
+    ("Registry client secret", "dtrClientSecret"),
     ("Registry, as the connector reaches it", "dtrInternalUrl"),
     ("Product, as the connector reaches it", "productInternalUrl"),
 ]
@@ -130,6 +134,22 @@ def load_spec(product_id: str) -> dict | None:
     return yaml.safe_load(path.read_text(encoding="utf-8")) if path.is_file() else None
 
 
+#: Sign-in of a registry that needs one, as an inventory may state it once for every team.
+REGISTRY_SIGN_IN = ("dtrAuthUrl", "dtrRealm", "dtrClientId", "dtrClientSecret")
+
+
+def with_registry_sign_in(inventory: dict, side: dict) -> dict:
+    """The side, with the registry's sign-in filled in from the inventory where the side has none.
+
+    A shared sandbox has one Keycloak client for every team, so the inventory states it once;
+    a team with a registry of its own states its client on its side. A side without a registry
+    gets no sign-in: there is nothing to sign in to.
+    """
+    if "dtrUrl" not in side:
+        return side
+    return {**{key: inventory[key] for key in REGISTRY_SIGN_IN if inventory.get(key)}, **side}
+
+
 def mock_url(base: str | None, product_id: str) -> str:
     """The address of a product's mock: the mocks host plus the base path in its mock.json."""
     meta = MOCKS / product_id / "mock.json"
@@ -164,7 +184,7 @@ def bruno_environment(inventory: dict, team: dict, product_id: str) -> str:
         "testlabDspUrl": engine.get("dspUrl"),
         "testlabBpnl": engine.get("bpn"),
         "partnerBpnl": engine.get("bpn"),
-        "dtrClientSecret": inventory.get("dtrClientSecret"),
+        "dtrClientSecret": sut.get("dtrClientSecret") or inventory.get("dtrClientSecret"),
     }
     for key in [*values, *secrets]:
         if known.get(key):
@@ -277,7 +297,8 @@ def main() -> None:
 
     for entry in assignments["assignments"]:
         product = products[entry["productId"]]
-        team = inventory["teams"][entry["team"]]
+        listed = inventory["teams"][entry["team"]]
+        team = {**listed, "sut": with_registry_sign_in(inventory, listed["sut"])}
         spec = load_spec(product["id"])
         spec_url = inventory["tutorialUrl"].rstrip("/") + f"/specs/{product['id']}/" if spec else ""
         goal = entry.get("scenario") or (one_line(spec["inOneSentence"]) if spec else product["scenario"])
