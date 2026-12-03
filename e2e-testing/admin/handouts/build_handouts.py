@@ -175,12 +175,14 @@ def bruno_environment(inventory: dict, team: dict, product_id: str) -> str:
     known = {
         "mocksHost": inventory.get("mocksUrl", "").rstrip("/"),
         "sutManagementUrl": sut.get("managementUrl"),
-        "sutApiKey": sut.get("apiKey"),
+        # The sheet may print a note instead of the key; the Bruno file needs the key itself.
+        "sutApiKey": sut.get("brunoApiKey") or sut.get("apiKey"),
         "ownerBpnl": sut.get("bpn"),
         "holderBpnl": sut.get("bpn"),
         "participantBpnl": sut.get("bpn"),
         "companyBpnl": sut.get("bpn"),
-        "dtrUrl": sut.get("dtrInternalUrl"),
+        # Bruno runs on the team's laptop: the registry's public address, never the in-cluster one.
+        "dtrUrl": sut.get("dtrUrl") or sut.get("dtrInternalUrl"),
         "testlabDspUrl": engine.get("dspUrl"),
         "testlabBpnl": engine.get("bpn"),
         "testlabDid": engine.get("participantId"),
