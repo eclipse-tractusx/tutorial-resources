@@ -13,10 +13,10 @@
         <link rel="canonical" href="https://eclipse-tractusx.github.io/tutorial-resources/pr-preview/774/e2e-testing/specs/bpdm/">
       
       
-        <link rel="prev" href="../">
+        <link rel="prev" href="../bpn-did-resolution-service/">
       
       
-        <link rel="next" href="../bpn-did-resolution-service/">
+        <link rel="next" href="../dataspace-mgm/">
       
       
         
@@ -27,7 +27,7 @@
     
     
       
-        <title>BPDM - E2E Tests in Eclipse Tractus-X</title>
+        <title>Business Partner Data Management (BPDM) - E2E Tests in Eclipse Tractus-X</title>
       
     
     
@@ -142,7 +142,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              BPDM
+              Business Partner Data Management (BPDM)
             
           </span>
         </div>
@@ -150,7 +150,7 @@
     </div>
     
       
-        <form class="md-header__option" data-md-component="palette"><button type="button" class="md-header__button md-icon tx-about-button" popovertarget="tx-about" title="About this tutorial" aria-label="About this tutorial">About</button>
+        <form class="md-header__option" data-md-component="palette"><button type="button" class="md-header__button md-icon tx-about-button" popovertarget="tx-about" aria-controls="tx-about" aria-expanded="false" title="About this tutorial" aria-label="About this tutorial">About</button>
   
     
     
@@ -657,6 +657,8 @@
       
         
       
+        
+      
     
     
     
@@ -1042,14 +1044,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tutorial/08-link-and-pull-request/" class="md-nav__link">
+      <a href="../../tutorial/08-configure-the-toolbox/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    8 · Link it and open the pull request
+    8 · Configure the developer toolbox
   
 
     
@@ -1070,14 +1072,42 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tutorial/09-what-comes-next/" class="md-nav__link">
+      <a href="../../tutorial/09-link-and-pull-request/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    9 · What comes next
+    9 · Link it and open the pull request
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/10-what-comes-next/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10 · What comes next
   
 
     
@@ -1111,6 +1141,38 @@
       
         
           
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
         
       
         
@@ -1182,6 +1244,62 @@
                 
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../sldt-bpn-discovery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BPN Discovery
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bpn-did-resolution-service/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BPN-DID Resolution Service (BDRS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
     
   
   
@@ -1201,7 +1319,7 @@
   <span class="md-ellipsis">
     
   
-    BPDM
+    Business Partner Data Management (BPDM)
   
 
     
@@ -1219,7 +1337,7 @@
   <span class="md-ellipsis">
     
   
-    BPDM
+    Business Partner Data Management (BPDM)
   
 
     
@@ -1275,6 +1393,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="3 · The TCK you deliver">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#systems-the-run-needs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Systems the run needs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#run-it-in-two-stages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run it in two stages
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1316,6 +1462,28 @@
     <span class="md-ellipsis">
       
         Test 3 · The uploaded partner comes back from the Pool with a BPN (optional)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-4-every-read-operation-of-the-gate-answers-as-its-openapi-says" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 4 · Every read operation of the Gate answers as its OpenAPI says
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-5-a-change-to-an-uploaded-partner-reaches-the-output" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 5 · A change to an uploaded partner reaches the output
       
     </span>
   </a>
@@ -1420,14 +1588,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../bpn-did-resolution-service/" class="md-nav__link">
+      <a href="../dataspace-mgm/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    BPN-DID Resolution Service
+    Dataspace Management
   
 
     
@@ -1476,6 +1644,398 @@
   
   
     <li class="md-nav__item">
+      <a href="../sldt-discovery-finder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Discovery Finder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data-exchange-test-service/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    E2E Data Exchange Test Service
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../industry-core-hub/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Industry Core Hub
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../item-relationship-service/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Item Relationship Service (IRS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../knowledge-agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Knowledge Agents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../managed-service-orchestrator/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Managed Service Orchestrator
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../managed-simple-data-exchanger/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Managed Simple Data Exchanger (SDE)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../portal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Portal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../puris/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PURIS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sd-factory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Self-Description Factory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sldt-semantic-hub/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Semantic Hub
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ssi-credential-issuer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SSI Credential Issuer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ssi-dim-wallet-stub/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SSI DIM Wallet Stub
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../traceability-foss/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trace-X (Traceability FOSS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../tractusx-edc/" class="md-nav__link">
         
   
@@ -1483,7 +2043,7 @@
   <span class="md-ellipsis">
     
   
-    Tractus-X EDC
+    Tractus-X EDC (connector)
   
 
     
@@ -1511,7 +2071,7 @@
   <span class="md-ellipsis">
     
   
-    Tractus-X IdentityHub
+    Tractus-X IdentityHub (wallet and IssuerService)
   
 
     
@@ -2006,6 +2566,8 @@
       
         
       
+        
+      
     
     
     
@@ -2200,6 +2762,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../admin/community-days-2026/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Community Days 2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2264,6 +2854,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="3 · The TCK you deliver">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#systems-the-run-needs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Systems the run needs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#run-it-in-two-stages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run it in two stages
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2305,6 +2923,28 @@
     <span class="md-ellipsis">
       
         Test 3 · The uploaded partner comes back from the Pool with a BPN (optional)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-4-every-read-operation-of-the-gate-answers-as-its-openapi-says" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 4 · Every read operation of the Gate answers as its OpenAPI says
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-5-a-change-to-an-uploaded-partner-reaches-the-output" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 5 · A change to an uploaded partner reaches the output
       
     </span>
   </a>
@@ -2458,12 +3098,14 @@
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>├── tests/
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>│   ├── upload_and_read_back.yaml
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>│   ├── no_token_is_refused.yaml
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>│   └── golden_record_has_a_bpn.yaml   (optional)
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>└── apis/
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    └── gate.json
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>.tractusx                     # e2eTest: tck/e2e
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>.github/workflows/e2e-test.yml
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>│   ├── golden_record_has_a_bpn.yaml   (optional)
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>│   ├── gate_reads_match_the_api.yaml
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>│   └── changed_partner_reaches_output.yaml
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>└── apis/
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    └── gate.json
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>.tractusx                     # e2eTest: tck/e2e
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>.github/workflows/e2e-test.yml
 </code></pre></div>
 <table>
 <thead>
@@ -2563,6 +3205,31 @@
 </tbody>
 </table>
 <p><strong>Runs in the workshop:</strong> No: build, validate and compile today; run where the product is deployed. <strong>Workflow input <code>run-in-toolbox</code>:</strong> <code>false</code>. Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.</p>
+<h3 id="systems-the-run-needs">Systems the run needs<a class="headerlink" href="#systems-the-run-needs" title="Permanent link">&para;</a></h3>
+<p><strong>None from the <a href="../../reference/toolbox/">developer toolbox</a>.</strong> The tests call the product's own API with a token from its own identity provider: deploy the product, and nothing else.</p>
+<h3 id="run-it-in-two-stages">Run it in two stages<a class="headerlink" href="#run-it-in-two-stages" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Where</th>
+<th>What you do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 · Workshop</td>
+<td>WireMock of the product</td>
+<td>The product is a WireMock in the Community Days cluster, next to the real connectors, wallets and registry: its address is on your handout. The <a href="https://github.com/eclipse-tractusx/tutorial-resources/tree/main/e2e-testing/mocks/bpdm">mock and its Bruno collection</a> answer every call of this spec, including the refusals. Click through the collection once to see the API, then build and run your TCK against the mock in the Test Suite.</td>
+</tr>
+<tr>
+<td>2 · Pull request</td>
+<td>Developer toolbox in a GitHub runner, with the product deployed from its Helm chart</td>
+<td>In the <a href="https://eclipse-tractusx.github.io/tractusx-starter-kit/#/configure?target=toolbox">Starter Kit configurator</a>, select <strong>bpdm</strong> as your application and download the bundle. Its workflow runs every TCK your <code>.tractusx</code> names under <code>e2eTests</code>. On your machine: <code>tx-toolbox testlab run tck/e2e/index.yaml</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>The tests do not change between the stages: only the addresses in the variables do.</p>
 <h2 id="4-the-tests">4 · The tests<a class="headerlink" href="#4-the-tests" title="Permanent link">&para;</a></h2>
 <p>Every row is one step. Every ☐ is one <code>validate</code> entry. The step names are TestLab's own: look each one up in the IDE's block catalog for its inputs.</p>
 <h3 id="test-1-a-business-partner-uploaded-to-the-gate-can-be-read-back">Test 1 · A business partner uploaded to the Gate can be read back<a class="headerlink" href="#test-1-a-business-partner-uploaded-to-the-gate-can-be-read-back" title="Permanent link">&para;</a></h3>
@@ -2667,6 +3334,80 @@
 </tr>
 </tbody>
 </table>
+<h3 id="test-4-every-read-operation-of-the-gate-answers-as-its-openapi-says">Test 4 · Every read operation of the Gate answers as its OpenAPI says<a class="headerlink" href="#test-4-every-read-operation-of-the-gate-answers-as-its-openapi-says" title="Permanent link">&para;</a></h3>
+<p><code>tests/gate_reads_match_the_api.yaml</code> · id <code>gate-reads-match-the-api</code> · <strong>Contract</strong></p>
+<p><strong>Proves:</strong> Clients can rely on the documented shape of every Gate read, not only the ones the other tests use.</p>
+<p><strong>execution</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>What happens</th>
+<th>Step</th>
+<th>Must be true</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Get a token with the client credentials.</td>
+<td><code>security/oauth2/client_credentials</code></td>
+<td>☐ An access token is returned.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Sweep the Gate's read operations (GET and the POST searches) from its OpenAPI file, without writes.</td>
+<td><code>labs/http/api_sweep</code></td>
+<td>☐ Every answer has a documented status and content type.<br/>☐ Every body validates against its documented schema.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="test-5-a-change-to-an-uploaded-partner-reaches-the-output">Test 5 · A change to an uploaded partner reaches the output<a class="headerlink" href="#test-5-a-change-to-an-uploaded-partner-reaches-the-output" title="Permanent link">&para;</a></h3>
+<p><code>tests/changed_partner_reaches_output.yaml</code> · id <code>changed-partner-reaches-output</code> · <strong>Journey · Positive</strong></p>
+<p><strong>Proves:</strong> An update is processed like the first upload, so the golden record stays current.</p>
+<p><strong>execution</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>What happens</th>
+<th>Step</th>
+<th>Must be true</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Get a token with the client credentials.</td>
+<td><code>security/oauth2/client_credentials</code></td>
+<td>☐ An access token is returned.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Upload a partner and share it, as in test 3, and wait for Success.</td>
+<td><code>labs/http/api_request</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Upload the same external id again with a new name, and set it ready to be shared.</td>
+<td><code>labs/http/api_request</code></td>
+<td>☐ The answer is 200.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Wait until the sharing state is Success again, at most 5 minutes.</td>
+<td><code>flow/retry</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Read it from the output.</td>
+<td><code>labs/http/api_request</code></td>
+<td>☐ The name is the new one.<br/>☐ The BPN is the one the first upload got: an update does not create a new partner.</td>
+</tr>
+</tbody>
+</table>
 <h2 id="5-break-it-on-purpose">5 · Break it on purpose<a class="headerlink" href="#5-break-it-on-purpose" title="Permanent link">&para;</a></h2>
 <p>A check that cannot fail proves nothing. Make each change once, see the test go red for this reason, and change it back.</p>
 <table>
@@ -2701,12 +3442,13 @@
 <li>CSV upload, relations and statistics.</li>
 <li>The Pool's and the Orchestrator's own APIs.</li>
 <li>Deleting a business partner. The Gate has no delete for input partners, so use a new external id in every run.</li>
+<li>Provider and consumer sides: the service exchanges no data in the dataspace, so its tests call its API only.</li>
 </ul>
 <h2 id="8-give-it-to-your-assistant">8 · Give it to your assistant<a class="headerlink" href="#8-give-it-to-your-assistant" title="Permanent link">&para;</a></h2>
 <p>Attach or paste <a href="../bpdm.yaml">the raw spec</a>, then send:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Build the E2E test project for Business Partner Data Management (BPDM) in tck/e2e, exactly as the spec
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>bpdm.yaml describes it. The manifest id is bpdm-e2e; every test
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>file repeats it as namespace. Write the required tests first: upload_and_read_back.yaml, no_token_is_refused.yaml.
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>file repeats it as namespace. Write the required tests first: upload_and_read_back.yaml, no_token_is_refused.yaml, gate_reads_match_the_api.yaml, changed_partner_reaches_output.yaml.
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>Use only the steps the spec names, and look each one up in the block catalog
 <a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>before you write its inputs. Every check in the spec becomes one validate entry.
 <a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>Addresses, BPNs and secrets are variables, never values in a test.
@@ -2717,6 +3459,8 @@
 <ul class="task-list">
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/upload_and_read_back.yaml</code> is green.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/no_token_is_refused.yaml</code> is green.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/gate_reads_match_the_api.yaml</code> is green.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>tests/changed_partner_reaches_output.yaml</code> is green.</li>
 </ul>
 <h2 id="sources">Sources<a class="headerlink" href="#sources" title="Permanent link">&para;</a></h2>
 <ul>
@@ -2797,5 +3541,51 @@
         <script src="../../assets/javascripts/diagrams.js"></script>
       
     
-  <div id="tx-about" class="tx-about" popover><div class="tx-about__head"><h2>About this tutorial</h2><button type="button" class="tx-about__close" popovertarget="tx-about" popovertargetaction="hide" aria-label="Close">&times;</button></div><dl class="tx-about__facts"><div><dt>Version</dt><dd>v1.0</dd></div><div><dt>Added</dt><dd>Nov 2026</dd></div><div><dt>Updated</dt><dd>Nov 2026</dd></div></dl><h3>Authors</h3><ul class="tx-about__authors"><li><a href="https://github.com/matbmoser"><img src="https://avatars.githubusercontent.com/u/71728767?v=4&amp;s=56" alt="" width="28" height="28" loading="lazy">matbmoser</a></li><li><a href="https://github.com/CDiezRodriguez"><img src="https://avatars.githubusercontent.com/u/137300347?v=4&amp;s=56" alt="" width="28" height="28" loading="lazy">CDiezRodriguez</a></li></ul><h3>Versions</h3><ol class="tx-about__history" reversed><li><b>1.0</b> <span>Nov 2026</span> First published, for the Tractus-X Community Days 2026.</li></ol><p class="tx-about__links"><a href="https://github.com/eclipse-tractusx/tutorial-resources/tree/main/e2e-testing">Source on GitHub</a> · <a href="https://eclipse-tractusx.github.io/tutorial-resources/pr-preview/774/">All tutorials</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC-BY-4.0</a></p></div></body>
+  <div id="tx-about" class="tx-about" popover><div class="tx-about__head"><h2>About this tutorial</h2><button type="button" class="tx-about__close" popovertarget="tx-about" popovertargetaction="hide" aria-label="Close">&times;</button></div><dl class="tx-about__facts"><div><dt>Version</dt><dd>v1.0</dd></div><div><dt>Added</dt><dd>Nov 2026</dd></div><div><dt>Updated</dt><dd>Dec 2026</dd></div></dl><h3>Authors</h3><ul class="tx-about__authors"><li><a href="https://github.com/matbmoser"><img src="https://github.com/matbmoser.png?size=56" alt="" width="28" height="28" loading="lazy">matbmoser</a></li><li><a href="https://github.com/CDiezRodriguez"><img src="https://github.com/CDiezRodriguez.png?size=56" alt="" width="28" height="28" loading="lazy">CDiezRodriguez</a></li><li><a href="https://github.com/axkluge"><img src="https://github.com/axkluge.png?size=56" alt="" width="28" height="28" loading="lazy">axkluge</a></li><li><a href="https://github.com/MonikaJacobsen"><img src="https://github.com/MonikaJacobsen.png?size=56" alt="" width="28" height="28" loading="lazy">MonikaJacobsen</a></li></ul><h3>Versions</h3><ol class="tx-about__history" reversed><li><b>1.0</b> <span>Nov 2026</span> First published, for the Tractus-X Community Days 2026.</li></ol><p class="tx-about__links"><a href="https://github.com/eclipse-tractusx/tutorial-resources/tree/main/e2e-testing">Source on GitHub</a> · <a href="https://eclipse-tractusx.github.io/tutorial-resources/pr-preview/774/">All tutorials</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC-BY-4.0</a></p></div><script>
+(() => {
+  const panel = document.getElementById("tx-about");
+  const button = document.querySelector(".tx-about-button");
+  if (!panel || !button) return;
+  const close = panel.querySelector(".tx-about__close");
+  const popover = typeof panel.showPopover === "function";
+  for (const el of [button, close]) {
+    el?.removeAttribute("popovertarget");
+    el?.removeAttribute("popovertargetaction");
+  }
+  if (!popover) panel.removeAttribute("popover");
+  const isOpen = () => (popover ? panel.matches(":popover-open") : panel.classList.contains("tx-about--open"));
+  const sync = () => button.setAttribute("aria-expanded", String(isOpen()));
+  const show = () => {
+    if (!isOpen()) popover ? panel.showPopover() : panel.classList.add("tx-about--open");
+    sync();
+  };
+  const hide = () => {
+    if (isOpen()) popover ? panel.hidePopover() : panel.classList.remove("tx-about--open");
+    sync();
+  };
+  // A click on the button of an open panel first closes it (light dismiss on
+  // pointerdown): remember that, so the click does not open it again.
+  let wasOpen = false;
+  button.addEventListener("pointerdown", () => { wasOpen = isOpen(); });
+  button.addEventListener("click", (event) => {
+    event.preventDefault();
+    const open = event.detail === 0 ? isOpen() : wasOpen || isOpen();
+    wasOpen = false;
+    open ? hide() : show();
+  });
+  // The light/dark switch turns Enter anywhere in its form into a theme
+  // change and moves the focus away: keep Enter on this button for the button.
+  button.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") event.stopPropagation();
+  });
+  close?.addEventListener("click", hide);
+  panel.addEventListener("toggle", sync);
+  if (!popover) {
+    document.addEventListener("keydown", (event) => { if (event.key === "Escape") hide(); });
+    document.addEventListener("click", (event) => {
+      if (!panel.contains(event.target) && !button.contains(event.target)) hide();
+    });
+  }
+})();
+</script></body>
 </html>

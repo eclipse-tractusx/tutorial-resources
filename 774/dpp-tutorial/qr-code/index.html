@@ -154,7 +154,7 @@
     </div>
     
       
-        <form class="md-header__option" data-md-component="palette"><button type="button" class="md-header__button md-icon tx-about-button" popovertarget="tx-about" title="About this tutorial" aria-label="About this tutorial">About</button>
+        <form class="md-header__option" data-md-component="palette"><button type="button" class="md-header__button md-icon tx-about-button" popovertarget="tx-about" aria-controls="tx-about" aria-expanded="false" title="About this tutorial" aria-label="About this tutorial">About</button>
   
     
     
@@ -820,5 +820,51 @@ Tractus-X release. <a href="https://eclipse-tractusx.github.io/tutorial-resource
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
-  <div id="tx-about" class="tx-about" popover><div class="tx-about__head"><h2>About this tutorial</h2><button type="button" class="tx-about__close" popovertarget="tx-about" popovertargetaction="hide" aria-label="Close">&times;</button></div><dl class="tx-about__facts"><div><dt>Version</dt><dd>v1.0</dd></div><div><dt>Added</dt><dd>Sep 2025</dd></div><div><dt>Updated</dt><dd>Sep 2025</dd></div></dl><h3>Authors</h3><ul class="tx-about__authors"><li><a href="https://github.com/matbmoser"><img src="https://avatars.githubusercontent.com/u/71728767?v=4&amp;s=56" alt="" width="28" height="28" loading="lazy">matbmoser</a></li></ul><h3>Versions</h3><ol class="tx-about__history" reversed><li><b>1.0</b> <span>Dec 2024</span> The Community Days workstream.</li></ol><p class="tx-about__links"><a href="https://github.com/eclipse-tractusx/tutorial-resources/tree/main/dpp-tutorial">Source on GitHub</a> · <a href="https://eclipse-tractusx.github.io/tutorial-resources/pr-preview/774/">All tutorials</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC-BY-4.0</a></p></div></body>
+  <div id="tx-about" class="tx-about" popover><div class="tx-about__head"><h2>About this tutorial</h2><button type="button" class="tx-about__close" popovertarget="tx-about" popovertargetaction="hide" aria-label="Close">&times;</button></div><dl class="tx-about__facts"><div><dt>Version</dt><dd>v1.0</dd></div><div><dt>Added</dt><dd>Sep 2025</dd></div><div><dt>Updated</dt><dd>Sep 2025</dd></div></dl><h3>Authors</h3><ul class="tx-about__authors"><li><a href="https://github.com/matbmoser"><img src="https://github.com/matbmoser.png?size=56" alt="" width="28" height="28" loading="lazy">matbmoser</a></li><li><a href="https://github.com/saudkhan116"><img src="https://github.com/saudkhan116.png?size=56" alt="" width="28" height="28" loading="lazy">saudkhan116</a></li><li><a href="https://github.com/Monishamacharla"><img src="https://github.com/Monishamacharla.png?size=56" alt="" width="28" height="28" loading="lazy">Monishamacharla</a></li><li><a href="https://github.com/ELebedkin"><img src="https://github.com/ELebedkin.png?size=56" alt="" width="28" height="28" loading="lazy">ELebedkin</a></li></ul><h3>Versions</h3><ol class="tx-about__history" reversed><li><b>1.0</b> <span>Dec 2024</span> The Community Days workstream.</li></ol><p class="tx-about__links"><a href="https://github.com/eclipse-tractusx/tutorial-resources/tree/main/dpp-tutorial">Source on GitHub</a> · <a href="https://eclipse-tractusx.github.io/tutorial-resources/pr-preview/774/">All tutorials</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC-BY-4.0</a></p></div><script>
+(() => {
+  const panel = document.getElementById("tx-about");
+  const button = document.querySelector(".tx-about-button");
+  if (!panel || !button) return;
+  const close = panel.querySelector(".tx-about__close");
+  const popover = typeof panel.showPopover === "function";
+  for (const el of [button, close]) {
+    el?.removeAttribute("popovertarget");
+    el?.removeAttribute("popovertargetaction");
+  }
+  if (!popover) panel.removeAttribute("popover");
+  const isOpen = () => (popover ? panel.matches(":popover-open") : panel.classList.contains("tx-about--open"));
+  const sync = () => button.setAttribute("aria-expanded", String(isOpen()));
+  const show = () => {
+    if (!isOpen()) popover ? panel.showPopover() : panel.classList.add("tx-about--open");
+    sync();
+  };
+  const hide = () => {
+    if (isOpen()) popover ? panel.hidePopover() : panel.classList.remove("tx-about--open");
+    sync();
+  };
+  // A click on the button of an open panel first closes it (light dismiss on
+  // pointerdown): remember that, so the click does not open it again.
+  let wasOpen = false;
+  button.addEventListener("pointerdown", () => { wasOpen = isOpen(); });
+  button.addEventListener("click", (event) => {
+    event.preventDefault();
+    const open = event.detail === 0 ? isOpen() : wasOpen || isOpen();
+    wasOpen = false;
+    open ? hide() : show();
+  });
+  // The light/dark switch turns Enter anywhere in its form into a theme
+  // change and moves the focus away: keep Enter on this button for the button.
+  button.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") event.stopPropagation();
+  });
+  close?.addEventListener("click", hide);
+  panel.addEventListener("toggle", sync);
+  if (!popover) {
+    document.addEventListener("keydown", (event) => { if (event.key === "Escape") hide(); });
+    document.addEventListener("click", (event) => {
+      if (!panel.contains(event.target) && !button.contains(event.target)) hide();
+    });
+  }
+})();
+</script></body>
 </html>
