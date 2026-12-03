@@ -57,11 +57,11 @@ tck/e2e/
 
 | id | Kind | What it is | Example | In the workflow |
 | --- | --- | --- | --- | --- |
-| `tracex_url` | `variable/type/string`, `source: input`, `scope: sut` | Base URL of the sender's Trace-X API. | `https://tracex.example.org/api` | Pre-filled in the environment |
-| `supplier_tracex_url` | `variable/type/string`, `source: input`, `scope: sut` | Base URL of the supplier's Trace-X API. | `https://tracex-supplier.example.org/api` | Pre-filled in the environment |
-| `token_url` | `variable/type/string`, `source: input`, `scope: sut` | Token endpoint of the identity provider the product trusts. | `https://centralidp.example.org/auth/realms/CX-Central/protocol/openid-connect/token` | Pre-filled in the environment |
-| `client_id` | `variable/type/string`, `source: input`, `scope: engine` | The technical user the test calls the product as. | – | Pre-filled in the environment |
-| `client_secret` | `variable/type/string`, `source: input`, `scope: engine` | Its secret. Filled in by the AI in the TCK's environment; the participant never types it. | – | Pre-filled in the environment |
+| `tracex_url` | `variable/type/string`, `source: value`, `scope: sut` | Base URL of the sender's Trace-X API. | `https://tracex.example.org/api` | Pre-filled in the environment |
+| `supplier_tracex_url` | `variable/type/string`, `source: value`, `scope: sut` | Base URL of the supplier's Trace-X API. | `https://tracex-supplier.example.org/api` | Pre-filled in the environment |
+| `token_url` | `variable/type/string`, `source: value`, `scope: sut` | Token endpoint of the identity provider the product trusts. | `https://centralidp.example.org/auth/realms/CX-Central/protocol/openid-connect/token` | Pre-filled in the environment |
+| `client_id` | `variable/type/string`, `source: value`, `scope: engine` | The technical user the test calls the product as. | – | Pre-filled in the environment |
+| `client_secret` | `variable/type/string`, `source: value`, `scope: engine` | Its secret. Filled in by the AI in the TCK's environment; the participant never types it. | – | Pre-filled in the environment |
 
 **Schemas** (`env.schemas`)
 

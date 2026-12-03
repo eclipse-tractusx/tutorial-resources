@@ -57,8 +57,8 @@ tck/e2e/
 
 | id | Kind | What it is | Example | In the workflow |
 | --- | --- | --- | --- | --- |
-| `agent_url` | `variable/type/string`, `source: input`, `scope: sut` | SPARQL endpoint of the consumer's agent. | `https://consumer-agent.example.org/api/agent` | Pre-filled in the environment |
-| `agent_api_key` | `variable/type/string`, `source: input`, `scope: engine` | API key of the agent endpoint. Pre-filled in the environment by the AI; the participant never types it. | – | Pre-filled in the environment |
+| `agent_url` | `variable/type/string`, `source: value`, `scope: sut` | SPARQL endpoint of the consumer's agent. | `https://consumer-agent.example.org/api/agent` | Pre-filled in the environment |
+| `agent_api_key` | `variable/type/string`, `source: value`, `scope: engine` | API key of the agent endpoint. Pre-filled in the environment by the AI; the participant never types it. | – | Pre-filled in the environment |
 
 **Schemas** (`env.schemas`)
 

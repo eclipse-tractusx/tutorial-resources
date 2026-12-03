@@ -61,8 +61,8 @@ tck/e2e/
 
 | id | Kind | What it is | Example | In the workflow |
 | --- | --- | --- | --- | --- |
-| `hub_url` | `variable/type/string`, `source: input`, `scope: sut` | Base URL of the hub's backend API. | `https://ichub.example.org/v1` | Pre-filled in the environment |
-| `engine_bpnl` | `variable/type/string`, `source: input`, `scope: engine` | BPN of the partner. | `BPNL000000000002` | Pre-filled in the environment |
+| `hub_url` | `variable/type/string`, `source: value`, `scope: sut` | Base URL of the hub's backend API. | `https://ichub.example.org/v1` | Pre-filled in the environment |
+| `engine_bpnl` | `variable/type/string`, `source: value`, `scope: engine` | BPN of the partner. | `BPNL000000000002` | Pre-filled in the environment |
 
 **Schemas** (`env.schemas`)
 

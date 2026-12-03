@@ -55,11 +55,11 @@ tck/e2e/
 
 | id | Kind | What it is | Example | In the workflow |
 | --- | --- | --- | --- | --- |
-| `hub_url` | `variable/type/string`, `source: input`, `scope: sut` | Base URL of the Semantic Hub API. | `https://semantics.example.org/hub/api/v1` | Pre-filled in the environment |
-| `model_urn` | `variable/type/string`, `source: input`, `scope: sut` | URN of a model the hub holds. | `urn:samm:io.catenax.serial_part:3.0.0#SerialPart` | Pre-filled in the environment |
-| `token_url` | `variable/type/string`, `source: input`, `scope: sut` | Token endpoint of the identity provider the product trusts. | `https://centralidp.example.org/auth/realms/CX-Central/protocol/openid-connect/token` | Pre-filled in the environment |
-| `client_id` | `variable/type/string`, `source: input`, `scope: engine` | The technical user the test calls the product as. | – | Pre-filled in the environment |
-| `client_secret` | `variable/type/string`, `source: input`, `scope: engine` | Its secret. Filled in by the AI in the TCK's environment; the participant never types it. | – | Pre-filled in the environment |
+| `hub_url` | `variable/type/string`, `source: value`, `scope: sut` | Base URL of the Semantic Hub API. | `https://semantics.example.org/hub/api/v1` | Pre-filled in the environment |
+| `model_urn` | `variable/type/string`, `source: value`, `scope: sut` | URN of a model the hub holds. | `urn:samm:io.catenax.serial_part:3.0.0#SerialPart` | Pre-filled in the environment |
+| `token_url` | `variable/type/string`, `source: value`, `scope: sut` | Token endpoint of the identity provider the product trusts. | `https://centralidp.example.org/auth/realms/CX-Central/protocol/openid-connect/token` | Pre-filled in the environment |
+| `client_id` | `variable/type/string`, `source: value`, `scope: engine` | The technical user the test calls the product as. | – | Pre-filled in the environment |
+| `client_secret` | `variable/type/string`, `source: value`, `scope: engine` | Its secret. Filled in by the AI in the TCK's environment; the participant never types it. | – | Pre-filled in the environment |
 
 **Runs in the workshop:** No: build, validate and compile today; run where the product is deployed. **Workflow input `run-in-toolbox`:** `false`. Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.
 

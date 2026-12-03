@@ -57,11 +57,11 @@ tck/e2e/
 
 | id | Kind | What it is | Example | In the workflow |
 | --- | --- | --- | --- | --- |
-| `sdf_url` | `variable/type/string`, `source: input`, `scope: sut` | Base URL of the SD Factory API. | `https://sdfactory.example.org/api/v2.0.0` | Pre-filled in the environment |
-| `holder_bpnl` | `variable/type/string`, `source: input`, `scope: sut` | BPN of the legal person. | `BPNL000000000001` | Pre-filled in the environment |
-| `token_url` | `variable/type/string`, `source: input`, `scope: sut` | Token endpoint of the identity provider the product trusts. | `https://centralidp.example.org/auth/realms/CX-Central/protocol/openid-connect/token` | Pre-filled in the environment |
-| `client_id` | `variable/type/string`, `source: input`, `scope: engine` | The technical user the test calls the product as. | – | Pre-filled in the environment |
-| `client_secret` | `variable/type/string`, `source: input`, `scope: engine` | Its secret. Filled in by the AI in the TCK's environment; the participant never types it. | – | Pre-filled in the environment |
+| `sdf_url` | `variable/type/string`, `source: value`, `scope: sut` | Base URL of the SD Factory API. | `https://sdfactory.example.org/api/v2.0.0` | Pre-filled in the environment |
+| `holder_bpnl` | `variable/type/string`, `source: value`, `scope: sut` | BPN of the legal person. | `BPNL000000000001` | Pre-filled in the environment |
+| `token_url` | `variable/type/string`, `source: value`, `scope: sut` | Token endpoint of the identity provider the product trusts. | `https://centralidp.example.org/auth/realms/CX-Central/protocol/openid-connect/token` | Pre-filled in the environment |
+| `client_id` | `variable/type/string`, `source: value`, `scope: engine` | The technical user the test calls the product as. | – | Pre-filled in the environment |
+| `client_secret` | `variable/type/string`, `source: value`, `scope: engine` | Its secret. Filled in by the AI in the TCK's environment; the participant never types it. | – | Pre-filled in the environment |
 
 **Schemas** (`env.schemas`)
 

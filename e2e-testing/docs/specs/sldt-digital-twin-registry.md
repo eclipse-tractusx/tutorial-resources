@@ -60,9 +60,9 @@ tck/e2e/
 
 | id | Kind | What it is | Example | In the workflow |
 | --- | --- | --- | --- | --- |
-| `engine_bpnl` | `variable/type/string`, `source: input`, `scope: engine` | BPN of the partner. The twin is made visible to this BPN. | `BPNL000000000002` | Filled from engine_bpnl. |
-| `sut_bpnl` | `variable/type/string`, `source: input`, `scope: sut` | BPN of the owner. Only test 4 needs it, for a part number the partner may not see. | `BPNL000000000001` | Filled from sut_bpnl. |
-| `dtr_internal_url` | `variable/type/string`, `source: input`, `scope: sut` | The registry API as the owner's connector reaches it. It is the asset's base URL. | `http://provider-dtr.umbrella.svc.cluster.local:8080/api/v3` | Filled from dtr_internal_url. |
+| `engine_bpnl` | `variable/type/string`, `source: value`, `scope: engine` | BPN of the partner. The twin is made visible to this BPN. | `BPNL000000000002` | Filled from engine_bpnl. |
+| `sut_bpnl` | `variable/type/string`, `source: value`, `scope: sut` | BPN of the owner. Only test 4 needs it, for a part number the partner may not see. | `BPNL000000000001` | Filled from sut_bpnl. |
+| `dtr_internal_url` | `variable/type/string`, `source: value`, `scope: sut` | The registry API as the owner's connector reaches it. It is the asset's base URL. | `http://provider-dtr.umbrella.svc.cluster.local:8080/api/v3` | Filled from dtr_internal_url. |
 | `access_policy` | `config/connector/policy` | Who may see the registry offer: active members. | – | Written in the manifest |
 | `usage_policy` | `config/connector/policy` | What the registry may be used for: active membership, the framework agreement DataExchangeGovernance:1.0 and the usage purpose cx.core.digitalTwinRegistry:1. | – | Written in the manifest |
 

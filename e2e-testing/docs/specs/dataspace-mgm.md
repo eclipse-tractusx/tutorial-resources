@@ -58,11 +58,11 @@ tck/e2e/
 
 | id | Kind | What it is | Example | In the workflow |
 | --- | --- | --- | --- | --- |
-| `dsm_url` | `variable/type/string`, `source: input`, `scope: sut` | Base URL of the services. | `https://dataspace-mgm.example.org/api` | Pre-filled in the environment |
-| `token_url` | `variable/type/string`, `source: input`, `scope: sut` | Token endpoint of the identity provider the product trusts. | `https://centralidp.example.org/auth/realms/CX-Central/protocol/openid-connect/token` | Pre-filled in the environment |
-| `client_id` | `variable/type/string`, `source: input`, `scope: engine` | The technical user the test calls the product as. | – | Pre-filled in the environment |
-| `client_secret` | `variable/type/string`, `source: input`, `scope: engine` | Its secret. Filled in by the AI in the TCK's environment; the participant never types it. | – | Pre-filled in the environment |
-| `company_id` | `variable/type/string`, `source: input`, `scope: sut` | The company id of the participant the token belongs to. | `3fa85f64-5717-4562-b3fc-2c963f66afa6` | Pre-filled in the environment |
+| `dsm_url` | `variable/type/string`, `source: value`, `scope: sut` | Base URL of the services. | `https://dataspace-mgm.example.org/api` | Pre-filled in the environment |
+| `token_url` | `variable/type/string`, `source: value`, `scope: sut` | Token endpoint of the identity provider the product trusts. | `https://centralidp.example.org/auth/realms/CX-Central/protocol/openid-connect/token` | Pre-filled in the environment |
+| `client_id` | `variable/type/string`, `source: value`, `scope: engine` | The technical user the test calls the product as. | – | Pre-filled in the environment |
+| `client_secret` | `variable/type/string`, `source: value`, `scope: engine` | Its secret. Filled in by the AI in the TCK's environment; the participant never types it. | – | Pre-filled in the environment |
+| `company_id` | `variable/type/string`, `source: value`, `scope: sut` | The company id of the participant the token belongs to. | `3fa85f64-5717-4562-b3fc-2c963f66afa6` | Pre-filled in the environment |
 
 **Schemas** (`env.schemas`)
 

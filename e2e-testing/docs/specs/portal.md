@@ -65,15 +65,15 @@ tck/e2e/
 
 | id | Kind | What it is | Example | In the workflow |
 | --- | --- | --- | --- | --- |
-| `portal_url` | `variable/type/string`, `source: input`, `scope: sut` | Base URL of the Portal backend. | `https://portal-backend.example.org/api` | Pre-filled in the environment |
-| `company_bpnl` | `variable/type/string`, `source: input`, `scope: sut` | BPN of the company the technical user belongs to. | `BPNL000000000001` | Pre-filled in the environment |
-| `token_url` | `variable/type/string`, `source: input`, `scope: sut` | Token endpoint of the identity provider the product trusts. | `https://centralidp.example.org/auth/realms/CX-Central/protocol/openid-connect/token` | Pre-filled in the environment |
-| `client_id` | `variable/type/string`, `source: input`, `scope: engine` | The technical user the test calls the product as. | – | Pre-filled in the environment |
-| `client_secret` | `variable/type/string`, `source: input`, `scope: engine` | Its secret. Filled in by the AI in the TCK's environment; the participant never types it. | – | Pre-filled in the environment |
-| `applicant_username` | `variable/type/string`, `source: input`, `scope: sut` | The user of a company invited to register, as the Portal's invite e-mail created it. | `applicant@example.org` | Pre-filled in the environment |
-| `applicant_password` | `variable/type/string`, `source: input`, `scope: engine` | Its password. Filled in by the AI in the TCK's environment; the participant never types it. | – | Pre-filled in the environment |
-| `operator_client_id` | `variable/type/string`, `source: input`, `scope: engine` | A technical user of the operator with the right to approve and decline applications. | – | Pre-filled in the environment |
-| `operator_client_secret` | `variable/type/string`, `source: input`, `scope: engine` | Its secret. Filled in by the AI in the TCK's environment; the participant never types it. | – | Pre-filled in the environment |
+| `portal_url` | `variable/type/string`, `source: value`, `scope: sut` | Base URL of the Portal backend. | `https://portal-backend.example.org/api` | Pre-filled in the environment |
+| `company_bpnl` | `variable/type/string`, `source: value`, `scope: sut` | BPN of the company the technical user belongs to. | `BPNL000000000001` | Pre-filled in the environment |
+| `token_url` | `variable/type/string`, `source: value`, `scope: sut` | Token endpoint of the identity provider the product trusts. | `https://centralidp.example.org/auth/realms/CX-Central/protocol/openid-connect/token` | Pre-filled in the environment |
+| `client_id` | `variable/type/string`, `source: value`, `scope: engine` | The technical user the test calls the product as. | – | Pre-filled in the environment |
+| `client_secret` | `variable/type/string`, `source: value`, `scope: engine` | Its secret. Filled in by the AI in the TCK's environment; the participant never types it. | – | Pre-filled in the environment |
+| `applicant_username` | `variable/type/string`, `source: value`, `scope: sut` | The user of a company invited to register, as the Portal's invite e-mail created it. | `applicant@example.org` | Pre-filled in the environment |
+| `applicant_password` | `variable/type/string`, `source: value`, `scope: engine` | Its password. Filled in by the AI in the TCK's environment; the participant never types it. | – | Pre-filled in the environment |
+| `operator_client_id` | `variable/type/string`, `source: value`, `scope: engine` | A technical user of the operator with the right to approve and decline applications. | – | Pre-filled in the environment |
+| `operator_client_secret` | `variable/type/string`, `source: value`, `scope: engine` | Its secret. Filled in by the AI in the TCK's environment; the participant never types it. | – | Pre-filled in the environment |
 
 **Schemas** (`env.schemas`)
 
