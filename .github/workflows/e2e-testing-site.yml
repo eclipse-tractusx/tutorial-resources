@@ -79,6 +79,11 @@ jobs:
       - name: The agent kit carries the current template and example
         run: python tools/build_agent_kit.py --check
 
+      - name: The mocks' cluster set is current, and each product resets only its own scenarios
+        run: |
+          python mocks/deploy/build_mappings.py
+          git diff --exit-code -- mocks/deploy
+
       - name: The sample handouts build
         run: python admin/handouts/build_handouts.py --inventory admin/handouts/inventory.sample.json --no-pdf --out "${RUNNER_TEMP}/handouts"
 

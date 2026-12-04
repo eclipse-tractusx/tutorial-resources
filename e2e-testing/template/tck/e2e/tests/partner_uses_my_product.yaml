@@ -110,7 +110,7 @@ execution:
       # TODO: check what your product promises, not only that it answers.
       # For example a field of the answer:
       #   - uses: validate/field
-      #     with: { input: body, path: "items[0].id", operator: not_null }
+      #     with: { input: body, path: "items.0.id", operator: not_null }
 
 teardown:
   - id: delete_contract

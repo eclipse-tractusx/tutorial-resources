@@ -1,6 +1,6 @@
 {
-  "name": "partner stock not yet",
-  "priority": 5,
+  "name": "partner stock not yet: nothing fetched",
+  "priority": 6,
   "request": {
     "method": "GET",
     "urlPath": "/mock/puris/catena/stockView/reported-material-stocks"
@@ -14,7 +14,5 @@
     "transformers": [
       "response-template"
     ]
-  },
-  "scenarioName": "stock",
-  "requiredScenarioState": "Requested"
+  }
 }

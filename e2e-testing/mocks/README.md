@@ -18,7 +18,10 @@ docker run --rm -p 8089:8080 -v "$PWD/industry-core-hub/wiremock:/home/wiremock"
 ```
 
 Then open `industry-core-hub/bruno` in Bruno, pick the environment `mock`, and run
-**0 Mock control / Reset every scenario**.
+**0 Mock control / Reset every scenario**. It puts only this product's scenarios back to
+`Started`: in the workshop every product shares one WireMock, and a global reset would also reset
+the other teams' runs. Its script lists the product's scenario names; `deploy/build_mappings.py`
+fails when that list and the mappings disagree, or when two products use the same scenario name.
 
 ## Deploy them for the workshop
 

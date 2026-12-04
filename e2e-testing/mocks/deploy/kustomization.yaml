@@ -217,6 +217,7 @@ configMapGenerator:
       - mappings/puris__partner_stock.json
       - mappings/puris__partner_stock_not_yet.json
       - mappings/puris__refresh.json
+      - mappings/puris__refresh_again.json
       - mappings/sd-factory__accept_legal_participant.json
       - mappings/sd-factory__accept_legal_participant_again.json
       - mappings/sd-factory__delivered_credential.json

@@ -439,6 +439,10 @@
           "description": "Nice to have: build it when the others are green.",
           "type": "boolean"
         },
+        "needsRealProduct": {
+          "description": "Why this test cannot be green against the product's mock (box M), for example because the real product must act on its own through its connector. Against the mock it is built and compiled; it turns green with the real product in step 3. Leave it out when the test runs green against the mock.",
+          "type": "string"
+        },
         "setup": {
           "type": "array",
           "items": {

@@ -127,6 +127,11 @@
           "type": "string",
           "format": "uri"
         },
+        "dataplanePublicUrl": {
+          "description": "Public API of the connector's data plane, ending in /api/public. A TCK whose product calls TestLab through its own connector asks for the partner side's as engine_dataplane_public_url.",
+          "type": "string",
+          "format": "uri"
+        },
         "participantId": {
           "description": "The connector's participant id, a DID for current connectors.",
           "type": "string"
