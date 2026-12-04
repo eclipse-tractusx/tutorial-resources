@@ -1,6 +1,6 @@
 {
   "name": "no token: GET /.*",
-  "priority": 1,
+  "priority": 2,
   "request": {
     "method": "GET",
     "urlPathPattern": "/mock/dataspace-mgm/api/.*",
@@ -13,10 +13,11 @@
   "response": {
     "status": 401,
     "headers": {
-      "Content-Type": "application/json"
+      "Content-Type": "application/problem+json"
     },
     "jsonBody": {
-      "error": "unauthorized"
+      "title": "unauthorized",
+      "status": 401
     },
     "transformers": [
       "response-template"

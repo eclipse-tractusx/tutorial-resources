@@ -3,22 +3,34 @@
   "priority": 5,
   "request": {
     "method": "GET",
-    "urlPath": "/mock/dataspace-mgm/api/connectors"
+    "urlPath": "/mock/dataspace-mgm/api/connector/connectors"
   },
   "response": {
     "status": 200,
     "headers": {
       "Content-Type": "application/json"
     },
-    "jsonBody": [
-      {
-        "id": "5e1a0c6e-0000-4000-8000-0000000c0c01",
-        "name": "E2E connector",
-        "bpn": "BPNL000000000001",
-        "connectorUrl": "http://connector.local/api/v1/dsp",
-        "status": "ACTIVE"
-      }
-    ],
+    "jsonBody": {
+      "items": [
+        {
+          "connectorId": "5e1a0c6e-0000-4000-8000-0000000c0c01",
+          "name": "E2E connector",
+          "endpoint": "http://connector.local/api/v1/dsp",
+          "location": "DE",
+          "type": "COMPANY_CONNECTOR",
+          "status": "ACTIVE",
+          "providerCompanyId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+          "hostCompanyId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+          "technicalUserId": null,
+          "offerSubscriptionId": null,
+          "createdAt": "2026-01-01T00:00:00Z",
+          "changedAt": null
+        }
+      ],
+      "page": 0,
+      "size": 20,
+      "total": 1
+    },
     "transformers": [
       "response-template"
     ]

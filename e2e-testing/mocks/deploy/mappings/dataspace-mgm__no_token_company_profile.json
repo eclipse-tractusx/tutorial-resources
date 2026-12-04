@@ -1,0 +1,27 @@
+{
+  "name": "no token: company profile",
+  "priority": 1,
+  "request": {
+    "method": "GET",
+    "urlPathPattern": "/mock/dataspace-mgm/api/company-profile/.*",
+    "headers": {
+      "Authorization": {
+        "absent": true
+      }
+    }
+  },
+  "response": {
+    "status": 401,
+    "headers": {
+      "Content-Type": "application/problem+json"
+    },
+    "jsonBody": {
+      "type": "urn:c3-m1:problem:unauthorized",
+      "title": "unauthorized",
+      "status": 401
+    },
+    "transformers": [
+      "response-template"
+    ]
+  }
+}

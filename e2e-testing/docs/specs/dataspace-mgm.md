@@ -4,14 +4,14 @@
 
 > **A participant's data is read through the dataspace management services, and a caller without a token is refused.**
 
-Repository: [`dataspace-mgm-services`](https://github.com/eclipse-tractusx/dataspace-mgm-services) · Spec 1.0 · **Draft** · [Raw spec for your AI](dataspace-mgm.yaml) · [All specs](index.md)
+Repository: [`dataspace-mgm-services`](https://github.com/eclipse-tractusx/dataspace-mgm-services) · Spec 1.1 · **Draft** · [Raw spec for your AI](dataspace-mgm.yaml) · [All specs](index.md)
 
 > [!NOTE]
-> Not run yet. The services and their identity provider are not in the workshop environment. Build and compile it in the workshop; run it where the product is deployed. Check each path against the OpenAPI of the release you test.
+> Not run yet. The services and their identity provider are not in the workshop environment. Build and compile it in the workshop; run it where the product is deployed. The paths follow docs/api/openAPI.yaml on the main branch of the services; check them against the release you test.
 
 ## 1 · The product in brief
 
-The Dataspace Management Services are the backend of the new Portal: participant onboarding, membership and the dataspace's own administration.
+The Dataspace Management Services are the backend of the new Portal: participant onboarding, membership and the dataspace's own administration. Every module is served under its own base path: /api/company-profile, /api/connector, /api/credentials, /api/dataspace-wallet-interface and so on.
 
 ## 2 · The journey the test tells
 
@@ -21,7 +21,7 @@ The Dataspace Management Services are the backend of the new Portal: participant
 | **Partner side** ([engine](../reference/glossary.md#engine)) | The test, acting as a participant's integration |
 
 1. The participant gets a token.
-2. It reads its own participant data.
+2. It reads its own company, connectors, wallet and credentials.
 3. A request without a token is refused.
 
 ## 3 · The TCK you deliver
@@ -36,11 +36,9 @@ tck/e2e/
 │   ├── own_wallet.yaml
 │   └── own_credentials.yaml
 ├── schemas/
-│   ├── verifiable_credential.json
-│   ├── membership_credential.json
 │   └── did_document.json
 ├── apis/
-│   └── company_profile.yaml
+│   └── dataspace_mgm.yaml
 └── testdata/
     └── applicant_companies.json
 
@@ -62,24 +60,22 @@ tck/e2e/
 
 | id | Kind | What it is | Example | In the workflow |
 | --- | --- | --- | --- | --- |
-| `dsm_url` | `variable/type/string`, `source: value`, `scope: sut` | Base URL of the services. | `https://dataspace-mgm.example.org/api` | Pre-filled in the environment |
-| `token_url` | `variable/type/string`, `source: value`, `scope: sut` | Token endpoint of the identity provider the product trusts. | `https://centralidp.example.org/auth/realms/CX-Central/protocol/openid-connect/token` | Pre-filled in the environment |
+| `dsm_url` | `variable/type/string`, `source: value`, `scope: sut` | Base URL of the installation, without /api: the paths of the OpenAPI document start with /api/<module>. | `https://dataspace-mgm.example.org` | Pre-filled in the environment |
+| `token_url` | `variable/type/string`, `source: value`, `scope: sut` | Token endpoint of the Portal IAM the installation trusts. Its tokens carry the audience portal-core and the claims company_id and bpn. The demo installation has a built-in one at {dsm_url}/auth/realms/CX-Central/protocol/openid-connect/token. | `https://dataspace-mgm.example.org/auth/realms/CX-Central/protocol/openid-connect/token` | Pre-filled in the environment |
 | `client_id` | `variable/type/string`, `source: value`, `scope: engine` | The technical user the test calls the product as. | – | Pre-filled in the environment |
 | `client_secret` | `variable/type/string`, `source: value`, `scope: engine` | Its secret. Filled in by the AI in the TCK's environment; the participant never types it. | – | Pre-filled in the environment |
-| `company_id` | `variable/type/string`, `source: value`, `scope: sut` | The company id of the participant the token belongs to. | `3fa85f64-5717-4562-b3fc-2c963f66afa6` | Pre-filled in the environment |
+| `company_id` | `variable/type/string`, `source: value`, `scope: sut` | The company id of the participant the token belongs to, as the token's company_id claim has it. | `3fa85f64-5717-4562-b3fc-2c963f66afa6` | Pre-filled in the environment |
 
 **API documents** (`env.apis`)
 
 | id · file | What it is | Get it from |
 | --- | --- | --- |
-| `company_profile`<br>`apis/company_profile.yaml` | Module C3-M1 Company Profile, where a participant's own record is (/companies/{companyId}). The module specifications live in tx-arena-events/portal-backend-spec until they move to Eclipse Tractus-X; a running installation serves all modules at /openapi.json. | [openapi.yaml](https://raw.githubusercontent.com/tx-arena-events/portal-backend-spec/main/C3-M1-CompanyProfile/openapi.yaml) |
+| `dataspace_mgm`<br>`apis/dataspace_mgm.yaml` | The OpenAPI document of the whole installation, exported for every release. The tests use read_own_company_api_company_profile_companies__companyId__get, listConnectors, getConnector, get_wallet_api_dataspace_wallet_interface_companies__companyId__wallet_get and own_credentials_api_credentials_companies__companyId__credentials_get. A running installation serves the same document at /openapi.json. | [openAPI.yaml](https://raw.githubusercontent.com/eclipse-tractusx/dataspace-mgm-services/main/docs/api/openAPI.yaml) |
 
 **Schemas** (`env.schemas`)
 
 | id · file | What it checks | Copy it from | Example payload |
 | --- | --- | --- | --- |
-| `verifiable_credential`<br>`schemas/verifiable_credential.json` | A W3C verifiable credential: context, types, DID issuer, subject, validity dates. | `schemas/verifiable_credential.json` | – |
-| `membership_credential`<br>`schemas/membership_credential.json` | A Catena-X membership credential, with the member's BPN as holderIdentifier. | `schemas/membership_credential.json` | – |
 | `did_document`<br>`schemas/did_document.json` | A did:web DID document: DID context, verification methods with a public JWK, a CredentialService. | `schemas/did_document.json` | – |
 
 **Test data** (the ones with a file go under `env.testdata`)
@@ -94,7 +90,7 @@ Fetch them into `tck/e2e/`, then declare each one in the manifest:
 
 ```bash
 cd tck/e2e && mkdir -p apis testdata
-curl -fsSL -o apis/company_profile.yaml https://raw.githubusercontent.com/tx-arena-events/portal-backend-spec/main/C3-M1-CompanyProfile/openapi.yaml
+curl -fsSL -o apis/dataspace_mgm.yaml https://raw.githubusercontent.com/eclipse-tractusx/dataspace-mgm-services/main/docs/api/openAPI.yaml
 curl -fsSL -o testdata/applicant_companies.json https://raw.githubusercontent.com/eclipse-tractusx/dataspace-mgm-services/main/testdata/applicant-companies.json
 ```
 
@@ -128,7 +124,7 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
 | 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
-| 2 | GET the participant's own record, as the OpenAPI document names it. | `http/http_request` | ☐ The answer is 200.<br/>☐ The BPN is the token's. |
+| 2 | GET /api/company-profile/companies/{company_id}. | `http/http_request` | ☐ The answer is 200.<br/>☐ id is company_id.<br/>☐ bpn is the token's bpn claim, and status is ACTIVE. |
 
 ### Test 2 · The services refuses a caller without a token
 
@@ -140,7 +136,7 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
-| 1 | GET the participant's own record, without an Authorization header. | `http/http_request` | ☐ The answer is 401.<br/>☐ No participant data is in the body. |
+| 1 | GET /api/company-profile/companies/{company_id}, without an Authorization header. | `http/http_request` | ☐ The answer is 401, as application/problem+json with type urn:c3-m1:problem:unauthorized.<br/>☐ No company data is in the body. |
 
 ### Test 3 · The participant's connectors are listed
 
@@ -153,8 +149,8 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
 | 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
-| 2 | GET /connectors. | `http/http_request` | ☐ The answer is 200.<br/>☐ The list is an array, and every entry has an id and a BPN. |
-| 3 | GET /connectors/{connectorId} for the first entry, if there is one. | `http/http_request` | ☐ The answer is 200.<br/>☐ id and BPN are the ones from the list. |
+| 2 | GET /api/connector/connectors. | `http/http_request` | ☐ The answer is 200.<br/>☐ The answer is a page: items, page, size and total.<br/>☐ Every item has a connectorId, an endpoint and a status, and its providerCompanyId or hostCompanyId is company_id. |
+| 3 | GET /api/connector/connectors/{connectorId} for the first item, if there is one. | `http/http_request` | ☐ The answer is 200.<br/>☐ connectorId and endpoint are the ones from the list. |
 
 ### Test 4 · The company's wallet is reachable
 
@@ -167,20 +163,20 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
 | 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
-| 2 | GET /companies/{company_id}/wallet. | `http/http_request` | ☐ The answer is 200.<br/>☐ A DID is named, and it resolves to a DID document. |
+| 2 | GET /api/dataspace-wallet-interface/companies/{company_id}/wallet. | `http/http_request` | ☐ The answer is 200.<br/>☐ companyId is company_id, and status is ACTIVE.<br/>☐ did is set, and the DID document at didDocumentLocation validates against the did_document schema. |
 
-### Test 5 · The company's credentials are listed
+### Test 5 · The company's credentials are issued
 
 `tests/own_credentials.yaml` · id `own-credentials` · **Contract · Positive**
 
-**Proves:** The credentials issued during onboarding can be read back.
+**Proves:** The credentials issued during onboarding are reported back.
 
 **execution**
 
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
 | 1 | Get a token with the client credentials. | `security/oauth2/client_credentials` | ☐ An access token is returned. |
-| 2 | GET /companies/{company_id}/credentials. | `http/http_request` | ☐ The answer is 200.<br/>☐ A membership credential is listed.<br/>☐ Every credential names the company's BPN as holder.<br/>☐ Every credential validates against the verifiable_credential schema, and the membership credential against membership_credential. |
+| 2 | GET /api/credentials/companies/{company_id}/credentials. | `http/http_request` | ☐ The answer is 200.<br/>☐ The list has a MEMBERSHIP and a BPN entry.<br/>☐ Both have status ISSUED and an issuedAt. |
 
 ## 5 · Break it on purpose
 
@@ -192,11 +188,14 @@ A check that cannot fail proves nothing. Make each change once, see the test go 
 
 ## 6 · Watch out
 
-- The project is young: read the OpenAPI document of the release, the paths change.
+- The project is young: read the OpenAPI document of the release, the paths change. A module that moved under its readable name (/api/company-profile, not /api/c3-m1) answers 404 on the old path.
+- Every call answers 401: the token does not come from the Portal IAM of this installation, or its audience is not portal-core.
+- Another company's record answers 404, not 403: a token whose company_id is not the {company_id} in the path sees nothing there.
 
 ## 7 · Not in this spec
 
 - Onboarding a new participant.
+- The credentials themselves: the services report only their type and status; the credentials are in the wallet.
 - Provider and consumer sides: the services exchange no data in the dataspace, so the tests call their API only.
 
 ## 8 · Give it to your assistant
@@ -226,6 +225,7 @@ The [definition of done](index.md#done-when) for every product, and:
 ## Sources
 
 - [Dataspace Management Services repository](https://github.com/eclipse-tractusx/dataspace-mgm-services)
+- [OpenAPI document of the installation](https://github.com/eclipse-tractusx/dataspace-mgm-services/blob/main/docs/api/openAPI.yaml)
 
 ---
 

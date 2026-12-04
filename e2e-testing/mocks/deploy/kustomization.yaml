@@ -88,6 +88,7 @@ configMapGenerator:
       - mappings/dataspace-mgm__connectors.json
       - mappings/dataspace-mgm__credentials.json
       - mappings/dataspace-mgm__no_token__GET____.json
+      - mappings/dataspace-mgm__no_token_company_profile.json
       - mappings/dataspace-mgm__own_company.json
       - mappings/dataspace-mgm__token.json
       - mappings/dataspace-mgm__token_wrong_secret.json

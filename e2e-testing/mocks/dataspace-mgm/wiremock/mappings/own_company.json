@@ -3,7 +3,7 @@
   "priority": 5,
   "request": {
     "method": "GET",
-    "urlPath": "/mock/dataspace-mgm/api/companies/3fa85f64-5717-4562-b3fc-2c963f66afa6"
+    "urlPath": "/mock/dataspace-mgm/api/company-profile/companies/3fa85f64-5717-4562-b3fc-2c963f66afa6"
   },
   "response": {
     "status": 200,
@@ -11,10 +11,32 @@
       "Content-Type": "application/json"
     },
     "jsonBody": {
-      "companyId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-      "bpn": "BPNL000000000001",
+      "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
       "name": "E2E company",
-      "status": "ACTIVE"
+      "shortName": "E2E",
+      "address": {
+        "street": "Teststraße",
+        "houseNumber": "1",
+        "postalCode": "70569",
+        "city": "Stuttgart",
+        "region": null,
+        "countryCode": "DE",
+        "addressAddition": null
+      },
+      "identifiers": [
+        {
+          "type": "VAT_ID",
+          "value": "DE000000001",
+          "source": "DECLARED"
+        }
+      ],
+      "coreDataSource": "MANUAL",
+      "coreDataVerifiedAt": null,
+      "bpn": "BPNL000000000001",
+      "status": "ACTIVE",
+      "companyRoles": [],
+      "createdAt": "2026-01-01T00:00:00Z",
+      "dataspaceName": "Catena-X"
     },
     "transformers": [
       "response-template"
