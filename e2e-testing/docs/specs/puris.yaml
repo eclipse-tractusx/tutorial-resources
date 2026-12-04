@@ -73,6 +73,22 @@ tck:
     scope: sut
     what: BPN of the supplier.
     example: BPNL000000000002
+  - id: engine_bpnl
+    kind: value
+    scope: engine
+    what: >-
+      BPN of the test side, TestLab's connector (box D on the handout). Test 4's twin names it as
+      manufacturerId, and PURIS must report the partner stock under it. infrastructure.* has no BPN
+      field, so the AI writes it in from box D; the participant never types it.
+    example: BPNL000000000001
+  - id: engine_dataplane_public_url
+    kind: value
+    scope: engine
+    what: >-
+      Public API of the test side's data plane ("Data plane, public API" in box D). Test 4's twin
+      points its ItemStock submodel there, so PURIS calls it with its EDR token. infrastructure.*
+      has no field for it; the AI writes it in from box D.
+    example: https://testlab-connector.example.org/api/public
   schemas:
   - id: dcat_catalog
     file: dcat_catalog.json
@@ -153,7 +169,9 @@ tests:
     At "Wait for PURIS's request" PURIS must find TestLab's offer, negotiate it and call it through
     its own connector. The mock cannot call out: the run waits two minutes and fails with a timeout.
   setup:
-  - do: Register a mock registry with a material twin for material_number and an ItemStock submodel.
+  - do: >-
+      Register a mock registry with a material twin for material_number, manufacturerId engine_bpnl,
+      and an ItemStock submodel whose href is {engine_dataplane_public_url}/... .
     step: mock/dtr
   - do: Register a mock that answers the ItemStock submodel with a known quantity.
     step: mock/api
@@ -180,7 +198,7 @@ tests:
     step: flow/retry
     check:
     - The answer is 200.
-    - One entry is reported by TestLab's BPN, with exactly the quantity and unit the mock answered.
+    - One entry is reported by engine_bpnl, with exactly the quantity and unit the mock answered.
   teardown:
   - do: Withdraw both contract definitions.
     step: connector/provider/delete_contract_definition

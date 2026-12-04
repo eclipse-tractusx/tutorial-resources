@@ -129,8 +129,11 @@ These four are the infrastructure fields a test needs. Two things about them:
 
 - **`participant_id` is a DID, not a BPN**, for the current connector generation
   (`dataspace.version: saturn`), for example `did:web:provider.example:BPNL000000000001`.
-- **There is no BPN field.** A test that needs a BPN declares an input variable for it, as
-  the example does with `engine_bpnl`.
+- **There is no BPN field**, and none for the test side's public data plane. A test that
+  needs one declares a variable for it, such as `engine_bpnl` or `engine_dataplane_public_url`.
+  Write its value in yourself (`source: value`): an `engine_…` value is box D of the team's
+  handout, and the participant types nothing. The example declares `engine_bpnl` as
+  `source: input` only because its CI workflow fills it.
 
 ## Variables
 

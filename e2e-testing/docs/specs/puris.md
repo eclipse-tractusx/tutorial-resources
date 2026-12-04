@@ -63,6 +63,8 @@ tck/e2e/
 | `puris_api_key` | `variable/type/string`, `source: value`, `scope: sut` | API key of the supplier's PURIS backend, sent as header X-API-KEY. Pre-filled in the environment by the AI; the participant never types it. The workshop mock accepts any value; a real PURIS wants Helm value backend.puris.api.key, stored in the Secret secret-puris-backend under puris-api-key. | – | Pre-filled in the environment |
 | `material_number` | `variable/type/string`, `source: value`, `scope: sut` | Material number both sides know, the customer's. | `MNR-7307-AU340474.001` | Pre-filled in the environment |
 | `supplier_bpnl` | `variable/type/string`, `source: value`, `scope: sut` | BPN of the supplier. | `BPNL000000000002` | Pre-filled in the environment |
+| `engine_bpnl` | `variable/type/string`, `source: value`, `scope: engine` | BPN of the test side, TestLab's connector (box D on the handout). Test 4's twin names it as manufacturerId, and PURIS must report the partner stock under it. infrastructure.* has no BPN field, so the AI writes it in from box D; the participant never types it. | `BPNL000000000001` | Pre-filled in the environment |
+| `engine_dataplane_public_url` | `variable/type/string`, `source: value`, `scope: engine` | Public API of the test side's data plane ("Data plane, public API" in box D). Test 4's twin points its ItemStock submodel there, so PURIS calls it with its EDR token. infrastructure.* has no field for it; the AI writes it in from box D. | `https://testlab-connector.example.org/api/public` | Pre-filled in the environment |
 
 **Schemas** (`env.schemas`)
 
@@ -154,7 +156,7 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
-| 1 | Register a mock registry with a material twin for material_number and an ItemStock submodel. | `mock/dtr` | – |
+| 1 | Register a mock registry with a material twin for material_number, manufacturerId engine_bpnl, and an ItemStock submodel whose href is {engine_dataplane_public_url}/... . | `mock/dtr` | – |
 | 2 | Register a mock that answers the ItemStock submodel with a known quantity. | `mock/api` | – |
 | 3 | Turn the registry mock and the submodel mock into assets on TestLab's connector. | `connector/provider/create_mock_asset` | – |
 | 4 | Create the access policy: Membership active. | `connector/provider/create_policy` | – |
@@ -167,7 +169,7 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | --- | --- | --- | --- |
 | 1 | Ask PURIS to refresh its partners' data: GET {puris_url}/materials/refresh with the X-API-KEY header. | `http/http_request` | ☐ The answer is 2XX. |
 | 2 | Wait for PURIS's request for the ItemStock at the mock. | `mock/wait/dataplane/http_request` | ☐ The request arrived through TestLab's data plane. |
-| 3 | GET {puris_url}/stockView/reported-material-stocks?ownMaterialNumber=<material_number, base64> until the partner's stock is there, at most 2 minutes. | `flow/retry` | ☐ The answer is 200.<br/>☐ One entry is reported by TestLab's BPN, with exactly the quantity and unit the mock answered. |
+| 3 | GET {puris_url}/stockView/reported-material-stocks?ownMaterialNumber=<material_number, base64> until the partner's stock is there, at most 2 minutes. | `flow/retry` | ☐ The answer is 200.<br/>☐ One entry is reported by engine_bpnl, with exactly the quantity and unit the mock answered. |
 
 **teardown**
 

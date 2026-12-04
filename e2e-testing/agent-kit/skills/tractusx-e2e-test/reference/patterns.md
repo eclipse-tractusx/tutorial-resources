@@ -72,7 +72,7 @@ A check that makes the BDRS test worth having: the identity that `discover_conne
 returns as `counter_party_id` equals `${{ infrastructure.sut.connector.participant_id }}`.
 A BPN resolved to any other identity is a wrong directory entry.
 
-The partner's BPN is an input variable. See "There is no BPN field" in the syntax page.
+The partner's BPN is a variable whose value you write in. See "There is no BPN field" in the syntax page.
 
 ## 6 · A product a partner calls directly
 
