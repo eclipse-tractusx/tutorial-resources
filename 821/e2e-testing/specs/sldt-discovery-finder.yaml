@@ -1,0 +1,178 @@
+# SPDX-FileCopyrightText: 2026 Contributors to the Eclipse Foundation
+# SPDX-License-Identifier: Apache-2.0
+#
+# E2E test spec. Rendered to docs/specs/sldt-discovery-finder.md by
+# specs/build_specs.py. Edit this file, not the page.
+
+$schema: ./spec.schema.json
+product: sldt-discovery-finder
+specVersion: '1.0'
+status: draft
+statusNote: >-
+  Not run yet. The Discovery Finder and its identity provider are not in the workshop environment.
+  Build and compile it in the workshop; run it where the product is deployed. Check each path
+  against the OpenAPI of the release you test.
+inOneSentence: >-
+  A caller asks which discovery services exist for an identifier type and gets their addresses;
+  a caller without a token is refused.
+whatItDoes: >-
+  The Discovery Finder is the dataspace's phone book of phone books: given a type of identifier
+  (a BPN, a manufacturer part id), it answers with the addresses of the discovery services that
+  can resolve it.
+journey:
+  yourSide: The Discovery Finder, called with a token
+  partnerSide: The test, acting as a member's application
+  moves:
+  - The caller gets a token.
+  - The caller searches for the endpoints that serve the type bpn.
+  - Each endpoint comes with its address and type.
+  - A caller without a token is refused.
+tck:
+  id: discovery-finder-e2e
+  folder: tck/e2e
+  standards: []
+  infrastructure:
+    engine: []
+    sut: []
+  runsInWorkshop: false
+  toolbox:
+    needs: []
+    note: >-
+      None: the tests call the product's API with a token from its own identity provider.
+  workflow:
+    runInToolbox: false
+    note: >-
+      Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.
+  variables:
+  - id: finder_url
+    kind: value
+    scope: sut
+    what: Base URL of the Discovery Finder API.
+    example: https://discovery-finder.example.org/api/v1.0
+  - id: token_url
+    kind: value
+    scope: sut
+    what: Token endpoint of the identity provider the product trusts.
+    example: https://centralidp.example.org/auth/realms/CX-Central/protocol/openid-connect/token
+  - id: client_id
+    kind: value
+    scope: engine
+    what: The technical user the test calls the product as.
+  - id: client_secret
+    kind: value
+    scope: engine
+    what: Its secret. Filled in by the AI in the TCK's environment; the participant never types it.
+  apis:
+    - id: discovery_finder
+      what: >-
+        The Discovery Finder: search the discovery endpoints for identifier types, and register them.
+      source: https://raw.githubusercontent.com/eclipse-tractusx/sldt-discovery-finder/main/backend/src/main/resources/static/discovery-finder-openapi.yaml
+tests:
+- file: finds_endpoints.yaml
+  id: finds-endpoints
+  name: The endpoints for a known type are found
+  kinds:
+  - positive
+  - contract
+  proves: >-
+    A member can find the discovery services for an identifier type without knowing them in advance.
+  execution:
+  - do: Get a token with the client credentials.
+    step: security/oauth2/client_credentials
+    check:
+    - An access token is returned.
+  - do: POST /administration/connectors/discovery/search with types ["bpn"].
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - endpoints is a list with at least one entry.
+    - Every entry has type bpn and an endpointAddress.
+- file: unknown_type_finds_nothing.yaml
+  id: unknown-type-finds-nothing
+  name: An unknown type finds no endpoint
+  kinds:
+  - negative
+  proves: The finder does not invent services for a type nobody registered.
+  execution:
+  - do: Get a token with the client credentials.
+    step: security/oauth2/client_credentials
+    check:
+    - An access token is returned.
+  - do: Search with a type that is new in every run, made with util/generate_uuid.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - endpoints is empty.
+- file: no_token_is_refused.yaml
+  id: no-token-is-refused
+  name: The finder refuses a caller without a token
+  kinds:
+  - negative
+  proves: The data is not open to anyone who finds the address.
+  execution:
+  - do: POST the search of test 1, without an Authorization header.
+    step: http/http_request
+    check:
+    - The answer is 401.
+- file: endpoint_round_trip.yaml
+  id: endpoint-round-trip
+  name: A discovery endpoint is registered, found and deleted
+  kinds:
+  - journey
+  - positive
+  - contract
+  proves: The finder returns what was registered and forgets it once deleted.
+  execution:
+  - &id001
+    do: Get a token with the client credentials.
+    step: security/oauth2/client_credentials
+    check:
+    - An access token is returned.
+  - do: Mint a type name that is new in every run.
+    step: util/generate_uuid
+  - do: POST /administration/connectors/discovery with that type and the URL of a test endpoint.
+    step: http/http_request
+    check:
+    - The answer is 201.
+    - resourceId is returned, and type and endpointAddress are the ones sent.
+  - do: POST /administration/connectors/discovery/search with the type.
+    step: http/http_request
+    check:
+    - Exactly one endpoint is returned, with the address sent and the resourceId of the registration.
+  - do: DELETE /administration/connectors/discovery/{resourceId}.
+    step: http/http_request
+    check:
+    - The answer is 204.
+  - do: Search for the type again.
+    step: http/http_request
+    check:
+    - endpoints is empty.
+- file: search_matches_the_api.yaml
+  id: search-matches-the-api
+  name: The search answer matches the finder's OpenAPI
+  kinds:
+  - contract
+  proves: Clients such as the EDC discovery can rely on the documented shape of the answer.
+  execution:
+  - *id001
+  - do: POST the search of test 1.
+    step: http/http_request
+  - do: Check the answer against the finder's OpenAPI.
+    step: labs/validate/api_response
+    check:
+    - The status 200 is documented.
+    - The body validates against the documented schema.
+breakItOnPurpose:
+- test: finds_endpoints.yaml
+  change: Expect type manufacturerPartId in every entry.
+  expect: The check fails and names the real type.
+notInScope:
+- 'Registering and deleting endpoints: that needs the administrator role.'
+- 'Provider and consumer sides: the service exchanges no data in the dataspace, so its tests call its API only.'
+pitfalls:
+- The secret is an input supplied at run time.
+- >-
+  Use a fresh random type in the negative test, never a fixed string another run may have registered.
+sources:
+- label: Discovery Finder repository
+  url: https://github.com/eclipse-tractusx/sldt-discovery-finder
