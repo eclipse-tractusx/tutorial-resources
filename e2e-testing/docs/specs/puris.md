@@ -156,7 +156,10 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 | --- | --- | --- | --- |
 | 1 | Register a mock registry with a material twin for material_number and an ItemStock submodel. | `mock/dtr` | – |
 | 2 | Register a mock that answers the ItemStock submodel with a known quantity. | `mock/api` | – |
-| 3 | Offer the registry and the submodel mock on TestLab's connector. | `connector/provider/create_mock_asset` | – |
+| 3 | Turn the registry mock and the submodel mock into assets on TestLab's connector. | `connector/provider/create_mock_asset` | – |
+| 4 | Create the access policy: Membership active. | `connector/provider/create_policy` | – |
+| 5 | Create the usage policy, with the framework agreement Puris. | `connector/provider/create_policy` | – |
+| 6 | Publish both assets under both policies, one contract definition each. An asset without a contract definition is in no catalog: PURIS cannot find it, and the wait below times out. | `connector/provider/create_contract_definition` | – |
 
 **execution**
 
@@ -170,7 +173,9 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
-| 1 | Delete the mock assets and their offers. | `connector/provider/delete_asset` | – |
+| 1 | Withdraw both contract definitions. | `connector/provider/delete_contract_definition` | – |
+| 2 | Delete the mock assets. | `connector/provider/delete_asset` | – |
+| 3 | Delete both policies. | `connector/provider/delete_policy` | – |
 
 ### Test 5 · A material number the supplier never registered has no twin
 

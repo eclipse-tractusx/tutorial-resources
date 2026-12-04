@@ -157,8 +157,16 @@ tests:
     step: mock/dtr
   - do: Register a mock that answers the ItemStock submodel with a known quantity.
     step: mock/api
-  - do: Offer the registry and the submodel mock on TestLab's connector.
+  - do: Turn the registry mock and the submodel mock into assets on TestLab's connector.
     step: connector/provider/create_mock_asset
+  - do: "Create the access policy: Membership active."
+    step: connector/provider/create_policy
+  - do: Create the usage policy, with the framework agreement Puris.
+    step: connector/provider/create_policy
+  - do: >-
+      Publish both assets under both policies, one contract definition each. An asset without a
+      contract definition is in no catalog: PURIS cannot find it, and the wait below times out.
+    step: connector/provider/create_contract_definition
   execution:
   - do: "Ask PURIS to refresh its partners' data: GET {puris_url}/materials/refresh with the X-API-KEY header."
     step: http/http_request
@@ -174,8 +182,12 @@ tests:
     - The answer is 200.
     - One entry is reported by TestLab's BPN, with exactly the quantity and unit the mock answered.
   teardown:
-  - do: Delete the mock assets and their offers.
+  - do: Withdraw both contract definitions.
+    step: connector/provider/delete_contract_definition
+  - do: Delete the mock assets.
     step: connector/provider/delete_asset
+  - do: Delete both policies.
+    step: connector/provider/delete_policy
 - file: unknown_material_has_no_stock.yaml
   id: unknown-material-has-no-stock
   name: A material number the supplier never registered has no twin
