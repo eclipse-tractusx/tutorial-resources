@@ -19,19 +19,25 @@ Made for the "AI and Test Management" session of the 7th Eclipse Tractus-X Commu
 
 ## Getting Started
 
+Three steps: a Hello World without AI on your laptop, then your product's test against a
+mock of the product, then the same test against the real product in the developer toolbox.
+
 | | Chapter | Minutes |
 | --- | --- | --- |
+| **Step 1 · Hello World** | | |
 | 1 | [Start here](docs/tutorial/01-start-here.md) | 5 |
-| 2 | [Your product and your connectors](docs/tutorial/02-your-product.md) | 5 |
-| 3 | [Hello, TestLab: your first test, by hand](docs/tutorial/03-hello-testlab.md) | 15 |
+| 2 | [Hello, TestLab: your first test, by hand](docs/tutorial/02-hello-testlab.md) | 15 |
+| **Step 2 · Your product's test** | | |
+| 3 | [Your product and its mock](docs/tutorial/03-your-product.md) | 10 |
 | 4 | [Choose your AI](docs/tutorial/04-choose-your-ai/index.md) | 5 |
 | 5 | [Build the test with the assistant](docs/tutorial/05-build-the-test.md) | 15 |
 | 6 | [Run it against your connectors](docs/tutorial/06-run-it.md) | 10 |
+| **Step 3 · The real product** | | |
 | 7 | [Add it to your repository](docs/tutorial/07-add-to-repository.md) | 10 |
 | 8 | [Configure the developer toolbox](docs/tutorial/08-configure-the-toolbox.md) (optional) | 10 |
 | 9 | [Link it and open the pull request](docs/tutorial/09-link-and-pull-request.md) | 5 |
 | 10 | [What comes next](docs/tutorial/10-what-comes-next.md) | 5 |
-| | | **about 75** |
+| | | **about 80** |
 
 ## What is in this folder
 

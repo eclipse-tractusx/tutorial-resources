@@ -1,12 +1,12 @@
-<span class="route">Getting Started · chapter 4, route A · ● ● ● ● ○ ○ ○ ○ ○</span>
+<span class="route">Step 2 of 3 · Your product's test · chapter 4, route A · ● ● ● ● ○ ○ ○ ○ ○</span>
 
 # 4A · Connect your API key in the IDE
 
 > **Goal:** the assistant in the IDE answers you.
 > **Time:** 5 minutes
 
-You know the IDE from [chapter 3](03-hello-testlab.md). Now you open your team's project
-in it and connect the assistant.
+Open the IDE: the Test Suite in box **B** of your handout, then the **Test Suite IDE** icon
+on the left. Now you open your team's project in it and connect the assistant.
 
 ## Steps
 

@@ -1,4 +1,4 @@
-<span class="route">Getting Started · chapter 4, route C · ● ● ● ● ○ ○ ○ ○ ○</span>
+<span class="route">Step 2 of 3 · Your product's test · chapter 4, route C · ● ● ● ● ○ ○ ○ ○ ○</span>
 
 # 4C · Build with your own AI tool
 
@@ -14,16 +14,41 @@ every step it takes.
 
 ## Steps
 
-1. Open the IDE: the address and the account are in box **B** of your handout. Click the
-   **TestLab IDE** icon in the bar on the left and open your project as in chapter 3.
-2. Open the assistant panel on the right. In the card **Your own AI**, press **Connect**.
-   The status turns orange, **Waiting for your AI**, and a link appears.
-3. Press the copy button next to the link.
-4. Add the link to your assistant as a remote MCP server (a "custom connector" in Claude).
-   See [Set up your AI tool](../reference/ai-tool-setup.md#connect-over-mcp) for each tool.
-   When it connects, the status turns green and shows your assistant's name.
-5. Start a **new** chat in your assistant and send this, with your product and the
-   scenario from the handout, box **A**:
+1. Install the [TestLab](../reference/glossary.md#testlab) command line. Your assistant
+   uses it to check its own work:
+
+    ```bash
+    pip install "tractusx-testlab==1.0.0a25"
+    ```
+
+2. Clone the [fork](../reference/glossary.md#fork-and-pull-request) you made in chapter 3
+   and start a branch:
+
+    ```bash
+    git clone https://github.com/<your-user>/<your-product>.git
+    cd <your-product>
+    git switch -c test/e2e-test
+    ```
+
+3. Get the tutorial's files next to it, and install the skill for your tool. Use
+   `claude`, `copilot`, `cursor` or `codex`:
+
+    ```bash
+    git clone --depth 1 https://github.com/eclipse-tractusx/tutorial-resources.git ../tutorial-resources
+    ../tutorial-resources/e2e-testing/agent-kit/install.sh claude
+    ```
+
+    Another tool, or a chat app? See [Set up your AI tool](../reference/ai-tool-setup.md).
+
+4. Copy the template into your repository:
+
+    ```bash
+    mkdir -p tck .github/workflows
+    cp -R ../tutorial-resources/e2e-testing/template/tck/e2e tck/e2e
+    ```
+
+5. Open the repository folder in your assistant, start a **new** chat and send this, with
+   your product and the scenario from the handout, box **A**:
 
     ```text
     Use the testlab-ide tools. They act on my open TestLab IDE project.

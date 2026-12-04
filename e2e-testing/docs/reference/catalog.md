@@ -2,13 +2,13 @@
 
 # Product catalog
 
-21 Eclipse Tractus-X products that should get an E2E test. 4 of them can be built **and run** in the workshop.
+21 Eclipse Tractus-X products that should get an E2E test. 4 of them run for real in the workshop; the other 17 run against a mock of the product in step 2, and for real in the developer toolbox in step 3.
 
 Collected on 2026-11-24 from the `eclipse-tractusx` organization: the repository list, each repository's `.tractusx` metafile and the Umbrella chart.
 
 [Home](../index.md) · [Glossary](glossary.md)
 
-## Fits the workshop
+## Runs for real in the workshop
 
 These need only what every team gets: connector, Digital Twin Registry, wallet, BDRS.
 
@@ -19,9 +19,9 @@ These need only what every team gets: connector, Digital Twin Registry, wallet, 
 | **Tractus-X IdentityHub (wallet and IssuerService)**<br/>[`tractusx-identityhub`](https://github.com/eclipse-tractusx/tractusx-identityhub) | A participant presents its membership credential in a contract negotiation and is accepted, and a policy asking for a credential it does not hold is refused. | connector, wallet, BDRS | Yes | Intermediate |
 | **BPN-DID Resolution Service (BDRS)**<br/>[`bpn-did-resolution-service`](https://github.com/eclipse-tractusx/bpn-did-resolution-service) | A partner's BPN is resolved to its DID, and the partner's catalog is reached with nothing but that BPN. | connector, wallet, BDRS | Yes | Intermediate |
 
-## Needs more than the workshop environment
+## Runs against its mock in the workshop
 
-Build, validate and compile the test in the workshop. Run it where the product is deployed, or in CI once the workflow can bring the product up.
+In step 2 your test runs against a WireMock of the product, at the address in box **M** of your handout. In step 3 the same test runs against the real product, in the developer toolbox in GitHub Actions.
 
 | Product | Suggested E2E scenario | Needs | In the developer toolbox | Difficulty |
 | --- | --- | --- | --- | --- |
@@ -43,9 +43,9 @@ Build, validate and compile the test in the workshop. Run it where the product i
 | **E2E Data Exchange Test Service**<br/>[`data-exchange-test-service`](https://github.com/eclipse-tractusx/data-exchange-test-service) | A test started for a connector reports success for a working connector and a clear failure for an unreachable one. | connector, Portal, identity provider | No | Intermediate |
 | **Dataspace Management**<br/>[`dataspace-mgm-services`](https://github.com/eclipse-tractusx/dataspace-mgm-services) | A company created by an onboarding service provider can be read back, and a user of another provider cannot see it. | identity provider, database | No | Intermediate |
 
-## What is missing for each of them
+## What the real product needs, in step 3
 
-| Product | To run its test you also need |
+| Product | To run its test against the real product you also need |
 | --- | --- |
 | Business Partner Data Management (BPDM) | Needs BPDM and its identity provider deployed. Build from the Gate and Pool OpenAPI documents in the workshop. |
 | Discovery Finder | Small REST API with an OpenAPI document: build and compile in the workshop, run where the service and its identity provider are deployed. |

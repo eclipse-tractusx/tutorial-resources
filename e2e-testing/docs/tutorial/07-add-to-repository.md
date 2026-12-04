@@ -1,9 +1,13 @@
-<span class="route">Getting Started · chapter 7 of 10 · ● ● ● ● ● ● ● ○ ○ ○</span>
+<span class="route">Step 3 of 3 · The real product · chapter 7 of 10 · ● ● ● ● ● ● ● ○ ○ ○</span>
 
 # 7 · Add it to your repository
 
 > **Goal:** your test and the workflow that runs it are committed on a branch of your fork.
 > **Time:** 10 minutes
+
+Your test ran against the mock in step 2. Now it moves into your product's repository,
+where the developer toolbox runs it against the **real** product in GitHub Actions. You change
+nothing in the tests, only the addresses in their variables.
 
 ## Steps
 
@@ -11,7 +15,7 @@
    In the dialog, press **Export ZIP**. The file lands in your downloads folder, named
    after your project.
 2. Open a terminal and clone the [fork](../reference/glossary.md#fork-and-pull-request)
-   you made in chapter 2:
+   you made in chapter 3:
 
     ```bash
     git clone https://github.com/<your-user>/<your-product>.git
@@ -88,7 +92,7 @@ And this is all the workflow is: a few lines that call a
 
 ---
 
-[← 6 · Run it against your connectors](06-run-it.md) · [Home](../index.md) · [Next: 8 · Configure the developer toolbox →](08-configure-the-toolbox.md)
+[← Step 3 · The real product](step-3-the-real-product/index.md) · [Home](../index.md) · [Next: 8 · Configure the developer toolbox →](08-configure-the-toolbox.md)
 
 ## NOTICE
 

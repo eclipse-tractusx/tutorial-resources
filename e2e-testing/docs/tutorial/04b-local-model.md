@@ -1,4 +1,4 @@
-<span class="route">Getting Started · chapter 4, route B · ● ● ● ● ○ ○ ○ ○ ○</span>
+<span class="route">Step 2 of 3 · Your product's test · chapter 4, route B · ● ● ● ● ○ ○ ○ ○ ○</span>
 
 # 4B · Connect a local model
 
@@ -39,7 +39,7 @@ laptop without a GPU, expect a minute per step: route A or C is the better choic
     ```
 
 4. Download the template, [`e2e-test-template.zip`](../downloads/e2e-test-template.zip).
-5. In the IDE you used in [chapter 3](03-hello-testlab.md), click **☰**, then **File**, then
+5. In the IDE (the Test Suite in box **B** of your handout, then the **Test Suite IDE** icon), click **☰**, then **File**, then
    **File or package**, and choose the ZIP.
 6. At the top right, click **Ask AI**. Under **Model**, choose **Local / self-hosted LLM**.
    Keep **Server** at **Ollama** and click **Connect**.

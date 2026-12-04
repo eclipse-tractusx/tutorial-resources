@@ -351,7 +351,7 @@ def main() -> None:
                 runs_here=html.escape(runs),
                 needs=html.escape(toolbox_needs(spec, product)),
                 ide_url=link(inventory["ideUrl"]),
-                hello_url=link(inventory.get("helloUrl") or "see chapter 3 of the tutorial"),
+                hello_url=link(inventory.get("helloUrl") or "see chapter 2 of the tutorial"),
                 tutorial_url=link(inventory["tutorialUrl"]),
                 toolbox=link(TOOLBOX_CONFIGURATOR + product["id"], f"Starter Kit configurator, {product['id']} selected")
                 + " · "

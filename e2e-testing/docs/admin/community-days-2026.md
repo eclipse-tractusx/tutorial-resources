@@ -12,7 +12,7 @@ made.
 | --- | --- | --- |
 | Test Suite with the IDE | <https://test-suite-txcd.test.tractus-x.com> | Participants' browsers |
 | Sign-in | `https://test-suite-auth-txcd.test.tractus-x.com` | Participants' browsers, through the Test Suite |
-| Hello service (chapter 3) | `https://test-suite-engine-txcd.test.tractus-x.com/hello-service` | Browsers, laptops and the engine |
+| Hello service (chapter 2) | `https://test-suite-engine-txcd.test.tractus-x.com/hello-service` | Browsers, laptops and the engine |
 | Your side: connector `AI-Test-Dev-2` | DSP `https://edc-ai-test-dev-2.test.tractus-x.com/api/v1/dsp/2025-1`, BPN `BPNL000000000MQ6` | The engine and the partner |
 | Your side: Digital Twin Registry, the sandbox | `https://test-suite-engine-txcd.test.tractus-x.com/dtr-sandbox/api/v3`, OAuth2 | The engine |
 | Partner side: connector `AI-Test-Dev-1` | DSP `https://edc-ai-test-dev-1.test.tractus-x.com/api/v1/dsp/2025-1`, BPN `BPNL000000000LQV` | The engine runs every test from it |

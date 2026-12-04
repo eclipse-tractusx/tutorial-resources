@@ -1,4 +1,4 @@
-<span class="route">Getting Started · chapter 4 of 10 · ● ● ● ● ○ ○ ○ ○ ○ ○</span>
+<span class="route">Step 2 of 3 · Your product's test · chapter 4 of 10 · ● ● ● ● ○ ○ ○ ○ ○ ○</span>
 
 # 4 · Choose your AI
 
@@ -63,7 +63,7 @@ The details, sizes and limits of each route: [Choose your AI option](../../refer
 
 ---
 
-[← 3 · Hello, TestLab](../03-hello-testlab.md) · [Home](../../index.md)
+[← 3 · Your product and its mock](../03-your-product.md) · [Home](../../index.md)
 
 ## NOTICE
 

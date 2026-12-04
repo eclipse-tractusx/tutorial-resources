@@ -19,7 +19,7 @@ What has to run at the venue, in which order, and how to know it works.
 | **Identity provider** | Sign-in for the Test Suite, one organization per team | Participants' browsers |
 | **Database** | Drafts, runs and their traces | The engine |
 | **Connector pairs** | Per team: two connectors with wallets, a Digital Twin Registry and a BDRS | The engine, and each other |
-| **Hello service** | One small API for everyone, the target of the first test in chapter 3 | Participants' browsers and laptops, and the engine |
+| **Hello service** | One small API for everyone, the target of the first test in chapter 2 | Participants' browsers and laptops, and the engine |
 
 Placeholders used in this kit: `https://ide.example.org` for the Test Suite and
 `*.team-01.example.org` for a team's connectors. Replace them in your own inventory only,
@@ -147,9 +147,9 @@ who uses it. Test it on the guest network, not on yours.
 
 ## 4 · Smoke test
 
-Do the tutorial's chapters 3 to 6 once, from a guest laptop, with the template unchanged:
+Do the tutorial's chapters 2 to 6 once, from a guest laptop, with the template unchanged:
 
-1. Sign in, open the IDE, do chapter 3 against the hello service: green.
+1. Sign in, open the IDE, do chapter 2 against the hello service: green.
 2. Connect a model, get an answer.
 3. Open the [template](https://github.com/eclipse-tractusx/tutorial-resources/tree/main/e2e-testing/template), press **Compile**: it must pass.
 4. Press **Run** with the values of one team's handout: both tests must pass.

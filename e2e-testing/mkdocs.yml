@@ -84,21 +84,30 @@ nav:
       - A dataspace in five minutes: story/dataspace.md
       - What a test is made of: story/test-anatomy.md
       - Where the AI helps: story/ai.md
+  # Three steps, each a section with an overview page: Hello World without AI and
+  # without the handout, then the team's product against its mock, then the real
+  # product in the developer toolbox.
   - Getting Started:
-      - 1 · Start here: tutorial/01-start-here.md
-      - 2 · Your product and your connectors: tutorial/02-your-product.md
-      - 3 · Hello, TestLab: tutorial/03-hello-testlab.md
-      - 4 · Choose your AI:
-          - tutorial/04-choose-your-ai/index.md
-          - A · API key in the IDE: tutorial/04a-api-key.md
-          - B · Local model in the IDE: tutorial/04b-local-model.md
-          - C · Your own AI tool: tutorial/04c-your-own-ai-tool.md
-      - 5 · Build the test with the assistant: tutorial/05-build-the-test.md
-      - 6 · Run it against your connectors: tutorial/06-run-it.md
-      - 7 · Add it to your repository: tutorial/07-add-to-repository.md
-      - 8 · Configure the developer toolbox: tutorial/08-configure-the-toolbox.md
-      - 9 · Link it and open the pull request: tutorial/09-link-and-pull-request.md
-      - 10 · What comes next: tutorial/10-what-comes-next.md
+      - Step 1 · Hello World:
+          - tutorial/step-1-hello-world/index.md
+          - 1 · Start here: tutorial/01-start-here.md
+          - 2 · Hello, TestLab: tutorial/02-hello-testlab.md
+      - Step 2 · Your product's test:
+          - tutorial/step-2-your-product/index.md
+          - 3 · Your product and its mock: tutorial/03-your-product.md
+          - 4 · Choose your AI:
+              - tutorial/04-choose-your-ai/index.md
+              - A · API key in the IDE: tutorial/04a-api-key.md
+              - B · Local model in the IDE: tutorial/04b-local-model.md
+              - C · Your own AI tool: tutorial/04c-your-own-ai-tool.md
+          - 5 · Build the test with the assistant: tutorial/05-build-the-test.md
+          - 6 · Run it against your connectors: tutorial/06-run-it.md
+      - Step 3 · The real product:
+          - tutorial/step-3-the-real-product/index.md
+          - 7 · Add it to your repository: tutorial/07-add-to-repository.md
+          - 8 · Configure the developer toolbox: tutorial/08-configure-the-toolbox.md
+          - 9 · Link it and open the pull request: tutorial/09-link-and-pull-request.md
+          - 10 · What comes next: tutorial/10-what-comes-next.md
   - E2E specs:
       - specs/index.md
       - BPN Discovery: specs/sldt-bpn-discovery.md

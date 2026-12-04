@@ -20,6 +20,8 @@ Every term the tutorial links to, in one or two lines. Simple, but not wrong.
 | <span id="engine"></span>**Engine** | The side that runs the test. It acts as the partner company and has a connector of its own. |
 | <span id="testlab"></span>**TestLab** | The open-source test engine of Eclipse Tractus-X ([`tractusx-testlab`](https://github.com/eclipse-tractusx/tractusx-testlab)). It validates, compiles and runs TCKs, from the command line or behind the IDE. |
 | <span id="test-suite-ide"></span>**Test Suite IDE** | A browser tool for building TCK projects with blocks, a YAML editor and an AI assistant. Provided by the Catena-X Association. It produces plain TCK projects. |
+| <span id="mock"></span>**Mock (WireMock)** | A stand-in for your product that answers every call of its spec exactly like the real product, refusals included. Built with [WireMock](https://wiremock.org/). In step 2 your test talks to it; in step 3 the same test talks to the real product. |
+| <span id="bruno"></span>**Bruno** | A small app for calling APIs ([usebruno.com](https://www.usebruno.com/)). Each mock comes with a Bruno collection that resets it, plays the application around your product and shows what your test called. It tests nothing: your TCK does. |
 
 ## The dataspace
 

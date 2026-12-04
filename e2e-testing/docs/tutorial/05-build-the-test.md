@@ -1,4 +1,4 @@
-<span class="route">Getting Started · chapter 5 of 10 · ● ● ● ● ● ○ ○ ○ ○ ○</span>
+<span class="route">Step 2 of 3 · Your product's test · chapter 5 of 10 · ● ● ● ● ● ○ ○ ○ ○ ○</span>
 
 # 5 · Build the test with the assistant
 

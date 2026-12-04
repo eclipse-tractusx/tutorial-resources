@@ -127,29 +127,31 @@ def render(data: dict) -> str:
         "# Product catalog",
         "",
         f"{len(products)} Eclipse Tractus-X products that should get an E2E test. "
-        f"{len(fit)} of them can be built **and run** in the workshop.",
+        f"{len(fit)} of them run for real in the workshop; the other {len(later)} run against a mock "
+        "of the product in step 2, and for real in the developer toolbox in step 3.",
         "",
         f"Collected on {source['collectedOn']} from the `{source['organization']}` organization: "
         "the repository list, each repository's `.tractusx` metafile and the Umbrella chart.",
         "",
         "[Home](../index.md) · [Glossary](glossary.md)",
         "",
-        "## Fits the workshop",
+        "## Runs for real in the workshop",
         "",
         f"These need only what every team gets: {environment}.",
         "",
         *table(fit),
         "",
-        "## Needs more than the workshop environment",
+        "## Runs against its mock in the workshop",
         "",
-        "Build, validate and compile the test in the workshop. Run it where the product is deployed, "
-        "or in CI once the workflow can bring the product up.",
+        "In step 2 your test runs against a WireMock of the product, at the address in box **M** of "
+        "your handout. In step 3 the same test runs against the real product, in the developer "
+        "toolbox in GitHub Actions.",
         "",
         *table(later),
         "",
-        "## What is missing for each of them",
+        "## What the real product needs, in step 3",
         "",
-        "| Product | To run its test you also need |",
+        "| Product | To run its test against the real product you also need |",
         "| --- | --- |",
         *[f"| {product['name']} | {product['workshopNote']} |" for product in later],
         "",
