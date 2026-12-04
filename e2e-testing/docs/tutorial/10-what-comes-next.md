@@ -1,6 +1,6 @@
-<span class="route">Step 3 of 3 · The real product · chapter 10 of 10 · ● ● ● ● ● ● ● ● ● ●</span>
+<span class="route">Step 3 of 3 · Run it against the real product · chapter 10 of 10 · ● ● ● ● ● ● ● ● ● ●</span>
 
-# 10 · What comes next
+# 10 · Plan your next test
 
 > **Goal:** you know what you built, and what your second test will be.
 > **Time:** 5 minutes
@@ -58,7 +58,7 @@ Twenty-nine products are in the catalog. Count how many have a pull request toni
 
 ---
 
-[← 9 · Link it and open the pull request](09-link-and-pull-request.md) · [Home](../index.md)
+[← 9 · Link the test and open the pull request](09-link-and-pull-request.md) · [Home](../index.md)
 
 ## NOTICE
 

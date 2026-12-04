@@ -1,6 +1,6 @@
-<span class="route">Step 1 of 3 · Hello World · chapter 2 of 10 · ● ● ○ ○ ○ ○ ○ ○ ○ ○</span>
+<span class="route">Step 1 of 3 · Learn with a Hello World · chapter 2 of 10 · ● ● ○ ○ ○ ○ ○ ○ ○ ○</span>
 
-# 2 · Hello, TestLab: your first test, by hand
+# 2 · Write and run your first test, by hand
 
 > **Goal:** write one small test yourself, run it on your laptop, see it pass, then see it
 > fail. No AI, and no handout yet: you get it when you show your test.
@@ -52,15 +52,26 @@ Do it **on your laptop**, with TestLab on the command line. That is the tool tha
 test in GitHub Actions in step 3, so you see now what it does there. The browser IDE is a
 fallback for a laptop that cannot install TestLab.
 
+[Download hello-start.zip](../downloads/hello-start.zip){ .md-button .md-button--primary download="hello-start.zip" }
+
+The start project: an `index.yaml` with the address of the hello service as a variable, and
+no tests yet. From a terminal:
+
+```bash
+curl -LO https://eclipse-tractusx.github.io/tutorial-resources/e2e-testing/downloads/hello-start.zip
+```
+
 === "On your laptop (recommended)"
 
-    1. Install TestLab (Python 3.12 or newer):
+    1. Install TestLab (Python 3.12 or newer). Already done in the
+       [prerequisites](../reference/prepare.md#5-testlab-on-the-command-line), and
+       `testlab --help` answers? Skip this. You install it once for the whole tutorial:
 
         ```bash
         pip install "tractusx-testlab==1.0.0a25"
         ```
 
-    2. Unpack [`hello-start.zip`](../downloads/hello-start.zip) into a folder `hello` and
+    2. Unpack the [`hello-start.zip`](../downloads/hello-start.zip) you downloaded above into a folder `hello` and
        open it in your editor. VS Code with the extension **YAML** by Red Hat gives you
        autocomplete; any editor works.
     3. In `index.yaml`, set `service_url` to the address of the hello service above.
@@ -163,7 +174,7 @@ connectors and, for most products, your product's mock. That is the start of ste
 
 ---
 
-[← 1 · Start here](01-start-here.md) · [Home](../index.md) · [Next: Step 2 · Your product's test →](step-2-your-product/index.md)
+[← 1 · Get your team ready](01-start-here.md) · [Home](../index.md) · [Next: Step 2 · Test your product against its mock →](step-2-your-product/index.md)
 
 ## NOTICE
 

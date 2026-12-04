@@ -1,6 +1,6 @@
-<span class="route">Step 3 of 3 · The real product · chapter 9 of 10 · ● ● ● ● ● ● ● ● ● ○</span>
+<span class="route">Step 3 of 3 · Run it against the real product · chapter 9 of 10 · ● ● ● ● ● ● ● ● ● ○</span>
 
-# 9 · Link it and open the pull request
+# 9 · Link the test and open the pull request
 
 > **Goal:** a draft pull request in your product's repository, with the test linked in `.tractusx`.
 > **Time:** 5 minutes
@@ -67,7 +67,7 @@ RESULT: PASS  |  3 passed  0 failed  0 skipped
 
 ---
 
-[← 8 · Configure the developer toolbox](08-configure-the-toolbox.md) · [Home](../index.md) · [Next: 10 · What comes next →](10-what-comes-next.md)
+[← 8 · Shape the developer toolbox](08-configure-the-toolbox.md) · [Home](../index.md) · [Next: 10 · Plan your next test →](10-what-comes-next.md)
 
 ## NOTICE
 

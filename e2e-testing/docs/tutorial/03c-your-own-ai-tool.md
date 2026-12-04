@@ -1,10 +1,15 @@
-<span class="route">Step 2 of 3 · Your product's test · chapter 4, route C · ● ● ● ● ○ ○ ○ ○ ○</span>
+<span class="route">Step 2 of 3 · Test your product against its mock · chapter 3, route C · ● ● ● ○ ○ ○ ○ ○ ○ ○</span>
 
-# 4C · Build with your own AI tool
+# 3C · Build with your own AI tool
 
 > **Goal:** a test project for your product that compiles, built in the IDE by the AI
 > assistant you already have.
-> **Time:** 15 minutes. It replaces chapters 4 and 5.
+> **Time:** 15 minutes. It replaces chapter 5.
+
+> [!NOTE]
+> **Do chapter 4 first.** This route builds your test right away, so it needs your scenario
+> and your fork. Do [4 · Get to know your product and its mock](04-your-product.md), then
+> come back here.
 
 Take this route when you have **no API key** for the assistant in the IDE, but you do have
 an assistant of your own that speaks [MCP](../reference/glossary.md#mcp): Claude (desktop
@@ -14,14 +19,14 @@ every step it takes.
 
 ## Steps
 
-1. Install the [TestLab](../reference/glossary.md#testlab) command line. Your assistant
-   uses it to check its own work:
+1. Check that the [TestLab](../reference/glossary.md#testlab) command line you installed
+   in chapter 2 still answers. Your assistant uses it to check its own work:
 
     ```bash
-    pip install "tractusx-testlab==1.0.0a25"
+    testlab --help
     ```
 
-2. Clone the [fork](../reference/glossary.md#fork-and-pull-request) you made in chapter 3
+2. Clone the [fork](../reference/glossary.md#fork-and-pull-request) you made in chapter 4
    and start a branch:
 
     ```bash
@@ -86,12 +91,12 @@ In the IDE: your tests in the explorer on the left and the message **Compilation
 >   and press **Connect** again.
 > - **A call shows a red mark "changed after this request started":** you edited the
 >   same file meanwhile. Ask your assistant to read the file again and retry.
-> - **Your assistant cannot add MCP servers:** take [route A](04a-api-key.md), or build
+> - **Your assistant cannot add MCP servers:** take [route A](03a-api-key.md), or build
 >   on your laptop as in [Set up your AI tool](../reference/ai-tool-setup.md).
 
 ---
 
-[← 4 · Choose your AI](04-choose-your-ai/index.md) · [Home](../index.md) · [Next: 6 · Run it against your connectors →](06-run-it.md)
+[← 3 · Connect an AI assistant](03-choose-your-ai/index.md) · [Home](../index.md) · [Next: 6 · Run your test against the mock →](06-run-it.md)
 
 ## NOTICE
 

@@ -1,6 +1,6 @@
-<span class="route">Step 3 of 3 · The real product · chapters 7 to 10</span>
+<span class="route">Step 3 of 3 · Run it against the real product · chapters 7 to 10</span>
 
-# Step 3 · The real product, in the developer toolbox
+# Step 3 · Run it against the real product
 
 > **Goal:** the same test runs against the real product in GitHub Actions, and you open a
 > pull request with it.
@@ -22,10 +22,10 @@
 
 | Chapter | You do | Minutes |
 | --- | --- | --- |
-| [7 · Add it to your repository](../07-add-to-repository.md) | Export the test, commit it with the workflow | 10 |
-| [8 · Configure the developer toolbox](../08-configure-the-toolbox.md) *(optional)* | Shape the toolbox: more partners, your own chart | 10 |
-| [9 · Link it and open the pull request](../09-link-and-pull-request.md) | Link the test in `.tractusx`, open the pull request | 5 |
-| [10 · What comes next](../10-what-comes-next.md) | Plan the second test | 5 |
+| [7 · Add the test to your product's repository](../07-add-to-repository.md) | Export the test, commit it with the workflow | 10 |
+| [8 · Shape the developer toolbox](../08-configure-the-toolbox.md) *(optional)* | Shape the toolbox: more partners, your own chart | 10 |
+| [9 · Link the test and open the pull request](../09-link-and-pull-request.md) | Link the test in `.tractusx`, open the pull request | 5 |
+| [10 · Plan your next test](../10-what-comes-next.md) | Plan the second test | 5 |
 
 ## Done when
 
@@ -34,7 +34,7 @@ that you can explain still counts.
 
 ---
 
-[Home](../../index.md) · [Next: 7 · Add it to your repository →](../07-add-to-repository.md)
+[Home](../../index.md) · [Next: 7 · Add the test to your product's repository →](../07-add-to-repository.md)
 
 ## NOTICE
 

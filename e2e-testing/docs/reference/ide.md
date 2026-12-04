@@ -3,7 +3,7 @@
 The IDE builds a [TCK project](glossary.md#tck-project) in the browser. Each test shows as
 **blocks** and as **YAML**: change one, the other follows. It also compiles and runs.
 
-[Home](../index.md) · [2 · Hello, TestLab](../tutorial/02-hello-testlab.md) · [Syntax cheat sheet](syntax.md)
+[Home](../index.md) · [2 · Write and run your first test](../tutorial/02-hello-testlab.md) · [Syntax cheat sheet](syntax.md)
 
 ## The screen
 
@@ -51,7 +51,7 @@ The result shows in the top bar (**PASSED** or **FAILED**) and in the console.
 ## The assistant
 
 **Ask AI** opens the assistant. Your key goes from your browser straight to the provider.
-[Chapter 4](../tutorial/04-choose-your-ai/index.md) connects it.
+[Chapter 3](../tutorial/03-choose-your-ai/index.md) connects it.
 
 ![The assistant panel](../assets/screenshots/ide-ask-ai.png)
 

@@ -1,6 +1,6 @@
-<span class="route">Step 2 of 3 · Your product's test · chapter 6 of 10 · ● ● ● ● ● ● ○ ○ ○ ○</span>
+<span class="route">Step 2 of 3 · Test your product against its mock · chapter 6 of 10 · ● ● ● ● ● ● ○ ○ ○ ○</span>
 
-# 6 · Run it against your connectors
+# 6 · Run your test against the mock
 
 > **Goal:** a green run, and one red run that you caused on purpose.
 > **Time:** 10 minutes
@@ -88,7 +88,7 @@ The second step, **Infrastructure**, looks like this when your components are re
 
 ---
 
-[← 5 · Build the test with the assistant](05-build-the-test.md) · [Home](../index.md) · [Next: Step 3 · The real product →](step-3-the-real-product/index.md)
+[← 5 · Build your product's test with AI](05-build-the-test.md) · [Home](../index.md) · [Next: Step 3 · Run it against the real product →](step-3-the-real-product/index.md)
 
 ## NOTICE
 

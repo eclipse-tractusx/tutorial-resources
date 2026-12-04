@@ -1,6 +1,6 @@
-<span class="route">Step 2 of 3 · Your product's test · chapter 4, route A · ● ● ● ● ○ ○ ○ ○ ○</span>
+<span class="route">Step 2 of 3 · Test your product against its mock · chapter 3, route A · ● ● ● ○ ○ ○ ○ ○ ○ ○</span>
 
-# 4A · Connect your API key in the IDE
+# 3A · Connect your API key in the IDE
 
 > **Goal:** the assistant in the IDE answers you.
 > **Time:** 5 minutes
@@ -45,14 +45,14 @@ After step 5, the assistant answers with a short description of the two tests.
 > - **The key is refused:** copy it again without spaces. A ChatGPT or Claude subscription
 >   is not an API key.
 > - **No API key, but a subscription to an AI coding assistant:** take
->   [route C](04c-your-own-ai-tool.md). You build on your laptop with
+>   [route C](03c-your-own-ai-tool.md). You build on your laptop with
 >   your own tool and open the result here.
 > - **Nobody in the team has a model:** join a team that has one, or build by hand from the
 >   [worked example](../reference/worked-example.md).
 
 ---
 
-[← 4 · Choose your AI](04-choose-your-ai/index.md) · [Home](../index.md) · [Next: 5 · Build the test with the assistant →](05-build-the-test.md)
+[← 3 · Connect an AI assistant](03-choose-your-ai/index.md) · [Home](../index.md) · [Next: 4 · Get to know your product and its mock →](04-your-product.md)
 
 ## NOTICE
 

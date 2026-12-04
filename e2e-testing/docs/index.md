@@ -41,25 +41,25 @@ Today you write the first one for your product.
 
 | Step | You do | You need | Done when |
 | --- | --- | --- | --- |
-| [**1 · Hello World**](tutorial/step-1-hello-world/index.md) | Write one small test by hand and run it with TestLab on your laptop. No AI. | This page and a laptop with Python 3.12+ | You show a facilitator your test green, then red. **You get your handout.** |
-| [**2 · Your product's test**](tutorial/step-2-your-product/index.md) | Build a test for your team's product with an AI assistant, and run it in the Test Suite. | The handout | It runs green against your product's **mock**, a WireMock that answers like the real product |
-| [**3 · The real product**](tutorial/step-3-the-real-product/index.md) | Put the same test in the product's repository; the developer toolbox runs it against the real product in GitHub Actions. | Your fork | Your pull request shows the check |
+| [**1 · Learn with a Hello World**](tutorial/step-1-hello-world/index.md) | Write one small test by hand and run it with TestLab on your laptop. No AI. | This page and a laptop with Python 3.12+ | You show a facilitator your test green, then red. **You get your handout.** |
+| [**2 · Test your product against its mock**](tutorial/step-2-your-product/index.md) | Build a test for your team's product with an AI assistant, and run it in the Test Suite. | The handout | It runs green against your product's **mock**, a WireMock that answers like the real product |
+| [**3 · Run it against the real product**](tutorial/step-3-the-real-product/index.md) | Put the same test in the product's repository; the developer toolbox runs it against the real product in GitHub Actions. | Your fork | Your pull request shows the check |
 
 ### Every chapter
 
 | Step | | Chapter | Minutes | At the end you have |
 | --- | --- | --- | --- | --- |
-| **1** | 1 | [Start here](tutorial/01-start-here.md) | 5 | The mission, your roles, GitHub open |
-| | 2 | [Hello, TestLab: your first test, by hand](tutorial/02-hello-testlab.md) | 15 | A test you wrote yourself, green and red. Then your handout |
-| **2** | 3 | [Your product and its mock](tutorial/03-your-product.md) | 10 | Your fork, your scenario, and the mock answering in Bruno |
-| | 4 | [Choose your AI](tutorial/04-choose-your-ai/index.md): [A · API key](tutorial/04a-api-key.md), [B · local model](tutorial/04b-local-model.md) or [C · your own AI tool](tutorial/04c-your-own-ai-tool.md) | 5–10 | An assistant that answers |
-| | | *Route C builds on your laptop and replaces chapter 5* | *20* | |
-| | 5 | [Build the test with the assistant](tutorial/05-build-the-test.md) | 15 | A test project that compiles |
-| | 6 | [Run it against your connectors](tutorial/06-run-it.md) | 10 | A green run against the mock, for the right reasons |
-| **3** | 7 | [Add it to your repository](tutorial/07-add-to-repository.md) | 10 | The test and its workflow, committed |
-| | 8 | [Configure the developer toolbox](tutorial/08-configure-the-toolbox.md) *(optional)* | 10 | A dataspace shaped like your product's: more partners, your own chart |
-| | 9 | [Link it and open the pull request](tutorial/09-link-and-pull-request.md) | 5 | A pull request with a green check |
-| | 10 | [What comes next](tutorial/10-what-comes-next.md) | 5 | A plan for the second test |
+| **1** | 1 | [Get your team ready](tutorial/01-start-here.md) | 5 | The mission, your roles, GitHub open |
+| | 2 | [Write and run your first test, by hand](tutorial/02-hello-testlab.md) | 15 | A test you wrote yourself, green and red. Then your handout |
+| **2** | 3 | [Connect an AI assistant](tutorial/03-choose-your-ai/index.md): [A · API key](tutorial/03a-api-key.md), [B · local model](tutorial/03b-local-model.md) or [C · your own AI tool](tutorial/03c-your-own-ai-tool.md) | 5–10 | An assistant that answers |
+| | 4 | [Get to know your product and its mock](tutorial/04-your-product.md) | 10 | Your fork, your scenario, and the mock answering in Bruno |
+| | | *Route C connects your own AI tool and builds the test in one go: it replaces chapter 5* | *15* | |
+| | 5 | [Build your product's test with AI](tutorial/05-build-the-test.md) | 15 | A test project that compiles |
+| | 6 | [Run your test against the mock](tutorial/06-run-it.md) | 10 | A green run against the mock, for the right reasons |
+| **3** | 7 | [Add the test to your product's repository](tutorial/07-add-to-repository.md) | 10 | The test and its workflow, committed |
+| | 8 | [Shape the developer toolbox](tutorial/08-configure-the-toolbox.md) *(optional)* | 10 | A dataspace shaped like your product's: more partners, your own chart |
+| | 9 | [Link the test and open the pull request](tutorial/09-link-and-pull-request.md) | 5 | A pull request with a green check |
+| | 10 | [Plan your next test](tutorial/10-what-comes-next.md) | 5 | A plan for the second test |
 | | | | **about 80** | |
 
 The minutes are a guide for a team that has done it before. A first-time reader in our dry
@@ -70,7 +70,7 @@ run needed closer to 90: if your session is longer, spend the extra time on chap
 | You are | Go to |
 | --- | --- |
 | A participant, ten minutes before the workshop | [Prerequisites](reference/prepare.md) |
-| A participant, and the clock is running | [Step 1 · Hello World](tutorial/step-1-hello-world/index.md) |
+| A participant, and the clock is running | [Step 1 · Learn with a Hello World](tutorial/step-1-hello-world/index.md) |
 | Curious about the words on the slides | [Glossary](reference/glossary.md) and [the introduction](story/why.md) |
 | An administrator of the session | [For administrators](admin/index.md) |
 

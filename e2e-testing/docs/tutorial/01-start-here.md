@@ -1,6 +1,6 @@
-<span class="route">Step 1 of 3 · Hello World · chapter 1 of 10 · ● ○ ○ ○ ○ ○ ○ ○ ○ ○</span>
+<span class="route">Step 1 of 3 · Learn with a Hello World · chapter 1 of 10 · ● ○ ○ ○ ○ ○ ○ ○ ○ ○</span>
 
-# 1 · Start here
+# 1 · Get your team ready
 
 > **Goal:** you know the mission and the three steps, and your team is ready to write its
 > first test.
@@ -18,12 +18,12 @@ You win when your pull request shows a green check.
 
 --8<-- "snippets/three-steps.md"
 
-1. **Hello World.** You write one small test by hand and run it on your laptop. No AI, and
+1. **Learn with a Hello World.** You write one small test by hand and run it on your laptop. No AI, and
    no product yet: you learn what a test is made of.
-2. **Your product's test.** When you show a facilitator your hello test, you get your
+2. **Test your product against its mock.** When you show a facilitator your hello test, you get your
    team's **handout** with your product. An AI assistant builds the test with you, and you
    run it against a **mock** of your product: a stand-in that answers exactly like it.
-3. **The real product.** The same test goes into the product's repository. There it runs
+3. **Run it against the real product.** The same test goes into the product's repository. There it runs
    against the real product, in GitHub Actions, and you open a pull request.
 
 ## Steps
@@ -60,7 +60,7 @@ comes at the end of chapter 2.
 
 ---
 
-[← Step 1 · Hello World](step-1-hello-world/index.md) · [Home](../index.md) · [Next: 2 · Hello, TestLab →](02-hello-testlab.md)
+[← Step 1 · Learn with a Hello World](step-1-hello-world/index.md) · [Home](../index.md) · [Next: 2 · Write and run your first test →](02-hello-testlab.md)
 
 ## NOTICE
 

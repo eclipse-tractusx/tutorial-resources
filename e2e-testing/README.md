@@ -13,7 +13,7 @@ Made for the "AI and Test Management" session of the 7th Eclipse Tractus-X Commu
 | --- | --- |
 | New to all of this | [Why we are here](docs/story/why.md), then [A dataspace in five minutes](docs/story/dataspace.md) |
 | A participant, before the workshop | [Before you come](docs/reference/prepare.md) |
-| A participant, and the clock is running | [1 · Start here](docs/tutorial/01-start-here.md) |
+| A participant, and the clock is running | [1 · Get your team ready](docs/tutorial/01-start-here.md) |
 | Looking up a word | [Glossary](docs/reference/glossary.md) |
 | Running the session | [For administrators](docs/admin/index.md) |
 
@@ -24,19 +24,19 @@ mock of the product, then the same test against the real product in the develope
 
 | | Chapter | Minutes |
 | --- | --- | --- |
-| **Step 1 · Hello World** | | |
-| 1 | [Start here](docs/tutorial/01-start-here.md) | 5 |
-| 2 | [Hello, TestLab: your first test, by hand](docs/tutorial/02-hello-testlab.md) | 15 |
-| **Step 2 · Your product's test** | | |
-| 3 | [Your product and its mock](docs/tutorial/03-your-product.md) | 10 |
-| 4 | [Choose your AI](docs/tutorial/04-choose-your-ai/index.md) | 5 |
-| 5 | [Build the test with the assistant](docs/tutorial/05-build-the-test.md) | 15 |
-| 6 | [Run it against your connectors](docs/tutorial/06-run-it.md) | 10 |
-| **Step 3 · The real product** | | |
-| 7 | [Add it to your repository](docs/tutorial/07-add-to-repository.md) | 10 |
-| 8 | [Configure the developer toolbox](docs/tutorial/08-configure-the-toolbox.md) (optional) | 10 |
-| 9 | [Link it and open the pull request](docs/tutorial/09-link-and-pull-request.md) | 5 |
-| 10 | [What comes next](docs/tutorial/10-what-comes-next.md) | 5 |
+| **Step 1 · Learn with a Hello World** | | |
+| 1 | [Get your team ready](docs/tutorial/01-start-here.md) | 5 |
+| 2 | [Write and run your first test, by hand](docs/tutorial/02-hello-testlab.md) | 15 |
+| **Step 2 · Test your product against its mock** | | |
+| 3 | [Connect an AI assistant](docs/tutorial/03-choose-your-ai/index.md) | 5 |
+| 4 | [Get to know your product and its mock](docs/tutorial/04-your-product.md) | 10 |
+| 5 | [Build your product's test with AI](docs/tutorial/05-build-the-test.md) | 15 |
+| 6 | [Run your test against the mock](docs/tutorial/06-run-it.md) | 10 |
+| **Step 3 · Run it against the real product** | | |
+| 7 | [Add the test to your product's repository](docs/tutorial/07-add-to-repository.md) | 10 |
+| 8 | [Shape the developer toolbox](docs/tutorial/08-configure-the-toolbox.md) (optional) | 10 |
+| 9 | [Link the test and open the pull request](docs/tutorial/09-link-and-pull-request.md) | 5 |
+| 10 | [Plan your next test](docs/tutorial/10-what-comes-next.md) | 5 |
 | | | **about 80** |
 
 ## What is in this folder

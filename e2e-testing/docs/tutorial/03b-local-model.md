@@ -1,6 +1,6 @@
-<span class="route">Step 2 of 3 · Your product's test · chapter 4, route B · ● ● ● ● ○ ○ ○ ○ ○</span>
+<span class="route">Step 2 of 3 · Test your product against its mock · chapter 3, route B · ● ● ● ○ ○ ○ ○ ○ ○ ○</span>
 
-# 4B · Connect a local model
+# 3B · Connect a local model
 
 > **Goal:** a model on your own laptop answers you in the IDE.
 > **Time:** 10 minutes, plus the download
@@ -75,11 +75,11 @@ You will use these in chapter 5:
 > - **It answers but never changes a file:** you are in **Ask** or **Plan**. Switch to
 >   **Agent**.
 > - **It keeps getting it wrong:** ask for a smaller change, or switch to route
->   [A](04a-api-key.md) or [C](04c-your-own-ai-tool.md).
+>   [A](03a-api-key.md) or [C](03c-your-own-ai-tool.md).
 
 ---
 
-[← 4 · Choose your AI](04-choose-your-ai/index.md) · [Home](../index.md) · [Next: 5 · Build the test with the assistant →](05-build-the-test.md)
+[← 3 · Connect an AI assistant](03-choose-your-ai/index.md) · [Home](../index.md) · [Next: 4 · Get to know your product and its mock →](04-your-product.md)
 
 ## NOTICE
 
