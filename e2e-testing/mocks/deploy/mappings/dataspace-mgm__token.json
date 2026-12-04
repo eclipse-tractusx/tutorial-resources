@@ -11,7 +11,7 @@
       "Content-Type": "application/json"
     },
     "jsonBody": {
-      "access_token": "eyJhbGciOiJub25lIn0.eyJzdWIiOiJlMmUifQ.",
+      "access_token": "eyJhbGciOiJub25lIn0.eyJzdWIiOiJlMmUiLCJ0eXAiOiJCZWFyZXIiLCJhdWQiOlsicG9ydGFsLWNvcmUiXSwiY29tcGFueV9pZCI6IjNmYTg1ZjY0LTU3MTctNDU2Mi1iM2ZjLTJjOTYzZjY2YWZhNiIsImJwbiI6IkJQTkwwMDAwMDAwMDAwMDEifQ.",
       "token_type": "Bearer",
       "expires_in": 300
     }

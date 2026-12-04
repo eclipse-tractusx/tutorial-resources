@@ -3,7 +3,7 @@
   "priority": 5,
   "request": {
     "method": "GET",
-    "urlPath": "/mock/dataspace-mgm/api/companies/3fa85f64-5717-4562-b3fc-2c963f66afa6/wallet"
+    "urlPath": "/mock/dataspace-mgm/api/dataspace-wallet-interface/companies/3fa85f64-5717-4562-b3fc-2c963f66afa6/wallet"
   },
   "response": {
     "status": 200,
@@ -12,8 +12,17 @@
     },
     "jsonBody": {
       "companyId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+      "provider": "IDENTITY_HUB",
+      "status": "ACTIVE",
       "did": "did:web:wallet-stub.local:BPNL000000000001",
-      "walletUrl": "http://wallet-stub.local/api"
+      "didDocumentLocation": "http://wallet-stub.local/BPNL000000000001/did.json",
+      "credentialServiceUrl": "http://wallet-stub.local/api/credentials",
+      "bdrsUrl": "http://bdrs.local/api/directory",
+      "stsTokenUrl": "http://wallet-stub.local/api/sts/token",
+      "supportsWalletAccounts": true,
+      "failureReason": null,
+      "createdAt": "2026-01-01T00:00:00Z",
+      "activatedAt": "2026-01-01T00:05:00Z"
     },
     "transformers": [
       "response-template"
