@@ -3237,7 +3237,7 @@
 <td>It proves the data really left the product, unchanged</td>
 </tr>
 <tr>
-<td><strong>Consumer side</strong>: TestLab mocks the provider with known data (<code>mock/api</code>, <code>mock/dtr</code>, offered with <code>connector/provider/create_mock_asset</code>), waits for the product to take it (<code>mock/wait/*</code>), and the checks confirm the product got exactly that data</td>
+<td><strong>Consumer side</strong>: TestLab mocks the provider with known data (<code>mock/api</code>, <code>mock/dtr</code>, offered with <code>connector/provider/create_mock_asset</code> plus its policies and a <code>connector/provider/create_contract_definition</code>: without one the offer is in no catalog), waits for the product to take it (<code>mock/wait/*</code>), and the checks confirm the product got exactly that data</td>
 <td>It proves the product really fetched it, not that it only said so</td>
 </tr>
 <tr>

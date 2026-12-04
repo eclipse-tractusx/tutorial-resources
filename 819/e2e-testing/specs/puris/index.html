@@ -3624,8 +3624,26 @@
 </tr>
 <tr>
 <td>3</td>
-<td>Offer the registry and the submodel mock on TestLab's connector.</td>
+<td>Turn the registry mock and the submodel mock into assets on TestLab's connector.</td>
 <td><code>connector/provider/create_mock_asset</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Create the access policy: Membership active.</td>
+<td><code>connector/provider/create_policy</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Create the usage policy, with the framework agreement Puris.</td>
+<td><code>connector/provider/create_policy</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Publish both assets under both policies, one contract definition each. An asset without a contract definition is in no catalog: PURIS cannot find it, and the wait below times out.</td>
+<td><code>connector/provider/create_contract_definition</code></td>
 <td>–</td>
 </tr>
 </tbody>
@@ -3674,8 +3692,20 @@
 <tbody>
 <tr>
 <td>1</td>
-<td>Delete the mock assets and their offers.</td>
+<td>Withdraw both contract definitions.</td>
+<td><code>connector/provider/delete_contract_definition</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Delete the mock assets.</td>
 <td><code>connector/provider/delete_asset</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Delete both policies.</td>
+<td><code>connector/provider/delete_policy</code></td>
 <td>–</td>
 </tr>
 </tbody>
