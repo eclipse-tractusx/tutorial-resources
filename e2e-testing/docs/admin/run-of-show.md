@@ -27,23 +27,24 @@ It ends with "the clock starts now". Start a visible timer.
 
 ## The session
 
-The table assumes about 75 minutes of work. A dry run with a first-time reader came to
+The table assumes about 80 minutes of work. A dry run with a first-time reader came to
 about 90, most of the difference in chapters 5 and 6. With a longer slot, give the extra time to
 chapters 5 and 6, and keep the two checkpoints.
 
 | Minute | Teams are in | Host says | Floor looks for |
 | --- | --- | --- | --- |
-| 0 | [1 · Start here](../tutorial/01-start-here.md) | "Read box A. Pick Driver, Navigator, Skeptic." | Teams with an empty box on the handout |
-| 5 | [2 · Your product](../tutorial/02-your-product.md) | "Read your scenario. Press Fork now." | Teams that cannot find a refusal: suggest "what was never offered is not found" |
-| 10 | [3 · Hello, TestLab](../tutorial/03-hello-testlab.md) | "Write the first test yourself. No AI yet." | Teams stuck on indentation: point them to the finished files in the chapter |
-| 25 | [4 · Choose your AI](../tutorial/04-choose-your-ai/index.md) | "Hands up when your assistant has answered." | Teams without a model: seat them with a team that has one |
-| 30 | [5 · Build](../tutorial/05-build-the-test.md) | "Plan first. Do not let it write before you agree with the plan." | Teams whose compile stays red after three rounds |
-| 45 | [6 · Run](../tutorial/06-run-it.md) | **Checkpoint:** "Who has a green compile?" | Runs that wait: check the connectors at the Desk |
-| 55 | [7 · Repository](../tutorial/07-add-to-repository.md) | **Checkpoint:** "Who has seen a green run? Who has seen a red one and knows why?" | Git push problems, missing sign-off |
+| 0 | [Step 1](../tutorial/step-1-hello-world/index.md) · [1 · Start here](../tutorial/01-start-here.md) | "Three steps: hello world, your product against its mock, the real product. Pick Driver, Navigator, Skeptic. Open a terminal." | Teams without Python 3.12: one laptop per team is enough |
+| 5 | [2 · Hello, TestLab](../tutorial/02-hello-testlab.md) | "Write the first test yourself, on your laptop. No AI, no handout yet." | `testlab` not found; indentation. Teams with no working laptop: give them their IDE sign-in for the fallback |
+| 20 | **Handout** | "Show us green, then red, and you get your handout." | Each team shows green and red. Hand over the handout and, for a team with a box **M**, its `<team>.bruno-workshop.bru` |
+| 22 | [Step 2](../tutorial/step-2-your-product/index.md) · [3 · Your product and its mock](../tutorial/03-your-product.md) | "Read your scenario. Press Fork now. Open your mock in Bruno and reset it." | Teams that cannot find a refusal: suggest "what was never offered is not found". Bruno with the `mock` environment selected instead of the workshop one |
+| 30 | [4 · Choose your AI](../tutorial/04-choose-your-ai/index.md) | "Hands up when your assistant has answered." | Teams without a model: seat them with a team that has one |
+| 35 | [5 · Build](../tutorial/05-build-the-test.md) | "Plan first. Do not let it write before you agree with the plan." | Teams whose compile stays red after three rounds |
+| 50 | [6 · Run](../tutorial/06-run-it.md) | **Checkpoint:** "Who has a green compile? Reset your mock before every run." | Runs that wait: check the connectors at the Desk. A second run red: the mock was not reset |
+| 60 | [Step 3](../tutorial/step-3-the-real-product/index.md) · [7 · Repository](../tutorial/07-add-to-repository.md) | **Checkpoint:** "Who has seen a green run? Who has seen a red one and knows why? Now the same test meets the real product." | Git push problems, missing sign-off |
 | | [8 · Toolbox](../tutorial/08-configure-the-toolbox.md) *(optional)* | "Only if the two default connectors are not enough. Everyone else goes on to 9." | Teams that change the participants and break the test's roles |
-| 65 | [9 · Pull request](../tutorial/09-link-and-pull-request.md) | "Open it as a draft. Then come and ring the bell." | ECA check red: the commit email is wrong |
-| 70 | [10 · Next](../tutorial/10-what-comes-next.md) | "Two teams: what did the assistant get wrong?" | Collect the answers |
-| 75 | Done | "Count the pull requests on the wall." | |
+| 70 | [9 · Pull request](../tutorial/09-link-and-pull-request.md) | "Open it as a draft. Then come and ring the bell." | ECA check red: the commit email is wrong |
+| 75 | [10 · Next](../tutorial/10-what-comes-next.md) | "Two teams: what did the assistant get wrong?" | Collect the answers |
+| 80 | Done | "Count the pull requests on the wall." | |
 
 ## Keep it fun
 
@@ -51,18 +52,18 @@ chapters 5 and 6, and keep the two checkpoints.
   applause. A search for `is:pr "E2E test" org:eclipse-tractusx created:>=2026-12-03`
   is enough.
 - **The bell.** A real one. A team rings it when its pull request is open.
-- **The Skeptic's prize.** At minute 55, ask for the best mistake a Skeptic caught.
+- **The Skeptic's prize.** At minute 60, ask for the best mistake a Skeptic caught.
   That story is worth more than the fastest team.
 
 ## When a team falls behind
 
 | Behind at | Do |
 | --- | --- |
-| Minute 25, no API key but an AI coding assistant on the laptop | Send them down the [route C](../tutorial/04c-your-own-ai-tool.md). It needs Python and a `git clone`, so decide early. |
-| Minute 35, no assistant | Give them the [worked example](../reference/worked-example.md) to read and adapt by hand, or seat them with another team. |
-| Minute 50, compile still red | Have them open the template again and change only the names. A small green test beats a large red one. |
-| Minute 60, no green run | Skip the run. Go to chapter 7: the workflow will run the test in CI. |
-| Minute 70, no push | A pull request to their own fork still counts on the wall. |
+| Minute 30, no API key but an AI coding assistant on the laptop | Send them down the [route C](../tutorial/04c-your-own-ai-tool.md). It needs Python and a `git clone`, so decide early. |
+| Minute 40, no assistant | Give them the [worked example](../reference/worked-example.md) to read and adapt by hand, or seat them with another team. |
+| Minute 55, compile still red | Have them open the template again and change only the names. A small green test beats a large red one. |
+| Minute 65, no green run | Skip the run. Go to chapter 7: the workflow will run the test in CI. |
+| Minute 75, no push | A pull request to their own fork still counts on the wall. |
 
 ## After the session
 

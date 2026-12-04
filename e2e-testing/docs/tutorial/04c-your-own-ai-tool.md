@@ -1,4 +1,4 @@
-<span class="route">Getting Started · chapter 4, route C · ● ● ● ● ○ ○ ○ ○ ○</span>
+<span class="route">Step 2 of 3 · Your product's test · chapter 4, route C · ● ● ● ● ○ ○ ○ ○ ○</span>
 
 # 4C · Build with your own AI tool
 
@@ -23,7 +23,7 @@ checklist. Expect a little less comfort than in the IDE. It works.
     pip install "tractusx-testlab==1.0.0a25"
     ```
 
-2. Clone the [fork](../reference/glossary.md#fork-and-pull-request) you made in chapter 2
+2. Clone the [fork](../reference/glossary.md#fork-and-pull-request) you made in chapter 3
    and start a branch:
 
     ```bash

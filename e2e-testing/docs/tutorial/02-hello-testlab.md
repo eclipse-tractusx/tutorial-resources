@@ -1,13 +1,20 @@
-<span class="route">Getting Started · chapter 3 of 10 · ● ● ● ○ ○ ○ ○ ○ ○ ○</span>
+<span class="route">Step 1 of 3 · Hello World · chapter 2 of 10 · ● ● ○ ○ ○ ○ ○ ○ ○ ○</span>
 
-# 3 · Hello, TestLab: your first test, by hand
+# 2 · Hello, TestLab: your first test, by hand
 
-> **Goal:** write one small test yourself, see it pass, then see it fail. No AI yet.
+> **Goal:** write one small test yourself, run it on your laptop, see it pass, then see it
+> fail. No AI, and no handout yet: you get it when you show your test.
 > **Time:** 15 minutes
 
 ## The service you test
 
-The **hello service** is a tiny API. Its address is in box **B** of your handout.
+The **hello service** is a tiny API that answers everyone.
+
+> [!NOTE]
+> **At the Tractus-X Community Days 2026** its address is
+> `https://test-suite-engine-txcd.test.tractus-x.com/hello-service`. Try
+> [`/hello`](https://test-suite-engine-txcd.test.tractus-x.com/hello-service/hello) in the
+> browser: it says hello.
 
 | Call | Answers |
 | --- | --- |
@@ -41,17 +48,22 @@ The [syntax cheat sheet](../reference/syntax.md) explains every part.
 
 ## Steps
 
-=== "VS Code"
+Do it **on your laptop**, with TestLab on the command line. That is the tool that runs your
+test in GitHub Actions in step 3, so you see now what it does there. The browser IDE is a
+fallback for a laptop that cannot install TestLab.
 
-    1. Install TestLab (Python 3.12+) and the VS Code extension **YAML** by Red Hat:
+=== "On your laptop (recommended)"
+
+    1. Install TestLab (Python 3.12 or newer):
 
         ```bash
         pip install "tractusx-testlab==1.0.0a25"
         ```
 
     2. Unpack [`hello-start.zip`](../downloads/hello-start.zip) into a folder `hello` and
-       open it in VS Code.
-    3. In `index.yaml`, set `service_url` to the address on your handout.
+       open it in your editor. VS Code with the extension **YAML** by Red Hat gives you
+       autocomplete; any editor works.
+    3. In `index.yaml`, set `service_url` to the address of the hello service above.
     4. Create `tests/says_hello.yaml` with the test above. Its first line turns on
        autocomplete:
 
@@ -74,14 +86,18 @@ The [syntax cheat sheet](../reference/syntax.md) explains every part.
         testlab run index.yaml --yes
         ```
 
-=== "Test Suite IDE"
+=== "Fallback: in the browser IDE"
 
-    1. Open the Test Suite (box **B**) and click the **Test Suite IDE** icon on the left.
+    Only if no laptop of your team can install TestLab. Ask a facilitator for your team's
+    sign-in to the Test Suite.
+
+    1. Open the Test Suite, <https://test-suite-txcd.test.tractus-x.com> at the Community
+       Days, sign in, and click the **Test Suite IDE** icon on the left.
     2. Click **Open File** and choose [`hello-start.zip`](../downloads/hello-start.zip).
 
         ![The IDE welcome screen](../assets/screenshots/03-ide-welcome.png)
 
-    3. **☰ → Environment → Variables → `service_url`**: enter the address on your handout.
+    3. **☰ → Environment → Variables → `service_url`**: enter the address of the hello service.
     4. **New ▾ → New Test**, then click `new-test.yaml`.
     5. Open the **YAML Editor** at the right edge, click **Edit**, paste the test, click
        **Save**. The blocks appear.
@@ -129,14 +145,25 @@ Register it and run.
     The finished project is in
     [`examples/hello`](https://github.com/eclipse-tractusx/tutorial-resources/tree/main/e2e-testing/examples/hello/tck/hello).
 
+## Show it, and get your handout
+
+Call a facilitator. Show your test **green**, break it so it turns **red**, and fix it again.
+
+You get your team's **handout**: your product, your sign-in to the Test Suite IDE, your
+connectors and, for most products, your product's mock. That is the start of step 2.
+
 > [!TIP]
-> **Stuck?** YAML error: check the indentation (two spaces, no tabs). Service unreachable:
-> open `<address>/health` in the browser. No blocks in the IDE: click **Save** in the YAML
-> editor.
+> **Stuck?**
+>
+> - **`testlab` is not found:** the `pip install` went into another Python. Try
+>   `python3 -m pip install "tractusx-testlab==1.0.0a25"` and open a new terminal.
+> - **YAML error:** check the indentation (two spaces, no tabs).
+> - **Service unreachable:** open `<address>/health` in the browser.
+> - **No blocks in the IDE:** click **Save** in the YAML editor.
 
 ---
 
-[← 2 · Your product and your connectors](02-your-product.md) · [Home](../index.md) · [Next: 4 · Choose your AI →](04-choose-your-ai/index.md)
+[← 1 · Start here](01-start-here.md) · [Home](../index.md) · [Next: Step 2 · Your product's test →](step-2-your-product/index.md)
 
 ## NOTICE
 

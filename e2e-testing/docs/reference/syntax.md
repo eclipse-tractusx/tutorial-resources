@@ -3,7 +3,7 @@
 The parts of a TCK project on one page. Full reference:
 [TestLab TCK syntax](https://eclipse-tractusx.github.io/tractusx-testlab/tck-syntax/).
 
-[Home](../index.md) · [3 · Hello, TestLab](../tutorial/03-hello-testlab.md)
+[Home](../index.md) · [2 · Hello, TestLab](../tutorial/02-hello-testlab.md)
 
 ## The folder
 

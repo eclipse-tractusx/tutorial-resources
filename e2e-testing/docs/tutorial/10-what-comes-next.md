@@ -1,4 +1,4 @@
-<span class="route">Getting Started · chapter 10 of 10 · ● ● ● ● ● ● ● ● ● ●</span>
+<span class="route">Step 3 of 3 · The real product · chapter 10 of 10 · ● ● ● ● ● ● ● ● ● ●</span>
 
 # 10 · What comes next
 

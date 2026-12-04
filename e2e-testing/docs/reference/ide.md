@@ -3,7 +3,7 @@
 The IDE builds a [TCK project](glossary.md#tck-project) in the browser. Each test shows as
 **blocks** and as **YAML**: change one, the other follows. It also compiles and runs.
 
-[Home](../index.md) · [3 · Hello, TestLab](../tutorial/03-hello-testlab.md) · [Syntax cheat sheet](syntax.md)
+[Home](../index.md) · [2 · Hello, TestLab](../tutorial/02-hello-testlab.md) · [Syntax cheat sheet](syntax.md)
 
 ## The screen
 

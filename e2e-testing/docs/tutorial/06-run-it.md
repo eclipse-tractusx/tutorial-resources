@@ -1,9 +1,13 @@
-<span class="route">Getting Started · chapter 6 of 10 · ● ● ● ● ● ● ○ ○ ○ ○</span>
+<span class="route">Step 2 of 3 · Your product's test · chapter 6 of 10 · ● ● ● ● ● ● ○ ○ ○ ○</span>
 
 # 6 · Run it against your connectors
 
 > **Goal:** a green run, and one red run that you caused on purpose.
 > **Time:** 10 minutes
+
+With a box **M**, your product in this run is its mock. Everything else, the connectors on
+both sides and the registry, is real. Before **every** run, reset the mock in Bruno with
+**0 Mock control / Reset every scenario**, so it starts clean.
 
 ## Steps
 
@@ -13,7 +17,7 @@
     | --- | --- |
     | **Build** | Nothing. It ends with "Compiled — ready to run." Press **Next**. |
     | **Infrastructure** | Choose your product under **App under test** and your connector under **EDC Connector**. If your test uses a registry, choose it under **Digital Twin Registry**. Press **Next**. |
-    | **Variables** | Click each value in the list. Fill in what is empty from box **C** of your handout: `product_internal_url` is "Product, as the connector reaches it", `dtr_internal_url` is "Registry, as the connector reaches it". A value named like a secret (`client_secret`, `…_token`, `…_password`) is shown as `***` once you paste it: that is right. Where the dialog offers a list, choose from it. Press **Next**. |
+    | **Variables** | Click each value in the list. Fill in what is empty from box **C** of your handout: `product_internal_url` is "Product, as the connector reaches it", `dtr_internal_url` is "Registry, as the connector reaches it". With a box **M**, every address of your product itself (for example `puris_url`) is the **Address** in box **M**. A value named like a secret (`client_secret`, `…_token`, `…_password`) is shown as `***` once you paste it: that is right. Where the dialog offers a list, choose from it. Press **Next**. |
     | **SUT Setup** | Press **Start review**, then **Accept all** and **Confirm all**. Your test creates these offers itself, in its setup. Press **Next**. |
     | **Summary & Launch** | Check the list of tests. Press **Run** at the bottom right. |
 
@@ -70,6 +74,11 @@ The second step, **Infrastructure**, looks like this when your components are re
 >   "Registry …" lines of box **C** again. A secret copied from the PDF must not end in a space.
 > - **Your product answers 401 and it is not a registry:** your test has to fetch a token
 >   itself. See [A product behind a sign-in](../reference/syntax.md#a-product-behind-a-sign-in).
+> - **Green against the mock once, red the second time:** the mock remembers what an earlier
+>   run created. Reset it in Bruno (**0 Mock control / Reset every scenario**) and run again.
+> - **The mock answers 404 to a call your test makes:** in Bruno, run
+>   **0 Mock control / Calls nothing answered**. It lists the calls the mock did not
+>   recognise, usually a path or a method that differs from the spec.
 > - **A step is red:** open it and read the request and the answer. Decide which it is:
 >     - **The environment.** Nothing answered, or a value is wrong. Fix the value or ask.
 >     - **A finding.** The product answered, and not as your check expects. Either your
@@ -79,7 +88,7 @@ The second step, **Infrastructure**, looks like this when your components are re
 
 ---
 
-[← 5 · Build the test with the assistant](05-build-the-test.md) · [Home](../index.md) · [Next: 7 · Add it to your repository →](07-add-to-repository.md)
+[← 5 · Build the test with the assistant](05-build-the-test.md) · [Home](../index.md) · [Next: Step 3 · The real product →](step-3-the-real-product/index.md)
 
 ## NOTICE
 

@@ -1,4 +1,4 @@
-<span class="route">Getting Started · chapter 8 of 10 · ● ● ● ● ● ● ● ● ○ ○</span>
+<span class="route">Step 3 of 3 · The real product · chapter 8 of 10 · ● ● ● ● ● ● ● ● ○ ○</span>
 
 # 8 · Configure the developer toolbox
 
