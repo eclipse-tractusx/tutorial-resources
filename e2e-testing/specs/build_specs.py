@@ -48,8 +48,11 @@ REPO_BLOB = "https://github.com/eclipse-tractusx/tutorial-resources/blob/main/e2
 
 KIND_LABEL = {"journey": "Journey", "positive": "Positive", "negative": "Negative", "contract": "Contract"}
 INFRA_LABEL = {"connector": "connector", "dtr": "Digital Twin Registry"}
+# Where a variable's value comes from, as the spec page says it.
+IN_WORKFLOW = {"input": "Supplied when the TCK runs", "value": "Pre-filled in the environment"}
 VARIABLE_KIND = {
     "input": "`variable/type/string`, `source: input`",
+    "value": "`variable/type/string`, `source: value`",
     "asset": "`config/connector/asset`",
     "policy": "`config/connector/policy`",
 }
@@ -357,7 +360,7 @@ def render_spec(path: Path, spec: dict, product: dict) -> str:
             scope = f", `scope: {v['scope']}`" if v.get("scope") else ""
             lines.append(
                 f"| `{v['id']}` | {VARIABLE_KIND[v['kind']]}{scope} | {' '.join(v['what'].split())} "
-                f"| {code(v['example']) if v.get('example') else '–'} | {v.get('inWorkflow', 'Written in the manifest' if v['kind'] != 'input' else 'Supplied when the TCK runs')} |"
+                f"| {code(v['example']) if v.get('example') else '–'} | {v.get('inWorkflow', IN_WORKFLOW.get(v['kind'], 'Written in the manifest'))} |"
             )
         lines.append("")
     if tck.get("schemas"):

@@ -49,19 +49,19 @@ tck:
     runInToolbox: true
   variables:
   - id: engine_bpnl
-    kind: input
+    kind: value
     scope: engine
     what: BPN of the partner. The twin is made visible to this BPN.
     example: BPNL000000000002
     inWorkflow: Filled from engine_bpnl.
   - id: sut_bpnl
-    kind: input
+    kind: value
     scope: sut
     what: BPN of the owner. Only test 4 needs it, for a part number the partner may not see.
     example: BPNL000000000001
     inWorkflow: Filled from sut_bpnl.
   - id: dtr_internal_url
-    kind: input
+    kind: value
     scope: sut
     what: The registry API as the owner's connector reaches it. It is the asset's base URL.
     example: http://provider-dtr.umbrella.svc.cluster.local:8080/api/v3

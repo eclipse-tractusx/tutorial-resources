@@ -12,7 +12,7 @@ that compiles in the IDE.
 | --- | --- | --- | --- | --- |
 | **A · API key** in the IDE | A key from OpenAI, Anthropic or Catena-X AI | Seconds | Best | Most people |
 | **B · Local model** in the IDE | A model server on your laptop (Ollama, LM Studio) | Depends on your laptop | Good for small, clear changes | No key, or nothing may leave your machine |
-| **C · Your own AI tool**, then upload | Claude Code, Copilot, Cursor or Codex on your laptop | Seconds | Best | People who already work with such a tool |
+| **C · Your own AI tool**, over MCP | Claude, Claude Code, Copilot, Cursor or Codex, connected to the IDE | Seconds | Best | People who already work with such a tool |
 
 ## A · An API key in the IDE
 
@@ -104,21 +104,19 @@ The limits:
 > switch yet, a local model needs 64,000 tokens of context and a fast machine, and the
 > first answer takes minutes. Then take option A or C.
 
-## C · Your own AI tool, then upload to the IDE
+## C · Your own AI tool, over MCP
 
-You build the test on your laptop with the AI tool you already use, then open it in the
-IDE to compile, run and inspect it.
+Your own assistant works straight in the open IDE: the IDE offers its tools over
+[MCP](glossary.md#mcp), and every call shows in the assistant panel.
 
-1. Set up the agent kit for your tool: [Set up your AI tool](ai-tool-setup.md).
-2. Ask your tool for the test, in your product's repository.
-3. Check it on your laptop:
+1. In the IDE's assistant panel, press **Connect** in the card **Your own AI** and copy
+   the link.
+2. Add the link to your tool as an MCP server: [Connect over MCP](ai-tool-setup.md#connect-over-mcp).
+3. Ask your tool for the test. It reads, writes and compiles the project in the IDE.
+4. Press **Compile** and **Run** in the IDE.
 
-    ```bash
-    testlab validate tck/e2e
-    ```
-
-4. In the IDE: open the folder or upload the ZIP of `tck/e2e`, then press **Compile**
-   and **Run**.
+No API key and nothing to install. Building on your laptop instead still works: see
+[Set up your AI tool](ai-tool-setup.md).
 
 The full route is chapter [4C · Your own AI tool](../tutorial/04c-your-own-ai-tool.md).
 

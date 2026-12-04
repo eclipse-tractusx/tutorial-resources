@@ -58,7 +58,7 @@ chapters 5 and 6, and keep the two checkpoints.
 
 | Behind at | Do |
 | --- | --- |
-| Minute 25, no API key but an AI coding assistant on the laptop | Send them down the [route C](../tutorial/04c-your-own-ai-tool.md). It needs Python and a `git clone`, so decide early. |
+| Minute 25, no API key but an AI coding assistant on the laptop | Send them down the [route C](../tutorial/04c-your-own-ai-tool.md): they connect their assistant to the IDE over MCP, nothing to install. |
 | Minute 35, no assistant | Give them the [worked example](../reference/worked-example.md) to read and adapt by hand, or seat them with another team. |
 | Minute 50, compile still red | Have them open the template again and change only the names. A small green test beats a large red one. |
 | Minute 60, no green run | Skip the run. Go to chapter 7: the workflow will run the test in CI. |

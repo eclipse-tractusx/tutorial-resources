@@ -51,25 +51,25 @@ tck:
       Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.
   variables:
   - id: puris_url
-    kind: input
+    kind: value
     scope: sut
     what: Base URL of the supplier's PURIS backend.
     example: https://puris-supplier.example.org/catena
   - id: puris_api_key
-    kind: input
+    kind: value
     scope: sut
     what: >-
-      API key of the supplier's PURIS backend, sent as header X-API-KEY. Supplied at run time.
-      Against the workshop mock: any value, e.g. workshop-puris-key (box M of the handout).
-      Against a real PURIS: Helm value backend.puris.api.key, stored in the Secret
+      API key of the supplier's PURIS backend, sent as header X-API-KEY. Pre-filled in the
+      environment by the AI; the participant never types it. The workshop mock accepts any
+      value; a real PURIS wants Helm value backend.puris.api.key, stored in the Secret
       secret-puris-backend under puris-api-key.
   - id: material_number
-    kind: input
+    kind: value
     scope: sut
     what: Material number both sides know, the customer's.
     example: MNR-7307-AU340474.001
   - id: supplier_bpnl
-    kind: input
+    kind: value
     scope: sut
     what: BPN of the supplier.
     example: BPNL000000000002

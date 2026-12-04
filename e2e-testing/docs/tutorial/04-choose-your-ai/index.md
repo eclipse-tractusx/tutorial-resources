@@ -33,14 +33,14 @@ an AI coding tool, otherwise **B**.
 
     [Take route B →](../04b-local-model.md)
 
--   **C · Your own AI tool, then upload**
+-   **C · Your own AI tool, over MCP**
 
     ---
 
-    You build on your laptop with Claude Code, Copilot, Cursor or Codex, then open the
-    result in the IDE. A subscription is enough.
+    Connect Claude, Claude Code, Copilot, Cursor or Codex to the IDE with one link. It
+    works straight in your open project, and you watch every step. A subscription is enough.
 
-    *You need:* your tool and Python. *Time:* 20 minutes.
+    *You need:* your tool, nothing to install. *Time:* 15 minutes.
 
     [Take route C →](../04c-your-own-ai-tool.md)
 

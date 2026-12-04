@@ -47,7 +47,7 @@ tck:
     runInToolbox: true
   variables:
   - id: product_internal_url
-    kind: input
+    kind: value
     scope: sut
     what: Any data behind the asset. The test is about the credentials, not the data.
     example: http://tck-echo
@@ -68,7 +68,7 @@ tck:
       is neither the provider's nor the partner's.
     example: BPNL0000000000XX
   - id: other_company_bpnl
-    kind: input
+    kind: value
     scope: engine
     what: A made-up BPN that belongs to no participant of the run. The other_company_policy uses it.
     example: BPNL0000000000XX
