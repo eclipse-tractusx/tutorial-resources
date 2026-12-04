@@ -281,6 +281,12 @@ def render_test(n: int, test: dict) -> list[str]:
         f"**Proves:** {test['proves']}",
         "",
     ]
+    if test.get("needsRealProduct"):
+        lines += [
+            f"**Against the mock (box M):** build and compile it, it cannot be green there. "
+            f"{' '.join(test['needsRealProduct'].split())} It turns green with the real product in step 3.",
+            "",
+        ]
     for phase in ("setup", "execution", "teardown"):
         if test.get(phase):
             lines += [f"**{phase}**", "", *step_table(test[phase]), ""]
@@ -422,7 +428,12 @@ def render_spec(path: Path, spec: dict, product: dict) -> str:
         "",
         "The [definition of done](index.md#done-when) for every product, and:",
         "",
-        *[f"- [ ] `tests/{t['file']}` is green." for t in spec["tests"] if not t.get("optional")],
+        *[
+            f"- [ ] `tests/{t['file']}` "
+            + ("compiles; it is green with the real product (step 3)." if t.get("needsRealProduct") else "is green.")
+            for t in spec["tests"]
+            if not t.get("optional")
+        ],
         "",
     ]
     if spec.get("sources"):

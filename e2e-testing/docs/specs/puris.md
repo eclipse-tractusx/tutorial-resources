@@ -7,7 +7,7 @@
 Repository: [`puris`](https://github.com/eclipse-tractusx/puris) · Spec 1.0 · **Draft** · [Raw spec for your AI](puris.yaml) · [All specs](index.md)
 
 > [!NOTE]
-> Not run yet. Two PURIS instances, each with a connector and a Digital Twin Registry, are not in the workshop environment. Build and compile it in the workshop; run it where the product is deployed. Check each path against the OpenAPI of the release you test.
+> Against the workshop mock only puris_backend_needs_key can be green: the other tests need PURIS itself to act through its connector. Build and compile them in the workshop; they turn green with the real product in step 3. Check paths against the release's OpenAPI.
 
 ## 1 · The product in brief
 
@@ -105,6 +105,8 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 
 **Proves:** PURIS publishes its data through the connector, where partners can find it.
 
+**Against the mock (box M):** build and compile it, it cannot be green there. PURIS creates these offers in its own connector. The mock has no connector, so the catalog of connector C holds no PURIS offer. It turns green with the real product in step 3.
+
 **execution**
 
 | # | What happens | Step | Must be true |
@@ -116,6 +118,8 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 `tests/customer_reads_item_stock.yaml` · id `customer-reads-item-stock` · **Journey · Positive · Contract** · **Product as provider**
 
 **Proves:** The short-term data actually reaches the partner, for the right material.
+
+**Against the mock (box M):** build and compile it, it cannot be green there. PURIS registers the material twin in its own registry. The workshop registry holds none. It turns green with the real product in step 3.
 
 **execution**
 
@@ -143,6 +147,8 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 `tests/puris_pulls_partner_stock.yaml` · id `puris-pulls-partner-stock` · **Journey · Positive** · **Product as consumer**
 
 **Proves:** PURIS works as a customer too: it finds the partner's twin, pulls its ItemStock and shows the quantities the partner offered.
+
+**Against the mock (box M):** build and compile it, it cannot be green there. At "Wait for PURIS's request" PURIS must find TestLab's offer, negotiate it and call it through its own connector. The mock cannot call out: the run waits two minutes and fails with a timeout. It turns green with the real product in step 3.
 
 **setup**
 
@@ -172,12 +178,15 @@ Every row is one step. Every ☐ is one `validate` entry. The step names are Tes
 
 **Proves:** PURIS does not publish twins for materials it does not know.
 
+**Against the mock (box M):** build and compile it, it cannot be green there. It first finds the twin of the known material, which only the real PURIS registers. It turns green with the real product in step 3.
+
 **execution**
 
 | # | What happens | Step | Must be true |
 | --- | --- | --- | --- |
 | 1 | Negotiate access to the supplier's registry. | `connector/discover/digital-twin-registry/auth` | – |
-| 2 | Look up a material number that is new in every run. | `digital-twin-registry/consumer/dataplane/lookup_shell` | ☐ The list of shell ids is empty. |
+| 2 | Look up material_number, the material both sides know. | `digital-twin-registry/consumer/dataplane/lookup_shell` | ☐ One twin is found, so the empty answer below is a refusal and not an empty registry. |
+| 3 | Look up a material number that is new in every run. | `digital-twin-registry/consumer/dataplane/lookup_shell` | ☐ The list of shell ids is empty. |
 
 ## 5 · Break it on purpose
 
@@ -191,6 +200,7 @@ A check that cannot fail proves nothing. Make each change once, see the test go 
 
 - Both sides need the same material in their master data, and a partner relationship to each other, before the run.
 - The PURIS usage policy names the framework agreement Puris: check the version the release uses.
+- A quantity comes back as a number (20.0). Compare it with a number, not with the string "20": give the expected quantity a variable/type/number.
 
 ## 7 · Not in this spec
 
@@ -215,11 +225,11 @@ Compile after each file and fix what the compiler reports.
 
 The [definition of done](index.md#done-when) for every product, and:
 
-- [ ] `tests/offers_in_catalog.yaml` is green.
-- [ ] `tests/customer_reads_item_stock.yaml` is green.
+- [ ] `tests/offers_in_catalog.yaml` compiles; it is green with the real product (step 3).
+- [ ] `tests/customer_reads_item_stock.yaml` compiles; it is green with the real product (step 3).
 - [ ] `tests/puris_backend_needs_key.yaml` is green.
-- [ ] `tests/puris_pulls_partner_stock.yaml` is green.
-- [ ] `tests/unknown_material_has_no_stock.yaml` is green.
+- [ ] `tests/puris_pulls_partner_stock.yaml` compiles; it is green with the real product (step 3).
+- [ ] `tests/unknown_material_has_no_stock.yaml` compiles; it is green with the real product (step 3).
 
 ## Sources
 

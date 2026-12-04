@@ -25,7 +25,8 @@ Raise your hand if a box is empty. Do not go on without it.
 > **At the Tractus-X Community Days 2026, ARENA2036.** The IDE is the workshop's Test Suite,
 > <https://test-suite-txcd.test.tractus-x.com>. Sign in with the account in box **B**: the
 > first sign-in asks you to accept the privacy policy. One account per team; every
-> teammate may sign in with it.
+> teammate may sign in with it. It may offer two-factor authentication: press **Not now**,
+> since the whole team shares the account. Close the welcome window that follows.
 
 ## Steps
 

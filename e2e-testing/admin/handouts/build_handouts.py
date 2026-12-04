@@ -80,6 +80,7 @@ SIDE_FIELDS = [
     ("Management API", "managementUrl"),
     ("API key", "apiKey"),
     ("DSP address", "dspUrl"),
+    ("Data plane, public API", "dataplanePublicUrl"),
     ("Participant ID", "participantId"),
     ("BPN", "bpn"),
     ("Digital Twin Registry", "dtrUrl"),

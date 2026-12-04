@@ -1,0 +1,14 @@
+{
+  "name": "refresh again: answered, the state stays",
+  "priority": 6,
+  "request": {
+    "method": "GET",
+    "urlPath": "/mock/puris/catena/materials/refresh"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    }
+  }
+}

@@ -9,9 +9,9 @@ product: puris
 specVersion: '1.0'
 status: draft
 statusNote: >-
-  Not run yet. Two PURIS instances, each with a connector and a Digital Twin Registry, are not
-  in the workshop environment. Build and compile it in the workshop; run it where the product
-  is deployed. Check each path against the OpenAPI of the release you test.
+  Against the workshop mock only puris_backend_needs_key can be green: the other tests need PURIS
+  itself to act through its connector. Build and compile them in the workshop; they turn green with
+  the real product in step 3. Check paths against the release's OpenAPI.
 inOneSentence: >-
   A supplier's PURIS offers its stock and forecasts through its connector, and the customer's
   PURIS finds those offers and reads the item stock for a shared material.
@@ -91,6 +91,9 @@ tests:
   - contract
   proves: PURIS publishes its data through the connector, where partners can find it.
   side: provider
+  needsRealProduct: >-
+    PURIS creates these offers in its own connector. The mock has no connector, so the catalog of
+    connector C holds no PURIS offer.
   execution:
   - do: Query the supplier's catalog from the customer's connector.
     step: connector/consumer/query_catalog
@@ -106,6 +109,8 @@ tests:
   - contract
   proves: The short-term data actually reaches the partner, for the right material.
   side: provider
+  needsRealProduct: >-
+    PURIS registers the material twin in its own registry. The workshop registry holds none.
   execution:
   - do: Negotiate access to the supplier's registry.
     step: connector/discover/digital-twin-registry/auth
@@ -144,6 +149,9 @@ tests:
   - positive
   proves: "PURIS works as a customer too: it finds the partner's twin, pulls its ItemStock and shows the quantities the partner offered."
   side: consumer
+  needsRealProduct: >-
+    At "Wait for PURIS's request" PURIS must find TestLab's offer, negotiate it and call it through
+    its own connector. The mock cannot call out: the run waits two minutes and fails with a timeout.
   setup:
   - do: Register a mock registry with a material twin for material_number and an ItemStock submodel.
     step: mock/dtr
@@ -175,9 +183,15 @@ tests:
   - negative
   proves: PURIS does not publish twins for materials it does not know.
   side: provider
+  needsRealProduct: >-
+    It first finds the twin of the known material, which only the real PURIS registers.
   execution:
   - do: Negotiate access to the supplier's registry.
     step: connector/discover/digital-twin-registry/auth
+  - do: Look up material_number, the material both sides know.
+    step: digital-twin-registry/consumer/dataplane/lookup_shell
+    check:
+    - One twin is found, so the empty answer below is a refusal and not an empty registry.
   - do: Look up a material number that is new in every run.
     step: digital-twin-registry/consumer/dataplane/lookup_shell
     check:
@@ -195,6 +209,9 @@ pitfalls:
   before the run.
 - >-
   The PURIS usage policy names the framework agreement Puris: check the version the release uses.
+- >-
+  A quantity comes back as a number (20.0). Compare it with a number, not with the string "20":
+  give the expected quantity a variable/type/number.
 sources:
 - label: PURIS repository
   url: https://github.com/eclipse-tractusx/puris

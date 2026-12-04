@@ -167,6 +167,15 @@ product refuses a caller that did not sign in.
 
 Common operators: `equals`, `contains`, `not_empty`, `gt`, `lt`, `matches_regex`.
 
+**A `path` into a list takes the index as a segment of its own:** `items.0.id`, and `0.quantity`
+when the answer itself is a list. Brackets pick an element by a field instead:
+`endpoints[interface='SUBMODEL-3.0']`. A path that leads nowhere is not an error: it yields
+`None`, and the check fails with `Expected …, got None`. Seeing `got None` for a field you can see in
+the answer means the path is wrong, not the product.
+
+**Compare numbers with numbers.** A quantity the product answers as `20.0` does not equal the
+string `"20"`. Give such a value a `variable/type/number`, or write it without quotes.
+
 ## Commands
 
 ```bash

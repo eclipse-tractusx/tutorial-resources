@@ -4,16 +4,36 @@ meta {
   seq: 1
 }
 
-post {
-  url: {{mockAdmin}}/scenarios/reset
+get {
+  url: {{mockAdmin}}/scenarios
   body: none
   auth: none
 }
 
-assert {
-  res.status: lt 300
+script:post-response {
+  // Only this product's scenarios: every product's mock shares one WireMock in the
+  // workshop, and a global reset would also reset the other teams' runs.
+  const own = ["received", "sent"];
+  const admin = req.getUrl().replace(/\/scenarios$/, "");
+  for (const name of own) {
+    const answer = await bru.sendRequest({
+      method: "PUT",
+      url: `${admin}/scenarios/${name}/state`,
+      headers: { "Content-Type": "application/json" },
+      data: { state: "Started" },
+    });
+    bru.setVar(`reset_${name}`, answer.status);
+  }
+}
+
+tests {
+  test("every scenario of this product is back at Started", function () {
+    for (const name of ["received", "sent"]) {
+      expect(bru.getVar(`reset_${name}`), name).to.be.below(300);
+    }
+  });
 }
 
 docs {
-  Puts the application back to its start. Run it before every test.
+  Puts the application back to its start. Run it before every test. It resets only this product's scenarios, so other teams' runs on the same mock are not touched.
 }
