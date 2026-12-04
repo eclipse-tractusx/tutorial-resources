@@ -1,0 +1,179 @@
+# SPDX-FileCopyrightText: 2026 Contributors to the Eclipse Foundation
+# SPDX-License-Identifier: Apache-2.0
+#
+# E2E test spec. Rendered to docs/specs/dataspace-mgm.md by
+# specs/build_specs.py. Edit this file, not the page.
+
+$schema: ./spec.schema.json
+product: dataspace-mgm
+specVersion: '1.0'
+status: draft
+statusNote: >-
+  Not run yet. The services and their identity provider are not in the workshop environment. Build
+  and compile it in the workshop; run it where the product is deployed. Check each path against
+  the OpenAPI of the release you test.
+inOneSentence: >-
+  A participant's data is read through the dataspace management services, and a caller without
+  a token is refused.
+whatItDoes: >-
+  The Dataspace Management Services are the backend of the new Portal: participant onboarding,
+  membership and the dataspace's own administration.
+journey:
+  yourSide: The dataspace management services
+  partnerSide: The test, acting as a participant's integration
+  moves:
+  - The participant gets a token.
+  - It reads its own participant data.
+  - A request without a token is refused.
+tck:
+  id: dataspace-mgm-e2e
+  folder: tck/e2e
+  standards: []
+  infrastructure:
+    engine: []
+    sut: []
+  runsInWorkshop: false
+  toolbox:
+    needs: []
+    note: >-
+      None: the tests call the product's API with a token from its own identity provider.
+  workflow:
+    runInToolbox: false
+    note: >-
+      Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.
+  variables:
+  - id: dsm_url
+    kind: value
+    scope: sut
+    what: Base URL of the services.
+    example: https://dataspace-mgm.example.org/api
+  - id: token_url
+    kind: value
+    scope: sut
+    what: Token endpoint of the identity provider the product trusts.
+    example: https://centralidp.example.org/auth/realms/CX-Central/protocol/openid-connect/token
+  - id: client_id
+    kind: value
+    scope: engine
+    what: The technical user the test calls the product as.
+  - id: client_secret
+    kind: value
+    scope: engine
+    what: Its secret. Filled in by the AI in the TCK's environment; the participant never types it.
+  - id: company_id
+    kind: value
+    scope: sut
+    what: The company id of the participant the token belongs to.
+    example: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+  schemas:
+  - id: verifiable_credential
+    file: verifiable_credential.json
+    what: 'A W3C verifiable credential: context, types, DID issuer, subject, validity dates.'
+    copyFrom: schemas/verifiable_credential.json
+  - id: membership_credential
+    file: membership_credential.json
+    what: A Catena-X membership credential, with the member's BPN as holderIdentifier.
+    copyFrom: schemas/membership_credential.json
+  - id: did_document
+    file: did_document.json
+    what: 'A did:web DID document: DID context, verification methods with a public JWK, a CredentialService.'
+    copyFrom: schemas/did_document.json
+tests:
+- file: own_participant.yaml
+  id: own-participant
+  name: A participant reads its own data
+  kinds:
+  - positive
+  proves: A participant sees what the dataspace knows about it.
+  execution:
+  - do: Get a token with the client credentials.
+    step: security/oauth2/client_credentials
+    check:
+    - An access token is returned.
+  - do: GET the participant's own record, as the OpenAPI document names it.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - The BPN is the token's.
+- file: no_token_is_refused.yaml
+  id: no-token-is-refused
+  name: The services refuses a caller without a token
+  kinds:
+  - negative
+  proves: The data is not open to anyone who finds the address.
+  execution:
+  - do: GET the participant's own record, without an Authorization header.
+    step: http/http_request
+    check:
+    - The answer is 401.
+    - No participant data is in the body.
+- file: connectors_listed.yaml
+  id: connectors-listed
+  name: The participant's connectors are listed
+  kinds:
+  - contract
+  - positive
+  proves: A registered connector is visible through the management services.
+  execution:
+  - do: Get a token with the client credentials.
+    step: security/oauth2/client_credentials
+    check:
+    - An access token is returned.
+  - do: GET /connectors.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - The list is an array, and every entry has an id and a BPN.
+  - do: GET /connectors/{connectorId} for the first entry, if there is one.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - id and BPN are the ones from the list.
+- file: own_wallet.yaml
+  id: own-wallet
+  name: The company's wallet is reachable
+  kinds:
+  - contract
+  - positive
+  proves: The management services know the wallet that was created for the company.
+  execution:
+  - do: Get a token with the client credentials.
+    step: security/oauth2/client_credentials
+    check:
+    - An access token is returned.
+  - do: GET /companies/{company_id}/wallet.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - A DID is named, and it resolves to a DID document.
+- file: own_credentials.yaml
+  id: own-credentials
+  name: The company's credentials are listed
+  kinds:
+  - contract
+  - positive
+  proves: The credentials issued during onboarding can be read back.
+  execution:
+  - do: Get a token with the client credentials.
+    step: security/oauth2/client_credentials
+    check:
+    - An access token is returned.
+  - do: GET /companies/{company_id}/credentials.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - A membership credential is listed.
+    - Every credential names the company's BPN as holder.
+    - Every credential validates against the verifiable_credential schema, and the membership credential against membership_credential.
+breakItOnPurpose:
+- test: own_participant.yaml
+  change: Expect another BPN.
+  expect: The check fails.
+notInScope:
+- Onboarding a new participant.
+- 'Provider and consumer sides: the services exchange no data in the dataspace, so the tests call their API only.'
+pitfalls:
+- 'The project is young: read the OpenAPI document of the release, the paths change.'
+sources:
+- label: Dataspace Management Services repository
+  url: https://github.com/eclipse-tractusx/dataspace-mgm-services
