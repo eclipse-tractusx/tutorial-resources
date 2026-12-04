@@ -211,6 +211,10 @@ jobs:
           PY
 
       - name: testlab run
+        env:
+          # The mock server runs on the runner. A data plane in the cluster
+          # reaches it at this address, not at TestLab's default localhost.
+          TESTLAB_MOCK_PUBLIC_URL: ${{ steps.toolbox.outputs.mock-server-external-url }}
         run: |
           set -o pipefail
           testlab run "${TCK_OUT}" \
