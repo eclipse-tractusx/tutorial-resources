@@ -1,0 +1,25 @@
+{
+  "name": "refuse a row without the required fields",
+  "priority": 2,
+  "request": {
+    "method": "POST",
+    "urlPath": "/mock/managed-simple-data-exchanger/api/serialpart/manualentry",
+    "bodyPatterns": [
+      {
+        "matchesJsonPath": "$.rowData[?(!@.manufacturer_part_id || !@.manufacturing_date)]"
+      }
+    ]
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "msg": "Validation failed: manufacturer_part_id is required, manufacturing_date is required"
+    },
+    "transformers": [
+      "response-template"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+meta {
+  name: 4 wrong-api-key-fails
+  seq: 5
+}
+
+vars:pre-request {
+  sutConnectorHost: https://edc-ai-test-dev-2.test.tractus-x.com
+  sutConnectorBpn: BPNL000000000MQ6
+  apiKeyHeader: X-Api-Key
+  sutConnectorApiKey: your-connector-api-key
+  wrongApiKey: wrong
+}
+
+docs {
+  Test 4 of the spec, `tests/wrong_api_key_fails.yaml`: a connector called with a wrong API key fails the test.
+}

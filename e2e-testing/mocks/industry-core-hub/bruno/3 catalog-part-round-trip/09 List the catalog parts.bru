@@ -1,0 +1,30 @@
+meta {
+  name: List the catalog parts
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{baseUrl}}/part-management/catalog-part
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("the minted id is not in the list", function () {
+    const ids = res.body.map((part) => part.manufacturerPartId);
+    expect(ids).not.to.include(bru.getVar("manufacturerPartId"));
+  });
+}
+
+docs {
+  Step `http/http_request`: GET {{baseUrl}}/part-management/catalog-part.
+
+  Must be true:
+  - The answer is 200.
+  - The minted id is not in the list.
+}

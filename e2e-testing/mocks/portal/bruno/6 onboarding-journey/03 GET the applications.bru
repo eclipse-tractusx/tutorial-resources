@@ -1,0 +1,42 @@
+meta {
+  name: GET the applications
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/registration/applications
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{applicantToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body: isArray
+}
+
+script:post-response {
+  if (Array.isArray(res.body) && res.body.length === 1) {
+    bru.setVar("applicationId", res.body[0].applicationId);
+  }
+}
+
+tests {
+  test("exactly one application is listed, with status CREATED or ADD_COMPANY_DATA", function () {
+    expect(res.body).to.have.lengthOf(1);
+    expect(res.body[0].applicationStatus).to.be.oneOf(["CREATED", "ADD_COMPANY_DATA"]);
+  });
+}
+
+docs {
+  Step `http/http_request`: GET {{baseUrl}}/registration/applications with the applicant's token.
+  Your test takes the applicationId from this answer; here it is also {{applicationId}}.
+
+  Must be true:
+  - The answer is 200.
+  - Exactly one application is listed, with status CREATED or ADD_COMPANY_DATA.
+}

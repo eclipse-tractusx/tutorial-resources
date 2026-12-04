@@ -1,0 +1,50 @@
+meta {
+  name: GET the status until the service is removed
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/autosetup/{{executionId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:post-response {
+  // flow/retry: read again until it is done, as your test's retry does.
+  let body = res.body;
+  for (let i = 0; i < 20 && (body.status === "IN_PROGRESS"); i++) {
+    await bru.sleep(500);
+    const again = await bru.sendRequest({
+      method: "GET",
+      url: req.getUrl(),
+      headers: { Authorization: "Bearer " + bru.getVar("accessToken") },
+    });
+    body = again.data;
+  }
+  bru.setVar("lastStatus", JSON.stringify(body));
+}
+
+tests {
+  const last = JSON.parse(bru.getVar("lastStatus"));
+
+  test("the status shows the service as removed", function () {
+    expect(last.status).to.equal("DELETED");
+  });
+}
+
+docs {
+  Step `flow/retry` around `http/http_request`: GET {{baseUrl}}/autosetup/{executionId} until it
+  is no longer pending (IN_PROGRESS), at most 5 minutes.
+
+  Must be true:
+  - The status shows the service as removed.
+}

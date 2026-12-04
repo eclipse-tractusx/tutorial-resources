@@ -1,0 +1,26 @@
+meta {
+  name: DELETE the policy
+  type: http
+  seq: 5
+}
+
+delete {
+  url: {{baseUrl}}/policies/{{policyId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Step `http/http_request`: DELETE {{baseUrl}}/policies/{policyId} with the token as Bearer.
+
+  Must be true:
+  - The answer is 200.
+}

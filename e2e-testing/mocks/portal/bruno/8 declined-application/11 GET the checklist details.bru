@@ -1,0 +1,32 @@
+meta {
+  name: GET the checklist details
+  type: http
+  seq: 11
+}
+
+get {
+  url: {{baseUrl}}/administration/registration/applications/{{applicationId}}/checklistDetails
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{operatorToken}}
+}
+
+tests {
+  const step = (type) => (res.body.find((e) => e.typeId === type) || {}).statusId;
+
+  test("no BPN was assigned and no wallet was created", function () {
+    expect(step("BUSINESS_PARTNER_NUMBER"), "BPN").not.to.equal("DONE");
+    expect(step("IDENTITY_WALLET"), "wallet").not.to.equal("DONE");
+  });
+}
+
+docs {
+  Step `http/http_request`: GET {{baseUrl}}/administration/registration/applications/{{applicationId}}/checklistDetails
+  with the operator's token.
+
+  Must be true:
+  - No BPN was assigned and no wallet was created.
+}

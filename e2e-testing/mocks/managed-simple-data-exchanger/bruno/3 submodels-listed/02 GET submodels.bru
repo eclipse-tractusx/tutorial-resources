@@ -1,0 +1,44 @@
+meta {
+  name: GET submodels
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/submodels
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:post-response {
+  const sp = (res.body || []).find((s) => s.name === bru.getFolderVar("serialPartName"));
+  if (sp) {
+    bru.setVar("submodelName", sp.id);
+    bru.setVar("submodelVersion", sp.version);
+  }
+}
+
+tests {
+  test("the serial part submodel is listed with its name and version", function () {
+    const sp = res.body.find((s) => s.name === bru.getFolderVar("serialPartName"));
+    expect(sp, "serial part").to.be.an("object");
+    expect(sp.version).to.be.a("string");
+  });
+}
+
+docs {
+  Step `http/http_request`: GET {{baseUrl}}/submodels with the token as Bearer.
+
+  Must be true:
+  - The answer is 200.
+  - The serial part submodel is listed with its name ({{serialPartName}}, a constant of this folder)
+    and version.
+}

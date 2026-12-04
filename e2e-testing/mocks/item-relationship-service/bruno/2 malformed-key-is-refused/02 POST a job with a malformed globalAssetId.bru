@@ -1,0 +1,48 @@
+meta {
+  name: POST a job with a malformed globalAssetId
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/jobs
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "key": {
+      "globalAssetId": "{{malformedGlobalAssetId}}",
+      "bpn": "{{ownerBpnl}}"
+    },
+    "aspects": [
+      "SingleLevelBomAsBuilt"
+    ],
+    "depth": 1
+  }
+}
+
+assert {
+  res.status: eq 400
+}
+
+tests {
+  test("the message names globalAssetId", function () {
+    expect(JSON.stringify(res.body)).to.include("globalAssetId");
+  });
+}
+
+docs {
+  Step `http/http_request`: POST {{baseUrl}}/jobs with the token as Bearer and a globalAssetId that is
+  not a URN ({{malformedGlobalAssetId}}).
+
+  Must be true:
+  - The answer is 400.
+  - The body matches ErrorResponse from the IRS OpenAPI.
+  - The message names globalAssetId.
+}

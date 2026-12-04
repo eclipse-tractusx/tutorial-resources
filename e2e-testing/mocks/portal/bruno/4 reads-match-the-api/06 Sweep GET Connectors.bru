@@ -1,0 +1,34 @@
+meta {
+  name: Sweep: GET Connectors
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/administration/Connectors?page=0&size=10
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("the content type is JSON", function () {
+    expect(res.headers["content-type"]).to.include("application/json");
+  });
+}
+
+docs {
+  Step `labs/http/api_sweep`, one of its calls: GET {{baseUrl}}/administration/Connectors?page=0&size=10 with the token as Bearer.
+
+  Must be true:
+  - The answer has a documented status (200 for this read) and content type (application/json).
+  - The body validates against its documented schema in the Portal's OpenAPI. TestLab checks that;
+    this request does not.
+}

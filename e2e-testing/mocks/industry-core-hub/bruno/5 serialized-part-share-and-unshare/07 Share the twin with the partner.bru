@@ -1,0 +1,32 @@
+meta {
+  name: Share the twin with the partner
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/twin-management/serialized-part-twin/share
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "manufacturerId": "{{ownerBpnl}}",
+    "manufacturerPartId": "{{manufacturerPartId}}",
+    "partInstanceId": "{{partInstanceId}}",
+    "businessPartnerNumber": "{{partnerBpnl}}"
+  }
+}
+
+assert {
+  res.status: between 200, 299
+}
+
+docs {
+  Step `http/http_request`: POST {{baseUrl}}/twin-management/serialized-part-twin/share for engine_bpnl
+  ({{partnerBpnl}}).
+
+  Must be true:
+  - The answer is 2XX.
+}

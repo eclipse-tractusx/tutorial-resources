@@ -1,0 +1,48 @@
+meta {
+  name: POST subscribe-download-data-offers
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/subscribe-download-data-offers
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "offers": [],
+    "usage_policies": []
+  }
+}
+
+assert {
+  res.status: gte 200
+  res.status: lt 300
+}
+
+script:pre-request {
+  const offer = JSON.parse(bru.getVar("offer") || "{}");
+  req.setBody({
+    offers: [offer],
+    usage_policies: [],
+  });
+}
+
+script:post-response {
+  bru.setVar("downloadProcessId", res.body.processId || res.body);
+}
+
+docs {
+  Step `http/http_request`: POST {{baseUrl}}/subscribe-download-data-offers for the offer from the
+  answer before (the pre-request script puts it into the body), with the token as Bearer.
+  The answer names the download's process id.
+
+  Must be true:
+  - The answer is 2XX.
+}

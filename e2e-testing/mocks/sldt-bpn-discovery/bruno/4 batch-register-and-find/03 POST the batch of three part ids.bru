@@ -1,0 +1,65 @@
+meta {
+  name: POST the batch of three part ids
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/administration/connectors/bpnDiscovery/batch
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  [
+    { "type": "manufacturerPartId", "key": "{{partId1}}" },
+    { "type": "manufacturerPartId", "key": "{{partId2}}" },
+    { "type": "manufacturerPartId", "key": "{{partId3}}" }
+  ]
+}
+
+assert {
+  res.status: eq 201
+}
+
+script:pre-request {
+  // util/generate_uuid
+  function uuid() {
+    return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) {
+      const r = (Math.random() * 16) | 0;
+      return (c === "x" ? r : (r & 0x3) | 0x8).toString(16);
+    });
+  }
+  for (const i of [1, 2, 3]) {
+    bru.setVar("partId" + i, "E2E-" + uuid());
+  }
+}
+
+script:post-response {
+  (Array.isArray(res.body) ? res.body : []).forEach(function (entry, i) {
+    bru.setVar("resourceId" + (i + 1), entry.resourceId);
+  });
+}
+
+tests {
+  test("three entries come back, each with a resourceId", function () {
+    expect(res.body).to.be.an("array").with.lengthOf(3);
+    for (const entry of res.body) {
+      expect(entry.resourceId, "resourceId").to.be.a("string");
+    }
+  });
+}
+
+docs {
+  Steps `util/generate_uuid` (the pre-request script mints three part ids) and `http/http_request`:
+  POST {{baseUrl}}/administration/connectors/bpnDiscovery/batch with the three ids, type
+  manufacturerPartId, the token as Bearer.
+
+  Must be true:
+  - The answer is 201.
+  - Three entries come back, each with a resourceId.
+}

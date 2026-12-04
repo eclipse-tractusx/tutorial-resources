@@ -1,0 +1,47 @@
+meta {
+  name: POST the search for type bpn
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/administration/connectors/discovery/search
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "types": ["bpn"]
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("endpoints is a list with at least one entry", function () {
+    expect(res.body.endpoints).to.be.an("array").that.is.not.empty;
+  });
+  test("every entry has type bpn and an endpointAddress", function () {
+    for (const entry of res.body.endpoints) {
+      expect(entry.type).to.equal("bpn");
+      expect(entry.endpointAddress, "endpointAddress").to.be.a("string").that.is.not.empty;
+    }
+  });
+}
+
+docs {
+  Step `http/http_request`: POST {{baseUrl}}/administration/connectors/discovery/search with
+  types ["bpn"], the token as Bearer.
+
+  Must be true:
+  - The answer is 200.
+  - endpoints is a list with at least one entry.
+  - Every entry has type bpn and an endpointAddress.
+}

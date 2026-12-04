@@ -1,0 +1,52 @@
+meta {
+  name: POST the search for a fresh type
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/administration/connectors/discovery/search
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "types": ["{{unknownType}}"]
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:pre-request {
+  // util/generate_uuid
+  function uuid() {
+    return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) {
+      const r = (Math.random() * 16) | 0;
+      return (c === "x" ? r : (r & 0x3) | 0x8).toString(16);
+    });
+  }
+  bru.setVar("unknownType", "e2e-" + uuid());
+}
+
+tests {
+  test("endpoints is empty", function () {
+    expect(res.body.endpoints).to.be.an("array").that.is.empty;
+  });
+}
+
+docs {
+  Steps `util/generate_uuid` (the pre-request script mints the type) and `http/http_request`: POST
+  {{baseUrl}}/administration/connectors/discovery/search with a type that is new in every run, the
+  token as Bearer.
+
+  Must be true:
+  - The answer is 200.
+  - endpoints is empty.
+}

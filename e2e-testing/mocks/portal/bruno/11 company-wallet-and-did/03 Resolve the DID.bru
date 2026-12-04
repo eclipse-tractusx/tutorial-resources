@@ -1,0 +1,49 @@
+meta {
+  name: Resolve the DID
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{didDocumentUrl}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("the document's id is that DID", function () {
+    expect(res.body.id).to.equal(bru.getVar("did"));
+  });
+  test("it has at least one verification method and a credential service endpoint", function () {
+    expect(res.body.verificationMethod).to.be.an("array").that.is.not.empty;
+    expect(res.body.service.some((s) => s.type === "CredentialService")).to.equal(true);
+  });
+  test("the document validates against schemas/did_document.json", function () {
+    const ctx = [].concat(res.body["@context"]);
+    expect(ctx).to.include("https://www.w3.org/ns/did/v1");
+    expect(res.body.id).to.match(/^did:web:\S+$/);
+    for (const vm of res.body.verificationMethod) {
+      expect(vm.id, "id").to.be.a("string");
+      expect(vm.type, "type").to.be.a("string");
+      expect(vm.controller, "controller").to.match(/^did:/);
+      expect(vm.publicKeyJwk, "publicKeyJwk").to.have.property("kty");
+    }
+  });
+}
+
+docs {
+  Step `http/http_request`: GET the DID document. A `did:web:<host>:<path>` resolves at
+  `https://<host>/<path>/did.json`; your test builds that address from the DID in the answer before.
+
+  Must be true:
+  - The answer is 200.
+  - The document's id is that DID.
+  - It has at least one verification method and a credential service endpoint.
+  - The document validates against schemas/did_document.json: @context includes
+    https://www.w3.org/ns/did/v1, id is a did:web, every verificationMethod has id, type, controller
+    and a publicKeyJwk, and service has an entry of type CredentialService.
+}

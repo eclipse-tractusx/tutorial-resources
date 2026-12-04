@@ -1,0 +1,57 @@
+meta {
+  name: GET query-data-offers
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/query-data-offers?manufacturerPartId={{partnerPartId}}&bpnNumber={{testlabBpn}}
+  body: none
+  auth: bearer
+}
+
+params:query {
+  manufacturerPartId: {{partnerPartId}}
+  bpnNumber: {{testlabBpn}}
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:pre-request {
+  const uuid = "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) {
+    const r = (Math.random() * 16) | 0;
+    return (c === "x" ? r : (r & 0x3) | 0x8).toString(16);
+  });
+  // util/generate_uuid (setup): the manufacturer part id of TestLab's asset.
+  bru.setVar("partnerPartId", uuid);
+}
+
+script:post-response {
+  if (Array.isArray(res.body) && res.body.length) {
+    bru.setVar("offer", JSON.stringify(res.body[0]));
+  }
+}
+
+tests {
+  test("exactly one offer is returned, and its assetId is the asset created in setup", function () {
+    expect(res.body).to.have.lengthOf(1);
+    expect(res.body[0].assetId).to.equal(bru.getFolderVar("assetId"));
+  });
+}
+
+docs {
+  Step `http/http_request`: GET {{baseUrl}}/query-data-offers?manufacturerPartId=<part id>&bpnNumber={{testlabBpn}}
+  with the token as Bearer. The part id is the one the setup's `util/generate_uuid` minted for
+  TestLab's asset (the pre-request script stands in for it); {{testlabBpn}} is TestLab's BPN and
+  {{assetId}} the asset its setup creates (constants of this folder).
+
+  Must be true:
+  - The answer is 200.
+  - Exactly one offer is returned, and its assetId is the asset created in setup.
+}

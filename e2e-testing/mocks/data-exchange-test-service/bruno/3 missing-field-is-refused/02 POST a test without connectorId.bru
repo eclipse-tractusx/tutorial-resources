@@ -1,0 +1,44 @@
+meta {
+  name: POST a test without connectorId
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/connector-test
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "connectorHost": "{{sutConnectorHost}}",
+    "apiKeyHeader": "{{apiKeyHeader}}",
+    "apiKeyValue": "{{sutConnectorApiKey}}"
+  }
+}
+
+assert {
+  res.status: eq 400
+}
+
+tests {
+  test("the message says Connector id is mandatory", function () {
+    expect(JSON.stringify(res.body)).to.include("Connector id is mandatory");
+  });
+}
+
+docs {
+  Step `http/http_request`: POST {{baseUrl}}/connector-test with the token as Bearer, with the
+  connector's address and API key but without connectorId.
+
+  Must be true:
+  - The answer is 400.
+  - The message says "Connector id is mandatory".
+  - No test is started: the SUT connector's management API shows no new negotiation. (Your test
+    checks that on the connector, not on this service.)
+}

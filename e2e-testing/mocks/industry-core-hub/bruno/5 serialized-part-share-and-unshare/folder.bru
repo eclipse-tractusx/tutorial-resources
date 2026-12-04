@@ -1,8 +1,21 @@
 meta {
   name: 5 serialized-part-share-and-unshare
+  seq: 6
+}
+
+vars:pre-request {
+  customerPartId: CUST-E2E-1
+  partName: E2E part
 }
 
 docs {
-  Before this scenario, run 0 Connector setup once: the partner reads the twin through the owner's
+  Test 5 of the spec, `tests/serialized_part_share_and_unshare.yaml`: A shared serialized part is found by the partner, and is gone once unshared.
+  TestLab does these through the connectors, no request here: digital-twin-registry/consumer/dataplane/lookup_shell
+  (after the share, and again after the unshare).
+
+  Before this test, run 0 Connector setup once: the partner reads the twin through the owner's
   connector, and finds the registry there only if it is offered.
+
+  engine_bpnl is the partner's BPN, {{partnerBpnl}}: box D in the workshop. The mock names
+  it in what it answers after the mapping or the share.
 }

@@ -1,0 +1,40 @@
+meta {
+  name: GET the failure details
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/processing-report/failure-details/{{failedProcessId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("exactly one row is listed as failed", function () {
+    expect(res.body).to.have.lengthOf(1);
+  });
+  test("the reason names the missing part instance id", function () {
+    expect(res.body[0].log).to.include("part_instance_id");
+  });
+  test("the good row is not listed", function () {
+    expect(JSON.stringify(res.body)).to.not.include(bru.getVar("partInstanceId"));
+  });
+}
+
+docs {
+  Step `http/http_request`: GET {{baseUrl}}/processing-report/failure-details/{id} with the token as Bearer.
+
+  Must be true:
+  - Exactly one row is listed as failed.
+  - The reason names the missing part instance id.
+  - The good row is not listed.
+}

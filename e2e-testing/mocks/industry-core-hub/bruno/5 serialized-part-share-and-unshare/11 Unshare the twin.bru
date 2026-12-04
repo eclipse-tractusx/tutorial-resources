@@ -1,0 +1,32 @@
+meta {
+  name: Unshare the twin
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{baseUrl}}/twin-management/serialized-part-twin/unshare
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "manufacturerId": "{{ownerBpnl}}",
+    "manufacturerPartId": "{{manufacturerPartId}}",
+    "partInstanceId": "{{partInstanceId}}",
+    "businessPartnerNumber": "{{partnerBpnl}}"
+  }
+}
+
+assert {
+  res.status: between 200, 299
+}
+
+docs {
+  Step `http/http_request`: POST {{baseUrl}}/twin-management/serialized-part-twin/unshare for engine_bpnl
+  ({{partnerBpnl}}).
+
+  Must be true:
+  - The answer is 2XX.
+}

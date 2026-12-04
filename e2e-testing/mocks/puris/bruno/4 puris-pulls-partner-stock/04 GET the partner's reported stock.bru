@@ -1,0 +1,46 @@
+meta {
+  name: GET the partner's reported stock
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/stockView/reported-material-stocks?ownMaterialNumber={{materialNumberBase64}}
+  body: none
+  auth: none
+}
+
+headers {
+  X-API-KEY: {{purisApiKey}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:pre-request {
+  // The material number goes base64-encoded into the query.
+  bru.setVar("materialNumberBase64", Buffer.from(bru.getEnvVar("materialNumber")).toString("base64"));
+}
+
+tests {
+  test("one entry is reported by the partner, with exactly the quantity and unit the mock answered", function () {
+    const entries = res.body.filter((entry) => entry.partner.bpnl === bru.getFolderVar("partnerBpnl"));
+    expect(entries).to.have.lengthOf(1);
+    expect(entries[0].quantity).to.equal(Number(bru.getFolderVar("quantity")));
+    expect(entries[0].measurementUnit).to.equal(bru.getFolderVar("measurementUnit"));
+  });
+}
+
+docs {
+  Step `flow/retry` around `http/http_request`: GET
+  {{baseUrl}}/stockView/reported-material-stocks?ownMaterialNumber=<material_number, base64> with the
+  X-API-KEY header, until the partner's stock is there, at most 2 minutes. The pre-request script
+  encodes {{materialNumber}}.
+
+  Must be true:
+  - The answer is 200.
+  - One entry is reported by TestLab's BPN, with exactly the quantity and unit the mock answered.
+
+  The quantity comes back as a number (20.0): compare it with a number, not with the string "20".
+}

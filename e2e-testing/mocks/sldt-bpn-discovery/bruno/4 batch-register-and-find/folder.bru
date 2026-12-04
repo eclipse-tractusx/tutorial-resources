@@ -1,3 +1,14 @@
 meta {
   name: 4 batch-register-and-find
+  seq: 5
+}
+
+vars:pre-request {
+  ownerBpnl: BPNL000000000MQ6
+}
+
+docs {
+  Test 4 of the spec, `tests/batch_register_and_find.yaml`: part ids registered in one batch are all found.
+  Reset the mock first (0 Mock control / Reset every scenario), then run the requests in order.
+  The pre-request script of the batch mints the three part ids (util/generate_uuid).
 }

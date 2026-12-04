@@ -1,0 +1,61 @@
+meta {
+  name: POST the registration
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/administration/connectors/discovery
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "type": "{{newType}}",
+    "description": "E2E",
+    "endpointAddress": "{{testEndpoint}}",
+    "documentation": ""
+  }
+}
+
+assert {
+  res.status: eq 201
+  res.body.resourceId: isString
+}
+
+script:pre-request {
+  // util/generate_uuid
+  function uuid() {
+    return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) {
+      const r = (Math.random() * 16) | 0;
+      return (c === "x" ? r : (r & 0x3) | 0x8).toString(16);
+    });
+  }
+  bru.setVar("newType", "e2e-" + uuid());
+}
+
+script:post-response {
+  bru.setVar("resourceId", res.body.resourceId);
+}
+
+tests {
+  test("type and endpointAddress are the ones sent", function () {
+    expect(res.body.type).to.equal(bru.getVar("newType"));
+    expect(res.body.endpointAddress).to.equal(bru.getFolderVar("testEndpoint"));
+  });
+}
+
+docs {
+  Steps `util/generate_uuid` (the pre-request script mints the type) and `http/http_request`: POST
+  {{baseUrl}}/administration/connectors/discovery with that type and the URL of a test endpoint
+  ({{testEndpoint}}), the token as Bearer.
+
+  Must be true:
+  - The answer is 201.
+  - resourceId is returned, and type and endpointAddress are the ones sent.
+}

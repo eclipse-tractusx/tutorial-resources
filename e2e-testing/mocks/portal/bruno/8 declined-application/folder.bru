@@ -1,3 +1,21 @@
 meta {
   name: 8 declined-application
+  seq: 9
+}
+
+vars:pre-request {
+  applicantCompanyName: E2E Applicant GmbH
+  applicantStreet: Teststrasse
+  applicantZipCode: 70569
+  applicantCity: Stuttgart
+  applicantCountry: DE
+  applicantVatId: DE123456789
+  declineReason: E2E test, declined on purpose
+}
+
+docs {
+  Test 8 of the spec, `tests/declined_application.yaml`: a declined application is closed and the
+  company does not become a member.
+  The mock remembers the application: request 01 puts it back to the start; run it again before you
+  run the folder a second time.
 }

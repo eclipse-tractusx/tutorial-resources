@@ -1,0 +1,44 @@
+meta {
+  name: List the received notifications
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/notifications/filter
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "pageAndSizeRequest": {
+      "page": 0,
+      "size": 10
+    },
+    "searchCriteriaRequestParam": {
+      "filter": [
+        "channel,EQUAL,RECEIVER,AND"
+      ]
+    }
+  }
+}
+
+script:post-response {
+  const found = (res.body.content || []).find((n) => n.description === bru.getFolderVar("description"));
+  if (found) {
+    bru.setVar("notificationId", found.id);
+  }
+}
+
+docs {
+  Step `flow/retry` around `http/http_request`: on the product, list the received notifications
+  (POST {{baseUrl}}/notifications/filter) until it appears, at most 5 minutes. The post-response
+  script keeps the id of the one with the known description.
+
+  The spec checks nothing here: the retry ends when it appears.
+}

@@ -1,0 +1,43 @@
+meta {
+  name: GET useCaseParticipation
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/useCaseParticipation
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body: isArray
+}
+
+tests {
+  test("every entry names a use case and its versions", function () {
+    for (const entry of res.body) {
+      expect(entry.useCase, "useCase").to.be.a("string").that.is.not.empty;
+      expect(entry.verifiedCredentials, "verifiedCredentials").to.be.an("array").that.is.not.empty;
+      for (const vc of entry.verifiedCredentials) {
+        expect(vc.external.version, "version").to.be.a("string");
+      }
+    }
+  });
+}
+
+docs {
+  Step `http/http_request`: GET {{baseUrl}}/useCaseParticipation with the token as Bearer.
+
+  Must be true:
+  - The answer is 200.
+  - Every entry names a use case and its versions.
+
+  Then step `labs/validate/api_response` checks the body against the issuer's OpenAPI: it must
+  validate against the documented schema. Bruno does not do that check.
+}

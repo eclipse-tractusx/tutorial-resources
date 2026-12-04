@@ -1,0 +1,45 @@
+meta {
+  name: Read it from the output
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrlV7}}/output/business-partners/search
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  [
+    "{{externalId}}"
+  ]
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  const bp = res.body.content.find((p) => p.externalId === bru.getEnvVar("externalId"));
+  test("the name is the new one", function () {
+    expect(bp.legalEntity.legalName).to.equal(bru.getFolderVar("newLegalName"));
+  });
+  test("the BPN is the one the first upload got", function () {
+    expect(bp.legalEntity.legalEntityBpn).to.equal(bru.getVar("firstBpn"));
+  });
+}
+
+docs {
+  Step `labs/http/api_request`: operation getBusinessPartnersOutput, POST
+  {{baseUrlV7}}/output/business-partners/search with the token as Bearer and the external id
+  {{externalId}} in the body.
+
+  Must be true:
+  - The name is the new one.
+  - The BPN is the one the first upload got: an update does not create a new partner.
+}

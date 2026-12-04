@@ -1,0 +1,38 @@
+meta {
+  name: POST a test for the SUT connector
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/connector-test
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "connectorHost": "{{sutConnectorHost}}",
+    "connectorId": "{{sutConnectorBpn}}",
+    "apiKeyHeader": "{{apiKeyHeader}}",
+    "apiKeyValue": "{{sutConnectorApiKey}}"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.message: eq "Connector is working as a consumer and provider"
+}
+
+docs {
+  Step `http/http_request`: POST {{baseUrl}}/connector-test with the token as Bearer, for the SUT
+  connector's address ({{sutConnectorHost}}) and BPN ({{sutConnectorBpn}}).
+
+  Must be true:
+  - The answer is 200.
+  - message is "Connector is working as a consumer and provider".
+}

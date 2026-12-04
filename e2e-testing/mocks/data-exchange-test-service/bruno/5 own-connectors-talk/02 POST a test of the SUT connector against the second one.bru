@@ -1,0 +1,49 @@
+meta {
+  name: POST a test of the SUT connector against the second one
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/own-connector-test
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "firstConnectorHost": "{{sutConnectorHost}}",
+    "firstConnectorId": "{{sutConnectorBpn}}",
+    "firstApiKeyHeader": "{{apiKeyHeader}}",
+    "firstApiKeyValue": "{{sutConnectorApiKey}}",
+    "secondConnectorHost": "{{secondConnectorHost}}",
+    "secondConnectorId": "{{secondConnectorBpn}}",
+    "secondApiKeyHeader": "{{apiKeyHeader}}",
+    "secondApiKeyValue": "{{secondConnectorApiKey}}"
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("message says the connectors work as consumer and provider", function () {
+    expect(res.body.message).to.include("consumer and provider");
+  });
+}
+
+docs {
+  Step `http/http_request`: POST {{baseUrl}}/own-connector-test with the token as Bearer, with the SUT
+  connector as first and the toolbox's second connector ({{secondConnectorHost}}) as second connector.
+
+  Must be true:
+  - The answer is 200.
+  - message says the connectors work as consumer and provider.
+  - Each connector's management API shows a finalized contract agreement with the other one. (Your
+    test checks that on the connectors, not on this service.)
+}

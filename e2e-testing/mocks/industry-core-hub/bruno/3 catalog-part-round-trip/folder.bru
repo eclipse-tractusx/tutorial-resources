@@ -1,0 +1,16 @@
+meta {
+  name: 3 catalog-part-round-trip
+  seq: 4
+}
+
+vars:pre-request {
+  partName: E2E part
+  newPartName: E2E part renamed
+}
+
+docs {
+  Test 3 of the spec, `tests/catalog_part_round_trip.yaml`: A catalog part is created, read, changed and deleted through the hub's API.
+
+  The mock keeps no names: it reads the part back as partName and, after the PUT, as newPartName.
+  Use these two names in your TCK when it runs against the mock.
+}

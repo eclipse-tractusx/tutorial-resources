@@ -1,0 +1,18 @@
+meta {
+  name: 1 check-connector
+  seq: 2
+}
+
+vars:pre-request {
+  sutConnectorHost: https://edc-ai-test-dev-2.test.tractus-x.com
+  sutConnectorBpn: BPNL000000000MQ6
+  apiKeyHeader: X-Api-Key
+  sutConnectorApiKey: your-connector-api-key
+}
+
+docs {
+  Test 1 of the spec, `tests/check_connector.yaml`: a working connector passes the check.
+  Run the requests in order: they are the calls your test makes. The mock keeps no state.
+  The SUT connector's address, BPN and API key are folder variables: your test takes them from
+  its own variables.
+}

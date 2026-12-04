@@ -1,0 +1,32 @@
+meta {
+  name: Sweep POST /output/business-partners/changelog/search
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrlV7}}/output/business-partners/changelog/search
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {}
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Step `labs/http/api_sweep`, one of its calls: the output changelog search, POST {{baseUrlV7}}/output/business-partners/changelog/search with
+  the token as Bearer, and an empty search body.
+
+  Must be true:
+  - Every answer has a documented status and content type.
+  - Every body validates against its documented schema (TestLab checks it against the Gate's OpenAPI file).
+}

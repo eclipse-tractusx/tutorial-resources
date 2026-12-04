@@ -1,0 +1,29 @@
+meta {
+  name: Read input without a token
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrlV7}}/input/business-partners/search
+  body: json
+  auth: none
+}
+
+body:json {
+  [
+    "{{externalId}}"
+  ]
+}
+
+assert {
+  res.status: eq 401
+}
+
+docs {
+  Step `labs/http/api_request`: operation getBusinessPartnersInput, POST
+  {{baseUrlV7}}/input/business-partners/search with no Authorization header.
+
+  Must be true:
+  - The answer is 401.
+}

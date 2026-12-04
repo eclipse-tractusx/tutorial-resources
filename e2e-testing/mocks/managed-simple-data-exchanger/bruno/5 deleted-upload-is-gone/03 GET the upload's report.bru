@@ -1,0 +1,50 @@
+meta {
+  name: GET the upload's report
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/processing-report/{{uploadProcessId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:post-response {
+  // flow/retry: read again until it is done, as your test's retry does.
+  let body = res.body;
+  for (let i = 0; i < 20 && (body.status === "IN_PROGRESS"); i++) {
+    await bru.sleep(500);
+    const again = await bru.sendRequest({
+      method: "GET",
+      url: req.getUrl(),
+      headers: { Authorization: "Bearer " + bru.getVar("accessToken") },
+    });
+    body = again.data;
+  }
+  bru.setVar("lastReport", JSON.stringify(body));
+}
+
+tests {
+  const last = JSON.parse(bru.getVar("lastReport"));
+
+  test("the process is COMPLETED", function () {
+    expect(last.status).to.equal("COMPLETED");
+  });
+}
+
+docs {
+  Step `http/http_request` (second half): GET {{baseUrl}}/processing-report/{processId} until the
+  upload is no longer in progress.
+
+  Must be true:
+  - The process is COMPLETED.
+}

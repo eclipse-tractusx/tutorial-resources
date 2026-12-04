@@ -1,0 +1,45 @@
+meta {
+  name: Create the investigation
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/notifications
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "type": "INVESTIGATION",
+    "partIds": [
+      "{{partId}}"
+    ],
+    "description": "{{description}}",
+    "severity": "MINOR",
+    "receiverBpn": "{{supplierBpnl}}"
+  }
+}
+
+script:post-response {
+  bru.setVar("notificationId", res.body.id);
+}
+
+tests {
+  test("a notification id is returned", function () {
+    expect(res.body.id).to.exist;
+  });
+}
+
+docs {
+  Step `http/http_request`: POST {{baseUrl}}/notifications to create an investigation on one part
+  ({{partId}}, one of the as-built parts), addressed to the supplier ({{supplierBpnl}}).
+
+  Must be true:
+  - A notification id is returned.
+}

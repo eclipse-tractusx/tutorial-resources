@@ -1,0 +1,13 @@
+meta {
+  name: 5 framework-without-version-is-refused
+  seq: 6
+}
+
+vars:pre-request {
+  useCaseFramework: TRACEABILITY_FRAMEWORK
+}
+
+docs {
+  Test 5 of the spec, `tests/framework_without_version_is_refused.yaml`: a framework request without a version is refused and leaves nothing.
+  Run *0 Mock control / Reset every scenario* first: after test 2 the mock still holds its request.
+}

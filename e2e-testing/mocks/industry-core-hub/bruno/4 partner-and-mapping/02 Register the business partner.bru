@@ -1,0 +1,31 @@
+meta {
+  name: Register the business partner
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/partner-management/business-partner
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Partner",
+    "bpnl": "{{partnerBpnl}}"
+  }
+}
+
+assert {
+  res.status: in 200,409
+}
+
+docs {
+  Step `http/http_request`: POST {{baseUrl}}/partner-management/business-partner with a name and
+  engine_bpnl ({{partnerBpnl}}).
+
+  Must be true:
+  - The answer is 200, or 409 when the partner already exists.
+  - The body matches BusinessPartnerRead from the hub's OpenAPI, with all its required fields. (on 200)
+}

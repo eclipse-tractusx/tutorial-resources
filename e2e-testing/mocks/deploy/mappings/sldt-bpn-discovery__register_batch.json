@@ -12,21 +12,21 @@
     },
     "jsonBody": [
       {
-        "type": "manufacturerPartId",
-        "key": "E2E-1",
-        "value": "BPNL000000000001",
+        "type": "{{jsonPath request.body '$[0].type'}}",
+        "key": "{{jsonPath request.body '$[0].key'}}",
+        "value": "BPNL000000000MQ6",
         "resourceId": "5e1a0c6e-0000-4000-8000-00000000b9d2"
       },
       {
-        "type": "manufacturerPartId",
-        "key": "E2E-2",
-        "value": "BPNL000000000001",
+        "type": "{{jsonPath request.body '$[1].type'}}",
+        "key": "{{jsonPath request.body '$[1].key'}}",
+        "value": "BPNL000000000MQ6",
         "resourceId": "5e1a0c6e-0000-4000-8000-00000000b9d3"
       },
       {
-        "type": "manufacturerPartId",
-        "key": "E2E-3",
-        "value": "BPNL000000000001",
+        "type": "{{jsonPath request.body '$[2].type'}}",
+        "key": "{{jsonPath request.body '$[2].key'}}",
+        "value": "BPNL000000000MQ6",
         "resourceId": "5e1a0c6e-0000-4000-8000-00000000b9d4"
       }
     ],

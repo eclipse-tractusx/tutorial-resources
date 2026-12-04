@@ -1,3 +1,14 @@
 meta {
   name: 3 job-is-cancelled
+  seq: 4
+}
+
+vars:pre-request {
+  waitSeconds: 30
+}
+
+docs {
+  Test 3 of the spec, `tests/job_is_cancelled.yaml`: a running job can be cancelled.
+  Run the requests in order: they are the calls your test makes. The first one puts the mock's job
+  back to its start. The last one waits 30 seconds before it asks.
 }

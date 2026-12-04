@@ -1,0 +1,28 @@
+meta {
+  name: Sweep GET /business-partners/sharing-state
+  type: http
+  seq: 11
+}
+
+get {
+  url: {{baseUrlV7}}/business-partners/sharing-state
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Step `labs/http/api_sweep`, one of its calls: getSharingStates, GET {{baseUrlV7}}/business-partners/sharing-state with
+  the token as Bearer.
+
+  Must be true:
+  - Every answer has a documented status and content type.
+  - Every body validates against its documented schema (TestLab checks it against the Gate's OpenAPI file).
+}

@@ -1,0 +1,51 @@
+meta {
+  name: POST a technical user with an unknown role
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/administration/serviceaccount/owncompany/serviceaccounts
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "name": "{{technicalUserName}}",
+    "description": "E2E test technical user",
+    "authenticationType": "SECRET",
+    "roleIds": ["{{unknownRoleId}}"]
+  }
+}
+
+script:pre-request {
+  // A fresh name and a role id that is new in every run (util/generate_uuid).
+  function uuid() {
+    return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (c) => {
+      const r = (Math.random() * 16) | 0;
+      return (c === "x" ? r : (r & 0x3) | 0x8).toString(16);
+    });
+  }
+  bru.setVar("technicalUserName", "e2e-" + uuid());
+  bru.setVar("unknownRoleId", uuid());
+}
+
+tests {
+  test("the answer is 4XX", function () {
+    expect(res.status).to.be.within(400, 499);
+  });
+}
+
+docs {
+  Step `http/http_request`: POST {{baseUrl}}/administration/serviceaccount/owncompany/serviceaccounts
+  with the token as Bearer, a fresh name and a role id that is new in every run (the pre-request
+  script mints both).
+
+  Must be true:
+  - The answer is 4XX.
+}

@@ -1,0 +1,42 @@
+meta {
+  name: GET the model
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/models/{{modelUrnEncoded}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:pre-request {
+  bru.setVar("modelUrnEncoded", encodeURIComponent(bru.getEnvVar("modelUrn")));
+}
+
+tests {
+  test("the urn in the answer is model_urn", function () {
+    expect(res.body.urn).to.equal(bru.getEnvVar("modelUrn"));
+  });
+  test("its status is RELEASED or STANDARDIZED", function () {
+    expect(["RELEASED", "STANDARDIZED"]).to.include(res.body.status);
+  });
+}
+
+docs {
+  Step `http/http_request`: GET {{baseUrl}}/models/{model_urn}, with {{modelUrn}} URL-encoded (the
+  pre-request script does it: the URN holds : and #) and the token as Bearer.
+
+  Must be true:
+  - The answer is 200.
+  - The urn in the answer is model_urn.
+  - Its status is RELEASED or STANDARDIZED.
+}

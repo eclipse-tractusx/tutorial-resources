@@ -1,0 +1,28 @@
+meta {
+  name: Sweep GET /stats/stages
+  type: http
+  seq: 16
+}
+
+get {
+  url: {{baseUrlV7}}/stats/stages
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Step `labs/http/api_sweep`, one of its calls: the stage statistics, GET {{baseUrlV7}}/stats/stages with
+  the token as Bearer.
+
+  Must be true:
+  - Every answer has a documented status and content type.
+  - Every body validates against its documented schema (TestLab checks it against the Gate's OpenAPI file).
+}

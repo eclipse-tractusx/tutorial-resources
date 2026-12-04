@@ -1,0 +1,15 @@
+meta {
+  name: 4 unknown-registration-type-is-refused
+  seq: 5
+}
+
+vars:pre-request {
+  registrationNumberType: vatID
+  registrationNumber: DE123456789
+  countrySubdivisionCode: DE-BW
+}
+
+docs {
+  Test 4 of the spec, `tests/unknown_registration_type_is_refused.yaml`: a registration number of an
+  unknown type is refused.
+}

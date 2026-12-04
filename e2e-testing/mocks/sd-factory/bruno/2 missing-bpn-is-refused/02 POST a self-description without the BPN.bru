@@ -1,0 +1,50 @@
+meta {
+  name: POST a self-description without the BPN
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/selfdescription
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "type": "LegalParticipant",
+    "registrationNumber": [
+      {
+        "type": "{{registrationNumberType}}",
+        "value": "{{registrationNumber}}"
+      }
+    ],
+    "headquarterAddress.countrySubdivisionCode": "{{countrySubdivisionCode}}",
+    "legalAddress.countrySubdivisionCode": "{{countrySubdivisionCode}}"
+  }
+}
+
+assert {
+  res.status: eq 400
+}
+
+tests {
+  test("the message names the holder field", function () {
+    expect(JSON.stringify(res.body)).to.include("holder");
+  });
+}
+
+docs {
+  Step `http/http_request`: POST {{baseUrl}}/selfdescription, the request of *1 legal-person* without the holder (the BPN), with the token as Bearer.
+
+  Must be true:
+  - The answer is 400.
+  - The message names the holder field.
+  - No credential is delivered for the request. The mock delivers nothing for a refused request:
+    GET {{baseUrl}}/delivered/credential keeps answering 404 (see *1 legal-person / As the
+    application: show the delivered credential*).
+}

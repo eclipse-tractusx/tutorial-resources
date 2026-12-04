@@ -1,0 +1,31 @@
+meta {
+  name: Read the shared twin
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{baseUrl}}/twin-management/serialized-part-twin/{{globalId}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("shares lists engine_bpnl", function () {
+    const bpns = res.body.shares.map((share) => share.businessPartner.bpnl);
+    expect(bpns).to.include(bru.getEnvVar("partnerBpnl"));
+  });
+}
+
+docs {
+  Step `http/http_request`: GET {{baseUrl}}/twin-management/serialized-part-twin/{global_id}, the
+  globalId from the twin creation.
+
+  Must be true:
+  - The answer is 200.
+  - shares lists engine_bpnl.
+}

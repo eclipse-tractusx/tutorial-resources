@@ -1,0 +1,32 @@
+meta {
+  name: Set it ready to be shared
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrlV7}}/business-partners/sharing-state/ready
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "externalIds": ["{{externalId}}"]
+  }
+}
+
+assert {
+  res.status: gte 200
+  res.status: lt 300
+}
+
+docs {
+  Step `labs/http/api_request`: operation postSharingStateReady, POST
+  {{baseUrlV7}}/business-partners/sharing-state/ready with the token as Bearer and the external id
+  {{externalId}}.
+}

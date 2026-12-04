@@ -1,3 +1,22 @@
 meta {
   name: 6 onboarding-journey
+  seq: 7
+}
+
+vars:pre-request {
+  applicantCompanyName: E2E Applicant GmbH
+  applicantStreet: Teststrasse
+  applicantZipCode: 70569
+  applicantCity: Stuttgart
+  applicantCountry: DE
+  applicantVatId: DE123456789
+}
+
+docs {
+  Test 6 of the spec, `tests/onboarding_journey.yaml`: an invited company registers, the operator
+  approves it, and it becomes a member.
+  The mock remembers the application: request 01 puts it back to the start; run it again before you
+  run the folder a second time.
+  TestLab does these through the connectors, no request here: flow/retry, the wrapper that repeats
+  request 12 until the application is CONFIRMED.
 }

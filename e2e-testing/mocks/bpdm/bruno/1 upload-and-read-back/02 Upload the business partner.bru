@@ -1,0 +1,58 @@
+meta {
+  name: Upload the business partner
+  type: http
+  seq: 2
+}
+
+put {
+  url: {{baseUrlV7}}/input/business-partners
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  [
+    {
+      "externalId": "{{newExternalId}}",
+      "nameParts": ["{{legalName}}"],
+      "identifiers": [],
+      "states": [],
+      "roles": [],
+      "isOwnCompanyData": false,
+      "legalEntity": {
+        "legalName": "{{legalName}}"
+      },
+      "site": {},
+      "address": {}
+    }
+  ]
+}
+
+assert {
+  res.status: gte 200
+  res.status: lt 300
+}
+
+script:pre-request {
+  const uuid = "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) {
+    const r = (Math.random() * 16) | 0;
+    return (c === "x" ? r : (r & 0x3) | 0x8).toString(16);
+  });
+  // util/generate_uuid: an external id that is new in every run.
+  bru.setVar("newExternalId", uuid);
+}
+
+docs {
+  Step `labs/http/api_request`: operation upsertBusinessPartnersInput, PUT
+  {{baseUrlV7}}/input/business-partners with the token as Bearer, external id {{newExternalId}} and
+  legal name {{legalName}}.
+
+  The step before it, `util/generate_uuid`, is the pre-request script: it mints the external id.
+
+  Must be true:
+  - The answer is a success (2XX) and matches the documented answer.
+}

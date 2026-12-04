@@ -1,0 +1,36 @@
+meta {
+  name: GET the agreements of each role
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/registration/companyRoleAgreementData
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{applicantToken}}
+}
+
+script:post-response {
+  // Consent to every agreement the role ACTIVE_PARTICIPANT requires.
+  const role = (res.body.companyRoles || []).find((r) => r.companyRole === "ACTIVE_PARTICIPANT");
+  const ids = role ? role.agreementIds : [];
+  bru.setVar("agreementConsents", JSON.stringify(ids.map((id) => ({ agreementId: id, consentStatus: "ACTIVE" }))));
+}
+
+tests {
+  test("the answer is 2XX", function () {
+    expect(res.status).to.be.within(200, 299);
+  });
+}
+
+docs {
+  Step `http/http_request`, first call: GET {{baseUrl}}/registration/companyRoleAgreementData with the
+  applicant's token. Your test reads the agreements the role ACTIVE_PARTICIPANT requires from it.
+
+  Must be true:
+  - The answer is 2XX.
+}

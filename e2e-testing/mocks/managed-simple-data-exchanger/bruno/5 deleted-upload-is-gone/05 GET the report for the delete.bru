@@ -1,0 +1,27 @@
+meta {
+  name: GET the report for the delete
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/processing-report/{{uploadProcessId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.numberOfDeletedItems: eq 1
+}
+
+docs {
+  Step `http/http_request`: GET {{baseUrl}}/processing-report/{id} for the delete, with the token as Bearer.
+
+  Must be true:
+  - numberOfDeletedItems is 1.
+}

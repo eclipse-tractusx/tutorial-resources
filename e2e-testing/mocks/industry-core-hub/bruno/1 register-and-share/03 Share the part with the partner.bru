@@ -1,0 +1,46 @@
+meta {
+  name: Share the part with the partner
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/share/catalog-part
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "manufacturerId": "{{ownerBpnl}}",
+    "manufacturerPartId": "{{manufacturerPartId}}",
+    "businessPartnerNumber": "{{partnerBpnl}}"
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:post-response {
+  bru.setVar("twinId", res.body.twinId);
+}
+
+tests {
+  test("the share names engine_bpnl and a twin id", function () {
+    expect(res.body.businessPartnerNumber).to.equal(bru.getEnvVar("partnerBpnl"));
+    expect(res.body.twinId).to.be.a("string").and.not.empty;
+  });
+}
+
+docs {
+  Step `http/http_request`: POST {{baseUrl}}/share/catalog-part for the part and engine_bpnl, the
+  partner ({{partnerBpnl}}).
+
+  Must be true:
+  - The answer is 200.
+  - The body matches SharedPartBase from the hub's OpenAPI, with all its required fields.
+  - The share names engine_bpnl and a twin id.
+
+  The partner's lookup then finds exactly one twin, with this twin id.
+}

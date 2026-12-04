@@ -1,0 +1,27 @@
+meta {
+  name: Ask PURIS to refresh its partners' data
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/materials/refresh
+  body: none
+  auth: none
+}
+
+headers {
+  X-API-KEY: {{purisApiKey}}
+}
+
+assert {
+  res.status: between 200, 299
+}
+
+docs {
+  Step `http/http_request`: ask PURIS to refresh its partners' data: GET {{baseUrl}}/materials/refresh
+  with the X-API-KEY header ({{purisApiKey}}).
+
+  Must be true:
+  - The answer is 2XX.
+}

@@ -1,0 +1,37 @@
+meta {
+  name: GET the company roles and consents
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/administration/companydata/companyRolesAndConsents
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("ACTIVE_PARTICIPANT is among the roles, with its agreements ACTIVE", function () {
+    const role = res.body.find((r) => r.companyRole === "ACTIVE_PARTICIPANT");
+    expect(role, "ACTIVE_PARTICIPANT").to.be.an("object");
+    for (const a of role.agreements) {
+      expect(a.consentStatus, a.agreementName).to.equal("ACTIVE");
+    }
+  });
+}
+
+docs {
+  Step `http/http_request`: GET {{baseUrl}}/administration/companydata/companyRolesAndConsents with the token as Bearer.
+
+  Must be true:
+  - The answer is 200.
+  - ACTIVE_PARTICIPANT is among the roles, with its agreements ACTIVE.
+}

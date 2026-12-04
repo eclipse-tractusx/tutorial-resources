@@ -1,0 +1,29 @@
+meta {
+  name: GET the technical users
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/administration/serviceaccount/owncompany/serviceaccounts
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+tests {
+  test("no technical user with that name exists", function () {
+    expect(res.body.content.map((u) => u.name)).not.to.include(bru.getVar("technicalUserName"));
+  });
+}
+
+docs {
+  Step `http/http_request`: GET {{baseUrl}}/administration/serviceaccount/owncompany/serviceaccounts
+  with the token as Bearer.
+
+  Must be true:
+  - No technical user with that name exists.
+}

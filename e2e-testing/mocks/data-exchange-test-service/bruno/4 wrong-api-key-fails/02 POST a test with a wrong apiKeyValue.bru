@@ -1,0 +1,40 @@
+meta {
+  name: POST a test with a wrong apiKeyValue
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/connector-test
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "connectorHost": "{{sutConnectorHost}}",
+    "connectorId": "{{sutConnectorBpn}}",
+    "apiKeyHeader": "{{apiKeyHeader}}",
+    "apiKeyValue": "{{wrongApiKey}}"
+  }
+}
+
+assert {
+  res.status: eq 500
+  res.body.message: eq "Connector is not working properly"
+}
+
+docs {
+  Step `http/http_request`: POST {{baseUrl}}/connector-test with the token as Bearer, for the SUT
+  connector with a wrong apiKeyValue ({{wrongApiKey}}).
+
+  Must be true:
+  - The answer is 500.
+  - message is "Connector is not working properly".
+  - The SUT connector shows no new contract agreement. (Your test checks that on the connector, not
+    on this service.)
+}

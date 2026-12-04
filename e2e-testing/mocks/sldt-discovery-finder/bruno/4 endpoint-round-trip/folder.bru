@@ -1,3 +1,15 @@
 meta {
   name: 4 endpoint-round-trip
+  seq: 5
+}
+
+vars:pre-request {
+  testEndpoint: http://e2e-endpoint.local
+}
+
+docs {
+  Test 4 of the spec, `tests/endpoint_round_trip.yaml`: a discovery endpoint is registered, found and deleted.
+  Reset the mock first (0 Mock control / Reset every scenario), then run the requests in order.
+  The pre-request script of the registration mints the type (util/generate_uuid); testEndpoint is
+  the URL of the test endpoint it registers.
 }

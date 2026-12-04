@@ -1,0 +1,46 @@
+meta {
+  name: Upload the business partner
+  type: http
+  seq: 3
+}
+
+put {
+  url: {{baseUrlV7}}/input/business-partners
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  [
+    {
+      "externalId": "{{externalId}}",
+      "nameParts": ["{{legalName}}"],
+      "identifiers": [],
+      "states": [],
+      "roles": [],
+      "isOwnCompanyData": false,
+      "legalEntity": {
+        "legalName": "{{legalName}}"
+      },
+      "site": {},
+      "address": {}
+    }
+  ]
+}
+
+assert {
+  res.status: gte 200
+  res.status: lt 300
+}
+
+docs {
+  Step `labs/http/api_request`: operation upsertBusinessPartnersInput, PUT
+  {{baseUrlV7}}/input/business-partners with the token as Bearer, external id {{externalId}} and
+  legal name {{legalName}}.
+
+  This and the next request are one step: upload as in test 1, then set it ready to be shared.
+}

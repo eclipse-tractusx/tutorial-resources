@@ -15,7 +15,7 @@
       "manufacturerId": "{{jsonPath request.body '$.manufacturerId'}}",
       "manufacturerPartId": "{{jsonPath request.body '$.manufacturerPartId'}}",
       "customerPartId": "{{jsonPath request.body '$.customerPartId'}}",
-      "twinId": "urn:uuid:{{randomValue type='UUID'}}"
+      "twinId": "urn:uuid:5e1a0c6e-0000-4000-8000-00000000e2e1"
     },
     "transformers": [
       "response-template"

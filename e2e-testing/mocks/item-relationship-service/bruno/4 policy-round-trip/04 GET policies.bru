@@ -1,0 +1,39 @@
+meta {
+  name: GET policies
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/policies
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  const listed = (res.body || {})[bru.getEnvVar("ownerBpnl")] || [];
+  const mine = listed.filter((p) => p.policyId === bru.getVar("policyId"));
+  test("the policy id is listed under owner_bpnl", function () {
+    expect(mine).to.have.lengthOf(1);
+  });
+  test("its validUntil is the date sent", function () {
+    expect(mine[0].validUntil).to.equal(bru.getFolderVar("validUntil"));
+  });
+}
+
+docs {
+  Step `http/http_request`: GET {{baseUrl}}/policies with the token as Bearer.
+
+  Must be true:
+  - The answer is 200.
+  - The policy id is listed under owner_bpnl ({{ownerBpnl}}).
+  - Its validUntil is the date sent.
+}

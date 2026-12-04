@@ -1,0 +1,36 @@
+meta {
+  name: Read the received notification
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/notifications/{{notificationId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+tests {
+  test("its description is the one the supplier sent", function () {
+    expect(res.body.description).to.equal(bru.getFolderVar("description"));
+  });
+  test("it names the supplier's BPN as sender", function () {
+    expect(res.body.createdBy).to.equal(bru.getFolderVar("supplierBpnl"));
+  });
+  test("its status is RECEIVED", function () {
+    expect(res.body.status).to.equal("RECEIVED");
+  });
+}
+
+docs {
+  Step `http/http_request`: read the received notification, GET {{baseUrl}}/notifications/{id}.
+
+  Must be true:
+  - Its description is the one the supplier sent.
+  - It names the supplier's BPN as sender.
+  - Its status is RECEIVED.
+}

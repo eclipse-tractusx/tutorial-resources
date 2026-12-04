@@ -1,0 +1,27 @@
+meta {
+  name: DELETE the service
+  type: http
+  seq: 5
+}
+
+delete {
+  url: {{baseUrl}}/autosetup/{{executionId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: gte 200
+  res.status: lt 300
+}
+
+docs {
+  Step `http/http_request`: DELETE {{baseUrl}}/autosetup/{executionId} with the token as Bearer.
+
+  Must be true:
+  - The answer is 2XX.
+}

@@ -13,9 +13,9 @@
     "jsonBody": {
       "bpns": [
         {
-          "type": "manufacturerPartId",
-          "key": "E2E-1",
-          "value": "BPNL000000000001",
+          "type": "{{jsonPath request.body '$.searchFilter[0].type'}}",
+          "key": "{{jsonPath request.body '$.searchFilter[0].keys[0]'}}",
+          "value": "BPNL000000000MQ6",
           "resourceId": "5e1a0c6e-0000-4000-8000-00000000b9d1"
         }
       ]
