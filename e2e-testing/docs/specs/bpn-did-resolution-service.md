@@ -57,8 +57,8 @@ tck/e2e/
 
 | id | Kind | What it is | Example | In the workflow |
 | --- | --- | --- | --- | --- |
-| `sut_bpnl` | `variable/type/string`, `source: input`, `scope: sut` | BPN of the provider, the only thing the partner knows. | `BPNL000000000001` | Filled from sut_bpnl. |
-| `product_internal_url` | `variable/type/string`, `source: input`, `scope: sut` | Any data behind the asset of test 2. | `http://tck-echo` | Filled from product_internal_url, a traefik/whoami echo service. |
+| `sut_bpnl` | `variable/type/string`, `source: value`, `scope: sut` | BPN of the provider, the only thing the partner knows. | `BPNL000000000001` | Filled from sut_bpnl. |
+| `product_internal_url` | `variable/type/string`, `source: value`, `scope: sut` | Any data behind the asset of test 2. | `http://tck-echo` | Filled from product_internal_url, a traefik/whoami echo service. |
 | `access_policy` | `config/connector/policy` | Who may see the offer: active members. | – | Written in the manifest |
 | `usage_policy` | `config/connector/policy` | Copy it from the template. | – | Written in the manifest |
 

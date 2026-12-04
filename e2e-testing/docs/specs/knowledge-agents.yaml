@@ -46,14 +46,17 @@ tck:
       Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.
   variables:
   - id: agent_url
-    kind: input
+    kind: value
     scope: sut
     what: SPARQL endpoint of the consumer's agent.
     example: https://consumer-agent.example.org/api/agent
   - id: agent_api_key
-    kind: input
+    kind: value
     scope: engine
-    what: API key of the agent endpoint. Supplied at run time.
+    what: >-
+      API key of the agent endpoint, sent as header X-Api-Key. Pre-filled in the
+      environment by the AI; the participant never types it. The workshop mock accepts
+      any value; a real agent wants the key its operator configured.
   schemas:
   - id: sparql_results
     file: sparql_results.json

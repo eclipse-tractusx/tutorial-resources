@@ -1,4 +1,10 @@
 {
   "product": "knowledge-agents",
-  "basePath": "/mock/knowledge-agents/api/agent"
+  "basePath": "/mock/knowledge-agents/api/agent",
+  "apiKey": {
+    "variable": "agent_api_key",
+    "bruno": "agentApiKey",
+    "header": "X-Api-Key",
+    "value": "workshop-agent-key"
+  }
 }

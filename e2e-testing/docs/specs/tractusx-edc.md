@@ -61,7 +61,7 @@ tck/e2e/
 
 | id | Kind | What it is | Example | In the workflow |
 | --- | --- | --- | --- | --- |
-| `product_internal_url` | `variable/type/string`, `source: input`, `scope: sut` | The data behind the asset, as the provider's connector reaches it. | `http://tck-echo` | Filled from product_internal_url, a traefik/whoami echo service. |
+| `product_internal_url` | `variable/type/string`, `source: value`, `scope: sut` | The data behind the asset, as the provider's connector reaches it. | `http://tck-echo` | Filled from product_internal_url, a traefik/whoami echo service. |
 | `product_asset` | `config/connector/asset` | The asset: id tractusx-edc-e2e-asset, base URL product_internal_url, dct_type https://w3id.org/catenax/taxonomy#TestData, and proxy_params with proxyPath "true" so that the path of a call reaches the echo service (the worked example does the same for the registry). | – | Written in the manifest |
 | `access_policy` | `config/connector/policy` | Who may see the offer: active members. | – | Written in the manifest |
 | `usage_policy` | `config/connector/policy` | What the data may be used for: active membership, the framework agreement DataExchangeGovernance:1.0 and the usage purpose cx.core.industrycore:1. Copy it from the template. | – | Written in the manifest |

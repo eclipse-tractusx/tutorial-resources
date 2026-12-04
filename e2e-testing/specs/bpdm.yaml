@@ -57,23 +57,23 @@ tck:
     source: https://github.com/eclipse-tractusx/bpdm/blob/main/docs/api/gate.json
   variables:
   - id: gate_url
-    kind: input
+    kind: value
     scope: sut
     what: Base URL of the Gate API, without the version.
     example: https://bpdm-gate.example.org
   - id: token_url
-    kind: input
+    kind: value
     scope: sut
     what: Token endpoint of the identity provider the Gate trusts.
     example: https://centralidp.example.org/auth/realms/CX-Central/protocol/openid-connect/token
   - id: client_id
-    kind: input
+    kind: value
     scope: engine
     what: The technical user the test calls the Gate as.
   - id: client_secret
-    kind: input
+    kind: value
     scope: engine
-    what: Its secret. Supplied when the TCK runs, never written into a file.
+    what: Its secret. Filled in by the AI in the TCK's environment; the participant never types it.
 
 tests:
 - file: upload_and_read_back.yaml

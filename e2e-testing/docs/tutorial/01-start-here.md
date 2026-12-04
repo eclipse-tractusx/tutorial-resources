@@ -18,12 +18,12 @@ You win when your pull request shows a green check.
 
 --8<-- "snippets/three-steps.md"
 
-1. **Hello World.** You write one small test by hand and run it on your laptop. No AI, and
+1. **Learn with a Hello World.** You write one small test by hand and run it on your laptop. No AI, and
    no product yet: you learn what a test is made of.
-2. **Your product's test.** When you show a facilitator your hello test, you get your
+2. **Test your product against its mock.** When you show a facilitator your hello test, you get your
    team's **handout** with your product. An AI assistant builds the test with you, and you
    run it against a **mock** of your product: a stand-in that answers exactly like it.
-3. **The real product.** The same test goes into the product's repository. There it runs
+3. **Run it against the real product.** The same test goes into the product's repository. There it runs
    against the real product, in GitHub Actions, and you open a pull request.
 
 ## Steps

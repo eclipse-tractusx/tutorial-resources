@@ -59,6 +59,10 @@ Every term the tutorial links to, in one or two lines. Simple, but not wrong.
 | <span id="reusable-workflow"></span>**Reusable workflow** | A GitHub Actions workflow kept in one place and called from other repositories in a few lines. The E2E test workflow is one. |
 | <span id="fork-and-pull-request"></span>**Fork and pull request** | A fork is your own copy of a repository on GitHub. A pull request asks the original repository to take a change from your fork. |
 
+## MCP
+
+The Model Context Protocol: an open standard that lets an AI assistant use tools another program offers. In route C, the IDE offers its tools over MCP, so your own assistant can read, write and compile your project in the open IDE.
+
 ---
 
 [Home](../index.md)
