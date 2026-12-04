@@ -1,4 +1,10 @@
 {
   "product": "puris",
-  "basePath": "/mock/puris/catena"
+  "basePath": "/mock/puris/catena",
+  "apiKey": {
+    "variable": "puris_api_key",
+    "bruno": "purisApiKey",
+    "header": "X-API-KEY",
+    "value": "workshop-puris-key"
+  }
 }

@@ -44,33 +44,33 @@ tck:
       Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.
   variables:
   - id: irs_url
-    kind: input
+    kind: value
     scope: sut
     what: Base URL of the IRS API.
     example: https://irs.example.org/irs
   - id: global_asset_id
-    kind: input
+    kind: value
     scope: sut
     what: Global asset id of a test twin with children.
     example: urn:uuid:...
   - id: owner_bpnl
-    kind: input
+    kind: value
     scope: sut
     what: BPN of the twin's owner.
     example: BPNL000000000001
   - id: token_url
-    kind: input
+    kind: value
     scope: sut
     what: Token endpoint of the identity provider the product trusts.
     example: https://centralidp.example.org/auth/realms/CX-Central/protocol/openid-connect/token
   - id: client_id
-    kind: input
+    kind: value
     scope: engine
     what: The technical user the test calls the product as.
   - id: client_secret
-    kind: input
+    kind: value
     scope: engine
-    what: Its secret. Supplied when the TCK runs, never written into a file.
+    what: Its secret. Filled in by the AI in the TCK's environment; the participant never types it.
   schemas:
   - id: shell_descriptor
     file: shell_descriptor.json

@@ -2,17 +2,15 @@
 
 # 4C · Build with your own AI tool
 
-> **Goal:** a test project for your product that compiles, built on your laptop with the
-> AI coding assistant you already have.
-> **Time:** 20 minutes. It replaces chapters 4 and 5.
+> **Goal:** a test project for your product that compiles, built in the IDE by the AI
+> assistant you already have.
+> **Time:** 15 minutes. It replaces chapters 4 and 5.
 
 Take this route when you have **no API key** for the assistant in the IDE, but you do have
-an assistant of your own: Claude Code, GitHub Copilot in VS Code, Cursor, Codex or a chat
-app. A subscription is enough here, because you use the vendor's own tool.
-
-The assistant does not know the [TCK](../reference/glossary.md#tck) format. The
-**agent kit** teaches it: a skill with the syntax, the patterns, the template and a review
-checklist. Expect a little less comfort than in the IDE. It works.
+an assistant of your own that speaks [MCP](../reference/glossary.md#mcp): Claude (desktop
+or claude.ai), Claude Code, GitHub Copilot in VS Code, Cursor or Codex. A subscription is
+enough. Nothing to install: your assistant works straight in your open IDE, and you watch
+every step it takes.
 
 ## Steps
 
@@ -53,64 +51,43 @@ checklist. Expect a little less comfort than in the IDE. It works.
    your product and the scenario from the handout, box **A**:
 
     ```text
-    Use the tractusx-e2e-test skill.
+    Use the testlab-ide tools. They act on my open TestLab IDE project.
 
     My product is "<product name>" (<repository URL>).
     The test must prove: "<the scenario>"
-    The project is in tck/e2e. It is the template: turn it into this test.
-    Show me your plan first and wait for my yes.
+    Read the project first, then show me your plan and wait for my yes.
+    Compile the project after every change.
     ```
 
-6. Read the plan. The Skeptic asks: does each test prove a promise, is the negative test a
-   real refusal, and is nothing from the handout written into a file? Correct it in plain
-   words, then say yes.
-7. Let the assistant write. It runs `testlab validate` after every file. When it says it is
-   done, check for yourself:
+6. Read the plan. The Skeptic asks: does each test prove a promise, and is the negative
+   test a real refusal? Correct it in plain words, then say yes.
+7. Watch the card in the IDE while your assistant works: every call appears there, with
+   the file it changed and whether it worked. The changed files open in the editor as
+   usual, and you can undo them from the changes bar.
+8. When it says it is done, press **Compile** yourself.
 
-    ```bash
-    testlab validate tck/e2e/index.yaml
-    testlab compile tck/e2e/index.yaml -o /tmp/e2e-test.tck
-    ```
-
-8. Open the IDE: the address and the account are in box **B** of your handout. Click the
-   **TestLab IDE** icon in the bar on the left.
-9. On the welcome screen, click **Open Folder** and choose the folder `tck/e2e` of your
-   repository.
-10. Press **Compile**.
-
-Now continue with [chapter 6](06-run-it.md). In [chapter 7](07-add-to-repository.md),
-skip steps 1, 2, 3 and 5: your files are already in your repository, with their licence
-headers.
+Now continue with [chapter 6](06-run-it.md).
 
 ## You should now see
 
-In the terminal:
-
-```text
-OK — index.yaml is valid (no issues)
-```
-
-In the IDE, your tests in the explorer on the left and the message **Compilation passed**.
-
-![The IDE with a project opened from a folder and the message "Compilation passed"](../assets/screenshots/03-alt-open-folder.png)
+In the card **Your own AI**: a green status, and a list of calls with check marks.
+In the IDE: your tests in the explorer on the left and the message **Compilation passed**.
 
 > [!NOTE]
-> You changed something in the IDE afterwards? Then the IDE has the newest version, not
-> your folder. Export it as in chapter 7, step 1, and unpack it over `tck/e2e`. The export
-> drops comments, so add the licence headers again as in chapter 7, step 5.
+> The link is personal and only works while your IDE tab is open. Closing the tab, or
+> pressing **Disconnect**, ends it. Press **Connect** again for a new link.
 
 > [!TIP]
 > **Stuck?**
 >
-> - **The assistant does not seem to know the skill:** start a new chat, or point it at
->   the file: `Read ../tutorial-resources/e2e-testing/agent-kit/AGENTS.md and follow it.`
-> - **It invents steps:** say `Use only steps that testlab docs lists.`
-> - **`testlab` is not found:** the `pip install` went into another Python. Try
->   `python3 -m pip install "tractusx-testlab==1.0.0a25"` and open a new terminal.
-> - **`validate` stays red after three rounds:** copy the template again (step 4) and ask
->   for one test at a time.
-> - **Your assistant cannot run commands:** run `testlab validate` yourself and paste the
->   output back to it.
+> - **The status stays orange:** the link was not added, or your assistant has not used
+>   it yet. Ask it: `List the tools of the testlab-ide server.`
+> - **"Another tab took over this session":** the IDE is open twice. Close the other tab
+>   and press **Connect** again.
+> - **A call shows a red mark "changed after this request started":** you edited the
+>   same file meanwhile. Ask your assistant to read the file again and retry.
+> - **Your assistant cannot add MCP servers:** take [route A](04a-api-key.md), or build
+>   on your laptop as in [Set up your AI tool](../reference/ai-tool-setup.md).
 
 ---
 

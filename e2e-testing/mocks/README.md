@@ -8,7 +8,7 @@ same tests: only the address changes.
 | --- | --- |
 | `<product>/wiremock/mappings/` | How the mock answers, built from the product's OpenAPI. Stateful: a part you create can be read, changed and deleted, and is then gone (404). |
 | `<product>/bruno/` | A [Bruno](https://www.usebruno.com/) collection that plays the application: it puts the mock into the state a test starts from, shows what your TCK called, and makes the calls the application would make on its own (as a consumer, or when it publishes a twin). It does not test anything: TestLab does. |
-| `<product>/mock.json` | The mock's base path, the address a team's TCK calls. |
+| `<product>/mock.json` | The mock's base path, the address a team's TCK calls. For a product that asks for an API key, also `apiKey`: the TCK's `variable`, the `bruno` variable, the `header` it is sent in and the workshop `value`. The handout prints it in box M and fills it into the team's Bruno environment. |
 
 ## Run it on your machine
 
@@ -30,8 +30,8 @@ Every Bruno collection has two environments:
 
 | Environment | For | What it holds |
 | --- | --- | --- |
-| `mock` | Your machine | The mock on localhost:8089, and for the connector requests the connectors of a local [Tractus-X umbrella](https://github.com/eclipse-tractusx/tractus-x-umbrella) (`*.tx.test`). |
-| `workshop` | Community Days | The mocks on the engine's host (`test-suite-engine-txcd.test.tractus-x.com/mock/…`), our side's connector `AI-Test-Dev-2` and BPN `BPNL000000000MQ6`, TestLab's partner connector `AI-Test-Dev-1` and BPN `BPNL000000000LQV`, and the registry sandbox. Left to fill in: the connector's API key, the registry sandbox's client secret (*0 Mock control / Get a registry token* logs in with it) and `testlabDid`, TestLab's DID. |
+| `mock` | Your machine | The mock on localhost:8089. |
+| `workshop` | Community Days | The mocks on the engine's host (`test-suite-engine-txcd.test.tractus-x.com/mock/…`), our side's connector `AI-Test-Dev-2` and BPN `BPNL000000000MQ6`, TestLab's partner connector `AI-Test-Dev-1` and BPN `BPNL000000000LQV`, and the registry sandbox. Only the secrets are left: the connector's API key and the registry sandbox's client secret (a mock's own API key, such as PURIS's, is fixed in its `mock.json`); *0 Mock control / Get a registry token* logs in with it. |
 
 When the handouts are built, each team whose product has a Bruno collection also gets
 `out/<team>.bruno-workshop.bru`: the same environment with every value from the inventory,

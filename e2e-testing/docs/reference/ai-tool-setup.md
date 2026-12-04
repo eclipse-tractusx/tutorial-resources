@@ -18,6 +18,22 @@ your laptop instead of with the assistant in the IDE.
 The skill follows the open Agent Skills format: a folder with a `SKILL.md`. Several
 assistants read it. They differ only in **where** they look for it.
 
+## Connect over MCP
+
+The quickest way for [route C](../tutorial/04c-your-own-ai-tool.md): your assistant works
+in the open IDE. First press **Connect** in the card **Your own AI** of the IDE's assistant
+panel and copy the link. Then:
+
+- **Claude (desktop or claude.ai):** Settings, Connectors, **Add custom connector**. Paste
+  the link as the server URL.
+- **Claude Code:** `claude mcp add --transport http testlab-ide <the link>`
+- **VS Code with Copilot:** Command Palette, **MCP: Add Server**, **HTTP**, paste the link.
+- **Cursor:** Settings, MCP, **Add new MCP server**, type `streamable-http`, paste the link.
+- **Codex:** add the link as a streamable HTTP server under `[mcp_servers.testlab-ide]`
+  in `~/.codex/config.toml`.
+
+The status in the card turns green when your assistant has connected.
+
 ## First, for every tool
 
 ```bash
@@ -158,7 +174,7 @@ rm -rf ~/.claude/skills/tractusx-e2e-test ~/.claude/agents/e2e-test-author.md
 
 ---
 
-[← Prerequisites](prepare.md) · [Home](../index.md) · [AI options →](ai-options.md#c-your-own-ai-tool-then-upload-to-the-ide)
+[← Prerequisites](prepare.md) · [Home](../index.md) · [AI options →](ai-options.md#c-your-own-ai-tool-over-mcp)
 
 ## NOTICE
 
