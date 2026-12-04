@@ -1,0 +1,12 @@
+meta {
+  name: 0 Connector setup
+}
+
+docs {
+  What the hub sets up on its own connector before a partner can read a twin: the registry, offered
+  as an asset under an access and a usage policy. Run 01 to 05 once, before scenarios 1 and 5, and
+  09 to 06 when you are done. Every id is fixed, so a second run answers 409 and changes nothing.
+
+  The requests go to the owner's connector (sutManagementUrl, AI-Test-Dev-2 in the workshop). The
+  asset points at dtrUrl, so that address must be reachable from that connector's data plane.
+}

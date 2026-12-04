@@ -1,0 +1,33 @@
+meta {
+  name: List the assets
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{sutManagementUrl}}/v3/assets/request
+  body: json
+  auth: none
+}
+
+headers {
+  X-Api-Key: {{sutApiKey}}
+}
+
+body:json {
+  {
+    "@context": {
+      "@vocab": "https://w3id.org/edc/v0.0.1/ns/"
+    },
+    "@type": "QuerySpec",
+    "limit": 50
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Every asset on your connector. After a clean run, the test's asset is not among them.
+}

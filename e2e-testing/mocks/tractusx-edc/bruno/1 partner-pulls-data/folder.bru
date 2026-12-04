@@ -1,0 +1,12 @@
+meta {
+  name: 1 partner-pulls-data
+}
+
+docs {
+  The provider side of partner_pulls_data.yaml, by hand: 01 to 04 put the offer on your connector as
+  the test's setup does, 05 to 08 remove it as its teardown does. Use it to try the offer before you
+  write the TCK, and to clean up after a run that failed before its teardown.
+
+  The ids are the test's, so run 05 to 08 before you start the TCK again: an asset or policy that is
+  already there makes its setup fail with a conflict (409).
+}

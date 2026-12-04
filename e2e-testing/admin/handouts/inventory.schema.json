@@ -118,6 +118,10 @@
           "description": "API key of the Management API.",
           "type": "string"
         },
+        "brunoApiKey": {
+          "description": "The Management API key for the team's Bruno environment, when apiKey holds what the sheet prints instead of the key (for example \"Registered in the Test Suite for you\"). Never printed.",
+          "type": "string"
+        },
         "dspUrl": {
           "description": "Address at which a partner reaches the connector (DSP).",
           "type": "string",

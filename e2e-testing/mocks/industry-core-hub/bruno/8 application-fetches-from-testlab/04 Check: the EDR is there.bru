@@ -1,0 +1,53 @@
+meta {
+  name: Check: the EDR is there
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{sutManagementUrl}}/v3/edrs/request
+  body: json
+  auth: none
+}
+
+headers {
+  X-Api-Key: {{sutApiKey}}
+}
+
+body:json {
+  {
+    "@context": {
+      "@vocab": "https://w3id.org/edc/v0.0.1/ns/"
+    },
+    "@type": "QuerySpec",
+    "filterExpression": [
+      {
+        "operandLeft": "contractNegotiationId",
+        "operator": "=",
+        "operandRight": "{{negotiationId}}"
+      }
+    ]
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:post-response {
+  const entries = [].concat(res.getBody() ?? []);
+  if (entries.length > 0) {
+    bru.setVar("transferProcessId", entries[0].transferProcessId ?? entries[0]["@id"]);
+  }
+}
+
+tests {
+  test("one EDR for this negotiation", function () {
+    expect([].concat(res.getBody() ?? [])).to.have.lengthOf(1);
+  });
+}
+
+docs {
+  The connector stores an EDR once the transfer has started, a few seconds after the agreement.
+  While the list is empty, run it again (the spec's TCK waits up to 2 minutes).
+}
