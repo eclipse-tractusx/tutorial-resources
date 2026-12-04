@@ -42,6 +42,10 @@ to register the registry itself (chapter 6) can:
 In the inventory these are `dtrAuthUrl`, `dtrRealm`, `dtrClientId` and `dtrClientSecret`, set
 once at the top for every team.
 
+A mocked product that asks for its own API key refuses only a call without one, so its key is
+fixed in its `mocks/<product>/mock.json` and printed in box M: `workshop-puris-key` for PURIS
+(`puris_api_key`) and `workshop-agent-key` for Knowledge Agents (`agent_api_key`).
+
 ## Enough products?
 
 Yes: all 21 products with an [E2E spec](../specs/index.md) are handed out, and no product twice

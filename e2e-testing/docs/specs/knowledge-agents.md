@@ -58,7 +58,7 @@ tck/e2e/
 | id | Kind | What it is | Example | In the workflow |
 | --- | --- | --- | --- | --- |
 | `agent_url` | `variable/type/string`, `source: input`, `scope: sut` | SPARQL endpoint of the consumer's agent. | `https://consumer-agent.example.org/api/agent` | Supplied when the TCK runs |
-| `agent_api_key` | `variable/type/string`, `source: input`, `scope: engine` | API key of the agent endpoint. Supplied at run time. | – | Supplied when the TCK runs |
+| `agent_api_key` | `variable/type/string`, `source: input`, `scope: engine` | API key of the agent endpoint, sent as header X-Api-Key. Supplied at run time. Against the workshop mock: any value, e.g. workshop-agent-key (box M of the handout). Against a real agent: the key its operator configured. | – | Supplied when the TCK runs |
 
 **Schemas** (`env.schemas`)
 

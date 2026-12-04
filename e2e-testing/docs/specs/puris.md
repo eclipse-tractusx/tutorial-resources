@@ -60,7 +60,7 @@ tck/e2e/
 | id | Kind | What it is | Example | In the workflow |
 | --- | --- | --- | --- | --- |
 | `puris_url` | `variable/type/string`, `source: input`, `scope: sut` | Base URL of the supplier's PURIS backend. | `https://puris-supplier.example.org/catena` | Supplied when the TCK runs |
-| `puris_api_key` | `variable/type/string`, `source: input`, `scope: sut` | API key of the supplier's PURIS backend. Supplied at run time. | – | Supplied when the TCK runs |
+| `puris_api_key` | `variable/type/string`, `source: input`, `scope: sut` | API key of the supplier's PURIS backend, sent as header X-API-KEY. Supplied at run time. Against the workshop mock: any value, e.g. workshop-puris-key (box M of the handout). Against a real PURIS: Helm value backend.puris.api.key, stored in the Secret secret-puris-backend under puris-api-key. | – | Supplied when the TCK runs |
 | `material_number` | `variable/type/string`, `source: input`, `scope: sut` | Material number both sides know, the customer's. | `MNR-7307-AU340474.001` | Supplied when the TCK runs |
 | `supplier_bpnl` | `variable/type/string`, `source: input`, `scope: sut` | BPN of the supplier. | `BPNL000000000002` | Supplied when the TCK runs |
 

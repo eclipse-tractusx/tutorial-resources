@@ -150,12 +150,18 @@ def with_registry_sign_in(inventory: dict, side: dict) -> dict:
     return {**{key: inventory[key] for key in REGISTRY_SIGN_IN if inventory.get(key)}, **side}
 
 
+def mock_meta(product_id: str) -> dict:
+    """A product's mocks/<product>/mock.json, or nothing for a product without a mock."""
+    meta = MOCKS / product_id / "mock.json"
+    return json.loads(meta.read_text(encoding="utf-8")) if meta.is_file() else {}
+
+
 def mock_url(base: str | None, product_id: str) -> str:
     """The address of a product's mock: the mocks host plus the base path in its mock.json."""
-    meta = MOCKS / product_id / "mock.json"
-    if not base or not meta.is_file():
+    meta = mock_meta(product_id)
+    if not base or not meta:
         return ""
-    return base.rstrip("/") + json.loads(meta.read_text(encoding="utf-8"))["basePath"]
+    return base.rstrip("/") + meta["basePath"]
 
 
 def bruno_environment(inventory: dict, team: dict, product_id: str) -> str:
@@ -191,6 +197,10 @@ def bruno_environment(inventory: dict, team: dict, product_id: str) -> str:
         "partnerBpnl": engine.get("bpn"),
         "dtrClientSecret": sut.get("dtrClientSecret") or inventory.get("dtrClientSecret"),
     }
+    # The mock's own API key: the mock refuses only a call without one, so the value is fixed.
+    api_key = mock_meta(product_id).get("apiKey")
+    if api_key:
+        known[api_key["bruno"]] = api_key["value"]
     for key in [*values, *secrets]:
         if known.get(key):
             values[key] = known[key]
@@ -236,10 +246,20 @@ def mock_section(mock: str, product_id: str, team_id: str) -> str:
     if not mock:
         return ""
     collection = f"{BRUNO_BASE}/{product_id}/bruno"
+    api_key = mock_meta(product_id).get("apiKey")
+    key_rows = (
+        f"<dt>Product API key</dt><dd>{html.escape(api_key['value'])}</dd>"
+        f"<dt>Enter it as</dt><dd class=\"text\">Variable <code>{html.escape(api_key['variable'])}</code>, "
+        f"sent as header <code>{html.escape(api_key['header'])}</code>. The mock accepts any value, "
+        "and refuses a call without one.</dd>"
+        if api_key
+        else ""
+    )
     return (
         '<section class="wide mock"><h2><span>M</span>Your product\'s mock '
         "<small>· the product your test talks to in this workshop</small></h2><dl>"
         f"<dt>Address</dt><dd>{link(mock)}</dd>"
+        f"{key_rows}"
         f"<dt>Bruno collection</dt><dd>{link(collection)}</dd>"
         f"<dt>Bruno environment</dt><dd class=\"text\"><code>{html.escape(team_id)}.bruno-workshop.bru</code>, "
         "from the desk. It holds keys: never commit it.</dd>"
