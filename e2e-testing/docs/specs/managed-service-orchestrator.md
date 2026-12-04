@@ -29,12 +29,14 @@ The Managed Service Orchestrator deploys managed apps (for example a connector f
 ```text
 tck/e2e/
 ├── index.yaml                # the manifest
-└── tests/
-    ├── provision_request.yaml
-    ├── unknown_service_is_refused.yaml
-    ├── execution_status.yaml
-    ├── unknown_execution_is_not_found.yaml
-    └── service_is_removed.yaml
+├── tests/
+│   ├── provision_request.yaml
+│   ├── unknown_service_is_refused.yaml
+│   ├── execution_status.yaml
+│   ├── unknown_execution_is_not_found.yaml
+│   └── service_is_removed.yaml
+└── apis/
+    └── mso.json
 
 .tractusx                     # e2eTest: tck/e2e
 .github/workflows/e2e-test.yml
@@ -58,6 +60,12 @@ tck/e2e/
 | `token_url` | `variable/type/string`, `source: value`, `scope: sut` | Token endpoint of the identity provider the product trusts. | `https://centralidp.example.org/auth/realms/CX-Central/protocol/openid-connect/token` | Pre-filled in the environment |
 | `client_id` | `variable/type/string`, `source: value`, `scope: engine` | The technical user the test calls the product as. | – | Pre-filled in the environment |
 | `client_secret` | `variable/type/string`, `source: value`, `scope: engine` | Its secret. Filled in by the AI in the TCK's environment; the participant never types it. | – | Pre-filled in the environment |
+
+**API documents** (`env.apis`)
+
+| id · file | What it is | Get it from |
+| --- | --- | --- |
+| `mso`<br>`apis/mso.json` | The orchestrator's API. No release publishes it as a file: fetch it from a running instance and save it. | A running instance: GET /v3/api-docs on the host of mso_url (the springdoc default) |
 
 **Runs in the workshop:** No: build, validate and compile today; run where the product is deployed. **Workflow input `run-in-toolbox`:** `false`. Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.
 

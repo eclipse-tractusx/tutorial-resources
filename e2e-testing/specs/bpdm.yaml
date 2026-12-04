@@ -49,12 +49,15 @@ tck:
     runInToolbox: false
     note: Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.
   apis:
-  - id: gate
-    what: >
-      The Gate's OpenAPI document. Copy docs/api/gate.json of the BPDM release under
-      test to tck/e2e/apis/gate.json and declare it under env.apis. Tests call its
-      operations by operationId, so nobody has to type a path.
-    source: https://github.com/eclipse-tractusx/bpdm/blob/main/docs/api/gate.json
+    - id: gate
+      what: >-
+        The Gate, where a member uploads its business partners. Tests call its operations by operationId
+        (upsertBusinessPartnersInput, getBusinessPartnersInput, getSharingStates,
+        getBusinessPartnersOutput), so nobody types a path. Take the version of the release under test.
+      source: https://eclipse-tractusx.github.io/api-hub/bpdm/7.6.0/gate/gate.yaml
+    - id: pool
+      what: The Pool, where the golden records with their BPNs end up. To read, or to check a BPN.
+      source: https://eclipse-tractusx.github.io/api-hub/bpdm/7.6.0/pool/pool.yaml
   variables:
   - id: gate_url
     kind: value
@@ -74,6 +77,17 @@ tck:
     kind: value
     scope: engine
     what: Its secret. Filled in by the AI in the TCK's environment; the participant never types it.
+  testdata:
+    - id: partners_valid
+      file: partners_valid.csv
+      what: Business partners the Gate accepts, as its CSV upload takes them.
+      url: https://raw.githubusercontent.com/eclipse-tractusx/bpdm/main/bpdm-gate/src/test/resources/testData/valid_partner_data.csv
+    - id: partners_invalid
+      file: partners_invalid.csv
+      what: Business partners the Gate refuses, for a negative test.
+      url: https://raw.githubusercontent.com/eclipse-tractusx/bpdm/main/bpdm-gate/src/test/resources/testData/invalid_partner_data.csv
+    - what: The BPDM project's Postman collection for the Gate and Pool behind a connector.
+      url: https://raw.githubusercontent.com/eclipse-tractusx/bpdm/main/docs/api/EDC%20BPDM%20Consumer.postman_collection.json
 
 tests:
 - file: upload_and_read_back.yaml

@@ -126,6 +126,9 @@ def check_spec(name: str, spec: dict, products: dict, steps: set[str]) -> list[s
                     problems.append(
                         f"{name}: {test['file']} {phase}: '{step['step']}' is not a TestLab step (see known-steps.txt)"
                     )
+    for data in spec["tck"].get("testdata", []):
+        if bool(data.get("id")) != bool(data.get("file")):
+            problems.append(f"{name}: test data {data['url']} needs both an id and a file, or neither")
     for entry in spec["breakItOnPurpose"]:
         if entry["test"] not in files:
             problems.append(f"{name}: breakItOnPurpose names the unknown test '{entry['test']}'")
@@ -194,6 +197,39 @@ def code(text: str) -> str:
     return f"`{text}`"
 
 
+def api_file(api: dict) -> str:
+    """The file name under apis/: the id, with the extension the source has."""
+    source = api.get("source", "")
+    for ext in (".yaml", ".yml", ".json"):
+        if source.endswith(ext):
+            return api["id"] + ext
+    return api["id"] + ".json"  # served live: springdoc and FastAPI answer JSON
+
+
+def link(url: str) -> str:
+    """A link named after the file it points to."""
+    return f"[{url.rstrip('/').rsplit('/', 1)[-1]}]({url})"
+
+
+def source_cell(where: str) -> str:
+    return link(where) if where.startswith("https://") else code(where)
+
+
+def downloads(tck: dict) -> list[str]:
+    """curl lines that fetch every file the TCK can take as it is published."""
+    lines = []
+    for a in tck.get("apis", []):
+        if a.get("source"):
+            lines.append(f"curl -fsSL -o apis/{api_file(a)} {a['source']}")
+    for s in tck.get("schemas", []):
+        if s.get("copyFrom", "").startswith("https://"):
+            lines.append(f"curl -fsSL -o schemas/{s['file']} {s['copyFrom']}")
+    for d in tck.get("testdata", []):
+        if d.get("file"):
+            lines.append(f"curl -fsSL -o testdata/{d['file']} {d['url']}")
+    return lines
+
+
 def folder_tree(spec: dict) -> str:
     tck = spec["tck"]
     lines = [f"{tck['folder']}/", "├── index.yaml                # the manifest", "├── tests/"]
@@ -206,7 +242,9 @@ def folder_tree(spec: dict) -> str:
     if tck.get("schemas"):
         extra.append(("schemas/", [s["file"] for s in tck["schemas"]]))
     if tck.get("apis"):
-        extra.append(("apis/", [f"{a['id']}.json" for a in tck["apis"]]))
+        extra.append(("apis/", [api_file(a) for a in tck["apis"]]))
+    if any(d.get("file") for d in tck.get("testdata", [])):
+        extra.append(("testdata/", [d["file"] for d in tck["testdata"] if d.get("file")]))
     for j, (folder, entries) in enumerate(extra):
         last = j == len(extra) - 1
         lines.append(f"{'└──' if last else '├──'} {folder}")
@@ -369,16 +407,42 @@ def render_spec(path: Path, spec: dict, product: dict) -> str:
                 f"| {code(v['example']) if v.get('example') else '–'} | {v.get('inWorkflow', IN_WORKFLOW.get(v['kind'], 'Written in the manifest'))} |"
             )
         lines.append("")
-    if tck.get("schemas"):
-        lines += ["**Schemas** (`env.schemas`)", "", "| id | File | What it checks | Copy it from |", "| --- | --- | --- | --- |"]
-        for s in tck["schemas"]:
-            lines.append(f"| `{s['id']}` | `schemas/{s['file']}` | {s['what']} | {code(s['copyFrom']) if s.get('copyFrom') else '–'} |")
-        lines.append("")
     if tck.get("apis"):
-        lines += ["**API documents** (`env.apis`)", "", "| id | What it is | Source |", "| --- | --- | --- |"]
+        lines += ["**API documents** (`env.apis`)", "", "| id · file | What it is | Get it from |", "| --- | --- | --- |"]
         for a in tck["apis"]:
-            lines.append(f"| `{a['id']}` | {' '.join(a['what'].split())} | <{a['source']}> |")
+            where = link(a["source"]) if a.get("source") else f"A running instance: {a['live']}"
+            lines.append(f"| `{a['id']}`<br>`apis/{api_file(a)}` | {' '.join(a['what'].split())} | {where} |")
         lines.append("")
+    if tck.get("schemas"):
+        lines += [
+            "**Schemas** (`env.schemas`)",
+            "",
+            "| id · file | What it checks | Copy it from | Example payload |",
+            "| --- | --- | --- | --- |",
+        ]
+        for s in tck["schemas"]:
+            lines.append(
+                f"| `{s['id']}`<br>`schemas/{s['file']}` | {' '.join(s['what'].split())} "
+                f"| {source_cell(s['copyFrom']) if s.get('copyFrom') else '–'} | {link(s['example']) if s.get('example') else '–'} |"
+            )
+        lines.append("")
+    if tck.get("testdata"):
+        lines += ["**Test data** (the ones with a file go under `env.testdata`)", "", "| id · file | What it is | Source |", "| --- | --- | --- |"]
+        for d in tck["testdata"]:
+            target = f"`{d['id']}`<br>`testdata/{d['file']}`" if d.get("file") else "– (to read)"
+            lines.append(f"| {target} | {' '.join(d['what'].split())} | {link(d['url'])} |")
+        lines.append("")
+    fetch = downloads(tck)
+    if fetch:
+        lines += [
+            f"Fetch them into `{tck['folder']}/`, then declare each one in the manifest:",
+            "",
+            "```bash",
+            f"cd {tck['folder']} && mkdir -p {' '.join(sorted({line.split(' -o ')[1].split('/')[0] for line in fetch}))}",
+            *fetch,
+            "```",
+            "",
+        ]
     workflow = tck.get("workflow", {})
     run = (
         f"{TOOLBOX_ICON} Yes, in the [developer toolbox](../reference/toolbox.md)"
@@ -506,7 +570,7 @@ def render_index(specs: list[tuple[Path, dict]], products: dict) -> str:
             "| --- | --- |",
             "| 1 · The product | What it does, for someone who has never heard of it |",
             "| 2 · The journey | The story, move by move, between your side and the partner side |",
-            "| 3 · The TCK you deliver | Folder, manifest fields, variables, schemas |",
+            "| 3 · The TCK you deliver | Folder, manifest fields, variables; the OpenAPI documents, JSON schemas and test data to start from, with the commands that fetch them |",
             "| 4 · The tests | Each test, phase by phase: step, what happens, what must be true |",
             "| 5 · Break it on purpose | How to see each check fail for the right reason |",
             "| 6 · Watch out | What went wrong before |",
@@ -520,7 +584,9 @@ def render_index(specs: list[tuple[Path, dict]], products: dict) -> str:
             "├── tck/e2e/",
             "│   ├── index.yaml        # the manifest: id <product>-e2e, kind tck, syntax v1-alpha",
             "│   ├── tests/            # one file per test, each with setup, execution, teardown",
-            "│   └── schemas/          # only when a test checks an answer against a JSON schema",
+            "│   ├── apis/             # the product's OpenAPI documents, when tests call operations by operationId",
+            "│   ├── schemas/          # only when a test checks an answer against a JSON schema",
+            "│   └── testdata/         # payloads and fixtures the tests send or compare",
             "├── .tractusx             # e2eTest: tck/e2e",
             "└── .github/workflows/e2e-test.yml",
             "```",

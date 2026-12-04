@@ -36,8 +36,10 @@ tck/e2e/
 │   ├── no_token_is_refused.yaml
 │   ├── unknown_registration_type_is_refused.yaml
 │   └── missing_address_is_refused.yaml
-└── schemas/
-    └── verifiable_credential.json
+├── schemas/
+│   └── verifiable_credential.json
+└── apis/
+    └── sd_factory.yaml
 
 .tractusx                     # e2eTest: tck/e2e
 .github/workflows/e2e-test.yml
@@ -63,11 +65,24 @@ tck/e2e/
 | `client_id` | `variable/type/string`, `source: value`, `scope: engine` | The technical user the test calls the product as. | – | Pre-filled in the environment |
 | `client_secret` | `variable/type/string`, `source: value`, `scope: engine` | Its secret. Filled in by the AI in the TCK's environment; the participant never types it. | – | Pre-filled in the environment |
 
+**API documents** (`env.apis`)
+
+| id · file | What it is | Get it from |
+| --- | --- | --- |
+| `sd_factory`<br>`apis/sd_factory.yaml` | The SD-Factory, Tagus release. Its document names the path /api/tagus/selfdescription: check the path of the release you test before you write sdf_url. | [openAPI.yaml](https://eclipse-tractusx.github.io/api-hub/sd-factory/TagusRelease/openAPI.yaml) |
+
 **Schemas** (`env.schemas`)
 
-| id | File | What it checks | Copy it from |
+| id · file | What it checks | Copy it from | Example payload |
 | --- | --- | --- | --- |
-| `verifiable_credential` | `schemas/verifiable_credential.json` | A W3C verifiable credential: context, types, DID issuer, subject, validity dates. | `schemas/verifiable_credential.json` |
+| `verifiable_credential`<br>`schemas/verifiable_credential.json` | A W3C verifiable credential: context, types, DID issuer, subject, validity dates. | `schemas/verifiable_credential.json` | – |
+
+Fetch them into `tck/e2e/`, then declare each one in the manifest:
+
+```bash
+cd tck/e2e && mkdir -p apis
+curl -fsSL -o apis/sd_factory.yaml https://eclipse-tractusx.github.io/api-hub/sd-factory/TagusRelease/openAPI.yaml
+```
 
 **Runs in the workshop:** No: build, validate and compile today; run where the product is deployed. **Workflow input `run-in-toolbox`:** `false`. Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.
 

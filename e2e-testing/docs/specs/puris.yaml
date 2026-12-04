@@ -82,6 +82,49 @@ tck:
     file: shell_descriptor.json
     what: The AAS shell descriptor. Every answer that returns a twin is held to it.
     copyFrom: schemas/shell_descriptor.json
+  - id: item_stock
+    file: item_stock.json
+    what: The item stock submodel the customer reads.
+    copyFrom: https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-models/main/io.catenax.item_stock/2.0.0/gen/ItemStock-schema.json
+    example: https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-models/main/io.catenax.item_stock/2.0.0/gen/ItemStock.json
+  - id: short_term_material_demand
+    file: short_term_material_demand.json
+    what: The demand submodel, for a test that reads it.
+    copyFrom: https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-models/main/io.catenax.short_term_material_demand/1.0.0/gen/ShortTermMaterialDemand-schema.json
+    example: https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-models/main/io.catenax.short_term_material_demand/1.0.0/gen/ShortTermMaterialDemand.json
+  - id: planned_production_output
+    file: planned_production_output.json
+    what: The production submodel.
+    copyFrom: https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-models/main/io.catenax.planned_production_output/2.0.0/gen/PlannedProductionOutput-schema.json
+    example: https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-models/main/io.catenax.planned_production_output/2.0.0/gen/PlannedProductionOutput.json
+  - id: delivery_information
+    file: delivery_information.json
+    what: The delivery submodel.
+    copyFrom: https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-models/main/io.catenax.delivery_information/2.0.0/gen/DeliveryInformation-schema.json
+    example: https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-models/main/io.catenax.delivery_information/2.0.0/gen/DeliveryInformation.json
+  - id: days_of_supply
+    file: days_of_supply.json
+    what: The days of supply submodel.
+    copyFrom: https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-models/main/io.catenax.days_of_supply/2.0.0/gen/DaysOfSupply-schema.json
+    example: https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-models/main/io.catenax.days_of_supply/2.0.0/gen/DaysOfSupply.json
+  apis:
+    - id: puris
+      what: >-
+        The PURIS backend: materials, partners, stocks, demand, production, deliveries, days of supply.
+      source: https://eclipse-tractusx.github.io/api-hub/puris/6.4.0/openAPI.yaml
+  testdata:
+    - what: >-
+        The customer's master data from the PURIS end-to-end test: its materials, partner and stocks.
+      url: https://raw.githubusercontent.com/eclipse-tractusx/puris/main/local/testing/e2e/cypress/fixtures/customer-data.json
+    - what: >-
+        The supplier's side of the same: the material number both know comes from here.
+      url: https://raw.githubusercontent.com/eclipse-tractusx/puris/main/local/testing/e2e/cypress/fixtures/supplier-data.json
+    - what: >-
+        The PURIS project's integration collection: master data, stocks and the exchange between the two
+        sides.
+      url: https://raw.githubusercontent.com/eclipse-tractusx/puris/main/local/postman/puris-integration-test.postman_collection.json
+    - what: A sample PURIS framework credential, which the PURIS policies ask for.
+      url: https://raw.githubusercontent.com/eclipse-tractusx/tractusx-profiles/main/cx/credentials/samples/puris.credential.json
 tests:
 - file: offers_in_catalog.yaml
   id: offers-in-catalog

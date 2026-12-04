@@ -39,9 +39,12 @@ tck/e2e/
 │   ├── offer_carries_the_policy.yaml   (optional)
 │   ├── product_consumes_from_partner.yaml
 │   └── retired_agreement_stops_data.yaml
-└── schemas/
-    ├── dcat_catalog.json
-    └── edr.json
+├── schemas/
+│   ├── dcat_catalog.json
+│   └── edr.json
+└── apis/
+    ├── control_plane.yaml
+    └── data_plane.yaml
 
 .tractusx                     # e2eTest: tck/e2e
 .github/workflows/e2e-test.yml
@@ -66,12 +69,36 @@ tck/e2e/
 | `access_policy` | `config/connector/policy` | Who may see the offer: active members. | – | Written in the manifest |
 | `usage_policy` | `config/connector/policy` | What the data may be used for: active membership, the framework agreement DataExchangeGovernance:1.0 and the usage purpose cx.core.industrycore:1. Copy it from the template. | – | Written in the manifest |
 
+**API documents** (`env.apis`)
+
+| id · file | What it is | Get it from |
+| --- | --- | --- |
+| `control_plane`<br>`apis/control_plane.yaml` | The control plane, with the management API: assets, policies, contract definitions, catalog, negotiations, transfers and EDRs. The connector steps call it for you; read it to see what a body looks like. Before it goes under apis/, quote the one unquoted operator, `operator: =` becomes `operator: '='`: TestLab's YAML loader refuses a bare `=`. | [control-plane.yaml](https://eclipse-tractusx.github.io/api-hub/tractusx-edc/0.13.0/control-plane/control-plane.yaml) |
+| `data_plane`<br>`apis/data_plane.yaml` | The data plane, which serves the data with the EDR token. | [data-plane.yaml](https://eclipse-tractusx.github.io/api-hub/tractusx-edc/0.13.0/data-plane/data-plane.yaml) |
+
 **Schemas** (`env.schemas`)
 
-| id | File | What it checks | Copy it from |
+| id · file | What it checks | Copy it from | Example payload |
 | --- | --- | --- | --- |
-| `dcat_catalog` | `schemas/dcat_catalog.json` | A connector's DSP catalog: datasets with an id and at least one ODRL offer. | `schemas/dcat_catalog.json` |
-| `edr` | `schemas/edr.json` | The data address of a started transfer: data plane endpoint and token. | `schemas/edr.json` |
+| `dcat_catalog`<br>`schemas/dcat_catalog.json` | A connector's DSP catalog: datasets with an id and at least one ODRL offer. | `schemas/dcat_catalog.json` | – |
+| `edr`<br>`schemas/edr.json` | The data address of a started transfer: data plane endpoint and token. | `schemas/edr.json` | – |
+
+**Test data** (the ones with a file go under `env.testdata`)
+
+| id · file | What it is | Source |
+| --- | --- | --- |
+| – (to read) | The umbrella's Bruno requests that create data, asset, policy and contract definition on a provider connector, with the bodies to copy. | [01-Provide_Data](https://github.com/eclipse-tractusx/tractus-x-umbrella/tree/main/docs/common/api/bruno/Data-exchange-decentralized-identityhub/01-Provide_Data) |
+| – (to read) | The umbrella's Bruno requests that find the offer, negotiate, and fetch the data with the EDR. | [02-Consume_Data](https://github.com/eclipse-tractusx/tractus-x-umbrella/tree/main/docs/common/api/bruno/Data-exchange-decentralized-identityhub/02-Consume_Data) |
+| – (to read) | The JSON-LD context of the Catena-X policy vocabulary, which access_policy and usage_policy use. | [policy.context.json](https://raw.githubusercontent.com/eclipse-tractusx/tractusx-profiles/main/cx/credentials/schema/context/policy.context.json) |
+| – (to read) | A sample data exchange governance credential, the one most usage policies ask for. | [dataexchange.governance.credential.json](https://raw.githubusercontent.com/eclipse-tractusx/tractusx-profiles/main/cx/credentials/samples/dataexchange.governance.credential.json) |
+
+Fetch them into `tck/e2e/`, then declare each one in the manifest:
+
+```bash
+cd tck/e2e && mkdir -p apis
+curl -fsSL -o apis/control_plane.yaml https://eclipse-tractusx.github.io/api-hub/tractusx-edc/0.13.0/control-plane/control-plane.yaml
+curl -fsSL -o apis/data_plane.yaml https://eclipse-tractusx.github.io/api-hub/tractusx-edc/0.13.0/data-plane/data-plane.yaml
+```
 
 **Runs in the workshop:** ![](../assets/toolbox/toolbox-app-icon-small.png){ width="20" style="vertical-align: middle" } Yes, in the [developer toolbox](../reference/toolbox.md). **Workflow input `run-in-toolbox`:** `true`.
 

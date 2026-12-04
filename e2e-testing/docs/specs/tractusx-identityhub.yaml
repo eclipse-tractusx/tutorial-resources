@@ -82,6 +82,27 @@ tck:
     file: edr.json
     what: 'The data address of a started transfer: data plane endpoint and token.'
     copyFrom: schemas/edr.json
+  apis:
+    - id: identityhub
+      what: >-
+        The IdentityHub's APIs in one document: identity, credentials, DID and STS.
+      source: https://eclipse-tractusx.github.io/api-hub/tractusx-identityhub/1.0.0/openAPI.yaml
+  testdata:
+    - what: A sample Catena-X membership credential, as the wallets hold it.
+      url: https://raw.githubusercontent.com/eclipse-tractusx/tractusx-profiles/main/cx/credentials/samples/membership.credential.json
+    - what: A sample data exchange governance credential, the one most usage policies ask for.
+      url: https://raw.githubusercontent.com/eclipse-tractusx/tractusx-profiles/main/cx/credentials/samples/dataexchange.governance.credential.json
+    - what: A sample BPN credential.
+      url: https://raw.githubusercontent.com/eclipse-tractusx/tractusx-profiles/main/cx/credentials/samples/bpn.credential.json
+    - what: The JSON-LD context of the Catena-X credentials.
+      url: https://raw.githubusercontent.com/eclipse-tractusx/tractusx-profiles/main/cx/credentials/schema/context/credentials.context.json
+    - what: >-
+        The umbrella's Bruno requests that issue the BPN, membership and data exchange credentials into a
+        wallet.
+      url: https://github.com/eclipse-tractusx/tractus-x-umbrella/tree/main/docs/common/api/bruno/Data-exchange-decentralized-identityhub/Issuance
+    - what: >-
+        The IdentityHub project's own local E2E collection: participant, keys, DID, credentials.
+      url: https://raw.githubusercontent.com/eclipse-tractusx/tractusx-identityhub/main/docs/api/postman/Tractus-X_IdentityHub_Local_E2E.json
 tests:
 - file: credentials_open_the_contract.yaml
   id: credentials-open-the-contract

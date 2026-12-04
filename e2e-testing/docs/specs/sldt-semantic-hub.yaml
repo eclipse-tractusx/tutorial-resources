@@ -66,6 +66,25 @@ tck:
     kind: value
     scope: engine
     what: Its secret. Filled in by the AI in the TCK's environment; the participant never types it.
+  apis:
+    - id: semantic_hub
+      what: >-
+        The Semantic Hub: models by URN, their generated JSON schema, example payload and documentation.
+      source: https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-hub/main/backend/src/main/resources/static/semantic-hub-openapi.yaml
+  schemas:
+    - id: serial_part
+      file: serial_part.json
+      what: >-
+        What GET /models/{model_urn}/json-schema answers for the example model_urn, as the Tractus-X model
+        repository generated it. Compare the hub's answer with it. Its example payload fails the schema: add
+        a time zone to manufacturingInformation.date (2022-02-04T14:48:54Z) before you use it as test data.
+      copyFrom: https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-models/main/io.catenax.serial_part/3.0.0/gen/SerialPart-schema.json
+      example: https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-models/main/io.catenax.serial_part/3.0.0/gen/SerialPart.json
+  testdata:
+    - id: serial_part_model
+      file: serial_part_model.ttl
+      what: The SerialPart 3.0.0 model itself (SAMM, Turtle), to upload to a hub that does not hold it yet.
+      url: https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-models/main/io.catenax.serial_part/3.0.0/SerialPart.ttl
 tests:
 - file: read_model.yaml
   id: read-model

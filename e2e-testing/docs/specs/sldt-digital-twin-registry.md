@@ -39,8 +39,14 @@ tck/e2e/
 │   ├── hidden_twin_stays_hidden.yaml   (optional)
 │   ├── deleted_twin_disappears.yaml
 │   └── lookup_answer_matches_the_api.yaml
-└── schemas/
-    └── shell_descriptor.json
+├── schemas/
+│   ├── shell_descriptor.json
+│   └── part_type_information.json
+├── apis/
+│   ├── aas_registry.yaml
+│   └── access_control.yaml
+└── testdata/
+    └── access_rules.json
 
 .tractusx                     # e2eTest: tck/e2e
 .github/workflows/e2e-test.yml
@@ -66,11 +72,36 @@ tck/e2e/
 | `access_policy` | `config/connector/policy` | Who may see the registry offer: active members. | – | Written in the manifest |
 | `usage_policy` | `config/connector/policy` | What the registry may be used for: active membership, the framework agreement DataExchangeGovernance:1.0 and the usage purpose cx.core.digitalTwinRegistry:1. | – | Written in the manifest |
 
+**API documents** (`env.apis`)
+
+| id · file | What it is | Get it from |
+| --- | --- | --- |
+| `aas_registry`<br>`apis/aas_registry.yaml` | The registry's API (AAS Part 2, shell descriptors and lookup). Not self-contained: two error answers `$ref` api.swaggerhub.com. Bundle it into one file first, for example with `npx @redocly/cli bundle`, or keep it to read. | [aas-registry-openapi.yaml](https://raw.githubusercontent.com/eclipse-tractusx/sldt-digital-twin-registry/main/backend/src/main/resources/static/aas-registry-openapi.yaml) |
+| `access_control`<br>`apis/access_control.yaml` | The access rule management API, which decides who sees which twin (the hidden twin test). Its schemas are in a second file, access-control-openapi_schemas.yaml: bundle the two before it goes under apis/. | [access-control-openapi.yaml](https://raw.githubusercontent.com/eclipse-tractusx/sldt-digital-twin-registry/main/access-control-service-sql-impl/src/main/resources/static/access-control-openapi.yaml) |
+
 **Schemas** (`env.schemas`)
 
-| id | File | What it checks | Copy it from |
+| id · file | What it checks | Copy it from | Example payload |
 | --- | --- | --- | --- |
-| `shell_descriptor` | `schemas/shell_descriptor.json` | The AAS shell descriptor. Every answer that returns a twin is held to it. | `schemas/shell_descriptor.json` |
+| `shell_descriptor`<br>`schemas/shell_descriptor.json` | The AAS shell descriptor. Every answer that returns a twin is held to it. | `schemas/shell_descriptor.json` | – |
+| `part_type_information`<br>`schemas/part_type_information.json` | The submodel the registered twin points at, `urn:samm:io.catenax.part_type_information:1.0.0#PartTypeInformation`. Hold a submodel to it when a test reads one. | [PartTypeInformation-schema.json](https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-models/main/io.catenax.part_type_information/1.0.0/gen/PartTypeInformation-schema.json) | [PartTypeInformation.json](https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-models/main/io.catenax.part_type_information/1.0.0/gen/PartTypeInformation.json) |
+
+**Test data** (the ones with a file go under `env.testdata`)
+
+| id · file | What it is | Source |
+| --- | --- | --- |
+| `access_rules`<br>`testdata/access_rules.json` | Access rules that show a twin to one BPN only, the shape the hidden twin test needs. | [example-access-rules.json](https://raw.githubusercontent.com/eclipse-tractusx/sldt-digital-twin-registry/main/access-control-service-sql-impl/src/test/resources/example-access-rules.json) |
+| – (to read) | The registry project's Postman collection: every shell descriptor and lookup request with a body. | [aas-registry-v3-postman-collection.json](https://raw.githubusercontent.com/eclipse-tractusx/sldt-digital-twin-registry/main/docs/development/postman/aas-registry-v3-postman-collection.json) |
+
+Fetch them into `tck/e2e/`, then declare each one in the manifest:
+
+```bash
+cd tck/e2e && mkdir -p apis schemas testdata
+curl -fsSL -o apis/aas_registry.yaml https://raw.githubusercontent.com/eclipse-tractusx/sldt-digital-twin-registry/main/backend/src/main/resources/static/aas-registry-openapi.yaml
+curl -fsSL -o apis/access_control.yaml https://raw.githubusercontent.com/eclipse-tractusx/sldt-digital-twin-registry/main/access-control-service-sql-impl/src/main/resources/static/access-control-openapi.yaml
+curl -fsSL -o schemas/part_type_information.json https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-models/main/io.catenax.part_type_information/1.0.0/gen/PartTypeInformation-schema.json
+curl -fsSL -o testdata/access_rules.json https://raw.githubusercontent.com/eclipse-tractusx/sldt-digital-twin-registry/main/access-control-service-sql-impl/src/test/resources/example-access-rules.json
+```
 
 **Runs in the workshop:** ![](../assets/toolbox/toolbox-app-icon-small.png){ width="20" style="vertical-align: middle" } Yes, in the [developer toolbox](../reference/toolbox.md). **Workflow input `run-in-toolbox`:** `true`.
 

@@ -36,11 +36,13 @@ tck/e2e/
 │   ├── wrong_secret_is_refused.yaml
 │   ├── bpn_directory_lists_participant.yaml
 │   └── presentation_with_membership.yaml
-└── schemas/
-    ├── did_document.json
-    ├── verifiable_presentation.json
-    ├── membership_credential.json
-    └── jwt_access_token.json
+├── schemas/
+│   ├── did_document.json
+│   ├── verifiable_presentation.json
+│   ├── membership_credential.json
+│   └── jwt_access_token.json
+└── apis/
+    └── wallet_stub.yaml
 
 .tractusx                     # e2eTest: tck/e2e
 .github/workflows/e2e-test.yml
@@ -66,14 +68,35 @@ tck/e2e/
 | `client_id` | `variable/type/string`, `source: value`, `scope: engine` | The technical user the test calls the product as. | – | Pre-filled in the environment |
 | `client_secret` | `variable/type/string`, `source: value`, `scope: engine` | Its secret. Filled in by the AI in the TCK's environment; the participant never types it. | – | Pre-filled in the environment |
 
+**API documents** (`env.apis`)
+
+| id · file | What it is | Get it from |
+| --- | --- | --- |
+| `wallet_stub`<br>`apis/wallet_stub.yaml` | The stub's API: token, STS, credentials, DCP. The DID documents it serves under /{bpn}/did.json are not in it. | [openAPI.yaml](https://raw.githubusercontent.com/eclipse-tractusx/ssi-dim-wallet-stub/main/docs/api/openAPI.yaml) |
+
 **Schemas** (`env.schemas`)
 
-| id | File | What it checks | Copy it from |
+| id · file | What it checks | Copy it from | Example payload |
 | --- | --- | --- | --- |
-| `did_document` | `schemas/did_document.json` | A did:web DID document: DID context, verification methods with a public JWK, a CredentialService. | `schemas/did_document.json` |
-| `verifiable_presentation` | `schemas/verifiable_presentation.json` | A verifiable presentation with at least one credential. | `schemas/verifiable_presentation.json` |
-| `membership_credential` | `schemas/membership_credential.json` | A Catena-X membership credential, with the member's BPN as holderIdentifier. | `schemas/membership_credential.json` |
-| `jwt_access_token` | `schemas/jwt_access_token.json` | An OAuth 2.0 token answer whose access token is a JWT. | `schemas/jwt_access_token.json` |
+| `did_document`<br>`schemas/did_document.json` | A did:web DID document: DID context, verification methods with a public JWK, a CredentialService. | `schemas/did_document.json` | – |
+| `verifiable_presentation`<br>`schemas/verifiable_presentation.json` | A verifiable presentation with at least one credential. | `schemas/verifiable_presentation.json` | – |
+| `membership_credential`<br>`schemas/membership_credential.json` | A Catena-X membership credential, with the member's BPN as holderIdentifier. | `schemas/membership_credential.json` | – |
+| `jwt_access_token`<br>`schemas/jwt_access_token.json` | An OAuth 2.0 token answer whose access token is a JWT. | `schemas/jwt_access_token.json` | – |
+
+**Test data** (the ones with a file go under `env.testdata`)
+
+| id · file | What it is | Source |
+| --- | --- | --- |
+| – (to read) | A sample Catena-X membership credential, as the wallets hold it. | [membership.credential.json](https://raw.githubusercontent.com/eclipse-tractusx/tractusx-profiles/main/cx/credentials/samples/membership.credential.json) |
+| – (to read) | A sample BPN credential. | [bpn.credential.json](https://raw.githubusercontent.com/eclipse-tractusx/tractusx-profiles/main/cx/credentials/samples/bpn.credential.json) |
+| – (to read) | A sample data exchange governance credential, the one most usage policies ask for. | [dataexchange.governance.credential.json](https://raw.githubusercontent.com/eclipse-tractusx/tractusx-profiles/main/cx/credentials/samples/dataexchange.governance.credential.json) |
+
+Fetch them into `tck/e2e/`, then declare each one in the manifest:
+
+```bash
+cd tck/e2e && mkdir -p apis
+curl -fsSL -o apis/wallet_stub.yaml https://raw.githubusercontent.com/eclipse-tractusx/ssi-dim-wallet-stub/main/docs/api/openAPI.yaml
+```
 
 **Runs in the workshop:** No: build, validate and compile today; run where the product is deployed. **Workflow input `run-in-toolbox`:** `false`. Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.
 

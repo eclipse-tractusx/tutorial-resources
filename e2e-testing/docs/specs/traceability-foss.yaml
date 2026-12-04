@@ -73,6 +73,33 @@ tck:
     file: shell_descriptor.json
     what: The AAS shell descriptor. Every answer that returns a twin is held to it.
     copyFrom: schemas/shell_descriptor.json
+  - id: serial_part
+    file: serial_part.json
+    what: >-
+      The as-built parts Trace-X reads from its partners (aspect SerialPart 3.0.0). Its example payload
+      fails the schema: add a time zone to manufacturingInformation.date (2022-02-04T14:48:54Z) before you
+      use it as test data.
+    copyFrom: https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-models/main/io.catenax.serial_part/3.0.0/gen/SerialPart-schema.json
+    example: https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-models/main/io.catenax.serial_part/3.0.0/gen/SerialPart.json
+  - id: single_level_bom_as_built
+    file: single_level_bom_as_built.json
+    what: Their relationships (aspect SingleLevelBomAsBuilt 3.0.0).
+    copyFrom: https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-models/main/io.catenax.single_level_bom_as_built/3.0.0/gen/SingleLevelBomAsBuilt-schema.json
+    example: https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-models/main/io.catenax.single_level_bom_as_built/3.0.0/gen/SingleLevelBomAsBuilt.json
+  apis:
+    - id: tracex
+      what: >-
+        The Trace-X backend: as-built and as-planned parts, notifications (investigations and alerts).
+      source: https://raw.githubusercontent.com/eclipse-tractusx/traceability-foss/main/docs/api/traceability-foss-backend.json
+  testdata:
+    - what: >-
+        The data set the Trace-X project tests notifications with: parts of two companies, customer and
+        supplier. Its test data workflow loads it with the IRS upload script.
+      url: https://raw.githubusercontent.com/eclipse-tractusx/testdata-provider/main/testdata/CX_Testdata_MessagingTest_v0.0.1.json
+    - what: >-
+        The IRS script that loads a CX_Testdata file into a provider: twins into its registry, submodels
+        into its submodel server, offers into its connector.
+      url: https://raw.githubusercontent.com/eclipse-tractusx/item-relationship-service/main/local/testing/testdata/transform-and-upload.py
 tests:
 - file: as_built_parts.yaml
   id: as-built-parts

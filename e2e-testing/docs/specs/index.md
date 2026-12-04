@@ -62,7 +62,7 @@ No system at all, API tests only: Business Partner Data Management (BPDM), Datas
 | --- | --- |
 | 1 · The product | What it does, for someone who has never heard of it |
 | 2 · The journey | The story, move by move, between your side and the partner side |
-| 3 · The TCK you deliver | Folder, manifest fields, variables, schemas |
+| 3 · The TCK you deliver | Folder, manifest fields, variables; the OpenAPI documents, JSON schemas and test data to start from, with the commands that fetch them |
 | 4 · The tests | Each test, phase by phase: step, what happens, what must be true |
 | 5 · Break it on purpose | How to see each check fail for the right reason |
 | 6 · Watch out | What went wrong before |
@@ -76,7 +76,9 @@ No system at all, API tests only: Business Partner Data Management (BPDM), Datas
 ├── tck/e2e/
 │   ├── index.yaml        # the manifest: id <product>-e2e, kind tck, syntax v1-alpha
 │   ├── tests/            # one file per test, each with setup, execution, teardown
-│   └── schemas/          # only when a test checks an answer against a JSON schema
+│   ├── apis/             # the product's OpenAPI documents, when tests call operations by operationId
+│   ├── schemas/          # only when a test checks an answer against a JSON schema
+│   └── testdata/         # payloads and fixtures the tests send or compare
 ├── .tractusx             # e2eTest: tck/e2e
 └── .github/workflows/e2e-test.yml
 ```

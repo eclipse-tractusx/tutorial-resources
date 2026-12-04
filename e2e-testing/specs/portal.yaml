@@ -92,6 +92,17 @@ tck:
     file: jwt_access_token.json
     what: An OAuth 2.0 token answer whose access token is a JWT.
     copyFrom: schemas/jwt_access_token.json
+  apis:
+    - id: administration
+      what: >-
+        The portal's administration service: company data, users, connectors, identity providers.
+      source: https://eclipse-tractusx.github.io/api-hub/portal-backend/v2.6.0/administration-service/administration-service.yaml
+  testdata:
+    - what: The portal project's Postman collection for the administration service.
+      url: https://raw.githubusercontent.com/eclipse-tractusx/portal-backend/main/postman/CatenaX%20Portal%20Administration%20local.postman_collection.json
+    - what: >-
+        The test data the portal chart seeds: companies, users, connectors to test against.
+      url: https://raw.githubusercontent.com/eclipse-tractusx/portal/main/charts/portal/templates/configmap-backend-seeding-testdata.yaml
 tests:
 - file: own_company.yaml
   id: own-company

@@ -66,6 +66,11 @@ tck:
     kind: value
     scope: engine
     what: Its secret. Filled in by the AI in the TCK's environment; the participant never types it.
+  apis:
+    - id: bpn_discovery
+      what: >-
+        The BPN Discovery: register, search and delete identifiers (manufacturerPartId and others) of a BPN.
+      source: https://raw.githubusercontent.com/eclipse-tractusx/sldt-bpn-discovery/main/backend/src/main/resources/static/bpn-discovery-service-openapi.yaml
 tests:
 - file: register_and_find.yaml
   id: register-and-find

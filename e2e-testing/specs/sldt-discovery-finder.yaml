@@ -62,6 +62,11 @@ tck:
     kind: value
     scope: engine
     what: Its secret. Filled in by the AI in the TCK's environment; the participant never types it.
+  apis:
+    - id: discovery_finder
+      what: >-
+        The Discovery Finder: search the discovery endpoints for identifier types, and register them.
+      source: https://raw.githubusercontent.com/eclipse-tractusx/sldt-discovery-finder/main/backend/src/main/resources/static/discovery-finder-openapi.yaml
 tests:
 - file: finds_endpoints.yaml
   id: finds-endpoints

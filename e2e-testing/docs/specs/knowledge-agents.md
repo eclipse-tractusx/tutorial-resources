@@ -36,8 +36,10 @@ tck/e2e/
 │   ├── query_by_url.yaml
 │   ├── ask_query.yaml
 │   └── unknown_part_is_empty.yaml
-└── schemas/
-    └── sparql_results.json
+├── schemas/
+│   └── sparql_results.json
+└── apis/
+    └── agents.yaml
 
 .tractusx                     # e2eTest: tck/e2e
 .github/workflows/e2e-test.yml
@@ -60,11 +62,31 @@ tck/e2e/
 | `agent_url` | `variable/type/string`, `source: value`, `scope: sut` | SPARQL endpoint of the consumer's agent. | `https://consumer-agent.example.org/api/agent` | Pre-filled in the environment |
 | `agent_api_key` | `variable/type/string`, `source: value`, `scope: engine` | API key of the agent endpoint, sent as header X-Api-Key. Pre-filled in the environment by the AI; the participant never types it. The workshop mock accepts any value; a real agent wants the key its operator configured. | – | Pre-filled in the environment |
 
+**API documents** (`env.apis`)
+
+| id · file | What it is | Get it from |
+| --- | --- | --- |
+| `agents`<br>`apis/agents.yaml` | The agent's SPARQL endpoint: queries, skills and graphs. | [openAPI.yaml](https://eclipse-tractusx.github.io/api-hub/knowledge-agents/1.14.24/openAPI.yaml) |
+
 **Schemas** (`env.schemas`)
 
-| id | File | What it checks | Copy it from |
+| id · file | What it checks | Copy it from | Example payload |
 | --- | --- | --- | --- |
-| `sparql_results` | `schemas/sparql_results.json` | SPARQL 1.1 JSON results: bindings for SELECT, a boolean for ASK. | `schemas/sparql_results.json` |
+| `sparql_results`<br>`schemas/sparql_results.json` | SPARQL 1.1 JSON results: bindings for SELECT, a boolean for ASK. | `schemas/sparql_results.json` | – |
+
+**Test data** (the ones with a file go under `env.testdata`)
+
+| id · file | What it is | Source |
+| --- | --- | --- |
+| – (to read) | The Catena-X ontology the provider's graph and the queries are written in. | [cx-ontology.ttl](https://raw.githubusercontent.com/eclipse-tractusx/knowledge-agents/main/provisioning/resources/cx-ontology.ttl) |
+| – (to read) | A sample input of the remoting agent, to see what a provider's data looks like before it becomes a graph. | [sample_input.json](https://raw.githubusercontent.com/eclipse-tractusx/knowledge-agents/main/remoting/resources/sample_input.json) |
+
+Fetch them into `tck/e2e/`, then declare each one in the manifest:
+
+```bash
+cd tck/e2e && mkdir -p apis
+curl -fsSL -o apis/agents.yaml https://eclipse-tractusx.github.io/api-hub/knowledge-agents/1.14.24/openAPI.yaml
+```
 
 **Runs in the workshop:** No: build, validate and compile today; run where the product is deployed. **Workflow input `run-in-toolbox`:** `false`. Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.
 

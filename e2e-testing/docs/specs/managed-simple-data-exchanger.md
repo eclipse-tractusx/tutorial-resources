@@ -38,9 +38,13 @@ tck/e2e/
 │   ├── deleted_upload_is_gone.yaml
 │   ├── sde_consumes_offer.yaml
 │   └── query_without_part_or_bpn_is_refused.yaml
-└── schemas/
-    ├── shell_descriptor.json
-    └── dcat_catalog.json
+├── schemas/
+│   ├── shell_descriptor.json
+│   ├── dcat_catalog.json
+│   ├── sde_serial_part.json
+│   └── serial_part.json
+└── apis/
+    └── sde.json
 
 .tractusx                     # e2eTest: tck/e2e
 .github/workflows/e2e-test.yml
@@ -65,12 +69,34 @@ tck/e2e/
 | `client_id` | `variable/type/string`, `source: value`, `scope: engine` | The technical user the test calls the product as. | – | Pre-filled in the environment |
 | `client_secret` | `variable/type/string`, `source: value`, `scope: engine` | Its secret. Filled in by the AI in the TCK's environment; the participant never types it. | – | Pre-filled in the environment |
 
+**API documents** (`env.apis`)
+
+| id · file | What it is | Get it from |
+| --- | --- | --- |
+| `sde`<br>`apis/sde.json` | The SDE backend. No release publishes it as a file: fetch it from a running backend and save it. | A running instance: GET {sde_url}/api-docs (springdoc, under the backend's context path /api) |
+
 **Schemas** (`env.schemas`)
 
-| id | File | What it checks | Copy it from |
+| id · file | What it checks | Copy it from | Example payload |
 | --- | --- | --- | --- |
-| `shell_descriptor` | `schemas/shell_descriptor.json` | The AAS shell descriptor. Every answer that returns a twin is held to it. | `schemas/shell_descriptor.json` |
-| `dcat_catalog` | `schemas/dcat_catalog.json` | A connector's DSP catalog: datasets with an id and at least one ODRL offer. | `schemas/dcat_catalog.json` |
+| `shell_descriptor`<br>`schemas/shell_descriptor.json` | The AAS shell descriptor. Every answer that returns a twin is held to it. | `schemas/shell_descriptor.json` | – |
+| `dcat_catalog`<br>`schemas/dcat_catalog.json` | A connector's DSP catalog: datasets with an id and at least one ODRL offer. | `schemas/dcat_catalog.json` | – |
+| `sde_serial_part`<br>`schemas/sde_serial_part.json` | The upload schema SDE takes for serial parts: the rows of the upload test follow it. | [serial-part-v3.0.0.json](https://raw.githubusercontent.com/eclipse-tractusx/managed-simple-data-exchanger-backend/main/modules/sde-submodules/serial-part/src/main/resources/serial-part-v3.0.0.json) | – |
+| `serial_part`<br>`schemas/serial_part.json` | The submodel SDE makes of a row, which the partner reads (aspect SerialPart 3.0.0). Its example payload fails the schema: add a time zone to manufacturingInformation.date (2022-02-04T14:48:54Z) before you use it as test data. | [SerialPart-schema.json](https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-models/main/io.catenax.serial_part/3.0.0/gen/SerialPart-schema.json) | [SerialPart.json](https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-models/main/io.catenax.serial_part/3.0.0/gen/SerialPart.json) |
+
+**Test data** (the ones with a file go under `env.testdata`)
+
+| id · file | What it is | Source |
+| --- | --- | --- |
+| – (to read) | The SDE project's Postman collection: upload, process status, policies. | [DFT-Swagger.postman_collection.json](https://raw.githubusercontent.com/eclipse-tractusx/managed-simple-data-exchanger-backend/main/docs/DFT-Swagger.postman_collection.json) |
+
+Fetch them into `tck/e2e/`, then declare each one in the manifest:
+
+```bash
+cd tck/e2e && mkdir -p schemas
+curl -fsSL -o schemas/sde_serial_part.json https://raw.githubusercontent.com/eclipse-tractusx/managed-simple-data-exchanger-backend/main/modules/sde-submodules/serial-part/src/main/resources/serial-part-v3.0.0.json
+curl -fsSL -o schemas/serial_part.json https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-models/main/io.catenax.serial_part/3.0.0/gen/SerialPart-schema.json
+```
 
 **Runs in the workshop:** No: build, validate and compile today; run where the product is deployed. **Workflow input `run-in-toolbox`:** `false`. Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.
 

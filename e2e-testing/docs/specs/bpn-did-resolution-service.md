@@ -36,8 +36,11 @@ tck/e2e/
 │   ├── unknown_offer_by_bpn_is_not_found.yaml
 │   ├── full_exchange_by_bpn.yaml
 │   └── both_directory_entries_resolve.yaml
-└── schemas/
-    └── dcat_catalog.json
+├── schemas/
+│   └── dcat_catalog.json
+└── apis/
+    ├── directory.yaml
+    └── management.yaml
 
 .tractusx                     # e2eTest: tck/e2e
 .github/workflows/e2e-test.yml
@@ -62,11 +65,33 @@ tck/e2e/
 | `access_policy` | `config/connector/policy` | Who may see the offer: active members. | – | Written in the manifest |
 | `usage_policy` | `config/connector/policy` | Copy it from the template. | – | Written in the manifest |
 
+**API documents** (`env.apis`)
+
+| id · file | What it is | Get it from |
+| --- | --- | --- |
+| `directory`<br>`apis/directory.yaml` | The directory API: the BPN to DID list a connector downloads. It answers only a caller that presents a membership credential. | [directory-api.yaml](https://eclipse-tractusx.github.io/api-hub/bpn-did-resolution-service/0.6.0/directory-api/directory-api.yaml) |
+| `management`<br>`apis/management.yaml` | The management API: add, change and remove BPN to DID entries. | [management-api.yaml](https://eclipse-tractusx.github.io/api-hub/bpn-did-resolution-service/0.6.0/management-api/management-api.yaml) |
+
 **Schemas** (`env.schemas`)
 
-| id | File | What it checks | Copy it from |
+| id · file | What it checks | Copy it from | Example payload |
 | --- | --- | --- | --- |
-| `dcat_catalog` | `schemas/dcat_catalog.json` | A connector's DSP catalog: datasets with an id and at least one ODRL offer. | `schemas/dcat_catalog.json` |
+| `dcat_catalog`<br>`schemas/dcat_catalog.json` | A connector's DSP catalog: datasets with an id and at least one ODRL offer. | `schemas/dcat_catalog.json` | – |
+
+**Test data** (the ones with a file go under `env.testdata`)
+
+| id · file | What it is | Source |
+| --- | --- | --- |
+| – (to read) | A sample Catena-X membership credential, as the wallets hold it. | [membership.credential.json](https://raw.githubusercontent.com/eclipse-tractusx/tractusx-profiles/main/cx/credentials/samples/membership.credential.json) |
+| – (to read) | A sample BPN credential. | [bpn.credential.json](https://raw.githubusercontent.com/eclipse-tractusx/tractusx-profiles/main/cx/credentials/samples/bpn.credential.json) |
+
+Fetch them into `tck/e2e/`, then declare each one in the manifest:
+
+```bash
+cd tck/e2e && mkdir -p apis
+curl -fsSL -o apis/directory.yaml https://eclipse-tractusx.github.io/api-hub/bpn-did-resolution-service/0.6.0/directory-api/directory-api.yaml
+curl -fsSL -o apis/management.yaml https://eclipse-tractusx.github.io/api-hub/bpn-did-resolution-service/0.6.0/management-api/management-api.yaml
+```
 
 **Runs in the workshop:** ![](../assets/toolbox/toolbox-app-icon-small.png){ width="20" style="vertical-align: middle" } Yes, in the [developer toolbox](../reference/toolbox.md). **Workflow input `run-in-toolbox`:** `true`.
 

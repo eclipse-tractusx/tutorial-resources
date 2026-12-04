@@ -78,6 +78,22 @@ tck:
     file: did_document.json
     what: 'A did:web DID document: DID context, verification methods with a public JWK, a CredentialService.'
     copyFrom: schemas/did_document.json
+  apis:
+    - id: company_profile
+      what: >-
+        Module C3-M1 Company Profile, where a participant's own record is (/companies/{companyId}). The
+        module specifications live in tx-arena-events/portal-backend-spec until they move to Eclipse
+        Tractus-X; a running installation serves all modules at /openapi.json.
+      source: https://raw.githubusercontent.com/tx-arena-events/portal-backend-spec/main/C3-M1-CompanyProfile/openapi.yaml
+  testdata:
+    - id: applicant_companies
+      file: applicant_companies.json
+      what: Companies that apply for membership, as the services' test data has them.
+      url: https://raw.githubusercontent.com/eclipse-tractusx/dataspace-mgm-services/main/testdata/applicant-companies.json
+    - what: An onboarding service provider's company, and its people.
+      url: https://raw.githubusercontent.com/eclipse-tractusx/dataspace-mgm-services/main/testdata/osp-a-company.json
+    - what: The people of that provider, with their roles.
+      url: https://raw.githubusercontent.com/eclipse-tractusx/dataspace-mgm-services/main/testdata/persons-osp-a.json
 tests:
 - file: own_participant.yaml
   id: own-participant
