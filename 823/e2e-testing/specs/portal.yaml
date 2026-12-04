@@ -1,0 +1,436 @@
+# SPDX-FileCopyrightText: 2026 Contributors to the Eclipse Foundation
+# SPDX-License-Identifier: Apache-2.0
+#
+# E2E test spec. Rendered to docs/specs/portal.md by
+# specs/build_specs.py. Edit this file, not the page.
+
+$schema: ./spec.schema.json
+product: portal
+specVersion: '1.0'
+status: draft
+statusNote: >-
+  Not run yet. The Portal backend and both identity providers are not in the workshop environment.
+  Build and compile it in the workshop; run it where the product is deployed. Check each path
+  against the OpenAPI of the release you test.
+inOneSentence: >-
+  A company's technical user reads its own company data and its connectors, and cannot read another
+  company's.
+whatItDoes: >-
+  The Portal is where companies register for Catena-X, manage their users, connectors and apps.
+  Its backend is a set of REST services behind Keycloak.
+journey:
+  yourSide: The Portal backend, called with a token of a company's technical user
+  partnerSide: The test, acting as that company's integration
+  moves:
+  - The company's technical user gets a token.
+  - It reads its own company details and sees its BPN.
+  - It lists its own connectors.
+  - A request without a token is refused.
+tck:
+  id: portal-e2e
+  folder: tck/e2e
+  standards: []
+  infrastructure:
+    engine: []
+    sut: []
+  runsInWorkshop: false
+  toolbox:
+    needs: []
+    note: >-
+      None: the tests call the product's API with a token from its own identity provider.
+  workflow:
+    runInToolbox: false
+    note: >-
+      Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.
+  variables:
+  - id: portal_url
+    kind: value
+    scope: sut
+    what: Base URL of the Portal backend.
+    example: https://portal-backend.example.org/api
+  - id: company_bpnl
+    kind: value
+    scope: sut
+    what: BPN of the company the technical user belongs to.
+    example: BPNL000000000001
+  - id: token_url
+    kind: value
+    scope: sut
+    what: Token endpoint of the identity provider the product trusts.
+    example: https://centralidp.example.org/auth/realms/CX-Central/protocol/openid-connect/token
+  - id: client_id
+    kind: value
+    scope: engine
+    what: The technical user the test calls the product as.
+  - id: client_secret
+    kind: value
+    scope: engine
+    what: Its secret. Filled in by the AI in the TCK's environment; the participant never types it.
+  - id: applicant_username
+    kind: value
+    scope: sut
+    what: The user of a company invited to register, as the Portal's invite e-mail created it.
+    example: applicant@example.org
+  - id: applicant_password
+    kind: value
+    scope: engine
+    what: Its password. Filled in by the AI in the TCK's environment; the participant never types it.
+  - id: operator_client_id
+    kind: value
+    scope: engine
+    what: A technical user of the operator with the right to approve and decline applications.
+  - id: operator_client_secret
+    kind: value
+    scope: engine
+    what: Its secret. Filled in by the AI in the TCK's environment; the participant never types it.
+  schemas:
+  - id: did_document
+    file: did_document.json
+    what: 'A did:web DID document: DID context, verification methods with a public JWK, a CredentialService.'
+    copyFrom: schemas/did_document.json
+  - id: jwt_access_token
+    file: jwt_access_token.json
+    what: An OAuth 2.0 token answer whose access token is a JWT.
+    copyFrom: schemas/jwt_access_token.json
+  apis:
+    - id: administration
+      what: >-
+        The portal's administration service: company data, users, connectors, identity providers.
+      source: https://eclipse-tractusx.github.io/api-hub/portal-backend/v2.6.0/administration-service/administration-service.yaml
+  testdata:
+    - what: The portal project's Postman collection for the administration service.
+      url: https://raw.githubusercontent.com/eclipse-tractusx/portal-backend/main/postman/CatenaX%20Portal%20Administration%20local.postman_collection.json
+    - what: >-
+        The test data the portal chart seeds: companies, users, connectors to test against.
+      url: https://raw.githubusercontent.com/eclipse-tractusx/portal/main/charts/portal/templates/configmap-backend-seeding-testdata.yaml
+tests:
+- file: own_company.yaml
+  id: own-company
+  name: A technical user reads its own company
+  kinds:
+  - positive
+  proves: An integration sees exactly the company it was issued for.
+  execution:
+  - do: Get a token with the client credentials.
+    step: security/oauth2/client_credentials
+    check:
+    - An access token is returned.
+  - do: GET /administration/companydata/ownCompanyDetails.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - bpn is company_bpnl.
+    - companyId and name are set.
+- file: own_connectors.yaml
+  id: own-connectors
+  name: A technical user lists its own connectors
+  kinds:
+  - positive
+  - contract
+  proves: The connectors a company registered are visible to it, with their status.
+  execution:
+  - do: Get a token with the client credentials.
+    step: security/oauth2/client_credentials
+    check:
+    - An access token is returned.
+  - do: GET /administration/Connectors?page=0&size=10.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - Every connector listed has a name and a status.
+- file: no_token_is_refused.yaml
+  id: no-token-is-refused
+  name: The Portal backend refuses a caller without a token
+  kinds:
+  - negative
+  proves: The data is not open to anyone who finds the address.
+  execution:
+  - do: GET ownCompanyDetails, without an Authorization header.
+    step: http/http_request
+    check:
+    - The answer is 401.
+- file: reads_match_the_api.yaml
+  id: reads-match-the-api
+  name: The administration reads answer as the Portal's OpenAPI says
+  kinds:
+  - contract
+  proves: The Portal's documented shapes hold for the reads a partner's tooling uses.
+  execution:
+  - &id001
+    do: Get a token with the client credentials.
+    step: security/oauth2/client_credentials
+    check:
+    - An access token is returned.
+  - do: Sweep the GET operations under /administration/companydata and /administration/Connectors from the Portal's OpenAPI file.
+    step: labs/http/api_sweep
+    check:
+    - Every answer has a documented status and content type.
+    - Every body validates against its documented schema.
+- file: page_beyond_the_end_is_empty.yaml
+  id: page-beyond-the-end-is-empty
+  name: A page past the last connector is empty, not an error
+  kinds:
+  - negative
+  - contract
+  proves: 'Paging is consistent: the totals agree and a client can stop cleanly.'
+  execution:
+  - *id001
+  - do: GET /administration/Connectors?page=0&size=10.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - meta names totalElements and totalPages.
+  - do: GET the page after totalPages.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - content is empty.
+    - totalElements is the same as on page 0.
+- file: onboarding_journey.yaml
+  id: onboarding-journey
+  name: An invited company registers, the operator approves it, and it becomes a member
+  kinds:
+  - journey
+  - positive
+  - contract
+  proves: 'The whole onboarding works: from the invitation to an active company with a BPN, a wallet and its membership credential.'
+  execution:
+  - &id002
+    do: Get a token as the invited applicant, with applicant_username and applicant_password.
+    step: security/oauth2/password
+    check:
+    - An access token is returned.
+  - do: GET /registration/applications.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - Exactly one application is listed, with status CREATED or ADD_COMPANY_DATA.
+  - do: POST /registration/application/{applicationId}/companyDetailsWithAddress with a name, address and a unique identifier such as a VAT id.
+    step: http/http_request
+    check:
+    - The answer is 2XX.
+  - do: GET /registration/companyRoleAgreementData and POST /registration/application/{applicationId}/companyRoleAgreementConsents with the role ACTIVE_PARTICIPANT and every agreement it requires, all ACTIVE.
+    step: http/http_request
+    check:
+    - The answer is 2XX.
+  - do: POST /registration/application/{applicationId}/submitRegistration.
+    step: http/http_request
+    check:
+    - The answer is 200.
+  - do: GET /registration/application/{applicationId}/status.
+    step: http/http_request
+    check:
+    - The status is SUBMITTED.
+  - &id003
+    do: Get a token as the operator, with operator_client_id and operator_client_secret.
+    step: security/oauth2/client_credentials
+    check:
+    - An access token is returned.
+  - do: GET /administration/registration/applications/{applicationId}/checklistDetails.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - The registration verification step is TO_DO.
+  - do: POST /administration/registration/applications/{applicationId}/approve.
+    step: http/http_request
+    check:
+    - The answer is 2XX.
+  - do: GET /administration/registration/applicationsWithStatus until the application is CONFIRMED, at most 10 minutes.
+    step: flow/retry
+    check:
+    - The status is CONFIRMED.
+  - do: GET /administration/registration/applications/{applicationId}/checklistDetails.
+    step: http/http_request
+    check:
+    - The BPN, identity wallet and membership steps are DONE.
+    - The company's BPN is set.
+- file: submit_without_consents_is_refused.yaml
+  id: submit-without-consents-is-refused
+  name: An application without the required consents cannot be submitted
+  kinds:
+  - negative
+  proves: The Portal enforces the agreements before an application reaches the operator.
+  execution:
+  - *id002
+  - do: Enter company details as in the onboarding test, but give no consents.
+    step: http/http_request
+  - do: POST /registration/application/{applicationId}/submitRegistration.
+    step: http/http_request
+    check:
+    - The answer is 4XX.
+  - do: GET /registration/application/{applicationId}/status.
+    step: http/http_request
+    check:
+    - The status is not SUBMITTED.
+- file: declined_application.yaml
+  id: declined-application
+  name: A declined application is closed and the company does not become a member
+  kinds:
+  - negative
+  - journey
+  proves: The operator's decline really stops the onboarding.
+  execution:
+  - *id002
+  - do: Fill in and submit an application as in the onboarding test.
+    step: http/http_request
+    check:
+    - The status is SUBMITTED.
+  - *id003
+  - do: POST /administration/registration/applications/{applicationId}/decline with a reason.
+    step: http/http_request
+    check:
+    - The answer is 2XX.
+  - do: GET /administration/registration/applicationsWithStatus.
+    step: http/http_request
+    check:
+    - The application is DECLINED.
+  - do: GET the checklist details.
+    step: http/http_request
+    check:
+    - No BPN was assigned and no wallet was created.
+- file: technical_user_lifecycle.yaml
+  id: technical-user-lifecycle
+  name: A technical user is created, gets a token, and loses access once deleted
+  kinds:
+  - journey
+  - positive
+  - contract
+  proves: 'Technical users work end to end: the secret the Portal hands out is accepted by the identity provider, and deletion really revokes it.'
+  execution:
+  - &id004
+    do: Get a token with the client credentials.
+    step: security/oauth2/client_credentials
+    check:
+    - An access token is returned.
+  - do: GET /administration/serviceaccount/user/roles.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - At least one role is listed.
+  - do: Mint a name for the technical user.
+    step: util/generate_uuid
+  - do: POST /administration/serviceaccount/owncompany/serviceaccounts with the name, a description, authenticationType SECRET and one role id.
+    step: http/http_request
+    check:
+    - The answer is 2XX.
+    - A clientId and a secret are returned.
+    - The roles are the one sent.
+  - do: Check the answer against the Portal's OpenAPI.
+    step: labs/validate/api_response
+    check:
+    - The body validates against the documented schema.
+  - do: Get a token with the new clientId and secret.
+    step: security/oauth2/client_credentials
+    check:
+    - An access token is returned.
+    - The token answer validates against the jwt_access_token schema.
+  - do: GET /administration/serviceaccount/owncompany/serviceaccounts.
+    step: http/http_request
+    check:
+    - The new technical user is listed with its name.
+  - do: DELETE /administration/serviceaccount/owncompany/serviceaccounts/{serviceAccountId}.
+    step: http/http_request
+    check:
+    - The answer is 2XX.
+  - do: Try to get a token with the same clientId and secret, until it fails, at most 2 minutes.
+    step: flow/retry
+    check:
+    - 'The identity provider answers 401: the secret no longer works.'
+- file: technical_user_with_unknown_role_is_refused.yaml
+  id: technical-user-with-unknown-role-is-refused
+  name: A technical user with a role that does not exist is refused
+  kinds:
+  - negative
+  proves: The Portal only hands out roles the company may assign, and a refused request creates nothing.
+  execution:
+  - *id004
+  - do: POST /administration/serviceaccount/owncompany/serviceaccounts with a fresh name and a role id that is new in every run.
+    step: http/http_request
+    check:
+    - The answer is 4XX.
+  - do: GET /administration/serviceaccount/owncompany/serviceaccounts.
+    step: http/http_request
+    check:
+    - No technical user with that name exists.
+- file: company_wallet_and_did.yaml
+  id: company-wallet-and-did
+  name: The company's wallet and DID, as the Portal shows them, are real and consistent
+  kinds:
+  - positive
+  - contract
+  proves: "The wallet page shows a working identity: the DID resolves and belongs to the company's BPN."
+  execution:
+  - &id005
+    do: Get a token with the client credentials.
+    step: security/oauth2/client_credentials
+    check:
+    - An access token is returned.
+  - do: GET /administration/companydata/decentralidentity/urls.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - A DID and the wallet's URLs are named.
+  - do: Check the answer against the Portal's OpenAPI.
+    step: labs/validate/api_response
+    check:
+    - The body validates against the documented schema.
+  - do: 'Resolve the DID: GET its did.json.'
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - The document's id is that DID.
+    - It has at least one verification method and a credential service endpoint.
+    - 'The document validates against schemas/did_document.json: @context includes https://www.w3.org/ns/did/v1, id is a did:web, every verificationMethod has id, type, controller and a publicKeyJwk, and service has an entry of type CredentialService.'
+  - do: GET /administration/companydata/ownCompanyDetails.
+    step: http/http_request
+    check:
+    - bpn is company_bpnl, the BPN the DID belongs to.
+- file: company_pages_backend.yaml
+  id: company-pages-backend
+  name: The backend reads behind the company pages answer with the company's own data
+  kinds:
+  - positive
+  - contract
+  proves: What the front end shows on the company, roles, users and connector pages comes from consistent backend answers.
+  execution:
+  - *id005
+  - do: GET /administration/companydata/companyRolesAndConsents.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - ACTIVE_PARTICIPANT is among the roles, with its agreements ACTIVE.
+  - do: GET /administration/companydata/companyCertificates.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - The body is a list, possibly empty.
+  - do: GET /administration/user/owncompany/users?page=0&size=10.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - At least one user is listed, and every user has an email and a status.
+  - do: GET /administration/Connectors?page=0&size=10.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - Every connector's host BPN is company_bpnl.
+  - do: GET /administration/serviceaccount/owncompany/serviceaccounts?page=0&size=10.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - Every technical user has a clientId and a status.
+breakItOnPurpose:
+- test: own_company.yaml
+  change: Expect another BPN.
+  expect: The check fails with the real BPN.
+notInScope:
+- 'Registration of a new company: a long flow with manual approvals.'
+- App marketplace and subscriptions.
+- 'Provider and consumer sides: the service exchanges no data in the dataspace, so its tests call its API only.'
+pitfalls:
+- >-
+  The technical user needs the role that reads company data; ask the Portal operator which one.
+- 'Plan more than one session: the Portal is large.'
+sources:
+- label: Portal backend repository
+  url: https://github.com/eclipse-tractusx/portal-backend
