@@ -1,0 +1,42 @@
+meta {
+  name: Publish the offer
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{sutManagementUrl}}/v3/contractdefinitions
+  body: json
+  auth: none
+}
+
+headers {
+  X-Api-Key: {{sutApiKey}}
+}
+
+body:json {
+  {
+    "@context": {
+      "@vocab": "https://w3id.org/edc/v0.0.1/ns/"
+    },
+    "@id": "{{contractDefinitionId}}",
+    "accessPolicyId": "{{accessPolicyId}}",
+    "contractPolicyId": "{{usagePolicyId}}",
+    "assetsSelector": [
+      {
+        "@type": "Criterion",
+        "operandLeft": "https://w3id.org/edc/v0.0.1/ns/id",
+        "operator": "=",
+        "operandRight": "{{assetId}}"
+      }
+    ]
+  }
+}
+
+assert {
+  res.status: in 200,409
+}
+
+docs {
+  Ties the asset to both policies. From now on a partner finds it in your catalog.
+}

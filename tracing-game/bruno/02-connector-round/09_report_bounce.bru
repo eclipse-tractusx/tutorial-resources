@@ -1,0 +1,40 @@
+meta {
+  name: 09_report_bounce
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{edr_endpoint}}?token={{company_token}}
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: {{edr_auth}}
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "trace_token": "{{trace_token}}",
+    "reason": "We do not produce this part."
+  }
+}
+
+docs {
+  The first half of a reject, into your own seat's `reject` offer. Run 01-05
+  against YOURSELF with provider_asset_id `<seat>-reject-asset` first.
+
+  The body is the same as `../01-rest-round/05_report_bounce`; the company token
+  rides the query as ?token= because the data plane drops the header.
+
+  The answer names the sender, the returned item and the bounce_* pair. Copy
+  them into bounce_trace_token, bounce_notification and the bounce_* keys, then
+  run `../03-remote-edc/07_post_reject` — or skip it when sender_company_code is
+  null (a root item stays local).
+}
+
+settings {
+  encodeUrl: true
+}

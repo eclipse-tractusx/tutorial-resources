@@ -1,0 +1,51 @@
+meta {
+  name: 05_report_bounce
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{base_url}}/recall/reject?token={{company_token}}
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{company_token}}
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "trace_token": "{{trace_token}}",
+    "reason": "We do not produce this part."
+  }
+}
+
+docs {
+  The first half of a reject: report the bounce on your own stack, so the backend
+  flips the turn and hands the sender a fresh token.
+
+  trace_token is the item you are rejecting — your current one, or after a
+  not_our_product answer the producer-bound one from that answer's notification.
+
+  The answer names sender_company_code, bounce_url, the bounce_dsp/_did/_asset
+  pair and the returned notification. Copy notification.trace_token into
+  bounce_trace_token, the whole notification object into bounce_notification and
+  the bounce_url/bounce_* fields into their environment keys, then run
+  06_reject_bounce. The URL is absolute and belongs to the sender; it is null
+  only for the round's root. In a local round without bound stacks, 02-local-rest
+  pre-fills the backend's address and the pair stays empty.
+
+  sender_company_code null means the item is the round's root: nobody to bounce
+  to, notification is null, message_id names the bounce already stored in your
+  inbox. Skip 06_reject_bounce and investigate the returned item instead.
+
+  Refusals: 403 foreign_company when the token is not in your inbox, 409
+  superseded when the item was already rejected or investigated, 423 inactive
+  when your stack is not part of the round.
+}
+
+settings {
+  encodeUrl: true
+}

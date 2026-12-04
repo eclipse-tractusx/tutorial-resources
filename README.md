@@ -17,6 +17,7 @@ Tractus-X release.
 | **Minimum Tractus-X Dataspace (MXD)** · ⚠️ deprecated | ★★☆ Intermediate | Deploy your own Tractus-X connectors, or a whole small dataspace, on a local Kubernetes cluster. Follow-up guides cover access policies, file transfers and EDR transfers | [Site](https://eclipse-tractusx.github.io/tutorial-resources/mxd/) · [Source](mxd/README.md) |
 | **Digital Product Passport** · ⚠️ deprecated | ★★☆ Intermediate | Create a passport for your part and read it over the dataspace (Tractus-X Community Days workstream) | [Site](https://eclipse-tractusx.github.io/tutorial-resources/dpp-tutorial/) · [Source](dpp-tutorial/README.md) |
 | **IRS frontend challenge with GenAI** | ★★☆ Intermediate | Build a frontend for the Item Relationship Service with an AI assistant, in three phases | [Site](https://eclipse-tractusx.github.io/tutorial-resources/icc-irs-challenges/) · [Source](icc-irs-challenges/README.md) |
+| **Tracing Game** | ★★☆ Intermediate | Play one company in a supply chain and trace a defective part upstream with your team, over REST or your own Tractus-X connector, with a ready-made Bruno collection (7th Tractus-X Community Days) | [Site](https://eclipse-tractusx.github.io/tutorial-resources/tracing-game/) · [Source](tracing-game/README.md) |
 | **Tractus-X Go Connector Speed Demo** · 🚧 draft | ★★☆ Intermediate | Run a Catena-X dataspace on your laptop with Docker Compose and race the Tractus-X Go connector against Tractus-X EDC, live, in every pairing | [Site](https://eclipse-tractusx.github.io/tutorial-resources/tractusx-go-connector-speed-demo/) · [Source](tractusx-go-connector-speed-demo/README.md) |
 | **Migration guides** | ★★★ Advanced | Move the PostgreSQL and Keycloak of a deployment from the Bitnami Helm charts to the CloudPirates charts | [Site](https://eclipse-tractusx.github.io/tutorial-resources/migration-guides/) · [PostgreSQL](migration-guides/GENERIC_POSTGRESQL_MIGRATION_GUIDE.md) · [Keycloak](migration-guides/GENERIC_BITNAMI_TO_CLOUDPIRATES_KEYCLOAK_MIGRATION_GUIDE.md) |
 
@@ -30,6 +31,7 @@ Tractus-X release.
 | [`dpp-tutorial/`](dpp-tutorial/) | The Digital Product Passport workstream |
 | [`icc-irs-challenges/`](icc-irs-challenges/) | The IRS frontend challenge and its AI assistant |
 | [`migration-guides/`](migration-guides/) | Helm chart migration guides |
+| [`tracing-game/`](tracing-game/) | The Tracing Game player manual and its Bruno collection |
 | [`tractusx-go-connector-speed-demo/`](tractusx-go-connector-speed-demo/) | The Tractus-X Go Connector Speed Demo: tutorial pages, screenshots, and the Docker Compose dataspace with its dashboard |
 | [`pages/`](pages/) | The home page of the website |
 
@@ -43,11 +45,26 @@ whenever `main` changes:
 | `/` | [`pages/index.html`](pages/index.html), with MkDocs ([`pages/mkdocs.yml`](pages/mkdocs.yml)) |
 | `/e2e-testing/` | [`e2e-testing/`](e2e-testing/), with MkDocs |
 | `/policy-playground/` | [`edc-policy-playground/`](edc-policy-playground/), with Angular |
-| `/edc-policy-playground/`, `/mxd/`, `/dpp-tutorial/`, `/icc-irs-challenges/`, `/migration-guides/` | The Markdown in those folders, listed in [`pages/markdown-sites.yml`](pages/markdown-sites.yml) |
+| `/tractusx-go-connector-speed-demo/` and any other folder with a `mkdocs.yml` | That folder, with MkDocs |
+| `/edc-policy-playground/`, `/mxd/`, `/dpp-tutorial/`, `/icc-irs-challenges/`, `/migration-guides/` and any other folder with Markdown | The Markdown in that folder, with its settings from [`pages/markdown-sites.yml`](pages/markdown-sites.yml) |
 
-A tutorial that is only Markdown needs no site setup of its own. Add its folder to
-[`pages/markdown-sites.yml`](pages/markdown-sites.yml) and the workflow builds a site from it
-with the Tractus-X look: its `README.md` is the home page (a contents page is made when there
+The tutorials are found, not listed: every top-level folder is one, apart from those under
+`exclude:` in [`pages/markdown-sites.yml`](pages/markdown-sites.yml)
+([`site_folders.py`](.github/scripts/site_folders.py)). So a new tutorial folder is on the
+website, and in its pull request's preview, without changing a workflow.
+
+Every pull request that changes the website, from a branch of this repository or from a fork,
+gets a preview at `https://eclipse-tractusx.github.io/tutorial-resources/pr-preview/<number>/`,
+linked in a comment. [`pages-preview.yml`](.github/workflows/pages-preview.yml) builds it with the
+pull request's code and a read-only token;
+[`pages-preview-publish.yml`](.github/workflows/pages-preview-publish.yml) then publishes it
+from `main`, without running anything from the pull request. Add the `no-preview` label to a
+pull request to take its preview down.
+
+A tutorial that is only Markdown needs no site setup of its own: the workflow builds a site
+from its folder with the Tractus-X look. An entry in
+[`pages/markdown-sites.yml`](pages/markdown-sites.yml) is optional and sets its title and the
+rest; without one, the title is the first heading of its `README.md`. its `README.md` is the home page (a contents page is made when there
 is none), the other Markdown files and pictures become pages, and links to anything else (a
 Postman collection, Terraform, test data) open the file on GitHub. `deprecated: true` puts a
 note on every page; `app:` gives the home page a "Try the app" button for a web app built
@@ -98,10 +115,11 @@ python .github/scripts/build_markdown_sites.py --out _site
    its own `mkdocs.yml`. The card and the tutorial's About panel both show them. Give it
    version 1.0 and add it to [Versions](#versions). Set its [level](#levels) in `data-level`
    and on the card.
-4. If it is only Markdown, add its folder to
-   [`pages/markdown-sites.yml`](pages/markdown-sites.yml) and point the card to `<folder>/`. If it
-   has a site or a web app of its own, build it into its own folder of `_site` in
-   [`pages.yml`](.github/workflows/pages.yml) and point the card there. A MkDocs site starts its
+4. If it is only Markdown, it is published at `<folder>/` as it is; give it an entry in
+   [`pages/markdown-sites.yml`](pages/markdown-sites.yml) for its title, version and authors,
+   and point the card to `<folder>/`. If it has a MkDocs site, its `mkdocs.yml` is built as it
+   is. A web app of its own is built into its own folder of `_site` in
+   [`build_site.sh`](.github/scripts/build_site.sh); point the card there. A MkDocs site starts its
    `mkdocs.yml` with `INHERIT: ../pages/theme/mkdocs-base.yml`, so it gets the same header.
 
 ## Levels
@@ -132,6 +150,7 @@ the tutorial is rebuilt. Change it on the tutorial's card in
 | IRS frontend challenge with GenAI | 1.0 | 1.0 (Dec 2024): the Community Days challenge, with fixes since |
 | Migration guides | 1.2 | 1.0 (Jan 2026): PostgreSQL guide · 1.1 (Feb 2026): Keycloak guide · 1.2 (Apr 2026): PostgreSQL guide reworked |
 | Minimum Tractus-X Dataspace (MXD) | 2.2 | 1.0 (Aug 2023): first published · 2.0 (Nov 2024): IdentityHub and STS replace MIW and Keycloak · 2.1 (Jan 2025): IdentityHub upgrade · 2.2 (Mar 2025): DCP issuance, Tractus-X EDC 0.9 |
+| Tracing Game | 1.0 | 1.0 (Dec 2026): the 7th Tractus-X Community Days game |
 | Tractus-X Go Connector Speed Demo | 0.1 | 0.1 (Dec 2026): draft |
 | Digital Product Passport | 1.0 | 1.0 (Dec 2024): the Community Days workstream |
 

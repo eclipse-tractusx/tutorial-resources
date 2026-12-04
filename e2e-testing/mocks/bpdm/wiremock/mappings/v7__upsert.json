@@ -1,0 +1,45 @@
+{
+  "name": "v7 upsert",
+  "priority": 5,
+  "request": {
+    "method": "PUT",
+    "urlPath": "/mock/bpdm/gate/v7/input/business-partners",
+    "headers": {
+      "Authorization": {
+        "matches": "Bearer .+"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "transformers": [
+      "response-template"
+    ],
+    "jsonBody": [
+      {
+        "additionalSites": [],
+        "address": {},
+        "createdAt": "2026-12-03T00:00:00Z",
+        "externalId": "{{jsonPath request.body '$[0].externalId'}}",
+        "identifiers": [],
+        "isOwnCompanyData": false,
+        "legalEntity": {
+          "legalName": "E2E Supplier GmbH"
+        },
+        "nameParts": [
+          "E2E Supplier GmbH"
+        ],
+        "roles": [],
+        "scriptVariants": [],
+        "site": {},
+        "states": [],
+        "updatedAt": "2026-12-03T00:00:00Z"
+      }
+    ]
+  },
+  "scenarioName": "bp",
+  "newScenarioState": "Uploaded"
+}

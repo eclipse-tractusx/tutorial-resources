@@ -30,8 +30,21 @@
       "type": "string",
       "format": "uri"
     },
+    "dtrAuthUrl": {
+      "description": "Keycloak a shared registry sandbox signs in with, without '/realms/…', e.g. https://auth.example.org. Printed in box C of every team whose side has a registry and states no sign-in of its own; a team enters it as 'Auth server URL' when it registers the registry.",
+      "type": "string",
+      "format": "uri"
+    },
+    "dtrRealm": {
+      "description": "Keycloak realm of that client, e.g. dtr-sandbox. Printed in box C like dtrAuthUrl.",
+      "type": "string"
+    },
+    "dtrClientId": {
+      "description": "Client ID of that Keycloak client, e.g. dtr-sandbox. Printed in box C like dtrAuthUrl.",
+      "type": "string"
+    },
     "dtrClientSecret": {
-      "description": "Client secret of the registry sandbox's Keycloak client dtr-sandbox (cluster Secret dtr-sandbox, key client-secret). Goes into the teams' Bruno environments only.",
+      "description": "Client secret of that Keycloak client (for the Community Days sandbox: cluster Secret dtr-sandbox, key client-secret). Printed in box C like dtrAuthUrl, and put into the teams' Bruno environments.",
       "type": "string"
     },
     "tutorialUrl": {
@@ -105,6 +118,10 @@
           "description": "API key of the Management API.",
           "type": "string"
         },
+        "brunoApiKey": {
+          "description": "The Management API key for the team's Bruno environment, when apiKey holds what the sheet prints instead of the key (for example \"Registered in the Test Suite for you\"). Never printed.",
+          "type": "string"
+        },
         "dspUrl": {
           "description": "Address at which a partner reaches the connector (DSP).",
           "type": "string",
@@ -122,6 +139,23 @@
           "description": "Digital Twin Registry of this side.",
           "type": "string",
           "format": "uri"
+        },
+        "dtrAuthUrl": {
+          "description": "Keycloak this side's registry signs in with, without '/realms/…'. Leave out to use the inventory's dtrAuthUrl.",
+          "type": "string",
+          "format": "uri"
+        },
+        "dtrRealm": {
+          "description": "Keycloak realm for this side's registry. Leave out to use the inventory's dtrRealm.",
+          "type": "string"
+        },
+        "dtrClientId": {
+          "description": "Client ID for this side's registry. Leave out to use the inventory's dtrClientId.",
+          "type": "string"
+        },
+        "dtrClientSecret": {
+          "description": "Client secret for this side's registry. Leave out to use the inventory's dtrClientSecret.",
+          "type": "string"
         },
         "dtrInternalUrl": {
           "description": "The registry's API as this side's connector reaches it.",

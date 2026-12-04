@@ -1,0 +1,19 @@
+{
+  "name": "token",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/mock/sldt-discovery-finder/auth/realms/CX-Central/protocol/openid-connect/token"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "access_token": "eyJhbGciOiJub25lIn0.eyJzdWIiOiJlMmUifQ.",
+      "token_type": "Bearer",
+      "expires_in": 300
+    }
+  }
+}

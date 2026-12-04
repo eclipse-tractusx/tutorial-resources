@@ -1,0 +1,23 @@
+{
+  "name": "v7 relation sharing states",
+  "priority": 6,
+  "request": {
+    "method": "GET",
+    "urlPath": "/mock/bpdm/gate/v7/relations/sharing-state",
+    "headers": {
+      "Authorization": {
+        "matches": "Bearer .+"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "transformers": [
+      "response-template"
+    ],
+    "jsonBody": {}
+  }
+}

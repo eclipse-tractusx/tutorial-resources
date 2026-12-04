@@ -1,0 +1,26 @@
+{
+  "name": "v7 stats stages",
+  "priority": 6,
+  "request": {
+    "method": "GET",
+    "urlPath": "/mock/bpdm/gate/v7/stats/stages",
+    "headers": {
+      "Authorization": {
+        "matches": "Bearer .+"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "transformers": [
+      "response-template"
+    ],
+    "jsonBody": {
+      "inputTotal": 0,
+      "outputTotal": 0
+    }
+  }
+}

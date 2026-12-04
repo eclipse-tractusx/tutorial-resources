@@ -1,0 +1,42 @@
+{
+  "name": "v7 sharing state (SharedRenamed)",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/mock/bpdm/gate/v7/business-partners/sharing-state",
+    "headers": {
+      "Authorization": {
+        "matches": "Bearer .+"
+      }
+    },
+    "queryParameters": {
+      "externalIds": {
+        "matches": ".+"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "transformers": [
+      "response-template"
+    ],
+    "jsonBody": {
+      "totalElements": 1,
+      "totalPages": 1,
+      "page": 0,
+      "contentSize": 1,
+      "content": [
+        {
+          "externalId": "{{request.query.externalIds}}",
+          "sharingStateType": "Success",
+          "updatedAt": "2026-12-03T00:00:00Z"
+        }
+      ]
+    }
+  },
+  "scenarioName": "bp",
+  "requiredScenarioState": "SharedRenamed"
+}

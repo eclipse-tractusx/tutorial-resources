@@ -1,0 +1,35 @@
+meta {
+  name: 06_read_own_inbox
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{edr_endpoint}}?token={{company_token}}
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: {{edr_auth}}
+}
+
+docs {
+  Your own list, pulled over your own connector. Run 01-05 first with the
+  provider pointed at YOURSELF: provider_dsp is your own DSP address,
+  provider_did your own DID, provider_asset_id your `<seat>-inbox-asset`. Both
+  values come from your seat record; the plate will carry them. Copy
+  `endpoint` and `authorization` from 05 into edr_endpoint/edr_auth.
+
+  The data plane drops the Authorization header, so the company token rides the
+  query as `?token=` — this request already appends the one in your
+  environment. The endpoint is the route root; no `/inbox` goes on it.
+
+  Copy the id of the `current` entry into message_id. A missing token answers
+  500 with an empty errors list, a wrong one too — the seat's 401/403 stops at
+  the data plane.
+}
+
+settings {
+  encodeUrl: true
+}

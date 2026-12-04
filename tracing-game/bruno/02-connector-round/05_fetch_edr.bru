@@ -1,0 +1,31 @@
+meta {
+  name: 05_fetch_edr
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{mgmt_url}}/management/v3/edrs/{{transfer_id}}/dataaddress
+  body: none
+  auth: none
+}
+
+headers {
+  X-Api-Key: {{mgmt_api_key}}
+}
+
+docs {
+  Poll this until it answers 200 — the transfer must be STARTED first; before
+  that the store answers 404. The body is the DataAddress: copy `endpoint` into
+  edr_endpoint and `authorization` into edr_auth; every call request (06-12)
+  sends edr_auth as its Authorization header. The endpoint is the data-plane
+  root of the asset you contracted and already routes by the token; do not
+  append the asset path.
+
+  Headless, the CLI's JSON reporter masks the key to `********`; read the real
+  authorization in the GUI response pane or with a direct `curl` to this path.
+}
+
+settings {
+  encodeUrl: true
+}

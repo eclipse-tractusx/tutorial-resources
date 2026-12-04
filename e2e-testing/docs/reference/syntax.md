@@ -78,6 +78,85 @@ IDE's toolbox.
     value: { type: string }
 ```
 
+A value that is a secret, such as a client secret, is an `input` with `secret: true` beside
+`uses:`. It is read like any other value and shown as `***` in every record of the run. See
+[A product behind a sign-in](#a-product-behind-a-sign-in).
+
+## A product behind a sign-in
+
+Many products answer only a caller with a token from their identity provider (Keycloak in
+Tractus-X): BPDM, the Discovery Finder, the Portal and others. The test signs in itself, with
+a client the product's operator gives you. The client's details are **input variables**, never
+values in a file, and the secret is marked `secret: true`:
+
+```yaml
+# index.yaml, under env.variables
+- id: token_url
+  uses: variable/type/string
+  name: Token endpoint of the product's identity provider
+  description: >
+    For Keycloak, e.g.
+    https://auth.example.org/realms/CX-Central/protocol/openid-connect/token.
+  with: { source: input, scope: sut }
+  returns: { value: { type: string } }
+
+- id: client_id
+  uses: variable/type/string
+  name: Client ID the test signs in with
+  with: { source: input, scope: sut }
+  returns: { value: { type: string } }
+
+- id: client_secret
+  uses: variable/type/string
+  name: Client secret the test signs in with
+  secret: true                  # shown as *** in every record of the run
+  with: { source: input, scope: sut }
+  returns: { value: { type: string } }
+```
+
+The test gets a token first and sends it with each call:
+
+```yaml
+execution:
+  - id: get_token
+    uses: security/oauth2/client_credentials
+    name: Sign in as the test's client
+    with:
+      token_url: "${{ env.token_url }}"
+      client_id: "${{ env.client_id }}"
+      client_secret: "${{ env.client_secret }}"
+    returns:
+      access_token: { type: string }
+    validate:
+      - uses: validate/assert
+        with: { input: access_token, operator: not_empty }
+
+  - id: call_product
+    uses: http/http_request
+    name: Call the product with the token
+    with:
+      method: GET
+      url: "${{ env.product_url }}/api/v1/things"
+      headers:
+        Authorization: "Bearer ${{ execution.get_token.access_token }}"
+    returns:
+      status_code: { type: integer }
+    validate:
+      - uses: validate/assert
+        with: { input: status_code, operator: equals, value: 200 }
+```
+
+The same call **without** the `headers` and with `value: 401` is a good negative test: the
+product refuses a caller that did not sign in.
+
+- **Where the values come from.** In the IDE they are asked for in the **Variables** step of
+  **Run**. In the workflow, put them in the file you pass as `config` (`variables:`), and keep
+  the secret out of Git: write that file in a step before the run, from a repository secret.
+- **A registry is different.** In the IDE, the Digital Twin Registry steps sign in on their
+  own, with the OAuth2 client the registry is registered with (chapter 6). Do not fetch a token for them.
+- **Any id that looks like a credential** (`…secret`, `…password`, `…token`, `…api_key`) is
+  masked even without `secret: true`. Write the flag anyway, so a reader sees it.
+
 ## Checks
 
 | `uses` | Checks |

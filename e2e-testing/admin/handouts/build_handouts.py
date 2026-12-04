@@ -83,9 +83,18 @@ SIDE_FIELDS = [
     ("Participant ID", "participantId"),
     ("BPN", "bpn"),
     ("Digital Twin Registry", "dtrUrl"),
+    ("Registry auth server URL", "dtrAuthUrl"),
+    ("Registry realm", "dtrRealm"),
+    ("Registry client ID", "dtrClientId"),
+    ("Registry client secret", "dtrClientSecret"),
     ("Registry, as the connector reaches it", "dtrInternalUrl"),
     ("Product, as the connector reaches it", "productInternalUrl"),
 ]
+
+# The mocks' Bruno collections, as the teams open them.
+BRUNO_BASE = "https://github.com/eclipse-tractusx/tutorial-resources/tree/main/e2e-testing/mocks"
+# The Starter Kit configurator: the developer toolbox's workflow and bundle for a product.
+TOOLBOX_CONFIGURATOR = "https://eclipse-tractusx.github.io/tractusx-starter-kit/#/configure?target=toolbox&app="
 
 BROWSERS = [
     "google-chrome",
@@ -125,12 +134,34 @@ def load_spec(product_id: str) -> dict | None:
     return yaml.safe_load(path.read_text(encoding="utf-8")) if path.is_file() else None
 
 
+#: Sign-in of a registry that needs one, as an inventory may state it once for every team.
+REGISTRY_SIGN_IN = ("dtrAuthUrl", "dtrRealm", "dtrClientId", "dtrClientSecret")
+
+
+def with_registry_sign_in(inventory: dict, side: dict) -> dict:
+    """The side, with the registry's sign-in filled in from the inventory where the side has none.
+
+    A shared sandbox has one Keycloak client for every team, so the inventory states it once;
+    a team with a registry of its own states its client on its side. A side without a registry
+    gets no sign-in: there is nothing to sign in to.
+    """
+    if "dtrUrl" not in side:
+        return side
+    return {**{key: inventory[key] for key in REGISTRY_SIGN_IN if inventory.get(key)}, **side}
+
+
+def mock_meta(product_id: str) -> dict:
+    """A product's mocks/<product>/mock.json, or nothing for a product without a mock."""
+    meta = MOCKS / product_id / "mock.json"
+    return json.loads(meta.read_text(encoding="utf-8")) if meta.is_file() else {}
+
+
 def mock_url(base: str | None, product_id: str) -> str:
     """The address of a product's mock: the mocks host plus the base path in its mock.json."""
-    meta = MOCKS / product_id / "mock.json"
-    if not base or not meta.is_file():
+    meta = mock_meta(product_id)
+    if not base or not meta:
         return ""
-    return base.rstrip("/") + json.loads(meta.read_text(encoding="utf-8"))["basePath"]
+    return base.rstrip("/") + meta["basePath"]
 
 
 def bruno_environment(inventory: dict, team: dict, product_id: str) -> str:
@@ -150,17 +181,26 @@ def bruno_environment(inventory: dict, team: dict, product_id: str) -> str:
     known = {
         "mocksHost": inventory.get("mocksUrl", "").rstrip("/"),
         "sutManagementUrl": sut.get("managementUrl"),
-        "sutApiKey": sut.get("apiKey"),
+        # The sheet may print a note instead of the key; the Bruno file needs the key itself.
+        "sutApiKey": sut.get("brunoApiKey") or sut.get("apiKey"),
         "ownerBpnl": sut.get("bpn"),
         "holderBpnl": sut.get("bpn"),
         "participantBpnl": sut.get("bpn"),
         "companyBpnl": sut.get("bpn"),
-        "dtrUrl": sut.get("dtrInternalUrl"),
+        # Bruno runs on the team's laptop: the registry's public address, never the in-cluster one.
+        "dtrUrl": sut.get("dtrUrl") or sut.get("dtrInternalUrl"),
         "testlabDspUrl": engine.get("dspUrl"),
         "testlabBpnl": engine.get("bpn"),
+        "testlabDid": engine.get("participantId"),
+        "sutDid": sut.get("participantId"),
+        "productInternalUrl": sut.get("productInternalUrl"),
         "partnerBpnl": engine.get("bpn"),
-        "dtrClientSecret": inventory.get("dtrClientSecret"),
+        "dtrClientSecret": sut.get("dtrClientSecret") or inventory.get("dtrClientSecret"),
     }
+    # The mock's own API key: the mock refuses only a call without one, so the value is fixed.
+    api_key = mock_meta(product_id).get("apiKey")
+    if api_key:
+        known[api_key["bruno"]] = api_key["value"]
     for key in [*values, *secrets]:
         if known.get(key):
             values[key] = known[key]
@@ -175,16 +215,55 @@ def one_line(text: str) -> str:
 
 
 def qr_svg(text: str) -> str:
+    """The QR code as an SVG that scales to the box the page gives it, linked to its address.
+
+    omitsize gives the SVG a viewBox instead of a fixed width and height: with a fixed
+    size the CSS box cut the code off instead of scaling it, and it did not scan.
+    """
     buffer = io.BytesIO()
-    segno.make(text, error="m").save(buffer, kind="svg", xmldecl=False, svgns=True, border=0, scale=4)
-    return buffer.getvalue().decode("utf-8")
+    segno.make(text, error="m").save(buffer, kind="svg", xmldecl=False, svgns=True, border=2, scale=4, omitsize=True)
+    return f'<a href="{html.escape(text)}">{buffer.getvalue().decode("utf-8")}</a>'
+
+
+def link(value: str, label: str | None = None) -> str:
+    """A web address as a link the PDF keeps; anything else as plain text."""
+    text = html.escape(value)
+    shown = html.escape(label) if label else text
+    return f'<a href="{text}">{shown}</a>' if value.startswith("https://") else text
 
 
 def rows(side: dict) -> str:
     return "".join(
-        f"<dt>{html.escape(label)}</dt><dd>{html.escape(str(side[key]))}</dd>"
+        f"<dt>{html.escape(label)}</dt><dd>{link(str(side[key]))}</dd>"
         for label, key in SIDE_FIELDS
         if key in side
+    )
+
+
+def mock_section(mock: str, product_id: str, team_id: str) -> str:
+    """The box for a team whose product runs against its mock: where the mock is and how the
+    team drives it. Empty for a product that runs for real."""
+    if not mock:
+        return ""
+    collection = f"{BRUNO_BASE}/{product_id}/bruno"
+    api_key = mock_meta(product_id).get("apiKey")
+    key_rows = (
+        f"<dt>Product API key</dt><dd>{html.escape(api_key['value'])}</dd>"
+        f"<dt>Enter it as</dt><dd class=\"text\">Variable <code>{html.escape(api_key['variable'])}</code>, "
+        f"sent as header <code>{html.escape(api_key['header'])}</code>. The mock accepts any value, "
+        "and refuses a call without one.</dd>"
+        if api_key
+        else ""
+    )
+    return (
+        '<section class="wide mock"><h2><span>M</span>Your product\'s mock '
+        "<small>· the product your test talks to in this workshop</small></h2><dl>"
+        f"<dt>Address</dt><dd>{link(mock)}</dd>"
+        f"{key_rows}"
+        f"<dt>Bruno collection</dt><dd>{link(collection)}</dd>"
+        f"<dt>Bruno environment</dt><dd class=\"text\"><code>{html.escape(team_id)}.bruno-workshop.bru</code>, "
+        "from the desk. It holds keys: never commit it.</dd>"
+        "</dl></section>"
     )
 
 
@@ -243,7 +322,8 @@ def main() -> None:
 
     for entry in assignments["assignments"]:
         product = products[entry["productId"]]
-        team = inventory["teams"][entry["team"]]
+        listed = inventory["teams"][entry["team"]]
+        team = {**listed, "sut": with_registry_sign_in(inventory, listed["sut"])}
         spec = load_spec(product["id"])
         spec_url = inventory["tutorialUrl"].rstrip("/") + f"/specs/{product['id']}/" if spec else ""
         goal = entry.get("scenario") or (one_line(spec["inOneSentence"]) if spec else product["scenario"])
@@ -251,8 +331,7 @@ def main() -> None:
         runs = (
             "Yes: run it in the IDE against the workshop's connector and registry"
             if product["fitsWorkshop"]
-            else f"Yes, against the product's mock at {mock} (Bruno collection: mocks/{product['id']}/bruno); "
-            "later in the developer toolbox with the real product"
+            else "Yes, against the product's mock (box M); later in the developer toolbox with the real product"
             if mock
             else "Build and compile it here; run it where the product is deployed"
         )
@@ -264,19 +343,23 @@ def main() -> None:
                 event=html.escape(assignments["event"]),
                 product_name=html.escape(product["name"]),
                 product_description=html.escape(product["description"]),
-                product_repository=html.escape(product["repository"]),
+                product_repository=link(product["repository"]),
                 scenario=html.escape(goal),
-                spec_url=html.escape(spec_url or "no spec yet: see the product catalog"),
+                spec_url=link(spec_url or "no spec yet: see the product catalog"),
                 spec_status=html.escape(f"{spec['status'].capitalize()}, spec {spec['specVersion']}" if spec else "none"),
                 spec_qr=qr_svg(spec_url) if spec else "",
                 runs_here=html.escape(runs),
                 needs=html.escape(toolbox_needs(spec, product)),
-                ide_url=html.escape(inventory["ideUrl"]),
-                hello_url=html.escape(inventory.get("helloUrl") or "see chapter 3 of the tutorial"),
-                tutorial_url=html.escape(inventory["tutorialUrl"]),
+                ide_url=link(inventory["ideUrl"]),
+                hello_url=link(inventory.get("helloUrl") or "see chapter 3 of the tutorial"),
+                tutorial_url=link(inventory["tutorialUrl"]),
+                toolbox=link(TOOLBOX_CONFIGURATOR + product["id"], f"Starter Kit configurator, {product['id']} selected")
+                + " · "
+                + link(inventory["tutorialUrl"].rstrip("/") + "/reference/toolbox/", "how the toolbox works"),
                 username=html.escape(team["account"]["username"]),
                 password=html.escape(team["account"].get("password") or "handed out at the desk"),
                 sut_rows=rows(team["sut"]),
+                mock_section=mock_section(mock, product["id"], entry["team"]),
                 engine_rows=rows(team["engine"]),
                 help=html.escape(inventory["help"]),
                 qr_svg=code,
@@ -284,7 +367,7 @@ def main() -> None:
             encoding="utf-8",
         )
         environment = bruno_environment(inventory, team, product["id"])
-        if environment and not product["fitsWorkshop"]:
+        if environment:
             (args.out / f"{entry['team']}.bruno-workshop.bru").write_text(environment, encoding="utf-8")
         if browser:
             print_pdf(browser, page, args.out / f"{entry['team']}.pdf")

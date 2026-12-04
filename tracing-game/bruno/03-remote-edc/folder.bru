@@ -1,0 +1,28 @@
+meta {
+  name: 03-remote-edc
+  seq: 3
+}
+
+auth {
+  mode: inherit
+}
+
+docs {
+  Provisional. The two deliveries, to the other company's connector: the forward
+  into its `recall` and a bounce back into its `reject`. Everything on your own
+  seat stays in `../02-connector-round/`.
+
+  Which peer:
+  - forward: peer_dsp = next_recall_dsp, peer_did = next_recall_did, peer_asset
+    = next_recall_asset, from your investigate answer
+  - bounce: peer_dsp = bounce_dsp, peer_did = bounce_did, peer_asset =
+    bounce_asset, from your report answer
+
+  Then 01-05 with those, 06 to forward or 07 to bounce. Both delivery routes are
+  tokenless — no `?token=` on the post. The body of 06 is the notification of
+  the answer; the body of 07 is the report answer, whole.
+
+  Select the `03-edc` environment. Read `../../endpoints/edc-walk.md` first.
+
+  Environment: 03-edc
+}

@@ -1,0 +1,41 @@
+meta {
+  name: 10_admit
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{edr_endpoint}}?token={{company_token}}
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: {{edr_auth}}
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "company_code": "{{company_code}}",
+    "component_code": "{{component_code}}",
+    "admit_code": "{{admit_code}}"
+  }
+}
+
+docs {
+  The admit, into your own seat's `admit` offer. Run 01-05 against YOURSELF
+  with provider_asset_id `<seat>-admit-asset` first. component_code is the part
+  you investigated, admit_code is from the `our_fault` answer.
+
+  The body is the same as `../01-rest-round/07_admit_fault`; the seat relays it
+  to the game backend with your company token and its connector key.
+
+  A refusal shows as `500` with the game backend's status in `errors` (403
+  admission_denied, 409 not_running, 410 game_over). admission_denied costs
+  clock only: re-read the answer and post its exact part and code again.
+}
+
+settings {
+  encodeUrl: true
+}

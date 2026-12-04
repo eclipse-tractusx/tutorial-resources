@@ -1,0 +1,37 @@
+meta {
+  name: Check: the contract is agreed
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{sutManagementUrl}}/v3/contractnegotiations/{{negotiationId}}
+  body: none
+  auth: none
+}
+
+headers {
+  X-Api-Key: {{sutApiKey}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:post-response {
+  bru.setVar("agreementId", res.getBody()["contractAgreementId"]);
+}
+
+tests {
+  test("the negotiation is FINALIZED", function () {
+    const body = res.getBody();
+    expect(body.state, body.errorDetail || "").to.equal("FINALIZED");
+  });
+}
+
+docs {
+  Run it again while the state is REQUESTED, AGREED or VERIFIED: a negotiation takes a few seconds.
+
+  TERMINATED means the provider refused. errorDetail says why: most often the policy did not match
+  the offer, or the counter-party was named by its BPN instead of its DID.
+}

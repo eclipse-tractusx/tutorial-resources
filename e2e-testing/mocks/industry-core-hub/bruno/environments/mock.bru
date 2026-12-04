@@ -1,15 +1,19 @@
 vars {
   mockAdmin: http://localhost:8089/__admin
-  sutManagementUrl: http://dataconsumer-1-controlplane.local/management
-  sutApiKey: workshop
-  dtrUrl: http://dataprovider-dtr.local/api/v3
-  testlabDspUrl: http://dataprovider-controlplane.local/api/v1/dsp
-  testlabBpnl: BPNL000000000002
-  ownerBpnl: BPNL000000000001
-  partnerBpnl: BPNL000000000002
+  sutManagementUrl: http://dataconsumer-1-controlplane.tx.test/management
+  sutApiKey: TEST1
+  dtrUrl: http://dataprovider-dtr.tx.test/api/v3
+  testlabDspUrl: http://dataprovider-controlplane.tx.test/api/v1/dsp/2025-1
+  testlabDid: did:web:ssi-dim-wallet-stub.tx.test:BPNL00000003AYRE
+  testlabBpnl: BPNL00000003AYRE
+  ownerBpnl: BPNL00000003AZQP
+  partnerBpnl: BPNL00000003AYRE
   partId: E2E-SAMPLE-1
   mockAssetId: e2e-partner-twin
+  dtrAssetId: e2e-registry
+  dtrSecretAlias: e2e-registry-client-secret
   dtrTokenUrl: http://localhost:8089/mock/token
   dtrClientId: dtr-sandbox
   dtrClientSecret: mock
+  baseUrl: http://localhost:8089/mock/industry-core-hub/v1
 }

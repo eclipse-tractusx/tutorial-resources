@@ -103,12 +103,13 @@
         content.style.zoom = String(next);
       }
       scale = next;
+      // Zoomed, the frame becomes a scroll box (see tractusx.css): set it first.
+      figure.classList.toggle("tx-diagram--zoomed", scale > 1);
       viewport.scrollLeft = x * scale - ax;
       viewport.scrollTop = y * scale - ay;
       level.textContent = Math.round(scale * 100) + "%";
       zoomOut.disabled = scale <= STEPS[0];
       zoomIn.disabled = scale >= STEPS[STEPS.length - 1];
-      figure.classList.toggle("tx-diagram--zoomed", scale > 1);
     }
 
     function step(direction, anchorX, anchorY) {

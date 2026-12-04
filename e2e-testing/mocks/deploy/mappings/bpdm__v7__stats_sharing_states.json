@@ -1,0 +1,29 @@
+{
+  "name": "v7 stats sharing states",
+  "priority": 6,
+  "request": {
+    "method": "GET",
+    "urlPath": "/mock/bpdm/gate/v7/stats/sharing-states",
+    "headers": {
+      "Authorization": {
+        "matches": "Bearer .+"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "transformers": [
+      "response-template"
+    ],
+    "jsonBody": {
+      "errorTotal": 0,
+      "initialTotal": 0,
+      "pendingTotal": 0,
+      "readyTotal": 0,
+      "successTotal": 0
+    }
+  }
+}

@@ -1,0 +1,51 @@
+meta {
+  name: Create the access policy
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{sutManagementUrl}}/v3/policydefinitions
+  body: json
+  auth: none
+}
+
+headers {
+  X-Api-Key: {{sutApiKey}}
+}
+
+body:json {
+  {
+    "@context": {
+      "@vocab": "https://w3id.org/edc/v0.0.1/ns/",
+      "odrl": "http://www.w3.org/ns/odrl/2/"
+    },
+    "@id": "{{dtrAssetId}}-access",
+    "policy": {
+      "@context": "http://www.w3.org/ns/odrl.jsonld",
+      "@type": "Set",
+      "permission": [
+        {
+          "action": { "@id": "https://w3id.org/catenax/2025/9/policy/access" },
+          "constraint": {
+            "and": [
+              {
+                "leftOperand": { "@id": "https://w3id.org/catenax/2025/9/policy/Membership" },
+                "operator": { "@id": "odrl:eq" },
+                "rightOperand": "active"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
+
+assert {
+  res.status: in 200,409
+}
+
+docs {
+  Who may see the registry offer: active Catena-X members. 409: the policy is already there.
+}

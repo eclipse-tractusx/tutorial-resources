@@ -1,0 +1,70 @@
+meta {
+  name: 04_forward_recall
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{base_url}}/recall/forward?token={{company_token}}
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{company_token}}
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "trace_token": "{{next_trace_token}}",
+    "from_company_code": "{{company_code}}",
+    "from_company_name": "{{company_name}}",
+    "recall_url": "{{next_recall_url}}",
+    "recall_dsp": "{{next_recall_dsp}}",
+    "recall_did": "{{next_recall_did}}",
+    "recall_asset": "{{next_recall_asset}}",
+    "reject_url": "{{base_url}}/recall/reject",
+    "reject_dsp": "{{own_reject_dsp}}",
+    "reject_did": "{{own_reject_did}}",
+    "reject_asset": "{{own_reject_asset}}",
+    "component_code": "{{next_component_code}}",
+    "component_name": "{{next_component_name}}",
+    "failure_text": "{{next_failure_text}}"
+  }
+}
+
+docs {
+  After a not_our_fault or not_our_product answer. The whole next_* block comes
+  from the answer's notification — the child, not the part you investigated;
+  after not_our_product it is the part you already hold, for the real producer
+  named in the answer. Post it exactly once.
+
+  The call goes to your **own** stack, which picks the transport: it posts to
+  the receiver in REST mode and negotiates the recall pair in EDC mode. Posting
+  the same body straight to notification.recall_url also works in REST mode,
+  but the stored item then loses the connector pair for the next hop.
+
+  Copy notification.recall_url into next_recall_url and the notification's
+  recall_dsp/recall_did/recall_asset into the matching next_* keys. reject_url
+  is your own — the way back to you — and is built from base_url; its pair is
+  the notification's reject_dsp/reject_did/reject_asset, which the answer
+  already names as your own target (copy them into the own_reject_* keys;
+  empty on a REST-only seat).
+
+  In a handed-out round notification.recall_url is absolute. In the local
+  no-connector round it is null and 02-local-rest pre-fills the game backend's
+  own /recall address.
+
+  Refusals: 409 superseded when this token was already delivered, 423 inactive
+  when the receiver's stack is not part of the round, 502 peer_unreachable when
+  the connector did not negotiate — nothing moved, post the same body again.
+
+  The answer's recall_dsp may arrive bare or already carrying its
+  `/api/v1/dsp/2025-1` suffix; the seat normalises it either way, so paste the
+  value as delivered (player-backend#33).
+}
+
+settings {
+  encodeUrl: true
+}

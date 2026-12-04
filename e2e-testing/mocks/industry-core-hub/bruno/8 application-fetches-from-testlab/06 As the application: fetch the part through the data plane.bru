@@ -1,0 +1,27 @@
+meta {
+  name: As the application: fetch the part through the data plane
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{edrEndpoint}}/parts/42
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: {{edrToken}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  The call the hub makes with the token: GET /parts/42 through TestLab's data plane. Your TCK's
+  mock/wait/dataplane/http_request step sees it arrive, and its check on the body is yours to
+  compare with what you see here.
+
+  The token goes into Authorization as it is, without "Bearer".
+}

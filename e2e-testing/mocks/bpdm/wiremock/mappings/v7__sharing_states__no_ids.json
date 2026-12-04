@@ -1,0 +1,29 @@
+{
+  "name": "v7 sharing states (no ids)",
+  "priority": 7,
+  "request": {
+    "method": "GET",
+    "urlPath": "/mock/bpdm/gate/v7/business-partners/sharing-state",
+    "headers": {
+      "Authorization": {
+        "matches": "Bearer .+"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "transformers": [
+      "response-template"
+    ],
+    "jsonBody": {
+      "totalElements": 0,
+      "totalPages": 0,
+      "page": 0,
+      "contentSize": 0,
+      "content": []
+    }
+  }
+}

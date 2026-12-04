@@ -1,0 +1,33 @@
+meta {
+  name: 02-connector-round
+  seq: 2
+}
+
+auth {
+  mode: inherit
+}
+
+docs {
+  Provisional. Your own seat over its connector, against an EDC management API
+  v3. Every call here is your own action; the two deliveries live in
+  `../03-remote-edc/`.
+
+  Every call has the same preamble: run 01-05 with `provider_dsp`/`provider_did`
+  from the `Your DSP` and `Your DID` lines of your plate, and
+  `provider_asset_id` set to the call's own asset:
+
+  06 open inbox    <seat>-inbox-asset
+  07 read message  <seat>-inbox-asset
+  08 investigate   <seat>-investigate-asset
+  09 report bounce <seat>-reject-asset
+  10 admit         <seat>-admit-asset
+
+  Then run the call on that EDR with `?token=` appended. Fill `mgmt_url` and
+  `mgmt_api_key` from the `Your connector` and `Management key` lines; mgmt_url
+  is the base, the requests add /management/v3.
+
+  Select the `03-edc` environment for this folder. Read
+  `../../endpoints/edc-walk.md` first.
+
+  Environment: 03-edc
+}

@@ -23,14 +23,15 @@
 #
 #   /                     the home page that lists the tutorials (pages/)
 #   /e2e-testing/         the E2E testing tutorial (MkDocs, e2e-testing/)
-#   /<folder>/            each Markdown tutorial in pages/markdown-sites.yml
+#   /<folder>/            every other tutorial folder: its own MkDocs site, or a
+#                         Markdown site (.github/scripts/site_folders.py finds them)
 #   /policy-playground/   the EDC Policy Playground (Angular, edc-policy-playground/)
 #   /pr-preview/<number>/ the preview of each open pull request that changes the
-#                         website (pages-preview.yml, from the pr-previews branch)
+#                         website (pages-preview-publish.yml, from the pr-previews branch)
 #
 # The MkDocs sites share one theme (pages/theme): the same header, footer and
-# About panel everywhere. To publish another tutorial site, build it into its
-# own folder of _site and add a card for it to pages/index.html. Pull requests that change the home
+# About panel everywhere. A new tutorial folder is published as it is; add a
+# card for it to pages/index.html to list it on the home page. Pull requests that change the home
 # page or this workflow build the site without publishing it.
 
 name: GitHub Pages
@@ -41,19 +42,10 @@ on:
       - "pages/**"
       - ".github/scripts/**"
       - ".github/workflows/pages.yml"
+  # Every push to main: a new tutorial is a new folder, which no paths: list
+  # would name (.github/scripts/site_folders.py finds the tutorials).
   push:
     branches: [main]
-    paths:
-      - "pages/**"
-      - "e2e-testing/**"
-      - "edc-policy-playground/**"
-      - "mxd/**"
-      - "dpp-tutorial/**"
-      - "icc-irs-challenges/**"
-      - "migration-guides/**"
-      - "tractusx-go-connector-speed-demo/**"
-      - ".github/scripts/**"
-      - ".github/workflows/pages.yml"
   workflow_dispatch:
 
 permissions:
@@ -96,7 +88,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: .github/scripts/build_site.sh
 
-      # pages-preview.yml keeps one folder per open pull request on the
+      # pages-preview-publish.yml keeps one folder per open pull request on the
       # pr-previews branch and dispatches this workflow on main.
       - name: Pull request previews, at /pr-preview/<number>/
         if: github.event_name != 'pull_request'

@@ -1,0 +1,50 @@
+{
+  "name": "v7 upsert renamed",
+  "priority": 4,
+  "request": {
+    "method": "PUT",
+    "urlPath": "/mock/bpdm/gate/v7/input/business-partners",
+    "headers": {
+      "Authorization": {
+        "matches": "Bearer .+"
+      }
+    },
+    "bodyPatterns": [
+      {
+        "contains": "Renamed"
+      }
+    ]
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "transformers": [
+      "response-template"
+    ],
+    "jsonBody": [
+      {
+        "additionalSites": [],
+        "address": {},
+        "createdAt": "2026-12-03T00:00:00Z",
+        "externalId": "{{jsonPath request.body '$[0].externalId'}}",
+        "identifiers": [],
+        "isOwnCompanyData": false,
+        "legalEntity": {
+          "legalName": "E2E Supplier Renamed GmbH"
+        },
+        "nameParts": [
+          "E2E Supplier Renamed GmbH"
+        ],
+        "roles": [],
+        "scriptVariants": [],
+        "site": {},
+        "states": [],
+        "updatedAt": "2026-12-03T00:00:00Z"
+      }
+    ]
+  },
+  "scenarioName": "bp",
+  "newScenarioState": "Renamed"
+}

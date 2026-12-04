@@ -18,9 +18,11 @@
 #################################################################################
 
 
-"""Builds the Markdown tutorials listed in pages/markdown-sites.yml as sites.
+"""Builds the Markdown tutorials as sites: every tutorial folder site_folders.py
+finds that has no mkdocs.yml of its own, with its settings from
+pages/markdown-sites.yml when it has an entry there.
 
-For each entry: copy the folder's Markdown files and pictures into a staging
+For each one: copy the folder's Markdown files and pictures into a staging
 folder, write a mkdocs.yml that inherits the website's shared theme
 (pages/theme/mkdocs-base.yml: the same header, footer and colours as every
 other page), and build it into <out>/<folder>/. markdown_site_hook.py then fixes the
@@ -38,7 +40,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-import yaml
+from site_folders import markdown_sites
 
 ROOT = Path(__file__).resolve().parents[2]
 PICTURES = {".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp"}
@@ -187,7 +189,7 @@ def main() -> None:
     parser.add_argument("--out", required=True, type=Path, help="the website folder, _site")
     parser.add_argument("--only", help="build this folder only")
     args = parser.parse_args()
-    sites = yaml.safe_load((ROOT / "pages" / "markdown-sites.yml").read_text(encoding="utf-8"))["sites"]
+    sites = markdown_sites()
     with tempfile.TemporaryDirectory() as work:
         for site in sites:
             if not args.only or site["folder"] == args.only:

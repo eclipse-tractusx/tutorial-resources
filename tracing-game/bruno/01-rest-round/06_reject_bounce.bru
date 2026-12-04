@@ -1,0 +1,58 @@
+meta {
+  name: 06_reject_bounce
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{base_url}}/recall/bounce?token={{company_token}}
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{company_token}}
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "trace_token": "{{bounce_trace_token}}",
+    "reason": "We do not produce this part.",
+    "notification": {{bounce_notification}},
+    "bounce_url": "{{bounce_url}}",
+    "bounce_dsp": "{{bounce_dsp}}",
+    "bounce_did": "{{bounce_did}}",
+    "bounce_asset": "{{bounce_asset}}"
+  }
+}
+
+docs {
+  The second half of a reject: hand the returned item to the sender's stack.
+  Everything comes from the answer of 05_report_bounce — bounce_url, the retry
+  token (notification.trace_token), the notification object pasted whole and
+  the bounce_* pair. Do not rebuild the item.
+
+  The call goes to your **own** stack, which picks the transport; the
+  bounce_dsp/bounce_did/bounce_asset fields are the sender's connector
+  coordinates from the report answer. Empty on a REST-only seat. Posting
+  straight to bounce_url also works in REST mode only.
+
+  The bounce lands in the sender's inbox as a bounce message: they read your
+  reason, get the item back and send it to the right company. The turn is
+  theirs again — and to send it on they investigate the returned item again
+  first (its fresh token names them, not a supplier), then forward the new
+  answer.
+
+  Refusals: 409 superseded when this token was already bounced, 423 inactive
+  when the sender's stack is not part of the round, 502 peer_unreachable —
+  nothing moved, post the same body again.
+
+  The answer's bounce_dsp may arrive bare or already carrying its
+  `/api/v1/dsp/2025-1` suffix; the seat normalises it either way, so paste the
+  value as delivered (player-backend#33).
+}
+
+settings {
+  encodeUrl: true
+}
