@@ -19,11 +19,11 @@ every step it takes.
 
 ## Steps
 
-1. Install the [TestLab](../reference/glossary.md#testlab) command line. Your assistant
-   uses it to check its own work:
+1. Check that the [TestLab](../reference/glossary.md#testlab) command line you installed
+   in chapter 2 still answers. Your assistant uses it to check its own work:
 
     ```bash
-    pip install "tractusx-testlab==1.0.0a25"
+    testlab --help
     ```
 
 2. Clone the [fork](../reference/glossary.md#fork-and-pull-request) you made in chapter 4

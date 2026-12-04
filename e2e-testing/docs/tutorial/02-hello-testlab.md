@@ -54,7 +54,9 @@ fallback for a laptop that cannot install TestLab.
 
 === "On your laptop (recommended)"
 
-    1. Install TestLab (Python 3.12 or newer):
+    1. Install TestLab (Python 3.12 or newer). Already done in the
+       [prerequisites](../reference/prepare.md#5-testlab-on-the-command-line), and
+       `testlab --help` answers? Skip this. You install it once for the whole tutorial:
 
         ```bash
         pip install "tractusx-testlab==1.0.0a25"

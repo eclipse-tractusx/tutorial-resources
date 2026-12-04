@@ -55,10 +55,12 @@ No model at all? Sit with a team that has one. You can also write the YAML by ha
 [template](https://github.com/eclipse-tractusx/tutorial-resources/tree/main/e2e-testing/template)
 and the [worked example](worked-example.md) show how.
 
-## 5 · Optional: the command line
+## 5 · TestLab on the command line
 
-You do not need it in the workshop. The IDE compiles and runs for you, and GitHub Actions
-does the same in CI. If you like a terminal, with Python 3.12 or newer:
+Step 1, the Hello World, runs on your laptop with TestLab on the command line: the same
+tool that runs your test in GitHub Actions in step 3. Install it once, with Python 3.12 or
+newer, and every later chapter uses the same install. One laptop per team is enough; a team
+with none can do step 1 in the browser IDE instead.
 
 ```bash
 pip install "tractusx-testlab==1.0.0a25"
@@ -73,11 +75,12 @@ runs on the Eclipse Tractus-X SDK (`tractusx-sdk`) 0.8.5, which pip installs wit
 - [ ] Browser is current.
 - [ ] ECA is signed, and `git config user.email` shows the same email.
 - [ ] `git push` works from this laptop.
+- [ ] `testlab --help` answers on at least one laptop of your team.
 - [ ] You have a key or a local model for the assistant.
 
 ---
 
-[Home](../index.md) · [Get started →](../tutorial/01-start-here.md)
+[Home](../index.md) · [Get started →](../tutorial/step-1-hello-world/index.md)
 
 ## NOTICE
 
