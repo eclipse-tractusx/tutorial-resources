@@ -1,6 +1,6 @@
-<span class="route">Step 1 of 3 · Hello World · chapter 1 of 10 · ● ○ ○ ○ ○ ○ ○ ○ ○ ○</span>
+<span class="route">Step 1 of 3 · Learn with a Hello World · chapter 1 of 10 · ● ○ ○ ○ ○ ○ ○ ○ ○ ○</span>
 
-# 1 · Start here
+# 1 · Get your team ready
 
 > **Goal:** you know the mission and the three steps, and your team is ready to write its
 > first test.
@@ -60,7 +60,7 @@ comes at the end of chapter 2.
 
 ---
 
-[← Step 1 · Hello World](step-1-hello-world/index.md) · [Home](../index.md) · [Next: 2 · Hello, TestLab →](02-hello-testlab.md)
+[← Step 1 · Learn with a Hello World](step-1-hello-world/index.md) · [Home](../index.md) · [Next: 2 · Write and run your first test →](02-hello-testlab.md)
 
 ## NOTICE
 

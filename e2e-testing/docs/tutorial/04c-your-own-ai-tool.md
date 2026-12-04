@@ -1,4 +1,4 @@
-<span class="route">Step 2 of 3 · Your product's test · chapter 4, route C · ● ● ● ● ○ ○ ○ ○ ○</span>
+<span class="route">Step 2 of 3 · Test your product against its mock · chapter 4, route C · ● ● ● ● ○ ○ ○ ○ ○</span>
 
 # 4C · Build with your own AI tool
 
@@ -114,7 +114,7 @@ In the IDE, your tests in the explorer on the left and the message **Compilation
 
 ---
 
-[← 4 · Choose your AI](04-choose-your-ai/index.md) · [Home](../index.md) · [Next: 6 · Run it against your connectors →](06-run-it.md)
+[← 4 · Connect an AI assistant](04-choose-your-ai/index.md) · [Home](../index.md) · [Next: 6 · Run your test against the mock →](06-run-it.md)
 
 ## NOTICE
 

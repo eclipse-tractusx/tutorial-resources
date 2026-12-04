@@ -1,6 +1,6 @@
-<span class="route">Step 2 of 3 · Your product's test · chapter 3 of 10 · ● ● ● ○ ○ ○ ○ ○ ○ ○</span>
+<span class="route">Step 2 of 3 · Test your product against its mock · chapter 3 of 10 · ● ● ● ○ ○ ○ ○ ○ ○ ○</span>
 
-# 3 · Your product and its mock
+# 3 · Get to know your product and its mock
 
 > **Goal:** you know your product, the scenario your test will prove, your two connectors,
 > and the mock your test talks to in this step.
@@ -110,7 +110,7 @@ Their finished project is the [worked example](../reference/worked-example.md).
 
 ---
 
-[← Step 2 · Your product's test](step-2-your-product/index.md) · [Home](../index.md) · [Next: 4 · Choose your AI →](04-choose-your-ai/index.md)
+[← Step 2 · Test your product against its mock](step-2-your-product/index.md) · [Home](../index.md) · [Next: 4 · Connect an AI assistant →](04-choose-your-ai/index.md)
 
 ## NOTICE
 

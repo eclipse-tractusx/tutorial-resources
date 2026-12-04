@@ -1,4 +1,4 @@
-<span class="route">Step 2 of 3 · Your product's test · chapter 4, route A · ● ● ● ● ○ ○ ○ ○ ○</span>
+<span class="route">Step 2 of 3 · Test your product against its mock · chapter 4, route A · ● ● ● ● ○ ○ ○ ○ ○</span>
 
 # 4A · Connect your API key in the IDE
 
@@ -52,7 +52,7 @@ After step 5, the assistant answers with a short description of the two tests.
 
 ---
 
-[← 4 · Choose your AI](04-choose-your-ai/index.md) · [Home](../index.md) · [Next: 5 · Build the test with the assistant →](05-build-the-test.md)
+[← 4 · Connect an AI assistant](04-choose-your-ai/index.md) · [Home](../index.md) · [Next: 5 · Build your product's test with AI →](05-build-the-test.md)
 
 ## NOTICE
 

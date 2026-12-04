@@ -1,4 +1,4 @@
-<span class="route">Step 2 of 3 · Your product's test · chapter 4, route B · ● ● ● ● ○ ○ ○ ○ ○</span>
+<span class="route">Step 2 of 3 · Test your product against its mock · chapter 4, route B · ● ● ● ● ○ ○ ○ ○ ○</span>
 
 # 4B · Connect a local model
 
@@ -79,7 +79,7 @@ You will use these in chapter 5:
 
 ---
 
-[← 4 · Choose your AI](04-choose-your-ai/index.md) · [Home](../index.md) · [Next: 5 · Build the test with the assistant →](05-build-the-test.md)
+[← 4 · Connect an AI assistant](04-choose-your-ai/index.md) · [Home](../index.md) · [Next: 5 · Build your product's test with AI →](05-build-the-test.md)
 
 ## NOTICE
 

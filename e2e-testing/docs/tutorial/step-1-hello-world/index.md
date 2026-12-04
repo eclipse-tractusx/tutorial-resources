@@ -1,6 +1,6 @@
-<span class="route">Step 1 of 3 · Hello World · chapters 1 and 2</span>
+<span class="route">Step 1 of 3 · Learn with a Hello World · chapters 1 and 2</span>
 
-# Step 1 · Hello World
+# Step 1 · Learn with a Hello World
 
 > **Goal:** you have written one small test by hand, run it on your laptop, and seen it pass
 > and fail. No AI, and no handout yet.
@@ -19,8 +19,8 @@ same tool that runs your test in GitHub Actions in step 3.
 
 | Chapter | You do | Minutes |
 | --- | --- | --- |
-| [1 · Start here](../01-start-here.md) | Read the mission, pick roles, sign in to GitHub | 5 |
-| [2 · Hello, TestLab](../02-hello-testlab.md) | Install TestLab, write the hello test, run it green, then red | 15 |
+| [1 · Get your team ready](../01-start-here.md) | Read the mission, pick roles, sign in to GitHub | 5 |
+| [2 · Write and run your first test](../02-hello-testlab.md) | Install TestLab, write the hello test, run it green, then red | 15 |
 
 ## Done when
 
@@ -34,7 +34,7 @@ then green again. You get your team's **handout** for step 2.
 
 ---
 
-[Home](../../index.md) · [Next: 1 · Start here →](../01-start-here.md)
+[Home](../../index.md) · [Next: 1 · Get your team ready →](../01-start-here.md)
 
 ## NOTICE
 

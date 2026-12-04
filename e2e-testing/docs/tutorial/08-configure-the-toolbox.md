@@ -1,6 +1,6 @@
-<span class="route">Step 3 of 3 · The real product · chapter 8 of 10 · ● ● ● ● ● ● ● ● ○ ○</span>
+<span class="route">Step 3 of 3 · Run it against the real product · chapter 8 of 10 · ● ● ● ● ● ● ● ● ○ ○</span>
 
-# 8 · Configure the developer toolbox
+# 8 · Shape the developer toolbox
 
 > **Goal:** the dataspace your workflow starts has the participants, credentials and charts
 > your test needs.
@@ -135,7 +135,7 @@ tx-toolbox down      # removes it again
 
 ---
 
-[← 7 · Add it to your repository](07-add-to-repository.md) · [Home](../index.md) · [Next: 9 · Link it and open the pull request →](09-link-and-pull-request.md)
+[← 7 · Add the test to your product's repository](07-add-to-repository.md) · [Home](../index.md) · [Next: 9 · Link the test and open the pull request →](09-link-and-pull-request.md)
 
 ## NOTICE
 

@@ -1,6 +1,6 @@
-<span class="route">Step 3 of 3 · The real product · chapter 7 of 10 · ● ● ● ● ● ● ● ○ ○ ○</span>
+<span class="route">Step 3 of 3 · Run it against the real product · chapter 7 of 10 · ● ● ● ● ● ● ● ○ ○ ○</span>
 
-# 7 · Add it to your repository
+# 7 · Add the test to your product's repository
 
 > **Goal:** your test and the workflow that runs it are committed on a branch of your fork.
 > **Time:** 10 minutes
@@ -92,7 +92,7 @@ And this is all the workflow is: a few lines that call a
 
 ---
 
-[← Step 3 · The real product](step-3-the-real-product/index.md) · [Home](../index.md) · [Next: 8 · Configure the developer toolbox →](08-configure-the-toolbox.md)
+[← Step 3 · Run it against the real product](step-3-the-real-product/index.md) · [Home](../index.md) · [Next: 8 · Shape the developer toolbox →](08-configure-the-toolbox.md)
 
 ## NOTICE
 

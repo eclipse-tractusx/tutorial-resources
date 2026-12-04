@@ -1,7 +1,7 @@
 # Hello service
 
 A tiny read-only API for the first test of the E2E testing tutorial
-([chapter 2 · Hello, TestLab](../docs/tutorial/02-hello-testlab.md)). Participants write a test
+([chapter 2 · Write and run your first test](../docs/tutorial/02-hello-testlab.md)). Participants write a test
 against it by hand before an AI assistant writes anything.
 
 Stock nginx answers from the JSON files in [`site/`](site); there is no code to build and no

@@ -1,6 +1,6 @@
-<span class="route">Step 1 of 3 · Hello World · chapter 2 of 10 · ● ● ○ ○ ○ ○ ○ ○ ○ ○</span>
+<span class="route">Step 1 of 3 · Learn with a Hello World · chapter 2 of 10 · ● ● ○ ○ ○ ○ ○ ○ ○ ○</span>
 
-# 2 · Hello, TestLab: your first test, by hand
+# 2 · Write and run your first test, by hand
 
 > **Goal:** write one small test yourself, run it on your laptop, see it pass, then see it
 > fail. No AI, and no handout yet: you get it when you show your test.
@@ -163,7 +163,7 @@ connectors and, for most products, your product's mock. That is the start of ste
 
 ---
 
-[← 1 · Start here](01-start-here.md) · [Home](../index.md) · [Next: Step 2 · Your product's test →](step-2-your-product/index.md)
+[← 1 · Get your team ready](01-start-here.md) · [Home](../index.md) · [Next: Step 2 · Test your product against its mock →](step-2-your-product/index.md)
 
 ## NOTICE
 

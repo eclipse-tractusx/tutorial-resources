@@ -1,6 +1,6 @@
-<span class="route">Step 2 of 3 · Your product's test · chapter 5 of 10 · ● ● ● ● ● ○ ○ ○ ○ ○</span>
+<span class="route">Step 2 of 3 · Test your product against its mock · chapter 5 of 10 · ● ● ● ● ● ○ ○ ○ ○ ○</span>
 
-# 5 · Build the test with the assistant
+# 5 · Build your product's test with AI
 
 > **Goal:** a test project for your product that compiles.
 > **Time:** 15 minutes
@@ -78,7 +78,7 @@ Read them in the [worked example](../reference/worked-example.md).
 
 ---
 
-[← 4 · Choose your AI](04-choose-your-ai/index.md) · [Home](../index.md) · [Next: 6 · Run it against your connectors →](06-run-it.md)
+[← 4 · Connect an AI assistant](04-choose-your-ai/index.md) · [Home](../index.md) · [Next: 6 · Run your test against the mock →](06-run-it.md)
 
 ## NOTICE
 

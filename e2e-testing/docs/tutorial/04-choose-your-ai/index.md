@@ -1,6 +1,6 @@
-<span class="route">Step 2 of 3 · Your product's test · chapter 4 of 10 · ● ● ● ● ○ ○ ○ ○ ○ ○</span>
+<span class="route">Step 2 of 3 · Test your product against its mock · chapter 4 of 10 · ● ● ● ● ○ ○ ○ ○ ○ ○</span>
 
-# 4 · Choose your AI
+# 4 · Connect an AI assistant
 
 > **Goal:** pick the AI help that fits your laptop and what you brought.
 > **Time:** 1 minute
@@ -33,7 +33,7 @@ an AI coding tool, otherwise **B**.
 
     [Take route B →](../04b-local-model.md)
 
--   **C · Your own AI tool, then upload**
+-   **C · Build with your own AI tool, then upload**
 
     ---
 
@@ -53,7 +53,7 @@ flowchart LR
     S --> C["C · Your own tool"] --> R
 ```
 
-The details, sizes and limits of each route: [Choose your AI option](../../reference/ai-options.md).
+The details, sizes and limits of each route: [Connect an AI assistant option](../../reference/ai-options.md).
 
 > [!TIP]
 > **Stuck?**
@@ -63,7 +63,7 @@ The details, sizes and limits of each route: [Choose your AI option](../../refer
 
 ---
 
-[← 3 · Your product and its mock](../03-your-product.md) · [Home](../../index.md)
+[← 3 · Get to know your product and its mock](../03-your-product.md) · [Home](../../index.md)
 
 ## NOTICE
 
