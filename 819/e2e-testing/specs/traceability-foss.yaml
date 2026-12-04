@@ -1,0 +1,188 @@
+# SPDX-FileCopyrightText: 2026 Contributors to the Eclipse Foundation
+# SPDX-License-Identifier: Apache-2.0
+#
+# E2E test spec. Rendered to docs/specs/traceability-foss.md by
+# specs/build_specs.py. Edit this file, not the page.
+
+$schema: ./spec.schema.json
+product: traceability-foss
+specVersion: '1.0'
+status: draft
+statusNote: >-
+  Not run yet. Trace-X, the IRS and a data provider stack on two sides are not in the workshop
+  environment. Build and compile it in the workshop; run it where the product is deployed. Check
+  each path against the OpenAPI of the release you test.
+inOneSentence: >-
+  A user reads the company's as-built parts, and a quality notification sent to a supplier arrives
+  there.
+whatItDoes: >-
+  Trace-X is the traceability application: it shows a company's parts and their suppliers and
+  customers, and sends quality investigations and alerts along the chain through the dataspace.
+journey:
+  yourSide: Trace-X of the sending company, and of its supplier
+  partnerSide: The test, acting as the quality engineer
+  moves:
+  - The user reads the company's as-built parts.
+  - The user opens an investigation on one part, addressed to its supplier.
+  - The investigation is sent and reaches the supplier's Trace-X.
+  - A request without a token is refused.
+tck:
+  id: traceability-foss-e2e
+  folder: tck/e2e
+  standards: []
+  infrastructure:
+    engine:
+    - connector
+    sut:
+    - connector
+  runsInWorkshop: false
+  toolbox:
+    needs: [connector, wallet, bdrs, dtr, submodel-server, irs]
+    note: >-
+      Trace-X on two sides, the sender's and its supplier's.
+  workflow:
+    runInToolbox: false
+    note: >-
+      Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.
+  variables:
+  - id: tracex_url
+    kind: value
+    scope: sut
+    what: Base URL of the sender's Trace-X API.
+    example: https://tracex.example.org/api
+  - id: supplier_tracex_url
+    kind: value
+    scope: sut
+    what: Base URL of the supplier's Trace-X API.
+    example: https://tracex-supplier.example.org/api
+  - id: token_url
+    kind: value
+    scope: sut
+    what: Token endpoint of the identity provider the product trusts.
+    example: https://centralidp.example.org/auth/realms/CX-Central/protocol/openid-connect/token
+  - id: client_id
+    kind: value
+    scope: engine
+    what: The technical user the test calls the product as.
+  - id: client_secret
+    kind: value
+    scope: engine
+    what: Its secret. Filled in by the AI in the TCK's environment; the participant never types it.
+  schemas:
+  - id: shell_descriptor
+    file: shell_descriptor.json
+    what: The AAS shell descriptor. Every answer that returns a twin is held to it.
+    copyFrom: schemas/shell_descriptor.json
+tests:
+- file: as_built_parts.yaml
+  id: as-built-parts
+  name: The as-built parts are listed
+  kinds:
+  - positive
+  - contract
+  proves: Trace-X shows the parts the company produced.
+  execution:
+  - do: Get a token with the client credentials.
+    step: security/oauth2/client_credentials
+    check:
+    - An access token is returned.
+  - do: GET /assets/as-built?page=0&size=10.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - content is not empty.
+    - Every part has an id and a manufacturerId.
+- file: investigation_reaches_supplier.yaml
+  id: investigation-reaches-supplier
+  name: An investigation reaches the supplier
+  kinds:
+  - journey
+  - positive
+  optional: true
+  proves: Quality notifications travel through the dataspace, not by e-mail.
+  side: provider
+  execution:
+  - do: Get a token with the client credentials.
+    step: security/oauth2/client_credentials
+    check:
+    - An access token is returned.
+  - do: POST /notifications to create an investigation on one part.
+    step: http/http_request
+    check:
+    - A notification id is returned.
+  - do: POST /notifications/{id}/approve to send it.
+    step: http/http_request
+  - do: On the supplier's Trace-X, list received notifications until it appears.
+    step: flow/retry
+    check:
+    - It is listed with status RECEIVED.
+- file: no_token_is_refused.yaml
+  id: no-token-is-refused
+  name: Trace-X refuses a caller without a token
+  kinds:
+  - negative
+  proves: The data is not open to anyone who finds the address.
+  execution:
+  - do: GET /assets/as-built, without an Authorization header.
+    step: http/http_request
+    check:
+    - The answer is 401.
+- file: investigation_from_supplier_arrives.yaml
+  id: investigation-from-supplier-arrives
+  name: An investigation the supplier sends arrives in the product
+  kinds:
+  - journey
+  - positive
+  proves: "Trace-X works as a receiver too: a partner's notification arrives with its content."
+  side: consumer
+  execution:
+  - &id001
+    do: Get a token with the client credentials.
+    step: security/oauth2/client_credentials
+    check:
+    - An access token is returned.
+  - do: On the supplier's Trace-X, create an investigation on a part the product built, with a known description, and approve it.
+    step: http/http_request
+    check:
+    - The answer is 2XX with an id.
+  - do: On the product, list received notifications until it appears, at most 5 minutes.
+    step: flow/retry
+  - do: Read the received notification.
+    step: http/http_request
+    check:
+    - Its description is the one the supplier sent.
+    - It names the supplier's BPN as sender.
+    - Its status is RECEIVED.
+- file: closed_investigation_reaches_supplier.yaml
+  id: closed-investigation-reaches-supplier
+  name: Closing an investigation updates it on the supplier's side
+  kinds:
+  - journey
+  - positive
+  proves: Status changes travel both ways, not only the first message.
+  side: provider
+  execution:
+  - *id001
+  - do: Send an investigation as in test 2 and wait until the supplier received it.
+    step: http/http_request
+  - do: POST /notifications/{id}/close with a reason.
+    step: http/http_request
+    check:
+    - The answer is 2XX.
+  - do: On the supplier's Trace-X, read the notification until its status changes, at most 5 minutes.
+    step: flow/retry
+    check:
+    - The status is CLOSED.
+    - The reason is the one sent.
+breakItOnPurpose:
+- test: as_built_parts.yaml
+  change: Expect an empty list.
+  expect: The check fails.
+notInScope:
+- Alerts to customers; the dashboard; import of test data.
+pitfalls:
+- 'Notifications stay behind: close them in teardown.'
+- 'Plan more than one session: two Trace-X instances must run.'
+sources:
+- label: Trace-X repository
+  url: https://github.com/eclipse-tractusx/traceability-foss

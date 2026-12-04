@@ -1,0 +1,171 @@
+# SPDX-FileCopyrightText: 2026 Contributors to the Eclipse Foundation
+# SPDX-License-Identifier: Apache-2.0
+#
+# E2E test spec. Rendered to docs/specs/managed-service-orchestrator.md by
+# specs/build_specs.py. Edit this file, not the page.
+
+$schema: ./spec.schema.json
+product: managed-service-orchestrator
+specVersion: '1.0'
+status: draft
+statusNote: >-
+  Not run yet. The orchestrator, a Portal and a cluster it may deploy into are not in the workshop
+  environment. Build and compile it in the workshop; run it where the product is deployed. Check
+  each path against the OpenAPI of the release you test.
+inOneSentence: >-
+  A request to provision a service for a company is accepted and reported, and a request for an
+  unknown offer is refused.
+whatItDoes: >-
+  The Managed Service Orchestrator deploys managed apps (for example a connector for a company
+  that subscribed in the Portal) into a Kubernetes cluster and reports back their addresses.
+journey:
+  yourSide: The orchestrator, called by the Portal
+  partnerSide: The test, acting as the Portal
+  moves:
+  - The Portal asks for a service to be provisioned for a subscription.
+  - The orchestrator accepts and reports its progress.
+  - A request for an unknown service is refused.
+tck:
+  id: managed-service-orchestrator-e2e
+  folder: tck/e2e
+  standards: []
+  infrastructure:
+    engine: []
+    sut: []
+  runsInWorkshop: false
+  toolbox:
+    needs: []
+    note: >-
+      None: the tests call the product's API with a token from its own identity provider.
+  workflow:
+    runInToolbox: false
+    note: >-
+      Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.
+  variables:
+  - id: mso_url
+    kind: value
+    scope: sut
+    what: Base URL of the orchestrator API.
+    example: https://mso.example.org/api
+  - id: token_url
+    kind: value
+    scope: sut
+    what: Token endpoint of the identity provider the product trusts.
+    example: https://centralidp.example.org/auth/realms/CX-Central/protocol/openid-connect/token
+  - id: client_id
+    kind: value
+    scope: engine
+    what: The technical user the test calls the product as.
+  - id: client_secret
+    kind: value
+    scope: engine
+    what: Its secret. Filled in by the AI in the TCK's environment; the participant never types it.
+tests:
+- file: provision_request.yaml
+  id: provision-request
+  name: A provisioning request is accepted
+  kinds:
+  - positive
+  proves: A subscription in the Portal leads to a deployment.
+  execution:
+  - do: Get a token with the client credentials.
+    step: security/oauth2/client_credentials
+    check:
+    - An access token is returned.
+  - do: POST a provisioning request for a test subscription.
+    step: http/http_request
+    check:
+    - The answer is 2XX with a request id.
+  - do: GET its status until it is no longer pending.
+    step: flow/retry
+- file: unknown_service_is_refused.yaml
+  id: unknown-service-is-refused
+  name: An unknown service is refused
+  kinds:
+  - negative
+  proves: Nothing is deployed for an offer that does not exist.
+  execution:
+  - do: Get a token with the client credentials.
+    step: security/oauth2/client_credentials
+    check:
+    - An access token is returned.
+  - do: POST a request for an unknown service id.
+    step: http/http_request
+    check:
+    - The answer is 4XX.
+- file: execution_status.yaml
+  id: execution-status
+  name: The status of a provisioning request can be read
+  kinds:
+  - contract
+  - positive
+  proves: A caller can follow a provisioning request by its execution id.
+  execution:
+  - do: Get a token with the client credentials.
+    step: security/oauth2/client_credentials
+    check:
+    - An access token is returned.
+  - do: POST /autosetup for a test subscription, as in provision_request.yaml.
+    step: http/http_request
+    check:
+    - The answer is 2XX.
+    - An execution id is named.
+  - do: GET /autosetup/{executionId}.
+    step: http/http_request
+    check:
+    - The answer is 200.
+    - The execution id is the one from the POST.
+    - The status is one of the orchestrator's known states.
+- file: unknown_execution_is_not_found.yaml
+  id: unknown-execution-is-not-found
+  name: An execution id that does not exist is not found
+  kinds:
+  - negative
+  proves: The orchestrator does not answer for requests it never received.
+  execution:
+  - do: Get a token with the client credentials.
+    step: security/oauth2/client_credentials
+    check:
+    - An access token is returned.
+  - do: GET /autosetup/{executionId} with a fresh UUID.
+    step: http/http_request
+    check:
+    - The answer is 4XX.
+    - No service details are in the body.
+- file: service_is_removed.yaml
+  id: service-is-removed
+  name: A provisioned service can be removed
+  kinds:
+  - journey
+  - positive
+  proves: Unsubscribing really takes the service down again.
+  execution:
+  - do: Get a token with the client credentials.
+    step: security/oauth2/client_credentials
+    check:
+    - An access token is returned.
+  - do: POST /autosetup for a test subscription and wait until it is no longer pending.
+    step: http/http_request
+    check:
+    - The status is a success.
+  - do: DELETE /autosetup/{executionId}.
+    step: http/http_request
+    check:
+    - The answer is 2XX.
+  - do: GET /autosetup/{executionId} until it is no longer pending, at most 5 minutes.
+    step: flow/retry
+    check:
+    - The status shows the service as removed.
+breakItOnPurpose:
+- test: provision_request.yaml
+  change: Expect status FAILED.
+  expect: The check fails with the real status.
+notInScope:
+- The deployed service itself.
+- 'Provider and consumer sides: the orchestrator exchanges no data in the dataspace, so the tests call its API only.'
+pitfalls:
+- 'Run it against a throwaway namespace: it really deploys.'
+- Remove what it deployed in teardown.
+sources:
+- label: Managed Service Orchestrator repository
+  url: https://github.com/eclipse-tractusx/managed-service-orchestrator
