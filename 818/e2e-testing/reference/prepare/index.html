@@ -2295,10 +2295,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#5-optional-the-command-line" class="md-nav__link">
+  <a href="#5-testlab-on-the-command-line" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5 · Optional: the command line
+        5 · TestLab on the command line
       
     </span>
   </a>
@@ -2976,10 +2976,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#5-optional-the-command-line" class="md-nav__link">
+  <a href="#5-testlab-on-the-command-line" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5 · Optional: the command line
+        5 · TestLab on the command line
       
     </span>
   </a>
@@ -3090,9 +3090,11 @@ your own assistant on your laptop: install it beforehand, and see
 <p>No model at all? Sit with a team that has one. You can also write the YAML by hand: the
 <a href="https://github.com/eclipse-tractusx/tutorial-resources/tree/main/e2e-testing/template">template</a>
 and the <a href="../worked-example/">worked example</a> show how.</p>
-<h2 id="5-optional-the-command-line">5 · Optional: the command line<a class="headerlink" href="#5-optional-the-command-line" title="Permanent link">&para;</a></h2>
-<p>You do not need it in the workshop. The IDE compiles and runs for you, and GitHub Actions
-does the same in CI. If you like a terminal, with Python 3.12 or newer:</p>
+<h2 id="5-testlab-on-the-command-line">5 · TestLab on the command line<a class="headerlink" href="#5-testlab-on-the-command-line" title="Permanent link">&para;</a></h2>
+<p>Step 1, the Hello World, runs on your laptop with TestLab on the command line: the same
+tool that runs your test in GitHub Actions in step 3. Install it once, with Python 3.12 or
+newer, and every later chapter uses the same install. One laptop per team is enough; a team
+with none can do step 1 in the browser IDE instead.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"tractusx-testlab==1.0.0a25"</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>testlab<span class="w"> </span>--help
 </code></pre></div>
@@ -3103,9 +3105,10 @@ runs on the Eclipse Tractus-X SDK (<code>tractusx-sdk</code>) 0.8.5, which pip i
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Browser is current.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> ECA is signed, and <code>git config user.email</code> shows the same email.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>git push</code> works from this laptop.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>testlab --help</code> answers on at least one laptop of your team.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> You have a key or a local model for the assistant.</li>
 </ul>
-<nav class="tx-pager" aria-label="Page navigation"><span class="tx-pager__spacer"></span><div class="tx-pager__middle"><a class="tx-pager__home" href="../../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg><span>Home</span></a></div><a class="tx-pager__link tx-pager__link--next" href="../../tutorial/01-start-here/" rel="next"><svg class="tx-pager__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h12.17l-5.59-5.59L12 4l8 8-8 8-1.41-1.41L16.17 13H4z"/></svg><span class="tx-pager__text"><span class="tx-pager__dir">Next</span><span class="tx-pager__title">Get started</span></span></a></nav><h2 id="notice">NOTICE<a class="headerlink" href="#notice" title="Permanent link">&para;</a></h2>
+<nav class="tx-pager" aria-label="Page navigation"><span class="tx-pager__spacer"></span><div class="tx-pager__middle"><a class="tx-pager__home" href="../../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg><span>Home</span></a></div><a class="tx-pager__link tx-pager__link--next" href="../../tutorial/step-1-hello-world/" rel="next"><svg class="tx-pager__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h12.17l-5.59-5.59L12 4l8 8-8 8-1.41-1.41L16.17 13H4z"/></svg><span class="tx-pager__text"><span class="tx-pager__dir">Next</span><span class="tx-pager__title">Get started</span></span></a></nav><h2 id="notice">NOTICE<a class="headerlink" href="#notice" title="Permanent link">&para;</a></h2>
 <p>This work is licensed under the <a href="https://creativecommons.org/licenses/by/4.0/legalcode">CC-BY-4.0</a>.</p>
 <ul>
 <li>SPDX-License-Identifier: CC-BY-4.0</li>
