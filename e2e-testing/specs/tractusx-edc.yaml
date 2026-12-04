@@ -79,6 +79,28 @@ tck:
     file: edr.json
     what: 'The data address of a started transfer: data plane endpoint and token.'
     copyFrom: schemas/edr.json
+  apis:
+    - id: control_plane
+      what: >-
+        The control plane, with the management API: assets, policies, contract definitions, catalog,
+        negotiations, transfers and EDRs. The connector steps call it for you; read it to see what a body
+        looks like. Before it goes under apis/, quote the one unquoted operator, `operator: =` becomes
+        `operator: '='`: TestLab's YAML loader refuses a bare `=`.
+      source: https://eclipse-tractusx.github.io/api-hub/tractusx-edc/0.13.0/control-plane/control-plane.yaml
+    - id: data_plane
+      what: The data plane, which serves the data with the EDR token.
+      source: https://eclipse-tractusx.github.io/api-hub/tractusx-edc/0.13.0/data-plane/data-plane.yaml
+  testdata:
+    - what: >-
+        The umbrella's Bruno requests that create data, asset, policy and contract definition on a provider
+        connector, with the bodies to copy.
+      url: https://github.com/eclipse-tractusx/tractus-x-umbrella/tree/main/docs/common/api/bruno/Data-exchange-decentralized-identityhub/01-Provide_Data
+    - what: The umbrella's Bruno requests that find the offer, negotiate, and fetch the data with the EDR.
+      url: https://github.com/eclipse-tractusx/tractus-x-umbrella/tree/main/docs/common/api/bruno/Data-exchange-decentralized-identityhub/02-Consume_Data
+    - what: The JSON-LD context of the Catena-X policy vocabulary, which access_policy and usage_policy use.
+      url: https://raw.githubusercontent.com/eclipse-tractusx/tractusx-profiles/main/cx/credentials/schema/context/policy.context.json
+    - what: A sample data exchange governance credential, the one most usage policies ask for.
+      url: https://raw.githubusercontent.com/eclipse-tractusx/tractusx-profiles/main/cx/credentials/samples/dataexchange.governance.credential.json
 tests:
 - file: partner_pulls_data.yaml
   id: partner-pulls-data

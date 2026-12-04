@@ -40,8 +40,12 @@ tck/e2e/
 │   ├── serialized_part_share_and_unshare.yaml
 │   ├── hub_consumes_partner_twin.yaml
 │   └── hub_misses_unshared_twin.yaml
-└── schemas/
-    └── shell_descriptor.json
+├── schemas/
+│   ├── shell_descriptor.json
+│   ├── part_type_information.json
+│   └── serial_part.json
+└── apis/
+    └── ichub.yaml
 
 .tractusx                     # e2eTest: tck/e2e
 .github/workflows/e2e-test.yml
@@ -64,11 +68,35 @@ tck/e2e/
 | `hub_url` | `variable/type/string`, `source: value`, `scope: sut` | Base URL of the hub's backend API. | `https://ichub.example.org/v1` | Pre-filled in the environment |
 | `engine_bpnl` | `variable/type/string`, `source: value`, `scope: engine` | BPN of the partner. | `BPNL000000000002` | Pre-filled in the environment |
 
+**API documents** (`env.apis`)
+
+| id · file | What it is | Get it from |
+| --- | --- | --- |
+| `ichub`<br>`apis/ichub.yaml` | The Industry Core Hub backend: catalog parts, serialized parts, sharing, twins. Its paths start with /v1. | [openAPI.yaml](https://eclipse-tractusx.github.io/api-hub/industry-core-hub/0.5.0/openAPI.yaml) |
+
 **Schemas** (`env.schemas`)
 
-| id | File | What it checks | Copy it from |
+| id · file | What it checks | Copy it from | Example payload |
 | --- | --- | --- | --- |
-| `shell_descriptor` | `schemas/shell_descriptor.json` | The AAS shell descriptor. Every answer that returns a twin is held to it. | `schemas/shell_descriptor.json` |
+| `shell_descriptor`<br>`schemas/shell_descriptor.json` | The AAS shell descriptor. Every answer that returns a twin is held to it. | `schemas/shell_descriptor.json` | – |
+| `part_type_information`<br>`schemas/part_type_information.json` | The submodel a shared catalog part gets (aspect PartTypeInformation 1.0.0). | [PartTypeInformation-schema.json](https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-models/main/io.catenax.part_type_information/1.0.0/gen/PartTypeInformation-schema.json) | [PartTypeInformation.json](https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-models/main/io.catenax.part_type_information/1.0.0/gen/PartTypeInformation.json) |
+| `serial_part`<br>`schemas/serial_part.json` | The submodel a shared serialized part gets (aspect SerialPart 3.0.0). Its example payload fails the schema: add a time zone to manufacturingInformation.date (2022-02-04T14:48:54Z) before you use it as test data. | [SerialPart-schema.json](https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-models/main/io.catenax.serial_part/3.0.0/gen/SerialPart-schema.json) | [SerialPart.json](https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-models/main/io.catenax.serial_part/3.0.0/gen/SerialPart.json) |
+
+**Test data** (the ones with a file go under `env.testdata`)
+
+| id · file | What it is | Source |
+| --- | --- | --- |
+| – (to read) | Sample parts and partners the hub's frontend tests use. | [sample-data.json](https://raw.githubusercontent.com/eclipse-tractusx/industry-core-hub/main/ichub-frontend/src/tests/payloads/sample-data.json) |
+| – (to read) | The hub project's collection for the registry it fills, run against the umbrella. | [ic-hub-aas-registry-v3.postman_collection.json](https://raw.githubusercontent.com/eclipse-tractusx/industry-core-hub/main/docs/umbrella/postman/ic-hub-aas-registry-v3.postman_collection.json) |
+
+Fetch them into `tck/e2e/`, then declare each one in the manifest:
+
+```bash
+cd tck/e2e && mkdir -p apis schemas
+curl -fsSL -o apis/ichub.yaml https://eclipse-tractusx.github.io/api-hub/industry-core-hub/0.5.0/openAPI.yaml
+curl -fsSL -o schemas/part_type_information.json https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-models/main/io.catenax.part_type_information/1.0.0/gen/PartTypeInformation-schema.json
+curl -fsSL -o schemas/serial_part.json https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-models/main/io.catenax.serial_part/3.0.0/gen/SerialPart-schema.json
+```
 
 **Runs in the workshop:** No: build, validate and compile today; run where the product is deployed. **Workflow input `run-in-toolbox`:** `false`. Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.
 

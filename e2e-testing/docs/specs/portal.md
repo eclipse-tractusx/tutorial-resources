@@ -43,9 +43,11 @@ tck/e2e/
 │   ├── technical_user_with_unknown_role_is_refused.yaml
 │   ├── company_wallet_and_did.yaml
 │   └── company_pages_backend.yaml
-└── schemas/
-    ├── did_document.json
-    └── jwt_access_token.json
+├── schemas/
+│   ├── did_document.json
+│   └── jwt_access_token.json
+└── apis/
+    └── administration.yaml
 
 .tractusx                     # e2eTest: tck/e2e
 .github/workflows/e2e-test.yml
@@ -75,12 +77,32 @@ tck/e2e/
 | `operator_client_id` | `variable/type/string`, `source: value`, `scope: engine` | A technical user of the operator with the right to approve and decline applications. | – | Pre-filled in the environment |
 | `operator_client_secret` | `variable/type/string`, `source: value`, `scope: engine` | Its secret. Filled in by the AI in the TCK's environment; the participant never types it. | – | Pre-filled in the environment |
 
+**API documents** (`env.apis`)
+
+| id · file | What it is | Get it from |
+| --- | --- | --- |
+| `administration`<br>`apis/administration.yaml` | The portal's administration service: company data, users, connectors, identity providers. | [administration-service.yaml](https://eclipse-tractusx.github.io/api-hub/portal-backend/v2.6.0/administration-service/administration-service.yaml) |
+
 **Schemas** (`env.schemas`)
 
-| id | File | What it checks | Copy it from |
+| id · file | What it checks | Copy it from | Example payload |
 | --- | --- | --- | --- |
-| `did_document` | `schemas/did_document.json` | A did:web DID document: DID context, verification methods with a public JWK, a CredentialService. | `schemas/did_document.json` |
-| `jwt_access_token` | `schemas/jwt_access_token.json` | An OAuth 2.0 token answer whose access token is a JWT. | `schemas/jwt_access_token.json` |
+| `did_document`<br>`schemas/did_document.json` | A did:web DID document: DID context, verification methods with a public JWK, a CredentialService. | `schemas/did_document.json` | – |
+| `jwt_access_token`<br>`schemas/jwt_access_token.json` | An OAuth 2.0 token answer whose access token is a JWT. | `schemas/jwt_access_token.json` | – |
+
+**Test data** (the ones with a file go under `env.testdata`)
+
+| id · file | What it is | Source |
+| --- | --- | --- |
+| – (to read) | The portal project's Postman collection for the administration service. | [CatenaX%20Portal%20Administration%20local.postman_collection.json](https://raw.githubusercontent.com/eclipse-tractusx/portal-backend/main/postman/CatenaX%20Portal%20Administration%20local.postman_collection.json) |
+| – (to read) | The test data the portal chart seeds: companies, users, connectors to test against. | [configmap-backend-seeding-testdata.yaml](https://raw.githubusercontent.com/eclipse-tractusx/portal/main/charts/portal/templates/configmap-backend-seeding-testdata.yaml) |
+
+Fetch them into `tck/e2e/`, then declare each one in the manifest:
+
+```bash
+cd tck/e2e && mkdir -p apis
+curl -fsSL -o apis/administration.yaml https://eclipse-tractusx.github.io/api-hub/portal-backend/v2.6.0/administration-service/administration-service.yaml
+```
 
 **Runs in the workshop:** No: build, validate and compile today; run where the product is deployed. **Workflow input `run-in-toolbox`:** `false`. Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.
 

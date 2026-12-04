@@ -29,12 +29,14 @@ The Data Exchange Test Service checks whether a participant's connector can exch
 ```text
 tck/e2e/
 ├── index.yaml                # the manifest
-└── tests/
-    ├── check_connector.yaml
-    ├── dead_connector_fails.yaml
-    ├── missing_field_is_refused.yaml
-    ├── wrong_api_key_fails.yaml
-    └── own_connectors_talk.yaml
+├── tests/
+│   ├── check_connector.yaml
+│   ├── dead_connector_fails.yaml
+│   ├── missing_field_is_refused.yaml
+│   ├── wrong_api_key_fails.yaml
+│   └── own_connectors_talk.yaml
+└── apis/
+    └── dets.json
 
 .tractusx                     # e2eTest: tck/e2e
 .github/workflows/e2e-test.yml
@@ -58,6 +60,12 @@ tck/e2e/
 | `token_url` | `variable/type/string`, `source: value`, `scope: sut` | Token endpoint of the identity provider the product trusts. | `https://centralidp.example.org/auth/realms/CX-Central/protocol/openid-connect/token` | Pre-filled in the environment |
 | `client_id` | `variable/type/string`, `source: value`, `scope: engine` | The technical user the test calls the product as. | – | Pre-filled in the environment |
 | `client_secret` | `variable/type/string`, `source: value`, `scope: engine` | Its secret. Filled in by the AI in the TCK's environment; the participant never types it. | – | Pre-filled in the environment |
+
+**API documents** (`env.apis`)
+
+| id · file | What it is | Get it from |
+| --- | --- | --- |
+| `dets`<br>`apis/dets.json` | The test service's API, with POST /connector-test and /own-connector-test. No release publishes it as a file: fetch it from a running instance and save it. | A running instance: GET /v3/api-docs on the host of dets_url (the springdoc default) |
 
 **Runs in the workshop:** No: build, validate and compile today; run where the product is deployed. **Workflow input `run-in-toolbox`:** `false`. Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.
 

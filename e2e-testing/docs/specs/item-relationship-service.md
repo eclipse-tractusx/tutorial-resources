@@ -36,8 +36,12 @@ tck/e2e/
 │   ├── job_is_cancelled.yaml
 │   ├── policy_round_trip.yaml
 │   └── aspect_models_listed.yaml
-└── schemas/
-    └── shell_descriptor.json
+├── schemas/
+│   ├── shell_descriptor.json
+│   ├── serial_part.json
+│   └── single_level_bom_as_built.json
+└── apis/
+    └── irs.yaml
 
 .tractusx                     # e2eTest: tck/e2e
 .github/workflows/e2e-test.yml
@@ -64,11 +68,35 @@ tck/e2e/
 | `client_id` | `variable/type/string`, `source: value`, `scope: engine` | The technical user the test calls the product as. | – | Pre-filled in the environment |
 | `client_secret` | `variable/type/string`, `source: value`, `scope: engine` | Its secret. Filled in by the AI in the TCK's environment; the participant never types it. | – | Pre-filled in the environment |
 
+**API documents** (`env.apis`)
+
+| id · file | What it is | Get it from |
+| --- | --- | --- |
+| `irs`<br>`apis/irs.yaml` | The IRS: jobs, their state and their answer, policies. | [irs-api.yaml](https://eclipse-tractusx.github.io/api-hub/item-relationship-service/7.1.0/irs-api.yaml) |
+
 **Schemas** (`env.schemas`)
 
-| id | File | What it checks | Copy it from |
+| id · file | What it checks | Copy it from | Example payload |
 | --- | --- | --- | --- |
-| `shell_descriptor` | `schemas/shell_descriptor.json` | The AAS shell descriptor. Every answer that returns a twin is held to it. | `schemas/shell_descriptor.json` |
+| `shell_descriptor`<br>`schemas/shell_descriptor.json` | The AAS shell descriptor. Every answer that returns a twin is held to it. | `schemas/shell_descriptor.json` | – |
+| `serial_part`<br>`schemas/serial_part.json` | Each part in the job's answer (submodels of aspect SerialPart). IRS 7.1 asks for version 3.0.0. Its example payload fails the schema: add a time zone to manufacturingInformation.date (2022-02-04T14:48:54Z) before you use it as test data. | [SerialPart-schema.json](https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-models/main/io.catenax.serial_part/3.0.0/gen/SerialPart-schema.json) | [SerialPart.json](https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-models/main/io.catenax.serial_part/3.0.0/gen/SerialPart.json) |
+| `single_level_bom_as_built`<br>`schemas/single_level_bom_as_built.json` | The relationships in the job's answer (aspect SingleLevelBomAsBuilt 3.0.0). | [SingleLevelBomAsBuilt-schema.json](https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-models/main/io.catenax.single_level_bom_as_built/3.0.0/gen/SingleLevelBomAsBuilt-schema.json) | [SingleLevelBomAsBuilt.json](https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-models/main/io.catenax.single_level_bom_as_built/3.0.0/gen/SingleLevelBomAsBuilt.json) |
+
+**Test data** (the ones with a file go under `env.testdata`)
+
+| id · file | What it is | Source |
+| --- | --- | --- |
+| – (to read) | A small tree of vehicles and parts with their twins and submodels. Load it into the provider with the upload script, then take a globalAssetId from it for global_asset_id. | [CX_Testdata_v1.7.0_PartInstance-reduced.json](https://raw.githubusercontent.com/eclipse-tractusx/item-relationship-service/main/local/testing/testdata/CX_Testdata_v1.7.0_PartInstance-reduced.json) |
+| – (to read) | The IRS script that loads a CX_Testdata file into a provider: twins into its registry, submodels into its submodel server, offers into its connector. | [transform-and-upload.py](https://raw.githubusercontent.com/eclipse-tractusx/item-relationship-service/main/local/testing/testdata/transform-and-upload.py) |
+
+Fetch them into `tck/e2e/`, then declare each one in the manifest:
+
+```bash
+cd tck/e2e && mkdir -p apis schemas
+curl -fsSL -o apis/irs.yaml https://eclipse-tractusx.github.io/api-hub/item-relationship-service/7.1.0/irs-api.yaml
+curl -fsSL -o schemas/serial_part.json https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-models/main/io.catenax.serial_part/3.0.0/gen/SerialPart-schema.json
+curl -fsSL -o schemas/single_level_bom_as_built.json https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-models/main/io.catenax.single_level_bom_as_built/3.0.0/gen/SingleLevelBomAsBuilt-schema.json
+```
 
 **Runs in the workshop:** No: build, validate and compile today; run where the product is deployed. **Workflow input `run-in-toolbox`:** `false`. Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.
 

@@ -37,9 +37,11 @@ tck/e2e/
 │   ├── offer_for_the_partner_is_visible.yaml
 │   ├── missing_credential_blocks_the_contract.yaml
 │   └── product_wallet_opens_partner_offer.yaml
-└── schemas/
-    ├── dcat_catalog.json
-    └── edr.json
+├── schemas/
+│   ├── dcat_catalog.json
+│   └── edr.json
+└── apis/
+    └── identityhub.yaml
 
 .tractusx                     # e2eTest: tck/e2e
 .github/workflows/e2e-test.yml
@@ -65,12 +67,36 @@ tck/e2e/
 | `other_company_policy` | `config/connector/policy` | An access policy with one constraint: BusinessPartnerNumber isAnyOf a BPN that is neither the provider's nor the partner's. | `BPNL0000000000XX` | Written in the manifest |
 | `other_company_bpnl` | `variable/type/string`, `source: value`, `scope: engine` | A made-up BPN that belongs to no participant of the run. The other_company_policy uses it. | `BPNL0000000000XX` | Pre-filled in the environment |
 
+**API documents** (`env.apis`)
+
+| id · file | What it is | Get it from |
+| --- | --- | --- |
+| `identityhub`<br>`apis/identityhub.yaml` | The IdentityHub's APIs in one document: identity, credentials, DID and STS. | [openAPI.yaml](https://eclipse-tractusx.github.io/api-hub/tractusx-identityhub/1.0.0/openAPI.yaml) |
+
 **Schemas** (`env.schemas`)
 
-| id | File | What it checks | Copy it from |
+| id · file | What it checks | Copy it from | Example payload |
 | --- | --- | --- | --- |
-| `dcat_catalog` | `schemas/dcat_catalog.json` | A connector's DSP catalog: datasets with an id and at least one ODRL offer. | `schemas/dcat_catalog.json` |
-| `edr` | `schemas/edr.json` | The data address of a started transfer: data plane endpoint and token. | `schemas/edr.json` |
+| `dcat_catalog`<br>`schemas/dcat_catalog.json` | A connector's DSP catalog: datasets with an id and at least one ODRL offer. | `schemas/dcat_catalog.json` | – |
+| `edr`<br>`schemas/edr.json` | The data address of a started transfer: data plane endpoint and token. | `schemas/edr.json` | – |
+
+**Test data** (the ones with a file go under `env.testdata`)
+
+| id · file | What it is | Source |
+| --- | --- | --- |
+| – (to read) | A sample Catena-X membership credential, as the wallets hold it. | [membership.credential.json](https://raw.githubusercontent.com/eclipse-tractusx/tractusx-profiles/main/cx/credentials/samples/membership.credential.json) |
+| – (to read) | A sample data exchange governance credential, the one most usage policies ask for. | [dataexchange.governance.credential.json](https://raw.githubusercontent.com/eclipse-tractusx/tractusx-profiles/main/cx/credentials/samples/dataexchange.governance.credential.json) |
+| – (to read) | A sample BPN credential. | [bpn.credential.json](https://raw.githubusercontent.com/eclipse-tractusx/tractusx-profiles/main/cx/credentials/samples/bpn.credential.json) |
+| – (to read) | The JSON-LD context of the Catena-X credentials. | [credentials.context.json](https://raw.githubusercontent.com/eclipse-tractusx/tractusx-profiles/main/cx/credentials/schema/context/credentials.context.json) |
+| – (to read) | The umbrella's Bruno requests that issue the BPN, membership and data exchange credentials into a wallet. | [Issuance](https://github.com/eclipse-tractusx/tractus-x-umbrella/tree/main/docs/common/api/bruno/Data-exchange-decentralized-identityhub/Issuance) |
+| – (to read) | The IdentityHub project's own local E2E collection: participant, keys, DID, credentials. | [Tractus-X_IdentityHub_Local_E2E.json](https://raw.githubusercontent.com/eclipse-tractusx/tractusx-identityhub/main/docs/api/postman/Tractus-X_IdentityHub_Local_E2E.json) |
+
+Fetch them into `tck/e2e/`, then declare each one in the manifest:
+
+```bash
+cd tck/e2e && mkdir -p apis
+curl -fsSL -o apis/identityhub.yaml https://eclipse-tractusx.github.io/api-hub/tractusx-identityhub/1.0.0/openAPI.yaml
+```
 
 **Runs in the workshop:** ![](../assets/toolbox/toolbox-app-icon-small.png){ width="20" style="vertical-align: middle" } Yes, in the [developer toolbox](../reference/toolbox.md). **Workflow input `run-in-toolbox`:** `true`.
 

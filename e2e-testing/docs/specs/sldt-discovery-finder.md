@@ -30,12 +30,14 @@ The Discovery Finder is the dataspace's phone book of phone books: given a type 
 ```text
 tck/e2e/
 ├── index.yaml                # the manifest
-└── tests/
-    ├── finds_endpoints.yaml
-    ├── unknown_type_finds_nothing.yaml
-    ├── no_token_is_refused.yaml
-    ├── endpoint_round_trip.yaml
-    └── search_matches_the_api.yaml
+├── tests/
+│   ├── finds_endpoints.yaml
+│   ├── unknown_type_finds_nothing.yaml
+│   ├── no_token_is_refused.yaml
+│   ├── endpoint_round_trip.yaml
+│   └── search_matches_the_api.yaml
+└── apis/
+    └── discovery_finder.yaml
 
 .tractusx                     # e2eTest: tck/e2e
 .github/workflows/e2e-test.yml
@@ -59,6 +61,19 @@ tck/e2e/
 | `token_url` | `variable/type/string`, `source: value`, `scope: sut` | Token endpoint of the identity provider the product trusts. | `https://centralidp.example.org/auth/realms/CX-Central/protocol/openid-connect/token` | Pre-filled in the environment |
 | `client_id` | `variable/type/string`, `source: value`, `scope: engine` | The technical user the test calls the product as. | – | Pre-filled in the environment |
 | `client_secret` | `variable/type/string`, `source: value`, `scope: engine` | Its secret. Filled in by the AI in the TCK's environment; the participant never types it. | – | Pre-filled in the environment |
+
+**API documents** (`env.apis`)
+
+| id · file | What it is | Get it from |
+| --- | --- | --- |
+| `discovery_finder`<br>`apis/discovery_finder.yaml` | The Discovery Finder: search the discovery endpoints for identifier types, and register them. | [discovery-finder-openapi.yaml](https://raw.githubusercontent.com/eclipse-tractusx/sldt-discovery-finder/main/backend/src/main/resources/static/discovery-finder-openapi.yaml) |
+
+Fetch them into `tck/e2e/`, then declare each one in the manifest:
+
+```bash
+cd tck/e2e && mkdir -p apis
+curl -fsSL -o apis/discovery_finder.yaml https://raw.githubusercontent.com/eclipse-tractusx/sldt-discovery-finder/main/backend/src/main/resources/static/discovery-finder-openapi.yaml
+```
 
 **Runs in the workshop:** No: build, validate and compile today; run where the product is deployed. **Workflow input `run-in-toolbox`:** `false`. Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.
 

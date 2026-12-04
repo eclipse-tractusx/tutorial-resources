@@ -11,7 +11,9 @@ When this page and the compiler disagree, the compiler is right.
 tck/e2e/
 ├── index.yaml      the manifest
 ├── tests/          one file per test, named in the manifest
-└── schemas/        JSON schemas, only if a test validates against one
+├── apis/           OpenAPI 3.0/3.1 documents, only if a test calls an operation by operationId
+├── schemas/        JSON schemas, only if a test validates against one
+└── testdata/       payloads and fixtures, only if a test sends or compares one
 ```
 
 ## The manifest, `index.yaml`
@@ -57,6 +59,13 @@ env:
   schemas:                        # only with a schemas/ folder
     - id: shell_descriptor
       source: shell_descriptor.json
+  apis:                           # only with an apis/ folder
+    - id: puris
+      source: puris.yaml          # the file under apis/, self-contained
+  testdata:                       # only with a testdata/ folder
+    - id: access_rules
+      source: access_rules.json
+      type: application/json
 
 tests:
   - id: partner_uses_my_product.yaml      # the file name in tests/
@@ -118,6 +127,8 @@ testlab docs -s digital-twin-registry/consumer/dataplane/get_shell_descriptor -o
 | `${{ execution.<step id>.<output> }}` | An output of a step in `execution` |
 | `${{ env.<variable id> }}` | A variable from the manifest |
 | `${{ env.schemas.<schema id> }}` | A JSON schema from the manifest |
+| `${{ env.apis.<api id> }}` | An OpenAPI document from the manifest, to call its operations by operationId |
+| `${{ env.testdata.<data id> }}` | The content of a test data file from the manifest |
 | `${{ infrastructure.sut.connector.dsp_url }}` | Where a partner reaches the connector under test |
 | `${{ infrastructure.sut.connector.participant_id }}` | The identity the connector under test negotiates under |
 | `${{ infrastructure.engine.connector.participant_id }}` | The identity of the partner, the test side |

@@ -35,10 +35,14 @@ tck/e2e/
 │   ├── connectors_listed.yaml
 │   ├── own_wallet.yaml
 │   └── own_credentials.yaml
-└── schemas/
-    ├── verifiable_credential.json
-    ├── membership_credential.json
-    └── did_document.json
+├── schemas/
+│   ├── verifiable_credential.json
+│   ├── membership_credential.json
+│   └── did_document.json
+├── apis/
+│   └── company_profile.yaml
+└── testdata/
+    └── applicant_companies.json
 
 .tractusx                     # e2eTest: tck/e2e
 .github/workflows/e2e-test.yml
@@ -64,13 +68,35 @@ tck/e2e/
 | `client_secret` | `variable/type/string`, `source: value`, `scope: engine` | Its secret. Filled in by the AI in the TCK's environment; the participant never types it. | – | Pre-filled in the environment |
 | `company_id` | `variable/type/string`, `source: value`, `scope: sut` | The company id of the participant the token belongs to. | `3fa85f64-5717-4562-b3fc-2c963f66afa6` | Pre-filled in the environment |
 
+**API documents** (`env.apis`)
+
+| id · file | What it is | Get it from |
+| --- | --- | --- |
+| `company_profile`<br>`apis/company_profile.yaml` | Module C3-M1 Company Profile, where a participant's own record is (/companies/{companyId}). The module specifications live in tx-arena-events/portal-backend-spec until they move to Eclipse Tractus-X; a running installation serves all modules at /openapi.json. | [openapi.yaml](https://raw.githubusercontent.com/tx-arena-events/portal-backend-spec/main/C3-M1-CompanyProfile/openapi.yaml) |
+
 **Schemas** (`env.schemas`)
 
-| id | File | What it checks | Copy it from |
+| id · file | What it checks | Copy it from | Example payload |
 | --- | --- | --- | --- |
-| `verifiable_credential` | `schemas/verifiable_credential.json` | A W3C verifiable credential: context, types, DID issuer, subject, validity dates. | `schemas/verifiable_credential.json` |
-| `membership_credential` | `schemas/membership_credential.json` | A Catena-X membership credential, with the member's BPN as holderIdentifier. | `schemas/membership_credential.json` |
-| `did_document` | `schemas/did_document.json` | A did:web DID document: DID context, verification methods with a public JWK, a CredentialService. | `schemas/did_document.json` |
+| `verifiable_credential`<br>`schemas/verifiable_credential.json` | A W3C verifiable credential: context, types, DID issuer, subject, validity dates. | `schemas/verifiable_credential.json` | – |
+| `membership_credential`<br>`schemas/membership_credential.json` | A Catena-X membership credential, with the member's BPN as holderIdentifier. | `schemas/membership_credential.json` | – |
+| `did_document`<br>`schemas/did_document.json` | A did:web DID document: DID context, verification methods with a public JWK, a CredentialService. | `schemas/did_document.json` | – |
+
+**Test data** (the ones with a file go under `env.testdata`)
+
+| id · file | What it is | Source |
+| --- | --- | --- |
+| `applicant_companies`<br>`testdata/applicant_companies.json` | Companies that apply for membership, as the services' test data has them. | [applicant-companies.json](https://raw.githubusercontent.com/eclipse-tractusx/dataspace-mgm-services/main/testdata/applicant-companies.json) |
+| – (to read) | An onboarding service provider's company, and its people. | [osp-a-company.json](https://raw.githubusercontent.com/eclipse-tractusx/dataspace-mgm-services/main/testdata/osp-a-company.json) |
+| – (to read) | The people of that provider, with their roles. | [persons-osp-a.json](https://raw.githubusercontent.com/eclipse-tractusx/dataspace-mgm-services/main/testdata/persons-osp-a.json) |
+
+Fetch them into `tck/e2e/`, then declare each one in the manifest:
+
+```bash
+cd tck/e2e && mkdir -p apis testdata
+curl -fsSL -o apis/company_profile.yaml https://raw.githubusercontent.com/tx-arena-events/portal-backend-spec/main/C3-M1-CompanyProfile/openapi.yaml
+curl -fsSL -o testdata/applicant_companies.json https://raw.githubusercontent.com/eclipse-tractusx/dataspace-mgm-services/main/testdata/applicant-companies.json
+```
 
 **Runs in the workshop:** No: build, validate and compile today; run where the product is deployed. **Workflow input `run-in-toolbox`:** `false`. Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.
 

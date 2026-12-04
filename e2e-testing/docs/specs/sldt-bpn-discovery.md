@@ -29,12 +29,14 @@ The BPN Discovery answers 'which company has this part?': a member registers its
 ```text
 tck/e2e/
 ├── index.yaml                # the manifest
-└── tests/
-    ├── register_and_find.yaml
-    ├── removed_id_is_not_found.yaml
-    ├── no_token_is_refused.yaml
-    ├── batch_register_and_find.yaml
-    └── search_matches_the_api.yaml
+├── tests/
+│   ├── register_and_find.yaml
+│   ├── removed_id_is_not_found.yaml
+│   ├── no_token_is_refused.yaml
+│   ├── batch_register_and_find.yaml
+│   └── search_matches_the_api.yaml
+└── apis/
+    └── bpn_discovery.yaml
 
 .tractusx                     # e2eTest: tck/e2e
 .github/workflows/e2e-test.yml
@@ -59,6 +61,19 @@ tck/e2e/
 | `token_url` | `variable/type/string`, `source: value`, `scope: sut` | Token endpoint of the identity provider the product trusts. | `https://centralidp.example.org/auth/realms/CX-Central/protocol/openid-connect/token` | Pre-filled in the environment |
 | `client_id` | `variable/type/string`, `source: value`, `scope: engine` | The technical user the test calls the product as. | – | Pre-filled in the environment |
 | `client_secret` | `variable/type/string`, `source: value`, `scope: engine` | Its secret. Filled in by the AI in the TCK's environment; the participant never types it. | – | Pre-filled in the environment |
+
+**API documents** (`env.apis`)
+
+| id · file | What it is | Get it from |
+| --- | --- | --- |
+| `bpn_discovery`<br>`apis/bpn_discovery.yaml` | The BPN Discovery: register, search and delete identifiers (manufacturerPartId and others) of a BPN. | [bpn-discovery-service-openapi.yaml](https://raw.githubusercontent.com/eclipse-tractusx/sldt-bpn-discovery/main/backend/src/main/resources/static/bpn-discovery-service-openapi.yaml) |
+
+Fetch them into `tck/e2e/`, then declare each one in the manifest:
+
+```bash
+cd tck/e2e && mkdir -p apis
+curl -fsSL -o apis/bpn_discovery.yaml https://raw.githubusercontent.com/eclipse-tractusx/sldt-bpn-discovery/main/backend/src/main/resources/static/bpn-discovery-service-openapi.yaml
+```
 
 **Runs in the workshop:** No: build, validate and compile today; run where the product is deployed. **Workflow input `run-in-toolbox`:** `false`. Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.
 

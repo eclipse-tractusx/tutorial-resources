@@ -284,30 +284,83 @@
                 "type": "string"
               },
               "copyFrom": {
+                "description": "A path in this repository, or an https URL that serves the file as it is.",
                 "type": "string"
+              },
+              "example": {
+                "description": "A payload that passes the schema, to start test data from.",
+                "type": "string",
+                "pattern": "^https://"
               }
             }
-          }
+          },
+          "description": "JSON schemas the tests hold answers to, declared under env.schemas. For a Catena-X aspect model: the schema generated from it in eclipse-tractusx/sldt-semantic-models, in the version the product's release uses."
         },
         "apis": {
-          "description": "API documents the tests call by operationId, declared under env.apis.",
+          "description": "OpenAPI documents of the product, declared under env.apis: tests call operations by operationId, and the team reads in them what a request and an answer look like. TestLab takes OpenAPI 3.0 or 3.1, one self-contained file of at most 5 MiB.",
           "type": "array",
           "items": {
             "type": "object",
             "required": [
               "id",
-              "what",
-              "source"
+              "what"
+            ],
+            "anyOf": [
+              {
+                "required": [
+                  "source"
+                ]
+              },
+              {
+                "required": [
+                  "live"
+                ]
+              }
             ],
             "additionalProperties": false,
             "properties": {
               "id": {
-                "type": "string"
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*$"
               },
               "what": {
                 "type": "string"
               },
               "source": {
+                "description": "A URL that serves the document as a file.",
+                "type": "string",
+                "pattern": "^https://"
+              },
+              "live": {
+                "description": "Where a running instance serves the document, when no release publishes it as a file.",
+                "type": "string"
+              }
+            }
+          }
+        },
+        "testdata": {
+          "description": "Data to start from, as the product's own project publishes it: payloads, fixtures, seed files, request collections. An entry with a file goes into testdata/ and under env.testdata; one without is to read.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "what",
+              "url"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*$"
+              },
+              "file": {
+                "type": "string",
+                "pattern": "^[a-z0-9_]+\\.[a-z0-9]+$"
+              },
+              "what": {
+                "type": "string"
+              },
+              "url": {
                 "type": "string",
                 "pattern": "^https://"
               }

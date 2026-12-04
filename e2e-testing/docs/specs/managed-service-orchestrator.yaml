@@ -60,6 +60,12 @@ tck:
     kind: value
     scope: engine
     what: Its secret. Filled in by the AI in the TCK's environment; the participant never types it.
+  apis:
+    - id: mso
+      what: >-
+        The orchestrator's API. No release publishes it as a file: fetch it from a running instance and save
+        it.
+      live: GET /v3/api-docs on the host of mso_url (the springdoc default)
 tests:
 - file: provision_request.yaml
   id: provision-request

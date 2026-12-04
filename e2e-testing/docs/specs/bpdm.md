@@ -37,8 +37,12 @@ tck/e2e/
 │   ├── golden_record_has_a_bpn.yaml   (optional)
 │   ├── gate_reads_match_the_api.yaml
 │   └── changed_partner_reaches_output.yaml
-└── apis/
-    └── gate.json
+├── apis/
+│   ├── gate.yaml
+│   └── pool.yaml
+└── testdata/
+    ├── partners_valid.csv
+    └── partners_invalid.csv
 
 .tractusx                     # e2eTest: tck/e2e
 .github/workflows/e2e-test.yml
@@ -65,9 +69,28 @@ tck/e2e/
 
 **API documents** (`env.apis`)
 
-| id | What it is | Source |
+| id · file | What it is | Get it from |
 | --- | --- | --- |
-| `gate` | The Gate's OpenAPI document. Copy docs/api/gate.json of the BPDM release under test to tck/e2e/apis/gate.json and declare it under env.apis. Tests call its operations by operationId, so nobody has to type a path. | <https://github.com/eclipse-tractusx/bpdm/blob/main/docs/api/gate.json> |
+| `gate`<br>`apis/gate.yaml` | The Gate, where a member uploads its business partners. Tests call its operations by operationId (upsertBusinessPartnersInput, getBusinessPartnersInput, getSharingStates, getBusinessPartnersOutput), so nobody types a path. Take the version of the release under test. | [gate.yaml](https://eclipse-tractusx.github.io/api-hub/bpdm/7.6.0/gate/gate.yaml) |
+| `pool`<br>`apis/pool.yaml` | The Pool, where the golden records with their BPNs end up. To read, or to check a BPN. | [pool.yaml](https://eclipse-tractusx.github.io/api-hub/bpdm/7.6.0/pool/pool.yaml) |
+
+**Test data** (the ones with a file go under `env.testdata`)
+
+| id · file | What it is | Source |
+| --- | --- | --- |
+| `partners_valid`<br>`testdata/partners_valid.csv` | Business partners the Gate accepts, as its CSV upload takes them. | [valid_partner_data.csv](https://raw.githubusercontent.com/eclipse-tractusx/bpdm/main/bpdm-gate/src/test/resources/testData/valid_partner_data.csv) |
+| `partners_invalid`<br>`testdata/partners_invalid.csv` | Business partners the Gate refuses, for a negative test. | [invalid_partner_data.csv](https://raw.githubusercontent.com/eclipse-tractusx/bpdm/main/bpdm-gate/src/test/resources/testData/invalid_partner_data.csv) |
+| – (to read) | The BPDM project's Postman collection for the Gate and Pool behind a connector. | [EDC%20BPDM%20Consumer.postman_collection.json](https://raw.githubusercontent.com/eclipse-tractusx/bpdm/main/docs/api/EDC%20BPDM%20Consumer.postman_collection.json) |
+
+Fetch them into `tck/e2e/`, then declare each one in the manifest:
+
+```bash
+cd tck/e2e && mkdir -p apis testdata
+curl -fsSL -o apis/gate.yaml https://eclipse-tractusx.github.io/api-hub/bpdm/7.6.0/gate/gate.yaml
+curl -fsSL -o apis/pool.yaml https://eclipse-tractusx.github.io/api-hub/bpdm/7.6.0/pool/pool.yaml
+curl -fsSL -o testdata/partners_valid.csv https://raw.githubusercontent.com/eclipse-tractusx/bpdm/main/bpdm-gate/src/test/resources/testData/valid_partner_data.csv
+curl -fsSL -o testdata/partners_invalid.csv https://raw.githubusercontent.com/eclipse-tractusx/bpdm/main/bpdm-gate/src/test/resources/testData/invalid_partner_data.csv
+```
 
 **Runs in the workshop:** No: build, validate and compile today; run where the product is deployed. **Workflow input `run-in-toolbox`:** `false`. Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.
 

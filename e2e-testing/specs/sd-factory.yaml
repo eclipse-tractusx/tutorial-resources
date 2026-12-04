@@ -71,6 +71,12 @@ tck:
     file: verifiable_credential.json
     what: 'A W3C verifiable credential: context, types, DID issuer, subject, validity dates.'
     copyFrom: schemas/verifiable_credential.json
+  apis:
+    - id: sd_factory
+      what: >-
+        The SD-Factory, Tagus release. Its document names the path /api/tagus/selfdescription: check the
+        path of the release you test before you write sdf_url.
+      source: https://eclipse-tractusx.github.io/api-hub/sd-factory/TagusRelease/openAPI.yaml
 tests:
 - file: legal_person.yaml
   id: legal-person

@@ -30,12 +30,18 @@ The Semantic Hub holds the aspect models (SAMM) that describe every Catena-X dat
 ```text
 tck/e2e/
 ├── index.yaml                # the manifest
-└── tests/
-    ├── read_model.yaml
-    ├── json_schema.yaml
-    ├── unknown_urn_is_not_found.yaml
-    ├── lookup_by_urn_list.yaml
-    └── example_payload_fits_schema.yaml
+├── tests/
+│   ├── read_model.yaml
+│   ├── json_schema.yaml
+│   ├── unknown_urn_is_not_found.yaml
+│   ├── lookup_by_urn_list.yaml
+│   └── example_payload_fits_schema.yaml
+├── schemas/
+│   └── serial_part.json
+├── apis/
+│   └── semantic_hub.yaml
+└── testdata/
+    └── serial_part_model.ttl
 
 .tractusx                     # e2eTest: tck/e2e
 .github/workflows/e2e-test.yml
@@ -60,6 +66,33 @@ tck/e2e/
 | `token_url` | `variable/type/string`, `source: value`, `scope: sut` | Token endpoint of the identity provider the product trusts. | `https://centralidp.example.org/auth/realms/CX-Central/protocol/openid-connect/token` | Pre-filled in the environment |
 | `client_id` | `variable/type/string`, `source: value`, `scope: engine` | The technical user the test calls the product as. | – | Pre-filled in the environment |
 | `client_secret` | `variable/type/string`, `source: value`, `scope: engine` | Its secret. Filled in by the AI in the TCK's environment; the participant never types it. | – | Pre-filled in the environment |
+
+**API documents** (`env.apis`)
+
+| id · file | What it is | Get it from |
+| --- | --- | --- |
+| `semantic_hub`<br>`apis/semantic_hub.yaml` | The Semantic Hub: models by URN, their generated JSON schema, example payload and documentation. | [semantic-hub-openapi.yaml](https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-hub/main/backend/src/main/resources/static/semantic-hub-openapi.yaml) |
+
+**Schemas** (`env.schemas`)
+
+| id · file | What it checks | Copy it from | Example payload |
+| --- | --- | --- | --- |
+| `serial_part`<br>`schemas/serial_part.json` | What GET /models/{model_urn}/json-schema answers for the example model_urn, as the Tractus-X model repository generated it. Compare the hub's answer with it. Its example payload fails the schema: add a time zone to manufacturingInformation.date (2022-02-04T14:48:54Z) before you use it as test data. | [SerialPart-schema.json](https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-models/main/io.catenax.serial_part/3.0.0/gen/SerialPart-schema.json) | [SerialPart.json](https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-models/main/io.catenax.serial_part/3.0.0/gen/SerialPart.json) |
+
+**Test data** (the ones with a file go under `env.testdata`)
+
+| id · file | What it is | Source |
+| --- | --- | --- |
+| `serial_part_model`<br>`testdata/serial_part_model.ttl` | The SerialPart 3.0.0 model itself (SAMM, Turtle), to upload to a hub that does not hold it yet. | [SerialPart.ttl](https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-models/main/io.catenax.serial_part/3.0.0/SerialPart.ttl) |
+
+Fetch them into `tck/e2e/`, then declare each one in the manifest:
+
+```bash
+cd tck/e2e && mkdir -p apis schemas testdata
+curl -fsSL -o apis/semantic_hub.yaml https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-hub/main/backend/src/main/resources/static/semantic-hub-openapi.yaml
+curl -fsSL -o schemas/serial_part.json https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-models/main/io.catenax.serial_part/3.0.0/gen/SerialPart-schema.json
+curl -fsSL -o testdata/serial_part_model.ttl https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-models/main/io.catenax.serial_part/3.0.0/SerialPart.ttl
+```
 
 **Runs in the workshop:** No: build, validate and compile today; run where the product is deployed. **Workflow input `run-in-toolbox`:** `false`. Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.
 

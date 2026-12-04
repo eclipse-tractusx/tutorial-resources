@@ -62,6 +62,12 @@ tck:
     kind: value
     scope: engine
     what: Its secret. Filled in by the AI in the TCK's environment; the participant never types it.
+  apis:
+    - id: dets
+      what: >-
+        The test service's API, with POST /connector-test and /own-connector-test. No release publishes it
+        as a file: fetch it from a running instance and save it.
+      live: GET /v3/api-docs on the host of dets_url (the springdoc default)
 tests:
 - file: check_connector.yaml
   id: check-connector

@@ -69,6 +69,21 @@ tck:
     file: dcat_catalog.json
     what: "A connector's DSP catalog: datasets with an id and at least one ODRL offer."
     copyFrom: schemas/dcat_catalog.json
+  apis:
+    - id: directory
+      what: >-
+        The directory API: the BPN to DID list a connector downloads. It answers only a caller that presents
+        a membership credential.
+      source: https://eclipse-tractusx.github.io/api-hub/bpn-did-resolution-service/0.6.0/directory-api/directory-api.yaml
+    - id: management
+      what: >-
+        The management API: add, change and remove BPN to DID entries.
+      source: https://eclipse-tractusx.github.io/api-hub/bpn-did-resolution-service/0.6.0/management-api/management-api.yaml
+  testdata:
+    - what: A sample Catena-X membership credential, as the wallets hold it.
+      url: https://raw.githubusercontent.com/eclipse-tractusx/tractusx-profiles/main/cx/credentials/samples/membership.credential.json
+    - what: A sample BPN credential.
+      url: https://raw.githubusercontent.com/eclipse-tractusx/tractusx-profiles/main/cx/credentials/samples/bpn.credential.json
 tests:
 - file: bpn_resolves_to_the_provider.yaml
   id: bpn-resolves-to-the-provider

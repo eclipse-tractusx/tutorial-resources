@@ -62,6 +62,18 @@ tck:
     file: sparql_results.json
     what: 'SPARQL 1.1 JSON results: bindings for SELECT, a boolean for ASK.'
     copyFrom: schemas/sparql_results.json
+  apis:
+    - id: agents
+      what: >-
+        The agent's SPARQL endpoint: queries, skills and graphs.
+      source: https://eclipse-tractusx.github.io/api-hub/knowledge-agents/1.14.24/openAPI.yaml
+  testdata:
+    - what: The Catena-X ontology the provider's graph and the queries are written in.
+      url: https://raw.githubusercontent.com/eclipse-tractusx/knowledge-agents/main/provisioning/resources/cx-ontology.ttl
+    - what: >-
+        A sample input of the remoting agent, to see what a provider's data looks like before it becomes a
+        graph.
+      url: https://raw.githubusercontent.com/eclipse-tractusx/knowledge-agents/main/remoting/resources/sample_input.json
 tests:
 - file: federated_query.yaml
   id: federated-query

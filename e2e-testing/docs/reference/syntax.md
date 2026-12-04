@@ -11,7 +11,9 @@ The parts of a TCK project on one page. Full reference:
 tck/e2e/
 ├── index.yaml      the manifest
 ├── tests/          one file per test
-└── schemas/        optional JSON schemas
+├── apis/           OpenAPI 3.0/3.1 documents, only if a test calls an operation by operationId
+├── schemas/        JSON schemas, only if a test validates against one
+└── testdata/       payloads and fixtures, only if a test sends or compares one
 ```
 
 ## The manifest, `index.yaml`

@@ -79,6 +79,35 @@ tck:
     file: shell_descriptor.json
     what: The AAS shell descriptor. Every answer that returns a twin is held to it.
     copyFrom: schemas/shell_descriptor.json
+  - id: part_type_information
+    file: part_type_information.json
+    what: >-
+      The submodel the registered twin points at,
+      `urn:samm:io.catenax.part_type_information:1.0.0#PartTypeInformation`. Hold a submodel to it when a
+      test reads one.
+    copyFrom: https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-models/main/io.catenax.part_type_information/1.0.0/gen/PartTypeInformation-schema.json
+    example: https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-models/main/io.catenax.part_type_information/1.0.0/gen/PartTypeInformation.json
+  apis:
+    - id: aas_registry
+      what: >-
+        The registry's API (AAS Part 2, shell descriptors and lookup). Not self-contained: two error answers
+        `$ref` api.swaggerhub.com. Bundle it into one file first, for example with `npx @redocly/cli
+        bundle`, or keep it to read.
+      source: https://raw.githubusercontent.com/eclipse-tractusx/sldt-digital-twin-registry/main/backend/src/main/resources/static/aas-registry-openapi.yaml
+    - id: access_control
+      what: >-
+        The access rule management API, which decides who sees which twin (the hidden twin test). Its
+        schemas are in a second file, access-control-openapi_schemas.yaml: bundle the two before it goes
+        under apis/.
+      source: https://raw.githubusercontent.com/eclipse-tractusx/sldt-digital-twin-registry/main/access-control-service-sql-impl/src/main/resources/static/access-control-openapi.yaml
+  testdata:
+    - id: access_rules
+      file: access_rules.json
+      what: Access rules that show a twin to one BPN only, the shape the hidden twin test needs.
+      url: https://raw.githubusercontent.com/eclipse-tractusx/sldt-digital-twin-registry/main/access-control-service-sql-impl/src/test/resources/example-access-rules.json
+    - what: >-
+        The registry project's Postman collection: every shell descriptor and lookup request with a body.
+      url: https://raw.githubusercontent.com/eclipse-tractusx/sldt-digital-twin-registry/main/docs/development/postman/aas-registry-v3-postman-collection.json
 
 tests:
 - file: register_and_read.yaml

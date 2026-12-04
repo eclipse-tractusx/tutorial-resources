@@ -65,6 +65,30 @@ tck:
     file: shell_descriptor.json
     what: The AAS shell descriptor. Every answer that returns a twin is held to it.
     copyFrom: schemas/shell_descriptor.json
+  - id: part_type_information
+    file: part_type_information.json
+    what: The submodel a shared catalog part gets (aspect PartTypeInformation 1.0.0).
+    copyFrom: https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-models/main/io.catenax.part_type_information/1.0.0/gen/PartTypeInformation-schema.json
+    example: https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-models/main/io.catenax.part_type_information/1.0.0/gen/PartTypeInformation.json
+  - id: serial_part
+    file: serial_part.json
+    what: >-
+      The submodel a shared serialized part gets (aspect SerialPart 3.0.0). Its example payload fails the
+      schema: add a time zone to manufacturingInformation.date (2022-02-04T14:48:54Z) before you use it as
+      test data.
+    copyFrom: https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-models/main/io.catenax.serial_part/3.0.0/gen/SerialPart-schema.json
+    example: https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-models/main/io.catenax.serial_part/3.0.0/gen/SerialPart.json
+  apis:
+    - id: ichub
+      what: >-
+        The Industry Core Hub backend: catalog parts, serialized parts, sharing, twins. Its paths start with
+        /v1.
+      source: https://eclipse-tractusx.github.io/api-hub/industry-core-hub/0.5.0/openAPI.yaml
+  testdata:
+    - what: Sample parts and partners the hub's frontend tests use.
+      url: https://raw.githubusercontent.com/eclipse-tractusx/industry-core-hub/main/ichub-frontend/src/tests/payloads/sample-data.json
+    - what: The hub project's collection for the registry it fills, run against the umbrella.
+      url: https://raw.githubusercontent.com/eclipse-tractusx/industry-core-hub/main/docs/umbrella/postman/ic-hub-aas-registry-v3.postman_collection.json
 tests:
 - file: register_and_share.yaml
   id: register-and-share

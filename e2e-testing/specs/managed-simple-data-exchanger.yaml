@@ -73,6 +73,28 @@ tck:
     file: dcat_catalog.json
     what: "A connector's DSP catalog: datasets with an id and at least one ODRL offer."
     copyFrom: schemas/dcat_catalog.json
+  - id: sde_serial_part
+    file: sde_serial_part.json
+    what: >-
+      The upload schema SDE takes for serial parts: the rows of the upload test follow it.
+    copyFrom: https://raw.githubusercontent.com/eclipse-tractusx/managed-simple-data-exchanger-backend/main/modules/sde-submodules/serial-part/src/main/resources/serial-part-v3.0.0.json
+  - id: serial_part
+    file: serial_part.json
+    what: >-
+      The submodel SDE makes of a row, which the partner reads (aspect SerialPart 3.0.0). Its example
+      payload fails the schema: add a time zone to manufacturingInformation.date (2022-02-04T14:48:54Z)
+      before you use it as test data.
+    copyFrom: https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-models/main/io.catenax.serial_part/3.0.0/gen/SerialPart-schema.json
+    example: https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-models/main/io.catenax.serial_part/3.0.0/gen/SerialPart.json
+  apis:
+    - id: sde
+      what: >-
+        The SDE backend. No release publishes it as a file: fetch it from a running backend and save it.
+      live: GET {sde_url}/api-docs (springdoc, under the backend's context path /api)
+  testdata:
+    - what: >-
+        The SDE project's Postman collection: upload, process status, policies.
+      url: https://raw.githubusercontent.com/eclipse-tractusx/managed-simple-data-exchanger-backend/main/docs/DFT-Swagger.postman_collection.json
 tests:
 - file: upload_serial_part.yaml
   id: upload-serial-part

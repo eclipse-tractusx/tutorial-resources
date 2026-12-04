@@ -37,9 +37,16 @@ tck/e2e/
 │   ├── puris_backend_needs_key.yaml
 │   ├── puris_pulls_partner_stock.yaml
 │   └── unknown_material_has_no_stock.yaml
-└── schemas/
-    ├── dcat_catalog.json
-    └── shell_descriptor.json
+├── schemas/
+│   ├── dcat_catalog.json
+│   ├── shell_descriptor.json
+│   ├── item_stock.json
+│   ├── short_term_material_demand.json
+│   ├── planned_production_output.json
+│   ├── delivery_information.json
+│   └── days_of_supply.json
+└── apis/
+    └── puris.yaml
 
 .tractusx                     # e2eTest: tck/e2e
 .github/workflows/e2e-test.yml
@@ -64,12 +71,44 @@ tck/e2e/
 | `material_number` | `variable/type/string`, `source: value`, `scope: sut` | Material number both sides know, the customer's. | `MNR-7307-AU340474.001` | Pre-filled in the environment |
 | `supplier_bpnl` | `variable/type/string`, `source: value`, `scope: sut` | BPN of the supplier. | `BPNL000000000002` | Pre-filled in the environment |
 
+**API documents** (`env.apis`)
+
+| id · file | What it is | Get it from |
+| --- | --- | --- |
+| `puris`<br>`apis/puris.yaml` | The PURIS backend: materials, partners, stocks, demand, production, deliveries, days of supply. | [openAPI.yaml](https://eclipse-tractusx.github.io/api-hub/puris/6.4.0/openAPI.yaml) |
+
 **Schemas** (`env.schemas`)
 
-| id | File | What it checks | Copy it from |
+| id · file | What it checks | Copy it from | Example payload |
 | --- | --- | --- | --- |
-| `dcat_catalog` | `schemas/dcat_catalog.json` | A connector's DSP catalog: datasets with an id and at least one ODRL offer. | `schemas/dcat_catalog.json` |
-| `shell_descriptor` | `schemas/shell_descriptor.json` | The AAS shell descriptor. Every answer that returns a twin is held to it. | `schemas/shell_descriptor.json` |
+| `dcat_catalog`<br>`schemas/dcat_catalog.json` | A connector's DSP catalog: datasets with an id and at least one ODRL offer. | `schemas/dcat_catalog.json` | – |
+| `shell_descriptor`<br>`schemas/shell_descriptor.json` | The AAS shell descriptor. Every answer that returns a twin is held to it. | `schemas/shell_descriptor.json` | – |
+| `item_stock`<br>`schemas/item_stock.json` | The item stock submodel the customer reads. | [ItemStock-schema.json](https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-models/main/io.catenax.item_stock/2.0.0/gen/ItemStock-schema.json) | [ItemStock.json](https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-models/main/io.catenax.item_stock/2.0.0/gen/ItemStock.json) |
+| `short_term_material_demand`<br>`schemas/short_term_material_demand.json` | The demand submodel, for a test that reads it. | [ShortTermMaterialDemand-schema.json](https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-models/main/io.catenax.short_term_material_demand/1.0.0/gen/ShortTermMaterialDemand-schema.json) | [ShortTermMaterialDemand.json](https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-models/main/io.catenax.short_term_material_demand/1.0.0/gen/ShortTermMaterialDemand.json) |
+| `planned_production_output`<br>`schemas/planned_production_output.json` | The production submodel. | [PlannedProductionOutput-schema.json](https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-models/main/io.catenax.planned_production_output/2.0.0/gen/PlannedProductionOutput-schema.json) | [PlannedProductionOutput.json](https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-models/main/io.catenax.planned_production_output/2.0.0/gen/PlannedProductionOutput.json) |
+| `delivery_information`<br>`schemas/delivery_information.json` | The delivery submodel. | [DeliveryInformation-schema.json](https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-models/main/io.catenax.delivery_information/2.0.0/gen/DeliveryInformation-schema.json) | [DeliveryInformation.json](https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-models/main/io.catenax.delivery_information/2.0.0/gen/DeliveryInformation.json) |
+| `days_of_supply`<br>`schemas/days_of_supply.json` | The days of supply submodel. | [DaysOfSupply-schema.json](https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-models/main/io.catenax.days_of_supply/2.0.0/gen/DaysOfSupply-schema.json) | [DaysOfSupply.json](https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-models/main/io.catenax.days_of_supply/2.0.0/gen/DaysOfSupply.json) |
+
+**Test data** (the ones with a file go under `env.testdata`)
+
+| id · file | What it is | Source |
+| --- | --- | --- |
+| – (to read) | The customer's master data from the PURIS end-to-end test: its materials, partner and stocks. | [customer-data.json](https://raw.githubusercontent.com/eclipse-tractusx/puris/main/local/testing/e2e/cypress/fixtures/customer-data.json) |
+| – (to read) | The supplier's side of the same: the material number both know comes from here. | [supplier-data.json](https://raw.githubusercontent.com/eclipse-tractusx/puris/main/local/testing/e2e/cypress/fixtures/supplier-data.json) |
+| – (to read) | The PURIS project's integration collection: master data, stocks and the exchange between the two sides. | [puris-integration-test.postman_collection.json](https://raw.githubusercontent.com/eclipse-tractusx/puris/main/local/postman/puris-integration-test.postman_collection.json) |
+| – (to read) | A sample PURIS framework credential, which the PURIS policies ask for. | [puris.credential.json](https://raw.githubusercontent.com/eclipse-tractusx/tractusx-profiles/main/cx/credentials/samples/puris.credential.json) |
+
+Fetch them into `tck/e2e/`, then declare each one in the manifest:
+
+```bash
+cd tck/e2e && mkdir -p apis schemas
+curl -fsSL -o apis/puris.yaml https://eclipse-tractusx.github.io/api-hub/puris/6.4.0/openAPI.yaml
+curl -fsSL -o schemas/item_stock.json https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-models/main/io.catenax.item_stock/2.0.0/gen/ItemStock-schema.json
+curl -fsSL -o schemas/short_term_material_demand.json https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-models/main/io.catenax.short_term_material_demand/1.0.0/gen/ShortTermMaterialDemand-schema.json
+curl -fsSL -o schemas/planned_production_output.json https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-models/main/io.catenax.planned_production_output/2.0.0/gen/PlannedProductionOutput-schema.json
+curl -fsSL -o schemas/delivery_information.json https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-models/main/io.catenax.delivery_information/2.0.0/gen/DeliveryInformation-schema.json
+curl -fsSL -o schemas/days_of_supply.json https://raw.githubusercontent.com/eclipse-tractusx/sldt-semantic-models/main/io.catenax.days_of_supply/2.0.0/gen/DaysOfSupply-schema.json
+```
 
 **Runs in the workshop:** No: build, validate and compile today; run where the product is deployed. **Workflow input `run-in-toolbox`:** `false`. Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.
 

@@ -83,6 +83,19 @@ tck:
     file: jwt_access_token.json
     what: An OAuth 2.0 token answer whose access token is a JWT.
     copyFrom: schemas/jwt_access_token.json
+  apis:
+    - id: wallet_stub
+      what: >-
+        The stub's API: token, STS, credentials, DCP. The DID documents it serves under /{bpn}/did.json are
+        not in it.
+      source: https://raw.githubusercontent.com/eclipse-tractusx/ssi-dim-wallet-stub/main/docs/api/openAPI.yaml
+  testdata:
+    - what: A sample Catena-X membership credential, as the wallets hold it.
+      url: https://raw.githubusercontent.com/eclipse-tractusx/tractusx-profiles/main/cx/credentials/samples/membership.credential.json
+    - what: A sample BPN credential.
+      url: https://raw.githubusercontent.com/eclipse-tractusx/tractusx-profiles/main/cx/credentials/samples/bpn.credential.json
+    - what: A sample data exchange governance credential, the one most usage policies ask for.
+      url: https://raw.githubusercontent.com/eclipse-tractusx/tractusx-profiles/main/cx/credentials/samples/dataexchange.governance.credential.json
 tests:
 - file: did_document.yaml
   id: did-document
