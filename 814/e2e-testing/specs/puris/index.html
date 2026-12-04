@@ -3168,7 +3168,7 @@
 <tr>
 <td><code>puris_api_key</code></td>
 <td><code>variable/type/string</code>, <code>source: value</code>, <code>scope: sut</code></td>
-<td>API key of the supplier's PURIS backend. Pre-filled in the environment by the AI; the participant never types it.</td>
+<td>API key of the supplier's PURIS backend, sent as header X-API-KEY. Pre-filled in the environment by the AI; the participant never types it. The workshop mock accepts any value; a real PURIS wants Helm value backend.puris.api.key, stored in the Secret secret-puris-backend under puris-api-key.</td>
 <td>–</td>
 <td>Pre-filled in the environment</td>
 </tr>

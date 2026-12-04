@@ -2893,6 +2893,9 @@ to register the registry itself (chapter 6) can:</p>
 </table>
 <p>In the inventory these are <code>dtrAuthUrl</code>, <code>dtrRealm</code>, <code>dtrClientId</code> and <code>dtrClientSecret</code>, set
 once at the top for every team.</p>
+<p>A mocked product that asks for its own API key refuses only a call without one, so its key is
+fixed in its <code>mocks/&lt;product&gt;/mock.json</code> and printed in box M: <code>workshop-puris-key</code> for PURIS
+(<code>puris_api_key</code>) and <code>workshop-agent-key</code> for Knowledge Agents (<code>agent_api_key</code>).</p>
 <h2 id="enough-products">Enough products?<a class="headerlink" href="#enough-products" title="Permanent link">&para;</a></h2>
 <p>Yes: all 21 products with an <a href="../../specs/">E2E spec</a> are handed out, and no product twice
 in the same session. Each session has three teams on a product that runs with what ARENA2036

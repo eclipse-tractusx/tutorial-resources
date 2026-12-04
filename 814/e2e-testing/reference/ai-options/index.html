@@ -2121,10 +2121,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#c-your-own-ai-tool-then-upload-to-the-ide" class="md-nav__link">
+  <a href="#c-your-own-ai-tool-over-mcp" class="md-nav__link">
     <span class="md-ellipsis">
       
-        C · Your own AI tool, then upload to the IDE
+        C · Your own AI tool, over MCP
       
     </span>
   </a>
@@ -2813,10 +2813,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#c-your-own-ai-tool-then-upload-to-the-ide" class="md-nav__link">
+  <a href="#c-your-own-ai-tool-over-mcp" class="md-nav__link">
     <span class="md-ellipsis">
       
-        C · Your own AI tool, then upload to the IDE
+        C · Your own AI tool, over MCP
       
     </span>
   </a>
@@ -2897,8 +2897,8 @@ that compiles in the IDE.</p>
 <td>No key, or nothing may leave your machine</td>
 </tr>
 <tr>
-<td><strong>C · Your own AI tool</strong>, then upload</td>
-<td>Claude Code, Copilot, Cursor or Codex on your laptop</td>
+<td><strong>C · Your own AI tool</strong>, over MCP</td>
+<td>Claude, Claude Code, Copilot, Cursor or Codex, connected to the IDE</td>
 <td>Seconds</td>
 <td>Best</td>
 <td>People who already work with such a tool</td>
@@ -3054,22 +3054,18 @@ one costs you a click.</p>
 switch yet, a local model needs 64,000 tokens of context and a fast machine, and the
 first answer takes minutes. Then take option A or C.</p>
 </div>
-<h2 id="c-your-own-ai-tool-then-upload-to-the-ide">C · Your own AI tool, then upload to the IDE<a class="headerlink" href="#c-your-own-ai-tool-then-upload-to-the-ide" title="Permanent link">&para;</a></h2>
-<p>You build the test on your laptop with the AI tool you already use, then open it in the
-IDE to compile, run and inspect it.</p>
+<h2 id="c-your-own-ai-tool-over-mcp">C · Your own AI tool, over MCP<a class="headerlink" href="#c-your-own-ai-tool-over-mcp" title="Permanent link">&para;</a></h2>
+<p>Your own assistant works straight in the open IDE: the IDE offers its tools over
+<a href="../glossary/#mcp">MCP</a>, and every call shows in the assistant panel.</p>
 <ol>
-<li>Set up the agent kit for your tool: <a href="../ai-tool-setup/">Set up your AI tool</a>.</li>
-<li>Ask your tool for the test, in your product's repository.</li>
-<li>
-<p>Check it on your laptop:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>testlab<span class="w"> </span>validate<span class="w"> </span>tck/e2e
-</code></pre></div>
-</li>
-<li>
-<p>In the IDE: open the folder or upload the ZIP of <code>tck/e2e</code>, then press <strong>Compile</strong>
-   and <strong>Run</strong>.</p>
-</li>
+<li>In the IDE's assistant panel, press <strong>Connect</strong> in the card <strong>Your own AI</strong> and copy
+   the link.</li>
+<li>Add the link to your tool as an MCP server: <a href="../ai-tool-setup/#connect-over-mcp">Connect over MCP</a>.</li>
+<li>Ask your tool for the test. It reads, writes and compiles the project in the IDE.</li>
+<li>Press <strong>Compile</strong> and <strong>Run</strong> in the IDE.</li>
 </ol>
+<p>No API key and nothing to install. Building on your laptop instead still works: see
+<a href="../ai-tool-setup/">Set up your AI tool</a>.</p>
 <p>The full route is chapter <a href="../../tutorial/04c-your-own-ai-tool/">4C · Your own AI tool</a>.</p>
 <h2 id="no-ai-at-all">No AI at all?<a class="headerlink" href="#no-ai-at-all" title="Permanent link">&para;</a></h2>
 <p>Sit with a team that has one, or change the template by hand. The template already passes;

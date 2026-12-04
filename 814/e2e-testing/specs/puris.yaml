@@ -58,7 +58,11 @@ tck:
   - id: puris_api_key
     kind: value
     scope: sut
-    what: API key of the supplier's PURIS backend. Pre-filled in the environment by the AI; the participant never types it.
+    what: >-
+      API key of the supplier's PURIS backend, sent as header X-API-KEY. Pre-filled in the
+      environment by the AI; the participant never types it. The workshop mock accepts any
+      value; a real PURIS wants Helm value backend.puris.api.key, stored in the Secret
+      secret-puris-backend under puris-api-key.
   - id: material_number
     kind: value
     scope: sut
