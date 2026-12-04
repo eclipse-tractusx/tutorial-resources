@@ -8,7 +8,7 @@
       {
         "matchesJsonPath": {
           "expression": "$.types[0]",
-          "equalTo": "e2e-type"
+          "doesNotMatch": "^bpn$"
         }
       }
     ]
@@ -21,7 +21,7 @@
     "jsonBody": {
       "endpoints": [
         {
-          "type": "e2e-type",
+          "type": "{{jsonPath request.body '$.types[0]'}}",
           "description": "E2E",
           "endpointAddress": "http://e2e-endpoint.local",
           "documentation": "",

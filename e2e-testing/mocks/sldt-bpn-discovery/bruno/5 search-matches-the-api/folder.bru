@@ -1,0 +1,14 @@
+meta {
+  name: 5 search-matches-the-api
+  seq: 6
+}
+
+vars:pre-request {
+  ownerBpnl: BPNL000000000MQ6
+}
+
+docs {
+  Test 5 of the spec, `tests/search_matches_the_api.yaml`: the search answer matches the service's OpenAPI.
+  Reset the mock first (0 Mock control / Reset every scenario), then run the requests in order.
+  TestLab does this itself, no request here: labs/validate/api_response (the search answer against the OpenAPI).
+}

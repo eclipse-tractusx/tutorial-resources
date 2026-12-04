@@ -1,0 +1,48 @@
+meta {
+  name: POST the search for it
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/administration/connectors/bpnDiscovery/search
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "searchFilter": [
+      {
+        "type": "manufacturerPartId",
+        "keys": ["{{partId}}"]
+      }
+    ]
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("the entry for the id names owner_bpnl", function () {
+    const entry = (res.body.bpns || []).find((e) => e.key === bru.getVar("partId"));
+    expect(entry, "entry for the id").to.be.an("object");
+    expect(entry.value).to.equal(bru.getFolderVar("ownerBpnl"));
+  });
+}
+
+docs {
+  Step `http/http_request`, second call: POST {{baseUrl}}/administration/connectors/bpnDiscovery/search
+  for the part id. Then `labs/validate/api_response` checks this answer against the service's OpenAPI.
+
+  Must be true:
+  - The status 200 is documented.
+  - The body validates against the documented schema.
+  - The entry for the id names owner_bpnl ({{ownerBpnl}}).
+}

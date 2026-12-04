@@ -1,0 +1,27 @@
+meta {
+  name: DELETE the registration
+  type: http
+  seq: 5
+}
+
+delete {
+  url: {{baseUrl}}/administration/connectors/discovery/{{resourceId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 204
+}
+
+docs {
+  Step `http/http_request`: DELETE {{baseUrl}}/administration/connectors/discovery/{resourceId}, the
+  resourceId of the registration.
+
+  Must be true:
+  - The answer is 204.
+}

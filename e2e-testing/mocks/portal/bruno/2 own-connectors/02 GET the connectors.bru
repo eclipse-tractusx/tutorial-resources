@@ -1,0 +1,36 @@
+meta {
+  name: GET the connectors
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/administration/Connectors?page=0&size=10
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("every connector listed has a name and a status", function () {
+    for (const c of res.body.content) {
+      expect(c.name, "name").to.be.a("string").that.is.not.empty;
+      expect(c.status, "status").to.be.a("string").that.is.not.empty;
+    }
+  });
+}
+
+docs {
+  Step `http/http_request`: GET {{baseUrl}}/administration/Connectors?page=0&size=10 with the token as Bearer.
+
+  Must be true:
+  - The answer is 200.
+  - Every connector listed (in `content`) has a name and a status.
+}

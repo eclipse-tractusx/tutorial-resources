@@ -48,7 +48,7 @@ jobs:
   build:
     name: Check and build
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     defaults:
       run:
         working-directory: e2e-testing
@@ -83,6 +83,16 @@ jobs:
         run: |
           python mocks/deploy/build_mappings.py
           git diff --exit-code -- mocks/deploy
+
+      - name: Set up Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22"
+
+      - name: Every test folder of the Bruno collections passes against the mocks
+        run: |
+          npm install --global @usebruno/cli@4.3.0
+          mocks/deploy/check_bruno.sh
 
       - name: The sample handouts build
         run: python admin/handouts/build_handouts.py --inventory admin/handouts/inventory.sample.json --no-pdf --out "${RUNNER_TEMP}/handouts"

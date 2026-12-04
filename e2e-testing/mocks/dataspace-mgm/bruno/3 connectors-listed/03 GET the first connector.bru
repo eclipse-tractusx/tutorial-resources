@@ -1,0 +1,35 @@
+meta {
+  name: GET the first connector
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/connector/connectors/{{connectorId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("connectorId and endpoint are the ones from the list", function () {
+    expect(res.body.connectorId).to.equal(bru.getVar("connectorId"));
+    expect(res.body.endpoint).to.equal(bru.getVar("connectorEndpoint"));
+  });
+}
+
+docs {
+  Step `http/http_request`: GET {{baseUrl}}/api/connector/connectors/{connectorId}, the
+  connectorId of the first item of the list. Your test takes it from the answer before.
+
+  Must be true:
+  - The answer is 200.
+  - connectorId and endpoint are the ones from the list.
+}

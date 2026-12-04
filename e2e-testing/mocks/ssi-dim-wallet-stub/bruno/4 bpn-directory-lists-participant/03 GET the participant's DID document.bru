@@ -1,0 +1,44 @@
+meta {
+  name: GET the participant's DID document
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/{{participantBpnl}}/did.json
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("id is the DID the directory named", function () {
+    expect(res.body.id).to.equal(bru.getVar("directoryDid"));
+  });
+
+  test("the document validates against schemas/did_document.json", function () {
+    const doc = res.body;
+    expect(doc["@context"], "@context").to.include("https://www.w3.org/ns/did/v1");
+    expect(doc.id, "id").to.match(/^did:web:/);
+    for (const vm of doc.verificationMethod) {
+      for (const key of ["id", "type", "controller"]) {
+        expect(vm[key], "verificationMethod " + key).to.be.a("string");
+      }
+      expect(vm.publicKeyJwk, "publicKeyJwk").to.be.an("object");
+    }
+    expect((doc.service || []).some((s) => s.type === "CredentialService"), "a CredentialService").to.equal(true);
+  });
+}
+
+docs {
+  Step `http/http_request`: GET {{baseUrl}}/{{participantBpnl}}/did.json.
+
+  Must be true:
+  - id is the DID the directory named.
+  - The document validates against schemas/did_document.json: @context includes
+    https://www.w3.org/ns/did/v1, id is a did:web, every verificationMethod has id, type,
+    controller and a publicKeyJwk, and service has an entry of type CredentialService.
+}

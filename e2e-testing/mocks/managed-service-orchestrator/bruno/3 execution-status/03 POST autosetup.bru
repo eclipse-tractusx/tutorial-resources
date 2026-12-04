@@ -1,0 +1,58 @@
+meta {
+  name: POST autosetup
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/autosetup
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "requestId": "{{requestId}}",
+    "customer": {
+      "organizationName": "E2E Test Company",
+      "email": "e2e@example.org"
+    },
+    "properties": {
+      "bpnNumber": "{{customerBpn}}",
+      "serviceId": "{{serviceId}}",
+      "role": "Provider"
+    }
+  }
+}
+
+assert {
+  res.status: gte 200
+  res.status: lt 300
+  res.body.executionId: isString
+}
+
+script:pre-request {
+  const uuid = "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) {
+    const r = (Math.random() * 16) | 0;
+    return (c === "x" ? r : (r & 0x3) | 0x8).toString(16);
+  });
+  bru.setVar("requestId", uuid);
+}
+
+script:post-response {
+  bru.setVar("executionId", res.body.executionId);
+}
+
+docs {
+  Step `http/http_request`: POST {{baseUrl}}/autosetup with the token as Bearer, for a test
+  subscription: service {{serviceId}} for {{customerBpn}} (constants of this folder), with a
+  fresh request id.
+
+  Must be true:
+  - The answer is 2XX.
+  - An execution id is named.
+}

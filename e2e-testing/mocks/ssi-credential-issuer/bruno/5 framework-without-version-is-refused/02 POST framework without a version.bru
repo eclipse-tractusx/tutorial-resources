@@ -1,0 +1,33 @@
+meta {
+  name: POST framework without a version
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/framework
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "useCaseFrameworkId": "{{useCaseFramework}}"
+  }
+}
+
+assert {
+  res.status: eq 400
+}
+
+docs {
+  Step `http/http_request`: POST {{baseUrl}}/framework with the token as Bearer and a use case
+  framework ({{useCaseFramework}}) but no useCaseFrameworkVersionId.
+
+  Must be true:
+  - The answer is 400.
+}

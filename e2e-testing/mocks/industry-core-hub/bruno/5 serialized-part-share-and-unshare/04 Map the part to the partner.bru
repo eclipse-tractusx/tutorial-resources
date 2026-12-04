@@ -1,0 +1,39 @@
+meta {
+  name: Map the part to the partner
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/part-management/catalog-part/create-partner-mapping
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "manufacturerId": "{{ownerBpnl}}",
+    "manufacturerPartId": "{{manufacturerPartId}}",
+    "businessPartnerNumber": "{{partnerBpnl}}",
+    "customerPartId": "{{customerPartId}}"
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("the partner mapping names engine_bpnl", function () {
+    expect(res.body.businessPartner.bpnl).to.equal(bru.getEnvVar("partnerBpnl"));
+  });
+}
+
+docs {
+  Step `http/http_request`, second call: the partner mapping to engine_bpnl ({{partnerBpnl}}), as in
+  partner_and_mapping.yaml: POST {{baseUrl}}/part-management/catalog-part/create-partner-mapping.
+
+  Must be true:
+  - The answer is 200.
+  - The partner mapping names engine_bpnl.
+}

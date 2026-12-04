@@ -11,9 +11,9 @@
       "Content-Type": "application/json"
     },
     "jsonBody": {
-      "decentralIdentityManagementAuthUrl": "http://wallet-stub.local/oauth/token",
-      "decentralIdentityManagementServiceUrl": "http://wallet-stub.local/api",
-      "did": "did:web:wallet-stub.local:BPNL000000000001"
+      "decentralIdentityManagementAuthUrl": "https://{{request.host}}/mock/portal/wallet/oauth/token",
+      "decentralIdentityManagementServiceUrl": "https://{{request.host}}/mock/portal/wallet/api",
+      "did": "did:web:{{request.host}}:mock:portal:wallet:BPNL000000000MQ6"
     },
     "transformers": [
       "response-template"

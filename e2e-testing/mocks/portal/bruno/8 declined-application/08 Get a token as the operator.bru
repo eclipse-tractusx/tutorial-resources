@@ -1,0 +1,33 @@
+meta {
+  name: Get a token as the operator
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{tokenUrl}}
+  body: formUrlEncoded
+  auth: none
+}
+
+body:form-urlencoded {
+  grant_type: client_credentials
+  client_id: {{operatorClientId}}
+  client_secret: {{operatorClientSecret}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.access_token: isString
+}
+
+script:post-response {
+  bru.setVar("operatorToken", res.body.access_token);
+}
+
+docs {
+  Step `security/oauth2/client_credentials`, with token_url = {{tokenUrl}}, client_id = {{operatorClientId}}
+  and client_secret = {{operatorClientSecret}}.
+
+  Must be true: an access token is returned.
+}

@@ -1,0 +1,49 @@
+meta {
+  name: Upload it again with a new name
+  type: http
+  seq: 6
+}
+
+put {
+  url: {{baseUrlV7}}/input/business-partners
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  [
+    {
+      "externalId": "{{externalId}}",
+      "nameParts": ["{{newLegalName}}"],
+      "identifiers": [],
+      "states": [],
+      "roles": [],
+      "isOwnCompanyData": false,
+      "legalEntity": {
+        "legalName": "{{newLegalName}}"
+      },
+      "site": {},
+      "address": {}
+    }
+  ]
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Step `labs/http/api_request`: operation upsertBusinessPartnersInput, PUT
+  {{baseUrlV7}}/input/business-partners with the token as Bearer, external id {{externalId}} and
+  legal name {{newLegalName}}.
+
+  This and the next request are one step: upload the same external id with the new name, and set it
+  ready to be shared.
+
+  Must be true:
+  - The answer is 200.
+}

@@ -1,0 +1,13 @@
+meta {
+  name: 5 presentation-with-membership
+  seq: 6
+}
+
+vars:pre-request {
+  participantDid: did:web:wallet-stub.local:{{participantBpnl}}
+  membershipScope: org.eclipse.tractusx.vc.type:MembershipCredential:read
+}
+
+docs {
+  Test 5 of the spec, `tests/presentation_with_membership.yaml`: a presentation query returns the participant's membership credential.
+}

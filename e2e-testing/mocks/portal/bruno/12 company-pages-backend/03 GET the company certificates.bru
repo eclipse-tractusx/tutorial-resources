@@ -1,0 +1,35 @@
+meta {
+  name: GET the company certificates
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/administration/companydata/companyCertificates
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("the body is a list, possibly empty", function () {
+    // The Portal pages this list: the entries are in `content`.
+    const list = Array.isArray(res.body) ? res.body : res.body.content;
+    expect(list).to.be.an("array");
+  });
+}
+
+docs {
+  Step `http/http_request`: GET {{baseUrl}}/administration/companydata/companyCertificates with the token as Bearer.
+
+  Must be true:
+  - The answer is 200.
+  - The body is a list, possibly empty. The Portal answers a page: the list is its `content`.
+}

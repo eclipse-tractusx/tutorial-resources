@@ -1,0 +1,39 @@
+meta {
+  name: GET the page after totalPages
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/administration/Connectors?page={{totalPages}}&size=10
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("content is empty", function () {
+    expect(res.body.content).to.be.an("array").that.is.empty;
+  });
+  test("totalElements is the same as on page 0", function () {
+    expect(res.body.meta.totalElements).to.equal(bru.getVar("totalElements"));
+  });
+}
+
+docs {
+  Step `http/http_request`: GET {{baseUrl}}/administration/Connectors?page={totalPages}&size=10, the
+  first page past the end. Pages count from 0, so page totalPages is the one after the last; your test
+  takes totalPages from the answer before.
+
+  Must be true:
+  - The answer is 200.
+  - content is empty.
+  - totalElements is the same as on page 0.
+}

@@ -1,0 +1,45 @@
+meta {
+  name: GET the company's wallet
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/dataspace-wallet-interface/companies/{{companyId}}/wallet
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.companyId: eq {{companyId}}
+  res.body.status: eq ACTIVE
+  res.body.did: isString
+  res.body.didDocumentLocation: isString
+}
+
+script:post-response {
+  bru.setVar("did", res.body.did);
+  let location = res.body.didDocumentLocation;
+  // The mock on your own machine has no TLS and a port of its own: ask it where it runs.
+  const base = bru.getEnvVar("baseUrl");
+  if (base.startsWith("http://")) {
+    const origin = base.split("/").slice(0, 3).join("/");
+    location = origin + "/" + location.split("/").slice(3).join("/");
+  }
+  bru.setVar("didDocumentLocation", location);
+}
+
+docs {
+  Step `http/http_request`: GET {{baseUrl}}/api/dataspace-wallet-interface/companies/{{companyId}}/wallet
+  with the token as Bearer.
+
+  Must be true:
+  - The answer is 200.
+  - companyId is company_id, and status is ACTIVE.
+  - did is set.
+}

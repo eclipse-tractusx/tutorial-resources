@@ -1,0 +1,41 @@
+meta {
+  name: GET a URN that is new in every run
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/models/{{unknownUrnEncoded}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 404
+}
+
+script:pre-request {
+  // util/generate_uuid
+  function uuid() {
+    return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) {
+      const r = (Math.random() * 16) | 0;
+      return (c === "x" ? r : (r & 0x3) | 0x8).toString(16);
+    });
+  }
+
+  // A URN that is new in every run.
+  bru.setVar("unknownUrn", "urn:samm:org.example.e2e:1.0.0#Unknown" + uuid().replace(/-/g, ""));
+  bru.setVar("unknownUrnEncoded", encodeURIComponent(bru.getVar("unknownUrn")));
+}
+
+docs {
+  Step `http/http_request`: GET {{baseUrl}}/models/ with a URN that is new in every run (the
+  pre-request script mints it with util/generate_uuid and URL-encodes it), the token as Bearer.
+
+  Must be true:
+  - The answer is 404.
+}

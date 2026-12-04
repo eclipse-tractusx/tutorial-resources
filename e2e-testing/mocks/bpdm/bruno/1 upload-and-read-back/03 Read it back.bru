@@ -1,0 +1,44 @@
+meta {
+  name: Read it back
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrlV7}}/input/business-partners/search
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  [
+    "{{newExternalId}}"
+  ]
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("the answer holds exactly one business partner", function () {
+    expect(res.body.content).to.have.lengthOf(1);
+  });
+  test("its external id and legal name are the ones uploaded", function () {
+    expect(res.body.content[0].externalId).to.equal(bru.getVar("newExternalId"));
+    expect(res.body.content[0].legalEntity.legalName).to.equal(bru.getFolderVar("legalName"));
+  });
+}
+
+docs {
+  Step `labs/http/api_request`: operation getBusinessPartnersInput, POST
+  {{baseUrlV7}}/input/business-partners/search with the token as Bearer and the external id in the body.
+
+  Must be true:
+  - The answer holds exactly one business partner.
+  - Its external id and legal name are the ones uploaded.
+}

@@ -1,0 +1,52 @@
+meta {
+  name: GET connectors
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/connector/connectors
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.items: isArray
+  res.body.page: isNumber
+  res.body.size: isNumber
+  res.body.total: isNumber
+}
+
+script:post-response {
+  if (res.body && Array.isArray(res.body.items) && res.body.items.length) {
+    bru.setVar("connectorId", res.body.items[0].connectorId);
+    bru.setVar("connectorEndpoint", res.body.items[0].endpoint);
+  }
+}
+
+tests {
+  test("every item has a connectorId, an endpoint and a status, and belongs to company_id", function () {
+    const companyId = bru.getEnvVar("companyId");
+    for (const item of res.body.items) {
+      expect(item.connectorId, "connectorId").to.be.a("string");
+      expect(item.endpoint, "endpoint").to.be.a("string");
+      expect(item.status, "status").to.be.a("string");
+      expect([item.providerCompanyId, item.hostCompanyId]).to.include(companyId);
+    }
+  });
+}
+
+docs {
+  Step `http/http_request`: GET {{baseUrl}}/api/connector/connectors with the token as Bearer.
+
+  Must be true:
+  - The answer is 200.
+  - The answer is a page: items, page, size and total.
+  - Every item has a connectorId, an endpoint and a status, and its providerCompanyId or
+    hostCompanyId is company_id.
+}

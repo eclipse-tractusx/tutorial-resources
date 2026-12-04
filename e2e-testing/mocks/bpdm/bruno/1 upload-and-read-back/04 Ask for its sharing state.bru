@@ -1,0 +1,39 @@
+meta {
+  name: Ask for its sharing state
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrlV7}}/business-partners/sharing-state?externalIds={{newExternalId}}
+  body: none
+  auth: bearer
+}
+
+params:query {
+  externalIds: {{newExternalId}}
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("a sharing state is returned for the external id", function () {
+    const entry = res.body.content.find((s) => s.externalId === bru.getVar("newExternalId"));
+    expect(entry, "entry for the external id").to.be.an("object");
+    expect(entry.sharingStateType).to.be.a("string");
+  });
+}
+
+docs {
+  Step `labs/http/api_request`: operation getSharingStates, GET
+  {{baseUrlV7}}/business-partners/sharing-state?externalIds=<the external id> with the token as Bearer.
+
+  Must be true:
+  - A sharing state is returned for the external id.
+}

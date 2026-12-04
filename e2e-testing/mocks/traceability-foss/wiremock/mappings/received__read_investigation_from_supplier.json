@@ -1,0 +1,27 @@
+{
+  "name": "received: read the investigation from supplier",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/mock/traceability-foss/api/notifications/11"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "id": 11,
+      "description": "E2E investigation from the supplier",
+      "status": "RECEIVED",
+      "sendTo": "BPNL000000000001",
+      "createdBy": "BPNL000000000002",
+      "channel": "RECEIVER"
+    },
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "scenarioName": "received",
+  "requiredScenarioState": "Arrived"
+}

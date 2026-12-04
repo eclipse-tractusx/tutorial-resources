@@ -1,0 +1,19 @@
+meta {
+  name: 2 investigation-reaches-supplier
+  seq: 3
+}
+
+vars:pre-request {
+  partId: urn:uuid:5e1a0c6e-0000-4000-8000-0000000a55e1
+  supplierBpnl: BPNL000000000002
+  description: E2E investigation
+}
+
+docs {
+  Test 2 of the spec, `tests/investigation_reaches_supplier.yaml`: An investigation reaches the supplier.
+  The supplier's Trace-X (supplier_tracex_url) answers these, not this mock, no request here: flow/retry (list the received notifications
+  until it appears, with status RECEIVED).
+
+  The test is optional. Run 0 Mock control / Reset every scenario first: the mock creates one
+  investigation (id 7) per run.
+}

@@ -3,7 +3,7 @@
   "priority": 5,
   "request": {
     "method": "GET",
-    "urlPath": "/mock/ssi-dim-wallet-stub/BPNL000000000001/did.json"
+    "urlPathPattern": "/mock/ssi-dim-wallet-stub/(BPNL000000000001|BPNL000000000MQ6)/did.json"
   },
   "response": {
     "status": 200,
@@ -15,12 +15,12 @@
         "https://www.w3.org/ns/did/v1",
         "https://w3c.github.io/vc-jws-2020/contexts/v1"
       ],
-      "id": "did:web:wallet-stub.local:BPNL000000000001",
+      "id": "did:web:wallet-stub.local:{{request.pathSegments.[2]}}",
       "verificationMethod": [
         {
-          "id": "did:web:wallet-stub.local:BPNL000000000001#key-1",
+          "id": "did:web:wallet-stub.local:{{request.pathSegments.[2]}}#key-1",
           "type": "JsonWebKey2020",
-          "controller": "did:web:wallet-stub.local:BPNL000000000001",
+          "controller": "did:web:wallet-stub.local:{{request.pathSegments.[2]}}",
           "publicKeyJwk": {
             "kty": "EC",
             "crv": "secp256k1",
@@ -31,7 +31,7 @@
       ],
       "service": [
         {
-          "id": "did:web:wallet-stub.local:BPNL000000000001#credential-service",
+          "id": "did:web:wallet-stub.local:{{request.pathSegments.[2]}}#credential-service",
           "type": "CredentialService",
           "serviceEndpoint": "http://wallet-stub.local/api"
         }

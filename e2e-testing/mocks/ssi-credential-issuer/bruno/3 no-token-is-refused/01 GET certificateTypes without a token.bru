@@ -1,0 +1,22 @@
+meta {
+  name: GET certificateTypes without a token
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/certificateTypes
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 401
+}
+
+docs {
+  Step `http/http_request`: GET {{baseUrl}}/certificateTypes with no Authorization header.
+
+  Must be true:
+  - The answer is 401.
+}

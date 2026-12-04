@@ -1,0 +1,16 @@
+{
+  "name": "delete id (Batch)",
+  "priority": 5,
+  "request": {
+    "method": "DELETE",
+    "urlPathPattern": "/mock/sldt-bpn-discovery/api/v1/administration/connectors/bpnDiscovery/([^/]+)"
+  },
+  "response": {
+    "status": 204,
+    "headers": {
+      "Content-Type": "application/json"
+    }
+  },
+  "scenarioName": "entry",
+  "requiredScenarioState": "Batch"
+}

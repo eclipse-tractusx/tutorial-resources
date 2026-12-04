@@ -1,0 +1,23 @@
+meta {
+  name: Read the deleted part
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/part-management/catalog-part/{{ownerBpnl}}/{{manufacturerPartId}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 404
+}
+
+docs {
+  Step `http/http_request`: GET the part once more.
+
+  Must be true:
+  - The answer is 404.
+  - The body matches ErrorDetail.
+}

@@ -1,0 +1,49 @@
+meta {
+  name: GET the model's example payload
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/models/{{modelUrnEncoded}}/example-payload
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:pre-request {
+  bru.setVar("modelUrnEncoded", encodeURIComponent(bru.getEnvVar("modelUrn")));
+}
+
+tests {
+  // No JSON-schema library in Bruno's safe mode: this checks the schema's top level (required
+  // properties and their types). Your test validates the whole payload.
+  test("the payload validates against the JSON schema of the previous step", function () {
+    const schema = JSON.parse(bru.getVar("jsonSchema"));
+    const kind = (v) => (Array.isArray(v) ? "array" : v === null ? "null" : typeof v);
+    for (const name of schema.required || []) {
+      expect(res.body, "required " + name).to.have.property(name);
+    }
+    for (const [name, prop] of Object.entries(schema.properties || {})) {
+      if (name in res.body && prop.type) {
+        expect(kind(res.body[name]), name).to.equal(prop.type === "integer" ? "number" : prop.type);
+      }
+    }
+  });
+}
+
+docs {
+  Step `http/http_request`: GET {{baseUrl}}/models/{model_urn}/example-payload, with {{modelUrn}}
+  URL-encoded and the token as Bearer.
+
+  Must be true:
+  - The answer is 200.
+  - The payload validates against the JSON schema of the previous step.
+}

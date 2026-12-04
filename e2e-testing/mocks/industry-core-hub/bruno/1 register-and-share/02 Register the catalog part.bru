@@ -1,0 +1,54 @@
+meta {
+  name: Register the catalog part
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/part-management/catalog-part
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "manufacturerId": "{{ownerBpnl}}",
+    "manufacturerPartId": "{{manufacturerPartId}}",
+    "name": "{{partName}}"
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:pre-request {
+  function uuid() {
+    return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) {
+      const r = Math.floor(Math.random() * 16);
+      return (c === "x" ? r : (r & 0x3) | 0x8).toString(16);
+    });
+  }
+  const id = uuid();
+  bru.setVar("manufacturerPartId", id);
+  bru.setVar("partId", id);
+}
+
+tests {
+  test("manufacturerPartId is the minted id and name is the one sent", function () {
+    expect(res.body.manufacturerPartId).to.equal(bru.getVar("manufacturerPartId"));
+    expect(res.body.name).to.equal(bru.getFolderVar("partName"));
+  });
+}
+
+docs {
+  Step `http/http_request`: POST {{baseUrl}}/part-management/catalog-part with the part id and the name
+  {{partName}} (manufacturerId: the owner's BPN, {{ownerBpnl}}).
+  The pre-request script mints the part id (`util/generate_uuid`) and keeps it as
+  {{manufacturerPartId}} and {{partId}}. The registry request below reads {{partId}}.
+
+  Must be true:
+  - The answer is 200.
+  - The body matches CatalogPartDetailsReadWithStatus from the hub's OpenAPI, with all its required fields.
+  - manufacturerPartId is the minted id and name is the one sent.
+}

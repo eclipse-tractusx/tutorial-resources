@@ -1,0 +1,34 @@
+meta {
+  name: Get a token
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{tokenUrl}}
+  body: formUrlEncoded
+  auth: none
+}
+
+body:form-urlencoded {
+  grant_type: client_credentials
+  client_id: {{clientId}}
+  client_secret: {{clientSecret}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.access_token: isString
+}
+
+script:post-response {
+  bru.setVar("accessToken", res.body.access_token);
+}
+
+docs {
+  Step `security/oauth2/client_credentials` of test 1, with token_url = {{tokenUrl}},
+  client_id = {{clientId}} and client_secret = {{clientSecret}}: this test registers and deletes
+  "as in test 1", and the real service wants a token for that.
+
+  Must be true: an access token is returned.
+}

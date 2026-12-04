@@ -1,0 +1,40 @@
+meta {
+  name: GET the own company profile
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/company-profile/companies/{{companyId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.id: eq {{companyId}}
+  res.body.status: eq ACTIVE
+}
+
+tests {
+  const part = bru.getVar("accessToken").split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+  const claims = JSON.parse(Buffer.from(part, "base64").toString());
+
+  test("bpn is the token's bpn claim", function () {
+    expect(res.body.bpn).to.equal(claims.bpn);
+  });
+}
+
+docs {
+  Step `http/http_request`: GET {{baseUrl}}/api/company-profile/companies/{{companyId}} with the
+  token as Bearer.
+
+  Must be true:
+  - The answer is 200.
+  - id is company_id.
+  - bpn is the token's bpn claim (decode the JWT's middle part), and status is ACTIVE.
+}

@@ -1,0 +1,36 @@
+meta {
+  name: POST the search for the type
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/administration/connectors/discovery/search
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "types": ["{{newType}}"]
+  }
+}
+
+tests {
+  test("exactly one endpoint, with the address sent and the resourceId of the registration", function () {
+    expect(res.body.endpoints).to.be.an("array").with.lengthOf(1);
+    expect(res.body.endpoints[0].endpointAddress).to.equal(bru.getFolderVar("testEndpoint"));
+    expect(res.body.endpoints[0].resourceId).to.equal(bru.getVar("resourceId"));
+  });
+}
+
+docs {
+  Step `http/http_request`: POST {{baseUrl}}/administration/connectors/discovery/search with the type.
+
+  Must be true:
+  - Exactly one endpoint is returned, with the address sent and the resourceId of the registration.
+}

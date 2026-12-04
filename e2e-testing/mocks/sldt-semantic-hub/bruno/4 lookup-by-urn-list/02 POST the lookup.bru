@@ -1,0 +1,58 @@
+meta {
+  name: POST the lookup
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/models/lookup
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  [
+    "{{modelUrn}}",
+    "{{unknownUrn}}"
+  ]
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:pre-request {
+  // util/generate_uuid
+  function uuid() {
+    return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) {
+      const r = (Math.random() * 16) | 0;
+      return (c === "x" ? r : (r & 0x3) | 0x8).toString(16);
+    });
+  }
+
+  // A URN that is new in every run.
+  bru.setVar("unknownUrn", "urn:samm:org.example.e2e:1.0.0#Unknown" + uuid().replace(/-/g, ""));
+  bru.setVar("unknownUrnEncoded", encodeURIComponent(bru.getVar("unknownUrn")));
+}
+
+tests {
+  test("exactly one model is returned, and its urn is model_urn", function () {
+    expect(res.body.items).to.be.an("array").with.lengthOf(1);
+    expect(res.body.items[0].urn).to.equal(bru.getEnvVar("modelUrn"));
+  });
+}
+
+docs {
+  Step `http/http_request`: POST {{baseUrl}}/models/lookup with {{modelUrn}} and a URN that is new in
+  every run (the pre-request script mints it with util/generate_uuid), the token as Bearer. Then
+  `labs/validate/api_response` checks this answer against the hub's OpenAPI.
+
+  Must be true:
+  - The answer is 200.
+  - Exactly one model is returned, and its urn is model_urn.
+  - The body validates against the documented schema.
+}

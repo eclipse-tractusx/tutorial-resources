@@ -1,0 +1,28 @@
+meta {
+  name: Sweep GET /input/partner-upload-template
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrlV7}}/input/partner-upload-template
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Step `labs/http/api_sweep`, one of its calls: the partner upload template, GET {{baseUrlV7}}/input/partner-upload-template with
+  the token as Bearer.
+
+  Must be true:
+  - Every answer has a documented status and content type.
+  - Every body validates against its documented schema (TestLab checks it against the Gate's OpenAPI file).
+}

@@ -1,0 +1,39 @@
+meta {
+  name: GET the model's JSON schema
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/models/{{modelUrnEncoded}}/json-schema
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:pre-request {
+  bru.setVar("modelUrnEncoded", encodeURIComponent(bru.getEnvVar("modelUrn")));
+}
+
+tests {
+  test("the body is a JSON schema with a $schema and properties", function () {
+    expect(res.body.$schema, "$schema").to.be.a("string");
+    expect(res.body.properties, "properties").to.be.an("object");
+  });
+}
+
+docs {
+  Step `http/http_request`: GET {{baseUrl}}/models/{model_urn}/json-schema, with {{modelUrn}}
+  URL-encoded (the pre-request script does it) and the token as Bearer.
+
+  Must be true:
+  - The answer is 200.
+  - The body is a JSON schema with a $schema and properties.
+}

@@ -1,0 +1,44 @@
+meta {
+  name: Read the partner's submodel
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/discover/shell/submodel
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "counterPartyId": "{{partnerBpnl}}",
+    "id": "{{shellId}}",
+    "submodelId": "{{submodelId}}"
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("the body is exactly the known JSON the partner offered", function () {
+    expect(res.body).to.deep.equal({
+      "partInstanceId": "E2E-PARTNER-INSTANCE",
+      "manufacturingInformation": {
+        "date": "2026-11-30T00:00:00Z",
+        "country": "DEU"
+      }
+    });
+  });
+}
+
+docs {
+  Step `http/http_request`: POST {{baseUrl}}/discover/shell/submodel for that shell and the
+  submodel's id, both from the answer before.
+
+  Must be true:
+  - The answer is 200.
+  - The body is exactly the known JSON the partner offered: every field and value matches.
+}

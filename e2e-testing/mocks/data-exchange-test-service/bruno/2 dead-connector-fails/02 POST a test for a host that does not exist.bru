@@ -1,0 +1,40 @@
+meta {
+  name: POST a test for a host that does not exist
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/connector-test
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "connectorHost": "{{deadConnectorHost}}",
+    "connectorId": "{{sutConnectorBpn}}",
+    "apiKeyHeader": "{{apiKeyHeader}}",
+    "apiKeyValue": "{{sutConnectorApiKey}}"
+  }
+}
+
+assert {
+  res.status: eq 500
+  res.body.message: eq "Connector is not working properly"
+}
+
+docs {
+  Step `http/http_request`: POST {{baseUrl}}/connector-test with the token as Bearer, for an
+  address on a host that does not exist ({{deadConnectorHost}}: a host that cannot resolve, not a
+  real one that is down).
+
+  Must be true:
+  - The answer is 500.
+  - message is "Connector is not working properly".
+  - The answer comes back within the service's timeout, not hanging.
+}

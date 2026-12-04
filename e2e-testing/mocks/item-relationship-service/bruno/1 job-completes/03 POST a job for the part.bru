@@ -1,0 +1,54 @@
+meta {
+  name: POST a job for the part
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/jobs
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "key": {
+      "globalAssetId": "{{globalAssetId}}",
+      "bpn": "{{ownerBpnl}}"
+    },
+    "aspects": [
+      "SingleLevelBomAsBuilt"
+    ],
+    "depth": 1
+  }
+}
+
+assert {
+  res.status: eq 201
+}
+
+script:post-response {
+  if (res.body && res.body.id) {
+    bru.setVar("jobId", res.body.id);
+  }
+}
+
+tests {
+  test("id is a UUID", function () {
+    expect(res.body.id).to.match(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i);
+  });
+}
+
+docs {
+  Step `http/http_request`: POST {{baseUrl}}/jobs with the token as Bearer, key {globalAssetId:
+  {{globalAssetId}}, bpn: {{ownerBpnl}}}, aspects [SingleLevelBomAsBuilt], depth 1.
+
+  Must be true:
+  - The answer is 201.
+  - The body matches JobHandle from the IRS OpenAPI.
+  - id is a UUID.
+}

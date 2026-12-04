@@ -1,0 +1,47 @@
+meta {
+  name: POST a fresh part id
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/administration/connectors/bpnDiscovery
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "type": "manufacturerPartId",
+    "key": "{{partId}}"
+  }
+}
+
+script:pre-request {
+  // util/generate_uuid
+  function uuid() {
+    return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) {
+      const r = (Math.random() * 16) | 0;
+      return (c === "x" ? r : (r & 0x3) | 0x8).toString(16);
+    });
+  }
+  bru.setVar("partId", "E2E-" + uuid());
+}
+
+script:post-response {
+  if (res.body && res.body.resourceId) {
+    bru.setVar("resourceId", res.body.resourceId);
+  }
+}
+
+docs {
+  Step `http/http_request`, first call: register a fresh part id as in test 1 — POST
+  {{baseUrl}}/administration/connectors/bpnDiscovery with type manufacturerPartId and the part id as
+  key. The pre-request script mints the part id.
+
+  Must be true: the spec checks nothing here.
+}

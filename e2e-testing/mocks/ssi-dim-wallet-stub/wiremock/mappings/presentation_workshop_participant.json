@@ -1,0 +1,63 @@
+{
+  "name": "presentation for the workshop participant",
+  "priority": 4,
+  "request": {
+    "method": "POST",
+    "urlPath": "/mock/ssi-dim-wallet-stub/api/presentations/query",
+    "headers": {
+      "Authorization": {
+        "contains": "eyJpc3MiOiJkaWQ6d2ViOndhbGxldC1zdHViLmxvY2FsOkJQTkwwMDAwMDAwMDBNUTYifQ"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "@context": [
+        "https://w3id.org/tractusx-trust/v0.8"
+      ],
+      "type": "PresentationResponseMessage",
+      "presentation": [
+        {
+          "@context": [
+            "https://www.w3.org/2018/credentials/v1"
+          ],
+          "type": [
+            "VerifiablePresentation"
+          ],
+          "holder": "did:web:wallet-stub.local:BPNL000000000MQ6",
+          "verifiableCredential": [
+            {
+              "@context": [
+                "https://www.w3.org/2018/credentials/v1"
+              ],
+              "id": "urn:uuid:5e1a0c6e-0000-4000-8000-0000000e2e77",
+              "type": [
+                "VerifiableCredential",
+                "MembershipCredential"
+              ],
+              "issuer": "did:web:wallet-stub.local:BPNL000000000003",
+              "issuanceDate": "2026-01-01T00:00:00Z",
+              "expirationDate": "2030-01-01T00:00:00Z",
+              "credentialSubject": {
+                "id": "did:web:wallet-stub.local:BPNL000000000MQ6",
+                "holderIdentifier": "BPNL000000000MQ6"
+              },
+              "proof": {
+                "type": "JsonWebSignature2020",
+                "verificationMethod": "did:web:wallet-stub.local:BPNL000000000003#key-1",
+                "jws": "e2e"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "transformers": [
+      "response-template"
+    ]
+  }
+}

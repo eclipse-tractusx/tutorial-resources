@@ -1,0 +1,32 @@
+meta {
+  name: GET the own company details
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/administration/companydata/ownCompanyDetails
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.body.bpn: eq {{companyBpnl}}
+}
+
+tests {
+  test("the DID belongs to that BPN", function () {
+    expect(bru.getVar("did")).to.include(res.body.bpn);
+  });
+}
+
+docs {
+  Step `http/http_request`: GET {{baseUrl}}/administration/companydata/ownCompanyDetails with the token as Bearer.
+
+  Must be true:
+  - bpn is company_bpnl ({{companyBpnl}}), the BPN the DID belongs to.
+}

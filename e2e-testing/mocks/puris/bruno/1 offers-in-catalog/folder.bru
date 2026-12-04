@@ -1,0 +1,12 @@
+meta {
+  name: 1 offers-in-catalog
+  seq: 2
+}
+
+docs {
+  Test 1 of the spec, `tests/offers_in_catalog.yaml`: The supplier's PURIS offers are in its catalog.
+  TestLab does these through the connectors, no request here: connector/consumer/query_catalog.
+
+  The test does not call the PURIS backend. It needs the real PURIS: the mock has no connector, so the
+  catalog holds no PURIS offer.
+}

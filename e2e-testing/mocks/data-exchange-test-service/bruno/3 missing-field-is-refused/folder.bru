@@ -1,0 +1,15 @@
+meta {
+  name: 3 missing-field-is-refused
+  seq: 4
+}
+
+vars:pre-request {
+  sutConnectorHost: https://edc-ai-test-dev-2.test.tractus-x.com
+  sutConnectorBpn: BPNL000000000MQ6
+  apiKeyHeader: X-Api-Key
+  sutConnectorApiKey: your-connector-api-key
+}
+
+docs {
+  Test 3 of the spec, `tests/missing_field_is_refused.yaml`: a test request without the connector id is refused.
+}

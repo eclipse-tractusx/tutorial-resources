@@ -1,0 +1,32 @@
+meta {
+  name: Read the mapped part
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/part-management/catalog-part/{{ownerBpnl}}/{{manufacturerPartId}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("customerPartIds maps the customer part id sent to engine_bpnl, and no other partner", function () {
+    const mapped = res.body.customerPartIds[bru.getFolderVar("customerPartId")];
+    expect(mapped, "mapping").to.be.an("object");
+    expect(mapped.bpnl).to.equal(bru.getEnvVar("partnerBpnl"));
+  });
+}
+
+docs {
+  Step `http/http_request`: GET the catalog part,
+  {{baseUrl}}/part-management/catalog-part/{manufacturer_id}/{manufacturer_part_id}.
+
+  Must be true:
+  - customerPartIds maps the customer part id sent to engine_bpnl.
+  - No other partner is mapped to that customer part id.
+}

@@ -1,0 +1,50 @@
+meta {
+  name: GET the status until it is no longer pending
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/autosetup/{{executionId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:post-response {
+  // flow/retry: read again until it is done, as your test's retry does.
+  let body = res.body;
+  for (let i = 0; i < 20 && (body.status === "IN_PROGRESS"); i++) {
+    await bru.sleep(500);
+    const again = await bru.sendRequest({
+      method: "GET",
+      url: req.getUrl(),
+      headers: { Authorization: "Bearer " + bru.getVar("accessToken") },
+    });
+    body = again.data;
+  }
+  bru.setVar("lastStatus", JSON.stringify(body));
+}
+
+tests {
+  const last = JSON.parse(bru.getVar("lastStatus"));
+
+  test("the status is a success", function () {
+    expect(last.status).to.equal("SUCCESS");
+  });
+}
+
+docs {
+  Step `http/http_request` (second half): GET {{baseUrl}}/autosetup/{executionId} until the status
+  is no longer IN_PROGRESS.
+
+  Must be true:
+  - The status is a success.
+}

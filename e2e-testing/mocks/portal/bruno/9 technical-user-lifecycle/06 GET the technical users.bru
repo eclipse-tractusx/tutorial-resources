@@ -1,0 +1,37 @@
+meta {
+  name: GET the technical users
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/administration/serviceaccount/owncompany/serviceaccounts
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("the new technical user is listed", function () {
+    // The mock keeps no data: it lists the new user under a fixed name, so it is found by its clientId.
+    expect(res.body.content.map((u) => u.clientId)).to.include(bru.getVar("newClientId"));
+  });
+}
+
+docs {
+  Step `http/http_request`: GET {{baseUrl}}/administration/serviceaccount/owncompany/serviceaccounts
+  with the token as Bearer.
+
+  Must be true:
+  - The new technical user is listed with its name.
+
+  The mock keeps no data: it lists the new user under the fixed name e2e-technical-user, not the
+  name you sent, so this request checks the clientId. Against the real Portal, check the name.
+}

@@ -1,0 +1,18 @@
+meta {
+  name: 5 own-connectors-talk
+  seq: 6
+}
+
+vars:pre-request {
+  sutConnectorHost: https://edc-ai-test-dev-2.test.tractus-x.com
+  sutConnectorBpn: BPNL000000000MQ6
+  apiKeyHeader: X-Api-Key
+  sutConnectorApiKey: your-connector-api-key
+  secondConnectorHost: https://your-second-connector.example.org
+  secondConnectorBpn: BPNL000000000MQ6
+  secondConnectorApiKey: your-second-connector-api-key
+}
+
+docs {
+  Test 5 of the spec, `tests/own_connectors_talk.yaml`: two connectors of one's own are tested against each other.
+}

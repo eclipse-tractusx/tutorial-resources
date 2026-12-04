@@ -1,0 +1,34 @@
+meta {
+  name: Read the part again
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/part-management/catalog-part/{{ownerBpnl}}/{{manufacturerPartId}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("name is the new one", function () {
+    expect(res.body.name).to.equal(bru.getFolderVar("newPartName"));
+  });
+  test("manufacturerId and manufacturerPartId did not change", function () {
+    expect(res.body.manufacturerId).to.equal(bru.getEnvVar("ownerBpnl"));
+    expect(res.body.manufacturerPartId).to.equal(bru.getVar("manufacturerPartId"));
+  });
+}
+
+docs {
+  Step `http/http_request`: GET the part again.
+
+  Must be true:
+  - The answer is 200.
+  - name is the new one.
+  - manufacturerId and manufacturerPartId did not change.
+}

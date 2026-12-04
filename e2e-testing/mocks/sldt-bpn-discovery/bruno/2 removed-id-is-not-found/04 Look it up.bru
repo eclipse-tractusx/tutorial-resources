@@ -1,0 +1,42 @@
+meta {
+  name: Look it up
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/administration/connectors/bpnDiscovery/search
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "searchFilter": [
+      {
+        "type": "manufacturerPartId",
+        "keys": ["{{partId}}"]
+      }
+    ]
+  }
+}
+
+tests {
+  test("the list of BPNs is empty", function () {
+    expect(res.body.bpns || []).to.be.an("array").that.is.empty;
+  });
+}
+
+docs {
+  Step `discovery/bpns_by_identifier` with keys = the removed part id: the step asks the Discovery Finder which BPN Discovery serves `manufacturerPartId`, then
+  POSTs {{baseUrl}}/administration/connectors/bpnDiscovery/search with
+  `searchFilter: [{type: manufacturerPartId, keys: [...]}]` and the token as Bearer. This request is
+  that second call; the BPNs are the `value` of each entry in `bpns`.
+
+  Must be true:
+  - The list of BPNs is empty.
+}

@@ -1,0 +1,51 @@
+meta {
+  name: Wait until the sharing state is Success
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrlV7}}/business-partners/sharing-state?externalIds={{externalId}}
+  body: none
+  auth: bearer
+}
+
+params:query {
+  externalIds: {{externalId}}
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:post-response {
+  // flow/retry: read again until it is done, as your test's retry does.
+  let body = res.body;
+  for (let i = 0; i < 20 && (!(body.content && body.content[0] && body.content[0].sharingStateType === "Success")); i++) {
+    await bru.sleep(500);
+    const again = await bru.sendRequest({
+      method: "GET",
+      url: req.getUrl(),
+      headers: { Authorization: "Bearer " + bru.getVar("accessToken") },
+    });
+    body = again.data;
+  }
+  bru.setVar("lastSharingState", JSON.stringify(body));
+}
+
+tests {
+  const last = JSON.parse(bru.getVar("lastSharingState"));
+  test("the sharing state is Success", function () {
+    expect(last.content[0].sharingStateType).to.equal("Success");
+  });
+}
+
+docs {
+  Step `flow/retry` around `labs/http/api_request`: operation getSharingStates, GET
+  {{baseUrlV7}}/business-partners/sharing-state?externalIds={{externalId}}, retried until the sharing
+  state is Success instead of sleeping.
+}

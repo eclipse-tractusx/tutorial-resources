@@ -1,0 +1,27 @@
+meta {
+  name: Teardown: DELETE the entry
+  type: http
+  seq: 5
+}
+
+delete {
+  url: {{baseUrl}}/administration/connectors/bpnDiscovery/{{resourceId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 204
+}
+
+docs {
+  Step `http/http_request` (teardown): DELETE {{baseUrl}}/administration/connectors/bpnDiscovery/{resourceId},
+  the resourceId of the registration.
+
+  Must be true:
+  - The answer is 204.
+}

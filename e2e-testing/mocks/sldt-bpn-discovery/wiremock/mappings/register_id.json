@@ -13,7 +13,7 @@
     "jsonBody": {
       "type": "{{jsonPath request.body '$.type'}}",
       "key": "{{jsonPath request.body '$.key'}}",
-      "value": "BPNL000000000001",
+      "value": "BPNL000000000MQ6",
       "resourceId": "5e1a0c6e-0000-4000-8000-00000000b9d1"
     },
     "transformers": [

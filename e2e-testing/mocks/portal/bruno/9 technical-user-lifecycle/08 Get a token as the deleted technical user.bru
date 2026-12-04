@@ -1,0 +1,29 @@
+meta {
+  name: Get a token as the deleted technical user
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{tokenUrl}}
+  body: formUrlEncoded
+  auth: none
+}
+
+body:form-urlencoded {
+  grant_type: client_credentials
+  client_id: {{newClientId}}
+  client_secret: {{newClientSecret}}
+}
+
+assert {
+  res.status: eq 401
+}
+
+docs {
+  Step `flow/retry` around `security/oauth2/client_credentials`: try to get a token with the same
+  clientId and secret, until it fails, at most 2 minutes. The mock refuses at once.
+
+  Must be true:
+  - The identity provider answers 401: the secret no longer works.
+}

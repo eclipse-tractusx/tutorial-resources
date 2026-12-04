@@ -1,0 +1,45 @@
+meta {
+  name: GET the status of a fresh execution id
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/autosetup/{{unknownExecutionId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: gte 400
+  res.status: lt 500
+}
+
+script:pre-request {
+  const uuid = "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) {
+    const r = (Math.random() * 16) | 0;
+    return (c === "x" ? r : (r & 0x3) | 0x8).toString(16);
+  });
+  bru.setVar("unknownExecutionId", uuid);
+}
+
+tests {
+  test("no service details are in the body", function () {
+    const text = JSON.stringify(res.body || "");
+    expect(text).to.not.include("executionId");
+    expect(text).to.not.include("processResult");
+  });
+}
+
+docs {
+  Step `http/http_request`: GET {{baseUrl}}/autosetup/{executionId} with a fresh UUID (the
+  pre-request script mints it) and the token as Bearer.
+
+  Must be true:
+  - The answer is 4XX.
+  - No service details are in the body.
+}

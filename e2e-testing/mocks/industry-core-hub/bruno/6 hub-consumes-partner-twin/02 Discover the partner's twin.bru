@@ -1,0 +1,52 @@
+meta {
+  name: Discover the partner's twin
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/discover/shells
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "counterPartyId": "{{partnerBpnl}}",
+    "querySpec": [
+      {
+        "name": "manufacturerPartId",
+        "value": "{{partnerPartId}}"
+      }
+    ]
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:post-response {
+  const shells = res.body.shellDescriptors || [];
+  if (shells.length) {
+    bru.setVar("shellId", shells[0].id);
+    bru.setVar("submodelId", shells[0].submodelDescriptors[0].id);
+  }
+}
+
+tests {
+  test("exactly one shell is returned, and its id is the twin id", function () {
+    expect(res.body.shellDescriptors).to.have.lengthOf(1);
+    expect(res.body.shellDescriptors[0].id).to.equal(bru.getFolderVar("partnerTwinId"));
+  });
+}
+
+docs {
+  Step `http/http_request`: POST {{baseUrl}}/discover/shells with the partner's BPN (engine_bpnl,
+  {{partnerBpnl}}) and the part id ({{partnerPartId}}) as query.
+
+  Must be true:
+  - The answer is 200.
+  - Exactly one shell is returned, and its id is the minted twin id.
+  - The shell validates against the shell_descriptor schema.
+}

@@ -1,3 +1,13 @@
 meta {
   name: 3 golden-record-has-a-bpn
+  seq: 4
+}
+
+vars:pre-request {
+  legalName: E2E Supplier GmbH
+}
+
+docs {
+  Test 3 of the spec, `tests/golden_record_has_a_bpn.yaml`: the uploaded partner comes back from the Pool with a BPN.
+  TestLab does these through the connectors, no request here: the flow/retry wrapper (the read it repeats is a request here; its script repeats it).
 }

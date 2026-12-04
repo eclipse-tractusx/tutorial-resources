@@ -1,0 +1,11 @@
+meta {
+  name: 2 unknown-part-is-not-found
+  seq: 3
+}
+
+docs {
+  Test 2 of the spec, `tests/unknown_part_is_not_found.yaml`: A part never registered is not found.
+  TestLab does these through the connectors, no request here: digital-twin-registry/consumer/dataplane/lookup_shell.
+
+  The test does not call the hub: the partner looks up a fresh part id, and the list is empty.
+}
