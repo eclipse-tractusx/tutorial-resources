@@ -78,7 +78,7 @@ Read them in the [worked example](../reference/worked-example.md).
 
 ---
 
-[← 4 · Connect an AI assistant](04-choose-your-ai/index.md) · [Home](../index.md) · [Next: 6 · Run your test against the mock →](06-run-it.md)
+[← 4 · Get to know your product and its mock](04-your-product.md) · [Home](../index.md) · [Next: 6 · Run your test against the mock →](06-run-it.md)
 
 ## NOTICE
 

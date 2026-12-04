@@ -15,7 +15,7 @@ nothing in the tests, only the addresses in their variables.
    In the dialog, press **Export ZIP**. The file lands in your downloads folder, named
    after your project.
 2. Open a terminal and clone the [fork](../reference/glossary.md#fork-and-pull-request)
-   you made in chapter 3:
+   you made in chapter 4:
 
     ```bash
     git clone https://github.com/<your-user>/<your-product>.git

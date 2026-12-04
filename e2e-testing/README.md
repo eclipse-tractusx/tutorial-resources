@@ -28,8 +28,8 @@ mock of the product, then the same test against the real product in the develope
 | 1 | [Get your team ready](docs/tutorial/01-start-here.md) | 5 |
 | 2 | [Write and run your first test, by hand](docs/tutorial/02-hello-testlab.md) | 15 |
 | **Step 2 · Test your product against its mock** | | |
-| 3 | [Get to know your product and its mock](docs/tutorial/03-your-product.md) | 10 |
-| 4 | [Connect an AI assistant](docs/tutorial/04-choose-your-ai/index.md) | 5 |
+| 3 | [Connect an AI assistant](docs/tutorial/03-choose-your-ai/index.md) | 5 |
+| 4 | [Get to know your product and its mock](docs/tutorial/04-your-product.md) | 10 |
 | 5 | [Build your product's test with AI](docs/tutorial/05-build-the-test.md) | 15 |
 | 6 | [Run your test against the mock](docs/tutorial/06-run-it.md) | 10 |
 | **Step 3 · Run it against the real product** | | |

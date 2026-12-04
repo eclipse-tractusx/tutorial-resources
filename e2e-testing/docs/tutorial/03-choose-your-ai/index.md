@@ -1,6 +1,6 @@
-<span class="route">Step 2 of 3 · Test your product against its mock · chapter 4 of 10 · ● ● ● ● ○ ○ ○ ○ ○ ○</span>
+<span class="route">Step 2 of 3 · Test your product against its mock · chapter 3 of 10 · ● ● ● ○ ○ ○ ○ ○ ○ ○</span>
 
-# 4 · Connect an AI assistant
+# 3 · Connect an AI assistant
 
 > **Goal:** pick the AI help that fits your laptop and what you brought.
 > **Time:** 1 minute
@@ -20,7 +20,7 @@ an AI coding tool, otherwise **B**.
 
     *You need:* the key. *Time:* 5 + 15 minutes.
 
-    [Take route A →](../04a-api-key.md)
+    [Take route A →](../03a-api-key.md)
 
 -   **B · A local model in the IDE**
 
@@ -31,7 +31,7 @@ an AI coding tool, otherwise **B**.
 
     *You need:* Ollama and 8 GB of RAM or more. *Time:* 10 + 20 minutes.
 
-    [Take route B →](../04b-local-model.md)
+    [Take route B →](../03b-local-model.md)
 
 -   **C · Connect your own AI tool over MCP**
 
@@ -42,7 +42,7 @@ an AI coding tool, otherwise **B**.
 
     *You need:* your tool, nothing to install. *Time:* 15 minutes.
 
-    [Take route C →](../04c-your-own-ai-tool.md)
+    [Take route C →](../03c-your-own-ai-tool.md)
 
 </div>
 
@@ -53,7 +53,7 @@ flowchart LR
     S --> C["C · Your own tool"] --> R
 ```
 
-The details, sizes and limits of each route: [Connect an AI assistant option](../../reference/ai-options.md).
+The details, sizes and limits of each route: [Choose your AI option](../../reference/ai-options.md).
 
 > [!TIP]
 > **Stuck?**
@@ -63,7 +63,7 @@ The details, sizes and limits of each route: [Connect an AI assistant option](..
 
 ---
 
-[← 3 · Get to know your product and its mock](../03-your-product.md) · [Home](../../index.md)
+[← Step 2 · Test your product against its mock](../step-2-your-product/index.md) · [Home](../../index.md)
 
 ## NOTICE
 

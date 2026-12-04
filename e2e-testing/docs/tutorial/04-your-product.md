@@ -1,35 +1,17 @@
-<span class="route">Step 2 of 3 · Test your product against its mock · chapter 3 of 10 · ● ● ● ○ ○ ○ ○ ○ ○ ○</span>
+<span class="route">Step 2 of 3 · Test your product against its mock · chapter 4 of 10 · ● ● ● ● ○ ○ ○ ○ ○ ○</span>
 
-# 3 · Get to know your product and its mock
+# 4 · Get to know your product and its mock
 
 > **Goal:** you know your product, the scenario your test will prove, your two connectors,
 > and the mock your test talks to in this step.
 > **Time:** 10 minutes
 
-## Your handout
-
-You got it at the end of chapter 2. Each box has one job:
-
-| Box | What it holds |
-| --- | --- |
-| **A** | Your product, its repository and a suggested scenario |
-| **B** | Your sign-in to the Test Suite and its IDE, where you build the test |
-| **C** | Your side: the connector of the company that runs your product |
-| **D** | The partner side: the connector your test runs from |
-| **E** | Help: who to ask, and where |
-| **M** | Your product's mock: its address, its Bruno collection and your Bruno environment. Most products have one; the four that run for real in the workshop do not |
-
-Raise your hand if a box is empty. Do not go on without it.
-
-> [!NOTE]
-> **At the Tractus-X Community Days 2026, ARENA2036.** The IDE is the workshop's Test Suite,
-> <https://test-suite-txcd.test.tractus-x.com>. Sign in with the account in box **B**: the
-> first sign-in asks you to accept the privacy policy. One account per team; every
-> teammate may sign in with it.
+On route C? When you are done here, go back to
+[3C · Build with your own AI tool](03c-your-own-ai-tool.md): it replaces chapter 5.
 
 ## Steps
 
-1. Open your product's repository (box **A**) and read in its README what the product does.
+1. Open your product's repository (box **A** of your handout) and read in its README what the product does.
 2. Press **Fork** at the top right of the repository page, then **Create fork**.
    Leave the tab open; you need the [fork](../reference/glossary.md#fork-and-pull-request)
    in chapter 7.
@@ -110,7 +92,7 @@ Their finished project is the [worked example](../reference/worked-example.md).
 
 ---
 
-[← Step 2 · Test your product against its mock](step-2-your-product/index.md) · [Home](../index.md) · [Next: 4 · Connect an AI assistant →](04-choose-your-ai/index.md)
+[← 3 · Connect an AI assistant](03-choose-your-ai/index.md) · [Home](../index.md) · [Next: 5 · Build your product's test with AI →](05-build-the-test.md)
 
 ## NOTICE
 

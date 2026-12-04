@@ -94,12 +94,12 @@ nav:
           - 2 · Write and run your first test: tutorial/02-hello-testlab.md
       - Step 2 · Test your product against its mock:
           - tutorial/step-2-your-product/index.md
-          - 3 · Get to know your product and its mock: tutorial/03-your-product.md
-          - 4 · Connect an AI assistant:
-              - tutorial/04-choose-your-ai/index.md
-              - A · Connect an API key in the IDE: tutorial/04a-api-key.md
-              - B · Connect a local model in the IDE: tutorial/04b-local-model.md
-              - C · Build with your own AI tool: tutorial/04c-your-own-ai-tool.md
+          - 3 · Connect an AI assistant:
+              - tutorial/03-choose-your-ai/index.md
+              - A · Connect an API key in the IDE: tutorial/03a-api-key.md
+              - B · Connect a local model in the IDE: tutorial/03b-local-model.md
+              - C · Build with your own AI tool: tutorial/03c-your-own-ai-tool.md
+          - 4 · Get to know your product and its mock: tutorial/04-your-product.md
           - 5 · Build your product's test with AI: tutorial/05-build-the-test.md
           - 6 · Run your test against the mock: tutorial/06-run-it.md
       - Step 3 · Run it against the real product:
@@ -134,7 +134,7 @@ nav:
   - Reference:
       - Glossary: reference/glossary.md
       - Prerequisites: reference/prepare.md
-      - Connect an AI assistant option: reference/ai-options.md
+      - Choose your AI option: reference/ai-options.md
       - Set up your AI tool: reference/ai-tool-setup.md
       - Product catalog: reference/catalog.md
       - Starter prompts: reference/prompts.md

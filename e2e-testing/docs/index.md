@@ -51,9 +51,9 @@ Today you write the first one for your product.
 | --- | --- | --- | --- | --- |
 | **1** | 1 | [Get your team ready](tutorial/01-start-here.md) | 5 | The mission, your roles, GitHub open |
 | | 2 | [Write and run your first test, by hand](tutorial/02-hello-testlab.md) | 15 | A test you wrote yourself, green and red. Then your handout |
-| **2** | 3 | [Get to know your product and its mock](tutorial/03-your-product.md) | 10 | Your fork, your scenario, and the mock answering in Bruno |
-| | 4 | [Connect an AI assistant](tutorial/04-choose-your-ai/index.md): [A · API key](tutorial/04a-api-key.md), [B · local model](tutorial/04b-local-model.md) or [C · your own AI tool](tutorial/04c-your-own-ai-tool.md) | 5–10 | An assistant that answers |
-| | | *Route C builds on your laptop and replaces chapter 5* | *20* | |
+| **2** | 3 | [Connect an AI assistant](tutorial/03-choose-your-ai/index.md): [A · API key](tutorial/03a-api-key.md), [B · local model](tutorial/03b-local-model.md) or [C · your own AI tool](tutorial/03c-your-own-ai-tool.md) | 5–10 | An assistant that answers |
+| | 4 | [Get to know your product and its mock](tutorial/04-your-product.md) | 10 | Your fork, your scenario, and the mock answering in Bruno |
+| | | *Route C connects your own AI tool and builds the test in one go: it replaces chapter 5* | *15* | |
 | | 5 | [Build your product's test with AI](tutorial/05-build-the-test.md) | 15 | A test project that compiles |
 | | 6 | [Run your test against the mock](tutorial/06-run-it.md) | 10 | A green run against the mock, for the right reasons |
 | **3** | 7 | [Add the test to your product's repository](tutorial/07-add-to-repository.md) | 10 | The test and its workflow, committed |

@@ -51,7 +51,7 @@ The result shows in the top bar (**PASSED** or **FAILED**) and in the console.
 ## The assistant
 
 **Ask AI** opens the assistant. Your key goes from your browser straight to the provider.
-[Chapter 4](../tutorial/04-choose-your-ai/index.md) connects it.
+[Chapter 3](../tutorial/03-choose-your-ai/index.md) connects it.
 
 ![The assistant panel](../assets/screenshots/ide-ask-ai.png)
 

@@ -118,7 +118,7 @@ Your own assistant works straight in the open IDE: the IDE offers its tools over
 No API key and nothing to install. Building on your laptop instead still works: see
 [Set up your AI tool](ai-tool-setup.md).
 
-The full route is chapter [4C · Your own AI tool](../tutorial/04c-your-own-ai-tool.md).
+The full route is chapter [3C · Your own AI tool](../tutorial/03c-your-own-ai-tool.md).
 
 ## No AI at all?
 
