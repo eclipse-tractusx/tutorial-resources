@@ -43,6 +43,11 @@ You can also browse this exact run online: the [recorded demo](https://eclipse-t
 Your numbers will differ: everything shares your laptop's CPUs. **Compare the ratios, not
 the absolute times.**
 
+> [!NOTE]
+> These numbers use Tractus-X EDC's **default settings**, where its state machines wait
+> 1000 ms between two runs. Much of the time in the EDC pairings is that wait. Run the race
+> again with [`EDC_TUNED=true`](../reference/options.md) to see how much of the gap is left.
+
 Look at the two mixed pairings. A Go connector on **one** side helps a little. The big jump
 only comes when **both** sides run the Go connector. Keep that in mind for the
 [conclusion](../conclusion.md).

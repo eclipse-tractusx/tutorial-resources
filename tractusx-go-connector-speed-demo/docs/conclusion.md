@@ -4,7 +4,8 @@ You ran the race. Here is what it shows.
 
 ## Changing one side is not enough
 
-The same run as in [Run the race](explore/02-race.md), compared with EDC → EDC:
+The same run as in [Run the race](explore/02-race.md), compared with EDC → EDC, with
+Tractus-X EDC on its **default settings**:
 
 ![How many times faster than EDC → EDC: EDC → Go 1.2×, Go → EDC 3.0×, Go → Go 95×](assets/charts/times-faster.svg)
 
@@ -17,6 +18,24 @@ The same run as in [Run the race](explore/02-race.md), compared with EDC → EDC
 
 Recorded on 2026-12-01 on one laptop (Apple M3, 8 cores, 24 GB; Docker Desktop with 8 CPUs and 8 GB), on this demo's stack: Tractus-X EDC 0.13.0, real DCP
 through one IdentityHub, 5 flows per pairing, one pairing at a time.
+
+> [!IMPORTANT]
+> **Read the 95× with care.** It is one run, against Tractus-X EDC with its default
+> settings, and it measures the time until the data arrives, not how fast each connector
+> processes a request.
+>
+> - By default, Tractus-X EDC's state machines wait **1000 ms** between two runs. An
+>   exchange passes through several of them, so most of EDC → EDC's 6 seconds is waiting,
+>   not work.
+> - With [`EDC_TUNED=true`](reference/options.md) that wait drops to 10 ms. Tractus-X EDC
+>   then gets much faster and is still behind Go → Go, but this tutorial has no recorded
+>   numbers for it, so the ratio against a tuned EDC is not known and is likely far
+>   below 95×.
+> - Part of the gap is a real difference in design: the Go connector answers the
+>   application once, when the access is ready, while with Tractus-X EDC the application
+>   keeps asking (see [Look behind the scenes](explore/03-behind-the-scenes.md)).
+> - Five flows per pairing on one laptop are a small sample, and upstream Eclipse
+>   Dataspace Components (EDC) was not measured.
 
 An exchange always involves two connectors, and it waits for the slower one. Replacing the
 connector on **one** side gains a little. The big gain only comes when **both** sides run
