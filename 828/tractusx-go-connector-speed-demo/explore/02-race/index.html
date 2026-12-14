@@ -1514,8 +1514,10 @@ the absolute times.</strong></p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>These numbers use Tractus-X EDC's <strong>default settings</strong>, where its state machines wait
-1000 ms between two runs. Much of the time in the EDC pairings is that wait. Run the race
-again with <a href="../../reference/options/"><code>EDC_TUNED=true</code></a> to see how much of the gap is left.</p>
+1000 ms between two runs. About half of the time in EDC → EDC is that wait. With
+<a href="../../reference/options/"><code>EDC_TUNED=true</code></a>, EDC → EDC took 2.29 s and Go → Go 43 ms on
+the same laptop: about 50× instead of 95×. See the
+<a href="../../conclusion/#with-tractus-x-edc-tuned">conclusion</a> for all pairings.</p>
 </div>
 <p>Look at the two mixed pairings. A Go connector on <strong>one</strong> side helps a little. The big jump
 only comes when <strong>both</strong> sides run the Go connector. Keep that in mind for the

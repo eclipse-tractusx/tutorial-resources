@@ -1106,6 +1106,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#with-tractus-x-edc-tuned" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        With Tractus-X EDC tuned
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#so-one-code-base-for-all-of-us" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1378,6 +1389,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#with-tractus-x-edc-tuned" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        With Tractus-X EDC tuned
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#so-one-code-base-for-all-of-us" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1471,24 +1493,99 @@ Tractus-X EDC on its <strong>default settings</strong>:</p>
 through one IdentityHub, 5 flows per pairing, one pairing at a time.</p>
 <div class="admonition important">
 <p class="admonition-title">Important</p>
-<p><strong>Read the 95× with care.</strong> It is one run, against Tractus-X EDC with its default
-settings, and it measures the time until the data arrives, not how fast each connector
-processes a request.</p>
+<p><strong>Read the 95× with care.</strong> It is one run against Tractus-X EDC with its <strong>default
+settings</strong>, and it measures the time until the data arrives, not how fast each connector
+processes a request. By default, Tractus-X EDC's state machines wait <strong>1000 ms</strong> between
+two runs, and an exchange passes through several of them. Against a tuned Tractus-X EDC
+the realistic figure is <strong>about 50×</strong>, as measured below.</p>
+</div>
+<h2 id="with-tractus-x-edc-tuned">With Tractus-X EDC tuned<a class="headerlink" href="#with-tractus-x-edc-tuned" title="Permanent link">&para;</a></h2>
+<p><a href="../reference/options/"><code>EDC_TUNED=true</code></a> lowers that wait to 10 ms. We ran the race twice
+more on the same laptop on 2026-12-14, once with the defaults and once tuned, each time
+after a warm-up race (medians of 5 flows, one pairing at a time):</p>
+<table>
+<thead>
+<tr>
+<th>Pairing</th>
+<th>EDC default</th>
+<th>Compared with EDC → EDC</th>
+<th>EDC tuned</th>
+<th>Compared with EDC → EDC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EDC → EDC</td>
+<td>5.02 s</td>
+<td></td>
+<td>2.29 s</td>
+<td></td>
+</tr>
+<tr>
+<td>EDC → Go</td>
+<td>5.04 s</td>
+<td>1.0× (0 % less time)</td>
+<td>2.18 s</td>
+<td>1.1× (5 % less time)</td>
+</tr>
+<tr>
+<td>Go → EDC</td>
+<td>2.04 s</td>
+<td>2.5× (59 % less time)</td>
+<td>210 ms</td>
+<td>10.9× (91 % less time)</td>
+</tr>
+<tr>
+<td><strong>Go → Go</strong></td>
+<td><strong>56 ms</strong></td>
+<td><strong>90× (98.9 % less time)</strong></td>
+<td><strong>43 ms</strong></td>
+<td><strong>53× (98.1 % less time)</strong></td>
+</tr>
+</tbody>
+</table>
+<p>And Tractus-X EDC tuned compared with its defaults:</p>
+<table>
+<thead>
+<tr>
+<th>Pairing</th>
+<th>EDC default</th>
+<th>EDC tuned</th>
+<th>Tuned compared with default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EDC → EDC</td>
+<td>5.02 s</td>
+<td>2.29 s</td>
+<td>2.2× faster (54 % less time)</td>
+</tr>
+<tr>
+<td>Go → EDC</td>
+<td>2.04 s</td>
+<td>210 ms</td>
+<td>9.7× faster (90 % less time)</td>
+</tr>
+</tbody>
+</table>
+<p>What this tells you:</p>
 <ul>
-<li>By default, Tractus-X EDC's state machines wait <strong>1000 ms</strong> between two runs. An
-  exchange passes through several of them, so most of EDC → EDC's 6 seconds is waiting,
-  not work.</li>
-<li>With <a href="../reference/options/"><code>EDC_TUNED=true</code></a> that wait drops to 10 ms. Tractus-X EDC
-  then gets much faster and is still behind Go → Go, but this tutorial has no recorded
-  numbers for it, so the ratio against a tuned EDC is not known and is likely far
-  below 95×.</li>
+<li><strong>About half of EDC → EDC's time is the default wait.</strong> Tuning takes it from 5.0 s to
+  2.3 s.</li>
+<li><strong>Against a tuned Tractus-X EDC, Go → Go is about 50× faster</strong> (98 % less time to data),
+  not 95×. Go → Go itself moved between 43 ms and 56 ms from run to run, so read it as
+  "about", not as an exact figure.</li>
+<li><strong>A tuned EDC consumer still spends about 2 seconds</strong> in the negotiation, while a tuned
+  EDC provider with a Go consumer needs about 200 ms. We have not found the cause yet. If
+  it is another default wait that <code>EDC_TUNED</code> does not cover, a fully tuned Tractus-X EDC
+  would close more of the gap.</li>
 <li>Part of the gap is a real difference in design: the Go connector answers the
   application once, when the access is ready, while with Tractus-X EDC the application
   keeps asking (see <a href="../explore/03-behind-the-scenes/">Look behind the scenes</a>).</li>
-<li>Five flows per pairing on one laptop are a small sample, and upstream Eclipse
-  Dataspace Components (EDC) was not measured.</li>
+<li>Five flows per pairing on one laptop are a small sample, and upstream Eclipse Dataspace
+  Components (EDC) was not measured.</li>
 </ul>
-</div>
 <p>An exchange always involves two connectors, and it waits for the slower one. Replacing the
 connector on <strong>one</strong> side gains a little. The big gain only comes when <strong>both</strong> sides run
 the same, event-driven architecture.</p>
