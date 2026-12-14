@@ -8,6 +8,10 @@
 > contribution to Eclipse Tractus-X. Until now it was developed in a private repository,
 > where we experimented with it. This tutorial runs a pre-release container image; its code,
 > features and results may change before and during the contribution.
+>
+> **The race compares against Tractus-X EDC only.** It does not measure the upstream
+> Eclipse Dataspace Components (EDC), which may already include optimizations that
+> improve performance and are not yet part of Tractus-X EDC.
 
 **Two companies want to share a parts list. How long should that take?**
 
