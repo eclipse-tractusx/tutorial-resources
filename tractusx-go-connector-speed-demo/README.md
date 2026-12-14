@@ -2,6 +2,11 @@
 
 > [!WARNING]
 > **Draft.** This tutorial and the Tractus-X Go connector are in draft.
+>
+> **The Tractus-X Go connector is not published yet.** It is being prepared for its initial
+> contribution to Eclipse Tractus-X. Until now it was developed in a private repository,
+> where we experimented with it. This tutorial runs a pre-release container image; its code,
+> features and results may change before and during the contribution.
 
 Run a whole Catena-X dataspace on your laptop and race the **Tractus-X Go connector**
 against **Tractus-X EDC**, live, in every pairing.

@@ -40,8 +40,9 @@ improvements that reaches every company at once.
 
 - **Share it.** Run the demo in front of your team. `?run=1` in the address starts the
   race as soon as the page opens.
-- **Read the code.** The Tractus-X Go connector:
-  [matbmoser/tractusx-go-connector](https://github.com/matbmoser/tractusx-go-connector).
+- **Follow the contribution.** The Tractus-X Go connector is not published yet: it is
+  being prepared for its initial contribution to Eclipse Tractus-X, and its code is
+  still in a private repository.
 - **Give feedback.** This tutorial is a draft. Open an issue in
   [tutorial-resources](https://github.com/eclipse-tractusx/tutorial-resources/issues).
 

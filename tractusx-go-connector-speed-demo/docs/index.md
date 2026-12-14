@@ -3,6 +3,11 @@
 > [!WARNING]
 > **Draft.** This tutorial and the Tractus-X Go connector are in draft. Things may change,
 > break or be missing. Feedback is welcome.
+>
+> **The Tractus-X Go connector is not published yet.** It is being prepared for its initial
+> contribution to Eclipse Tractus-X. Until now it was developed in a private repository,
+> where we experimented with it. This tutorial runs a pre-release container image; its code,
+> features and results may change before and during the contribution.
 
 **Two companies want to share a parts list. How long should that take?**
 
