@@ -1433,7 +1433,8 @@
 <h1 id="4-conclusion">4 · Conclusion<a class="headerlink" href="#4-conclusion" title="Permanent link">&para;</a></h1>
 <p>You ran the race. Here is what it shows.</p>
 <h2 id="changing-one-side-is-not-enough">Changing one side is not enough<a class="headerlink" href="#changing-one-side-is-not-enough" title="Permanent link">&para;</a></h2>
-<p>The same run as in <a href="../explore/02-race/">Run the race</a>, compared with EDC → EDC:</p>
+<p>The same run as in <a href="../explore/02-race/">Run the race</a>, compared with EDC → EDC, with
+Tractus-X EDC on its <strong>default settings</strong>:</p>
 <p><img alt="How many times faster than EDC → EDC: EDC → Go 1.2×, Go → EDC 3.0×, Go → Go 95×" src="../assets/charts/times-faster.svg" /></p>
 <table>
 <thead>
@@ -1468,6 +1469,26 @@
 </table>
 <p>Recorded on 2026-12-01 on one laptop (Apple M3, 8 cores, 24 GB; Docker Desktop with 8 CPUs and 8 GB), on this demo's stack: Tractus-X EDC 0.13.0, real DCP
 through one IdentityHub, 5 flows per pairing, one pairing at a time.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><strong>Read the 95× with care.</strong> It is one run, against Tractus-X EDC with its default
+settings, and it measures the time until the data arrives, not how fast each connector
+processes a request.</p>
+<ul>
+<li>By default, Tractus-X EDC's state machines wait <strong>1000 ms</strong> between two runs. An
+  exchange passes through several of them, so most of EDC → EDC's 6 seconds is waiting,
+  not work.</li>
+<li>With <a href="../reference/options/"><code>EDC_TUNED=true</code></a> that wait drops to 10 ms. Tractus-X EDC
+  then gets much faster and is still behind Go → Go, but this tutorial has no recorded
+  numbers for it, so the ratio against a tuned EDC is not known and is likely far
+  below 95×.</li>
+<li>Part of the gap is a real difference in design: the Go connector answers the
+  application once, when the access is ready, while with Tractus-X EDC the application
+  keeps asking (see <a href="../explore/03-behind-the-scenes/">Look behind the scenes</a>).</li>
+<li>Five flows per pairing on one laptop are a small sample, and upstream Eclipse
+  Dataspace Components (EDC) was not measured.</li>
+</ul>
+</div>
 <p>An exchange always involves two connectors, and it waits for the slower one. Replacing the
 connector on <strong>one</strong> side gains a little. The big gain only comes when <strong>both</strong> sides run
 the same, event-driven architecture.</p>
