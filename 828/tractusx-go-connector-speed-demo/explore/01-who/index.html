@@ -1374,11 +1374,11 @@
 <pre class="mermaid"><code>flowchart LR
     subgraph consumers["Consumers: want data"]
         Bob["Bob&lt;br/&gt;&lt;small&gt;Tractus-X Go connector&lt;/small&gt;"]
-        EC["EDC consumer&lt;br/&gt;&lt;small&gt;Tractus-X EDC&lt;/small&gt;"]
+        EC["TX-EDC consumer&lt;br/&gt;&lt;small&gt;Tractus-X EDC&lt;/small&gt;"]
     end
     subgraph providers["Providers: offer data"]
         Alice["Alice&lt;br/&gt;&lt;small&gt;Tractus-X Go connector&lt;/small&gt;"]
-        EP["EDC provider&lt;br/&gt;&lt;small&gt;Tractus-X EDC&lt;/small&gt;"]
+        EP["TX-EDC provider&lt;br/&gt;&lt;small&gt;Tractus-X EDC&lt;/small&gt;"]
     end
     Bob --&gt; Alice
     Bob --&gt; EP
@@ -1407,13 +1407,13 @@
 <td>BPNL000000000002</td>
 </tr>
 <tr>
-<td>EDC provider</td>
+<td>TX-EDC provider</td>
 <td>Tractus-X EDC</td>
 <td>provider</td>
 <td>BPNL00000000E001</td>
 </tr>
 <tr>
-<td>EDC consumer</td>
+<td>TX-EDC consumer</td>
 <td>Tractus-X EDC</td>
 <td>consumer</td>
 <td>BPNL00000000E002</td>

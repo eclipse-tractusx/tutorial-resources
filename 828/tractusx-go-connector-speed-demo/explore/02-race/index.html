@@ -1451,19 +1451,19 @@
 <td>Alice</td>
 </tr>
 <tr>
-<td>Go → EDC</td>
+<td>Go → TX-EDC</td>
 <td>Bob</td>
-<td>EDC provider</td>
+<td>TX-EDC provider</td>
 </tr>
 <tr>
-<td>EDC → Go</td>
-<td>EDC consumer</td>
+<td>TX-EDC → Go</td>
+<td>TX-EDC consumer</td>
 <td>Alice</td>
 </tr>
 <tr>
-<td>EDC → EDC</td>
-<td>EDC consumer</td>
-<td>EDC provider</td>
+<td>TX-EDC → TX-EDC</td>
+<td>TX-EDC consumer</td>
+<td>TX-EDC provider</td>
 </tr>
 </tbody>
 </table>
@@ -1481,7 +1481,7 @@ it is slower. The second shows the real speed.</p>
 </div>
 <h2 id="what-youll-see">What you'll see<a class="headerlink" href="#what-youll-see" title="Permanent link">&para;</a></h2>
 <p>On the machine this tutorial was written on, the medians looked like this:</p>
-<p><img alt="Time to data per pairing: Go → Go 63 ms, Go → EDC 2.02 s, EDC → Go 5.04 s, EDC → EDC 6.04 s" src="../../assets/charts/time-to-data.svg" /></p>
+<p><img alt="Time to data per pairing: Go → Go 63 ms, Go → TX-EDC 2.02 s, TX-EDC → Go 5.04 s, TX-EDC → TX-EDC 6.04 s" src="../../assets/charts/time-to-data.svg" /></p>
 <table>
 <thead>
 <tr>
@@ -1495,15 +1495,15 @@ it is slower. The second shows the real speed.</p>
 <td><strong>63 ms</strong></td>
 </tr>
 <tr>
-<td>Go → EDC</td>
+<td>Go → TX-EDC</td>
 <td>2.02 s</td>
 </tr>
 <tr>
-<td>EDC → Go</td>
+<td>TX-EDC → Go</td>
 <td>5.04 s</td>
 </tr>
 <tr>
-<td>EDC → EDC</td>
+<td>TX-EDC → TX-EDC</td>
 <td>6.04 s</td>
 </tr>
 </tbody>
@@ -1514,10 +1514,10 @@ the absolute times.</strong></p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>These numbers use Tractus-X EDC's <strong>default settings</strong>, where its state machines wait
-1000 ms between two runs. About half of the time in EDC → EDC is that wait. With
-<a href="../../reference/options/"><code>EDC_TUNED=true</code></a>, EDC → EDC took 2.29 s and Go → Go 43 ms on
+1000 ms between two runs. About half of the time in TX-EDC → TX-EDC is that wait. With
+<a href="../../reference/options/"><code>EDC_TUNED=true</code></a>, TX-EDC → TX-EDC took 2.29 s and Go → Go 44 ms on
 the same laptop: about 50× instead of 95×. See the
-<a href="../../conclusion/#with-tractus-x-edc-tuned">conclusion</a> for all pairings.</p>
+<a href="../../conclusion/#tx-edc-tuned-compared-with-its-defaults">conclusion</a> for all pairings.</p>
 </div>
 <p>Look at the two mixed pairings. A Go connector on <strong>one</strong> side helps a little. The big jump
 only comes when <strong>both</strong> sides run the Go connector. Keep that in mind for the

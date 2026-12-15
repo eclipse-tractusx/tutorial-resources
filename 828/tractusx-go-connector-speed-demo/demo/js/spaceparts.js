@@ -39,9 +39,9 @@ import * as THREE from '../vendor/three/three.module.js';
 export const grounds = {
   trust: { title: 'Identity and trust · shared', kind: 'trust', centre: [1, 9.2, -3], width: 21, depth: 5.4 },
   bob: { title: 'Bob\'s company', kind: 'go', centre: [-9.1, -1, 5.4], width: 10.6, depth: 4.4 },
-  'edc-consumer': { title: 'EDC consumer\'s company', kind: 'edc', centre: [-7.5, 2, -5.4], width: 10.6, depth: 4.4 },
+  'edc-consumer': { title: 'TX-EDC consumer\'s company', kind: 'edc', centre: [-7.5, 2, -5.4], width: 10.6, depth: 4.4 },
   alice: { title: 'Alice\'s company', kind: 'go', centre: [11.5, -2, 5.4], width: 15.6, depth: 4.4 },
-  'edc-provider': { title: 'EDC provider\'s company', kind: 'edc', centre: [11.3, 1.1, -5.4], width: 15.6, depth: 4.4 },
+  'edc-provider': { title: 'TX-EDC provider\'s company', kind: 'edc', centre: [11.3, 1.1, -5.4], width: 15.6, depth: 4.4 },
   vault: { title: 'Keys and secrets · shared', kind: 'store', centre: [-0.8, -7.4, 3.4], width: 5, depth: 4.4 },
 };
 // Where each program stands: its ground, and how far right of the ground's
