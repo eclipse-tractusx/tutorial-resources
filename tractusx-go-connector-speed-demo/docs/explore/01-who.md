@@ -10,11 +10,11 @@ The dataspace has four companies, two on each connector:
 flowchart LR
     subgraph consumers["Consumers: want data"]
         Bob["Bob<br/><small>Tractus-X Go connector</small>"]
-        EC["EDC consumer<br/><small>Tractus-X EDC</small>"]
+        EC["TX-EDC consumer<br/><small>Tractus-X EDC</small>"]
     end
     subgraph providers["Providers: offer data"]
         Alice["Alice<br/><small>Tractus-X Go connector</small>"]
-        EP["EDC provider<br/><small>Tractus-X EDC</small>"]
+        EP["TX-EDC provider<br/><small>Tractus-X EDC</small>"]
     end
     Bob --> Alice
     Bob --> EP
@@ -26,8 +26,8 @@ flowchart LR
 |---|---|---|---|
 | Alice | Tractus-X Go connector | provider | BPNL000000000001 |
 | Bob | Tractus-X Go connector | consumer | BPNL000000000002 |
-| EDC provider | Tractus-X EDC | provider | BPNL00000000E001 |
-| EDC consumer | Tractus-X EDC | consumer | BPNL00000000E002 |
+| TX-EDC provider | Tractus-X EDC | provider | BPNL00000000E001 |
+| TX-EDC consumer | Tractus-X EDC | consumer | BPNL00000000E002 |
 
 All four share one IssuerService, one IdentityHub and one BDRS, as companies in a real
 dataspace would. There is no mock identity: every exchange checks real credentials.

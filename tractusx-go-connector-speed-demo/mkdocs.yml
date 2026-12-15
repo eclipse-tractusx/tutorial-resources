@@ -33,7 +33,7 @@
 INHERIT: ../pages/theme/mkdocs-base.yml
 
 site_name: Tractus-X Go Connector Speed Demo
-site_description: Run a Catena-X dataspace on your laptop and race the Tractus-X Go connector against Tractus-X EDC, live.
+site_description: Run a Tractus-X dataspace on your laptop and race the Tractus-X Go connector against Tractus-X EDC, live.
 site_url: https://eclipse-tractusx.github.io/tutorial-resources/tractusx-go-connector-speed-demo/
 edit_uri: edit/main/tractusx-go-connector-speed-demo/docs/
 

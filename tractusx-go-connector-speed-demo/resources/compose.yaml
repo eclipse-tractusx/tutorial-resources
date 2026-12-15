@@ -24,7 +24,7 @@
 #  Assisted-By: Claude Code (claude-opus-5-5)
 
 # The speed demo: the Go connector and Tractus-X EDC side by side, in one
-# Catena-X dataspace, with a dashboard that races them live.
+# Tractus-X dataspace, with a dashboard that races them live.
 #
 #   docker compose up --build   (from this folder)
 #

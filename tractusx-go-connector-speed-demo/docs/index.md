@@ -3,10 +3,20 @@
 > [!WARNING]
 > **Draft.** This tutorial and the Tractus-X Go connector are in draft. Things may change,
 > break or be missing. Feedback is welcome.
+>
+> **The Tractus-X Go connector is not published yet.** It is being prepared for its initial
+> contribution to Eclipse Tractus-X: follow the
+> [request for its repository](https://github.com/eclipse-tractusx/.eclipsefdn/pull/163). Until now it was developed in a private repository,
+> where we experimented with it. This tutorial runs a pre-release container image; its code,
+> features and results may change before and during the contribution.
+>
+> **The race compares against Tractus-X EDC only.** It does not measure the upstream
+> Eclipse Dataspace Components (EDC), which may already include optimizations that
+> improve performance and are not yet part of Tractus-X EDC.
 
 **Two companies want to share a parts list. How long should that take?**
 
-In this tutorial you run a whole Catena-X dataspace on your laptop. Two connectors do the
+In this tutorial you run a whole Tractus-X dataspace on your laptop. Two connectors do the
 same job side by side, the **Tractus-X Go connector** and **Tractus-X EDC**, and you watch
 them race.
 

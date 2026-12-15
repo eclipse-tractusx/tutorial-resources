@@ -40,7 +40,7 @@ const range = (first, count) => Array.from({ length: count }, (_, i) => first + 
 // user id of their own; lib/calls.mjs tells from a call which one made it.
 const playedHere = 'Played by this dashboard, which makes the calls of all four companies\' applications. A call is drawn from the application of the company it is made for.';
 const application = (company, sub) => ({ label: `${programsLabel[company]} application`, sub, kind: 'app', note: playedHere, uid: null, ports: [], appOf: company });
-const programsLabel = { alice: 'Alice\'s', bob: 'Bob\'s', 'edc-provider': 'EDC provider\'s', 'edc-consumer': 'EDC consumer\'s' };
+const programsLabel = { alice: 'Alice\'s', bob: 'Bob\'s', 'edc-provider': 'TX-EDC provider\'s', 'edc-consumer': 'TX-EDC consumer\'s' };
 
 // The user id the dashboard runs as (compose.yaml).
 export const dashboardUID = 0;
@@ -57,8 +57,8 @@ export const programs = {
   'edc-consumer-app': application('edc-consumer', 'asks for data and reads it'),
   alice: { label: 'Alice', sub: 'Go connector · provider', kind: 'go', uid: 10001, ports: [8080] },
   bob: { label: 'Bob', sub: 'Go connector · consumer', kind: 'go', uid: 10002, ports: [9080] },
-  'edc-provider': { label: 'EDC provider', sub: 'Tractus-X EDC · provider', kind: 'edc', note: secretsInMemory, uid: 10011, ports: [...range(11191, 4), 11291] },
-  'edc-consumer': { label: 'EDC consumer', sub: 'Tractus-X EDC · consumer', kind: 'edc', note: secretsInMemory, uid: 10012, ports: [...range(12191, 4), 12291] },
+  'edc-provider': { label: 'TX-EDC provider', sub: 'Tractus-X EDC · provider', kind: 'edc', note: secretsInMemory, uid: 10011, ports: [...range(11191, 4), 11291] },
+  'edc-consumer': { label: 'TX-EDC consumer', sub: 'Tractus-X EDC · consumer', kind: 'edc', note: secretsInMemory, uid: 10012, ports: [...range(12191, 4), 12291] },
   identityhub: { label: 'IdentityHub', sub: 'the wallets of all four', kind: 'trust', note: 'It serves each participant\'s DID document, issues their tokens and presents their credentials. To check a token it fetches the sender\'s DID document over HTTP, from itself too. It keeps its keys in memory, inside its own process.', uid: 10021, ports: range(18180, 10) },
   issuer: { label: 'IssuerService', sub: 'issues the Catena-X credentials', kind: 'trust', uid: 10022, ports: range(18190, 10) },
   bdrs: { label: 'BDRS', sub: 'finds the DID of a BPN', kind: 'trust', note: 'A connector downloads the whole directory and keeps it (the Go connector for 15 minutes), so most races make no call here. "Since the start" shows the calls there were.', uid: 10023, ports: range(18270, 10) },
@@ -66,7 +66,7 @@ export const programs = {
   // dataOf: the provider whose data a backend holds. Both run inside the
   // dashboard's process, each on a port of its own.
   'alice-backend': { label: 'Alice\'s backend', sub: 'her data, a plain HTTP server', kind: 'store', uid: null, ports: [18090], dataOf: 'alice' },
-  'edc-provider-backend': { label: 'EDC provider\'s backend', sub: 'its data, a plain HTTP server', kind: 'store', uid: null, ports: [18091], dataOf: 'edc-provider' },
+  'edc-provider-backend': { label: 'TX-EDC provider\'s backend', sub: 'its data, a plain HTTP server', kind: 'store', uid: null, ports: [18091], dataOf: 'edc-provider' },
 };
 
 const byPort = new Map(Object.entries(programs).flatMap(([name, program]) => program.ports.map((port) => [port, name])));

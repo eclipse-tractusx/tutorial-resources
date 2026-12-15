@@ -114,8 +114,8 @@ infrastructure. The modules with a green border are what Catena-X adds.
 
 ![The modules of the Tractus-X Go connector, from the callers at the top to the infrastructure at the bottom](../assets/diagrams/modules.svg)
 
-The diagrams come from the
-[Tractus-X Go connector's documentation](https://github.com/matbmoser/tractusx-go-connector/tree/main/docs).
+The diagrams come from the Tractus-X Go connector's documentation, which is published
+together with its code once the initial contribution is done.
 
 ## A shorter API for applications
 

@@ -43,7 +43,7 @@ sequenceDiagram
 ```
 
 The Go connector **waits for you** and answers once the access is ready. With Tractus-X
-EDC, the application **keeps asking**. The dashboard shows a repeated call as one row with
+EDC (TX-EDC), the application **keeps asking**. The dashboard shows a repeated call as one row with
 its count, so you can see how often it asked.
 
 ## The 3D view
@@ -55,7 +55,7 @@ caller to the program that answers. The number on a line is the number of reques
 ![Who calls whom, in 3D](../assets/screenshots/05-3d-view.png)
 
 - **Drag** to turn the view. **Press** a program or a line to see its calls.
-- The buttons at the top show **one pairing at a time**. Compare Go → Go with EDC → EDC.
+- The buttons at the top show **one pairing at a time**. Compare Go → Go with TX-EDC → TX-EDC.
 - **Full view** fills the screen, which helps when you present.
 
 ---

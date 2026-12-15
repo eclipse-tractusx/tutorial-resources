@@ -70,8 +70,8 @@ const edcRuntime = (name, label, role, bpn, index) => {
 export const connectors = {
   alice: goConnector('alice', 'Alice', 'provider', 'BPNL000000000001', 8080),
   bob: goConnector('bob', 'Bob', 'consumer', 'BPNL000000000002', 9080),
-  'edc-provider': edcRuntime('edc-provider', 'EDC provider', 'provider', 'BPNL00000000E001', 1),
-  'edc-consumer': edcRuntime('edc-consumer', 'EDC consumer', 'consumer', 'BPNL00000000E002', 2),
+  'edc-provider': edcRuntime('edc-provider', 'TX-EDC provider', 'provider', 'BPNL00000000E001', 1),
+  'edc-consumer': edcRuntime('edc-consumer', 'TX-EDC consumer', 'consumer', 'BPNL00000000E002', 2),
 };
 
 export const kindName = { go: 'Go connector', edc: 'Tractus-X EDC' };
