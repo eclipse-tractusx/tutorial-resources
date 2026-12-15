@@ -4,62 +4,54 @@ You ran the race. Here is what it shows.
 
 ## Changing one side is not enough
 
-The same run as in [Run the race](explore/02-race.md), compared with EDC → EDC, with
-Tractus-X EDC on its **default settings**:
+Here every pairing is compared with TX-EDC → TX-EDC (Tractus-X EDC on both sides), once
+with TX-EDC on its **default settings** and once **tuned** with
+[`EDC_TUNED=true`](reference/options.md), which lowers the wait of its state machines from
+1000 ms to 10 ms:
 
-![How many times faster than EDC → EDC: EDC → Go 1.2×, Go → EDC 3.0×, Go → Go 95×](assets/charts/times-faster.svg)
+![How many times faster than TX-EDC → TX-EDC. Default settings: TX-EDC → Go 1.0×, Go → TX-EDC 2.5×, Go → Go 90.5×. Tuned: TX-EDC → Go 1.1×, Go → TX-EDC 10.9×, Go → Go 52.7×](assets/charts/times-faster.svg)
 
-| Pairing | Time to data | Compared with EDC → EDC |
-|---|---|---|
-| EDC → EDC | 6.04 s | |
-| EDC → Go | 5.04 s | 1.2× faster |
-| Go → EDC | 2.02 s | 3.0× faster |
-| **Go → Go** | **63 ms** | **95× faster** |
+| Pairing | TX-EDC default | Compared with TX-EDC → TX-EDC | TX-EDC tuned | Compared with TX-EDC → TX-EDC |
+|---|---|---|---|---|
+| TX-EDC → TX-EDC | 5.02 s | | 2.29 s | |
+| TX-EDC → Go | 5.04 s | 1.0× (0 % less time) | 2.18 s | 1.1× (5 % less time) |
+| Go → TX-EDC | 2.04 s | 2.5× (59 % less time) | 210 ms | 10.9× (91 % less time) |
+| **Go → Go** | **56 ms** | **90.5× (98.9 % less time)** | **44 ms** | **52.7× (98.1 % less time)** |
 
-Recorded on 2026-12-01 on one laptop (Apple M3, 8 cores, 24 GB; Docker Desktop with 8 CPUs and 8 GB), on this demo's stack: Tractus-X EDC 0.13.0, real DCP
-through one IdentityHub, 5 flows per pairing, one pairing at a time.
+Measured on 2026-12-14 on one laptop (Apple M3, 8 cores, 24 GB; Docker Desktop with 8 CPUs
+and 8 GB), on this demo's stack: Tractus-X EDC 0.13.0, real DCP through one IdentityHub,
+5 flows per pairing, one pairing at a time, each after a warm-up race.
 
 > [!IMPORTANT]
-> **Read the 95× with care.** It is one run against Tractus-X EDC with its **default
-> settings**, and it measures the time until the data arrives, not how fast each connector
-> processes a request. By default, Tractus-X EDC's state machines wait **1000 ms** between
-> two runs, and an exchange passes through several of them. Against a tuned Tractus-X EDC
-> the realistic figure is **about 50×**, as measured below.
+> **Against a tuned TX-EDC, Go → Go is about 50× faster** (98 % less time to data). The
+> 95× of the [recorded run](explore/02-race.md) is against TX-EDC with its default
+> settings. Both numbers measure the time until the data arrives, not how fast each
+> connector processes a request.
 
-## With Tractus-X EDC tuned
+## TX-EDC tuned compared with its defaults
 
-[`EDC_TUNED=true`](reference/options.md) lowers that wait to 10 ms. We ran the race twice
-more on the same laptop on 2026-12-14, once with the defaults and once tuned, each time
-after a warm-up race (medians of 5 flows, one pairing at a time):
+![Time to data with TX-EDC on its default settings and tuned. Go → Go 56 ms and 44 ms, Go → TX-EDC 2.04 s and 210 ms, TX-EDC → Go 5.04 s and 2.18 s, TX-EDC → TX-EDC 5.02 s and 2.29 s](assets/charts/tx-edc-tuned.svg)
 
-| Pairing | EDC default | Compared with EDC → EDC | EDC tuned | Compared with EDC → EDC |
-|---|---|---|---|---|
-| EDC → EDC | 5.02 s | | 2.29 s | |
-| EDC → Go | 5.04 s | 1.0× (0 % less time) | 2.18 s | 1.1× (5 % less time) |
-| Go → EDC | 2.04 s | 2.5× (59 % less time) | 210 ms | 10.9× (91 % less time) |
-| **Go → Go** | **56 ms** | **90× (98.9 % less time)** | **43 ms** | **53× (98.1 % less time)** |
-
-And Tractus-X EDC tuned compared with its defaults:
-
-| Pairing | EDC default | EDC tuned | Tuned compared with default |
+| Pairing | TX-EDC default | TX-EDC tuned | Tuned compared with default |
 |---|---|---|---|
-| EDC → EDC | 5.02 s | 2.29 s | 2.2× faster (54 % less time) |
-| Go → EDC | 2.04 s | 210 ms | 9.7× faster (90 % less time) |
+| TX-EDC → TX-EDC | 5.02 s | 2.29 s | 2.2× faster (54 % less time) |
+| TX-EDC → Go | 5.04 s | 2.18 s | 2.3× faster (57 % less time) |
+| Go → TX-EDC | 2.04 s | 210 ms | 9.7× faster (90 % less time) |
+| Go → Go | 56 ms | 44 ms | no change: run-to-run noise, the Go connector has no such setting |
 
 What this tells you:
 
-- **About half of EDC → EDC's time is the default wait.** Tuning takes it from 5.0 s to
-  2.3 s.
-- **Against a tuned Tractus-X EDC, Go → Go is about 50× faster** (98 % less time to data),
-  not 95×. Go → Go itself moved between 43 ms and 56 ms from run to run, so read it as
-  "about", not as an exact figure.
-- **A tuned EDC consumer still spends about 2 seconds** in the negotiation, while a tuned
-  EDC provider with a Go consumer needs about 200 ms. We have not found the cause yet. If
-  it is another default wait that `EDC_TUNED` does not cover, a fully tuned Tractus-X EDC
-  would close more of the gap.
+- **About half of TX-EDC → TX-EDC's time is the default wait.** Tuning takes it from
+  5.0 s to 2.3 s.
+- **Against a tuned TX-EDC, Go → Go is about 50× faster**, not 95×. Go → Go itself moved
+  between 44 ms and 56 ms from run to run, so read it as "about", not as an exact figure.
+- **A tuned TX-EDC consumer still spends about 2 seconds** in the negotiation, while a
+  tuned TX-EDC provider with a Go consumer needs about 200 ms. We have not found the cause
+  yet. If it is another default wait that `EDC_TUNED` does not cover, a fully tuned
+  TX-EDC would close more of the gap.
 - Part of the gap is a real difference in design: the Go connector answers the
-  application once, when the access is ready, while with Tractus-X EDC the application
-  keeps asking (see [Look behind the scenes](explore/03-behind-the-scenes.md)).
+  application once, when the access is ready, while with TX-EDC the application keeps
+  asking (see [Look behind the scenes](explore/03-behind-the-scenes.md)).
 - Five flows per pairing on one laptop are a small sample, and upstream Eclipse Dataspace
   Components (EDC) was not measured.
 

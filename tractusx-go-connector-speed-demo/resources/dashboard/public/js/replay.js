@@ -38,10 +38,10 @@ export const footprintKindName = { go: 'Go connector', edc: 'EDC 0.17' };
 // the data read.
 export const races = {
   default: {
-    title: 'The speed demo\'s dataspace, EDC with its default settings',
+    title: 'The speed demo\'s dataspace, TX-EDC with its default settings',
     source: 'bench/results-2026-11-20-speed-demo.md',
     conditions: 'Measured on 2026-11-20 on one Apple silicon laptop, busy with other work, over localhost: '
-      + 'this demo\'s stack with Tractus-X EDC, real DCP through one IdentityHub, and EDC\'s default settings; '
+      + 'this demo\'s stack with Tractus-X EDC, real DCP through one IdentityHub, and TX-EDC\'s default settings; '
       + '5 flows per pairing, one pairing at a time, a new dataset for each flow. '
       + 'Compare the ratios, not the absolute numbers. '
       + 'A time to data counts the consumer\'s catalog request, the contract, the transfer and the data read; '

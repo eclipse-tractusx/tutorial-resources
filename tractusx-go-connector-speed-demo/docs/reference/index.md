@@ -2,7 +2,7 @@
 
 Look things up here when you need them.
 
-- [Options](options.md): use another image, or tune EDC.
+- [Options](options.md): use another image, or tune TX-EDC.
 - [Troubleshooting](troubleshooting.md): what to do when something doesn't start.
 - [Security](security.md): why you must not expose this setup.
 - [The files](files.md): what is in the `resources` folder.

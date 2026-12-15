@@ -4,7 +4,7 @@ This is a development setup for **one laptop**. Don't expose it.
 
 - Every port is bound to `127.0.0.1`, so only your machine can reach it.
 - It uses plain HTTP, fixed development keys, a Vault in development mode and Tractus-X
-  EDC management APIs without an API key.
+  TX-EDC management APIs without an API key.
 - The dashboard mounts the Docker socket, which is equivalent to root on your machine. It
   uses it only to restart the four connectors for the cold start and to read their CPU and
   memory.

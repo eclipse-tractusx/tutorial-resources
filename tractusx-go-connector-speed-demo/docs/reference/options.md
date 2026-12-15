@@ -14,8 +14,8 @@ EDC_TUNED=true docker compose up --build
 ```
 
 With `EDC_TUNED=true`, Tractus-X EDC is faster than with its defaults, and still well
-behind Go → Go: in our run EDC → EDC dropped from 5.02 s to 2.29 s, against 43 ms for
-Go → Go (about 50×). See the [conclusion](../conclusion.md#with-tractus-x-edc-tuned) for
+behind Go → Go: in our run TX-EDC → TX-EDC dropped from 5.02 s to 2.29 s, against 44 ms for
+Go → Go (about 50×). See the [conclusion](../conclusion.md#tx-edc-tuned-compared-with-its-defaults) for
 every pairing.
 
 The dashboard's page also takes two options in its address:
