@@ -1,6 +1,6 @@
 # A dataspace in two minutes
 
-A Catena-X dataspace has two kinds of programs: the **connectors** of the companies, and
+A Tractus-X dataspace has two kinds of programs: the **connectors** of the companies, and
 the **trust services** they all share.
 
 ```mermaid

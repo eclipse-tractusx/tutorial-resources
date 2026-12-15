@@ -13,7 +13,7 @@
 > Eclipse Dataspace Components (EDC), which may already include optimizations that
 > improve performance and are not yet part of Tractus-X EDC.
 
-Run a whole Catena-X dataspace on your laptop and race the **Tractus-X Go connector**
+Run a whole Tractus-X dataspace on your laptop and race the **Tractus-X Go connector**
 against **Tractus-X EDC**, live, in every pairing.
 
 ![The dashboard of the speed demo](docs/assets/screenshots/01-dashboard.png)

@@ -16,7 +16,7 @@
 
 **Two companies want to share a parts list. How long should that take?**
 
-In this tutorial you run a whole Catena-X dataspace on your laptop. Two connectors do the
+In this tutorial you run a whole Tractus-X dataspace on your laptop. Two connectors do the
 same job side by side, the **Tractus-X Go connector** and **Tractus-X EDC**, and you watch
 them race.
 
