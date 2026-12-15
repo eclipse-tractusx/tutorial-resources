@@ -1,0 +1,186 @@
+# SPDX-FileCopyrightText: 2026 Contributors to the Eclipse Foundation
+# SPDX-License-Identifier: Apache-2.0
+#
+# E2E test spec. Rendered to docs/specs/sldt-bpn-discovery.md by
+# specs/build_specs.py. Edit this file, not the page.
+
+$schema: ./spec.schema.json
+product: sldt-bpn-discovery
+specVersion: '1.0'
+status: draft
+statusNote: >-
+  Not run yet. The BPN Discovery and its identity provider are not in the workshop environment.
+  Build and compile it in the workshop; run it where the product is deployed. Check each path
+  against the OpenAPI of the release you test.
+inOneSentence: >-
+  A part number a member registers resolves to the member's BPN, and once it is removed it resolves
+  to nothing.
+whatItDoes: >-
+  The BPN Discovery answers 'which company has this part?': a member registers its identifiers
+  (for example manufacturer part ids) under its BPN, and a partner looks an identifier up to learn
+  whom to ask.
+journey:
+  yourSide: The BPN Discovery, called with a token
+  partnerSide: The test, acting first as the owner, then as a partner
+  moves:
+  - The owner registers a manufacturer part id that is new in every run.
+  - A partner searches for that part id and gets the owner's BPN.
+  - The owner removes it, and the search finds nothing.
+tck:
+  id: bpn-discovery-e2e
+  folder: tck/e2e
+  standards: []
+  infrastructure:
+    engine: []
+    sut: []
+  runsInWorkshop: false
+  toolbox:
+    needs: []
+    note: >-
+      None: the tests call the product's API with a token from its own identity provider.
+  workflow:
+    runInToolbox: false
+    note: >-
+      Set run-in-toolbox to false. The workflow then validates and compiles on every pull request.
+  variables:
+  - id: bpn_discovery_url
+    kind: value
+    scope: sut
+    what: Base URL of the BPN Discovery API.
+    example: https://bpn-discovery.example.org/api/v1.0
+  - id: owner_bpnl
+    kind: value
+    scope: sut
+    what: BPN the token belongs to; the registration is stored under it.
+    example: BPNL000000000001
+  - id: token_url
+    kind: value
+    scope: sut
+    what: Token endpoint of the identity provider the product trusts.
+    example: https://centralidp.example.org/auth/realms/CX-Central/protocol/openid-connect/token
+  - id: client_id
+    kind: value
+    scope: engine
+    what: The technical user the test calls the product as.
+  - id: client_secret
+    kind: value
+    scope: engine
+    what: Its secret. Filled in by the AI in the TCK's environment; the participant never types it.
+  apis:
+    - id: bpn_discovery
+      what: >-
+        The BPN Discovery: register, search and delete identifiers (manufacturerPartId and others) of a BPN.
+      source: https://raw.githubusercontent.com/eclipse-tractusx/sldt-bpn-discovery/main/backend/src/main/resources/static/bpn-discovery-service-openapi.yaml
+tests:
+- file: register_and_find.yaml
+  id: register-and-find
+  name: A registered part id resolves to the owner's BPN
+  kinds:
+  - journey
+  - positive
+  - contract
+  proves: A partner who knows only a part number learns which company holds it.
+  execution:
+  - do: Mint a part id that is new in every run.
+    step: util/generate_uuid
+  - do: Get a token with the client credentials.
+    step: security/oauth2/client_credentials
+    check:
+    - An access token is returned.
+  - do: >-
+      POST /administration/connectors/bpnDiscovery with type manufacturerPartId and the part id
+      as key.
+    step: http/http_request
+    check:
+    - The answer is 201.
+    - A resourceId is returned.
+  - do: Look the part id up.
+    step: discovery/bpns_by_identifier
+    check:
+    - The list of BPNs contains owner_bpnl.
+  teardown:
+  - do: DELETE /administration/connectors/bpnDiscovery/{resourceId}.
+    step: http/http_request
+    check:
+    - The answer is 204.
+- file: removed_id_is_not_found.yaml
+  id: removed-id-is-not-found
+  name: A removed part id resolves to nothing
+  kinds:
+  - negative
+  proves: A deleted entry does not keep pointing partners at a company.
+  execution:
+  - do: Register a fresh part id and delete it again, as in test 1.
+    step: http/http_request
+  - do: Look it up.
+    step: discovery/bpns_by_identifier
+    check:
+    - The list of BPNs is empty.
+- file: no_token_is_refused.yaml
+  id: no-token-is-refused
+  name: The BPN Discovery refuses a caller without a token
+  kinds:
+  - negative
+  proves: The data is not open to anyone who finds the address.
+  execution:
+  - do: POST the search for any part id, without an Authorization header.
+    step: http/http_request
+    check:
+    - The answer is 401.
+- file: batch_register_and_find.yaml
+  id: batch-register-and-find
+  name: Part ids registered in one batch are all found
+  kinds:
+  - positive
+  - contract
+  proves: The batch endpoint stores every entry, not only the first.
+  execution:
+  - &id001
+    do: Get a token with the client credentials.
+    step: security/oauth2/client_credentials
+    check:
+    - An access token is returned.
+  - do: Mint three part ids.
+    step: util/generate_uuid
+  - do: POST /administration/connectors/bpnDiscovery/batch with the three ids, type manufacturerPartId.
+    step: http/http_request
+    check:
+    - The answer is 201.
+    - Three entries come back, each with a resourceId.
+  - do: Look all three ids up.
+    step: discovery/bpns_by_identifier
+    check:
+    - Each id resolves to owner_bpnl, and only to it.
+  teardown:
+  - do: DELETE /administration/connectors/bpnDiscovery/{resourceId} for each entry.
+    step: http/http_request
+- file: search_matches_the_api.yaml
+  id: search-matches-the-api
+  name: The search answer matches the service's OpenAPI
+  kinds:
+  - contract
+  proves: A partner's client can parse the answer as documented.
+  execution:
+  - *id001
+  - do: Register a fresh part id as in test 1, then POST /administration/connectors/bpnDiscovery/search for it.
+    step: http/http_request
+  - do: Check the answer against the service's OpenAPI.
+    step: labs/validate/api_response
+    check:
+    - The status 200 is documented.
+    - The body validates against the documented schema.
+    - The entry for the id names owner_bpnl.
+breakItOnPurpose:
+- test: register_and_find.yaml
+  change: Look up a different fresh part id.
+  expect: The list is empty and the check fails.
+notInScope:
+- Batch registration.
+- 'The Discovery Finder that points at this service: see its own spec.'
+- 'Provider and consumer sides: the service exchanges no data in the dataspace, so its tests call its API only.'
+pitfalls:
+- 'Always clean up in teardown: a part id left behind keeps resolving.'
+- The BPN in the answer is the token's, not one you send.
+sources:
+- label: BPN Discovery repository
+  url: https://github.com/eclipse-tractusx/sldt-bpn-discovery

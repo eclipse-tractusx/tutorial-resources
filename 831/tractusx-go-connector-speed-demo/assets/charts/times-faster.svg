@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: CC-BY-4.0
+     SPDX-FileCopyrightText: 2026 Catena-X Automotive Network e.V.
+     SPDX-FileCopyrightText: 2026 Contributors to the Eclipse Foundation -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" width="760" height="340" role="img" aria-label="How many times faster than TX-EDC → TX-EDC" font-family="Manrope, Segoe UI, Helvetica, Arial, sans-serif">
+<title>How many times faster than TX-EDC → TX-EDC</title>
+<text x="0" y="24" fill="#8a8f98" font-size="18" font-weight="700">How many times faster than TX-EDC → TX-EDC</text>
+<rect x="174" y="40" width="14" height="14" rx="3" fill="#8a8f98" opacity="0.45"/>
+<text x="194" y="52" fill="#8a8f98" font-size="14">TX-EDC default settings</text>
+<rect x="394" y="40" width="14" height="14" rx="3" fill="#8a8f98"/>
+<text x="414" y="52" fill="#8a8f98" font-size="14">TX-EDC tuned (EDC_TUNED=true)</text>
+<text x="160" y="103" fill="#8a8f98" font-size="16" text-anchor="end">TX-EDC → TX-EDC</text>
+<rect x="174" y="72" width="5.8" height="18" rx="4" fill="#a78bfa" opacity="0.45"/>
+<text x="189.8" y="86" fill="#8a8f98" font-size="14">1.0×</text>
+<rect x="174" y="94" width="5.8" height="18" rx="4" fill="#a78bfa"/>
+<text x="189.8" y="108" fill="#8a8f98" font-size="14">1.0×</text>
+<text x="160" y="161" fill="#8a8f98" font-size="16" text-anchor="end">TX-EDC → Go</text>
+<rect x="174" y="130" width="5.8" height="18" rx="4" fill="#f5a623" opacity="0.45"/>
+<text x="189.8" y="144" fill="#8a8f98" font-size="14">1.0×</text>
+<rect x="174" y="152" width="5.8" height="18" rx="4" fill="#f5a623"/>
+<text x="189.8" y="166" fill="#8a8f98" font-size="14">1.1×</text>
+<text x="160" y="219" fill="#8a8f98" font-size="16" text-anchor="end">Go → TX-EDC</text>
+<rect x="174" y="188" width="12.8" height="18" rx="4" fill="#f5a623" opacity="0.45"/>
+<text x="196.8" y="202" fill="#8a8f98" font-size="14">2.5×</text>
+<rect x="174" y="210" width="56.5" height="18" rx="4" fill="#f5a623"/>
+<text x="240.5" y="224" fill="#8a8f98" font-size="14">10.9×</text>
+<text x="160" y="277" fill="#8a8f98" font-size="16" text-anchor="end" font-weight="700">Go → Go</text>
+<rect x="174" y="246" width="470.0" height="18" rx="4" fill="#8bc34a" opacity="0.45"/>
+<text x="654.0" y="260" fill="#8a8f98" font-size="14">90.5×</text>
+<rect x="174" y="268" width="273.5" height="18" rx="4" fill="#8bc34a"/>
+<text x="457.5" y="282" fill="#8a8f98" font-size="14" font-weight="700">52.7×</text>
+<line x1="174" y1="66" x2="174" y2="294" stroke="#8a8f9840" stroke-width="1.5"/>
+<text x="0" y="328" fill="#8a8f98" font-size="13">Median of 5 flows after a warm-up · measured 2026-12-14 · Apple M3 laptop · real DCP · TX-EDC 0.13.0</text></svg>
