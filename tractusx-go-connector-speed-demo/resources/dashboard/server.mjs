@@ -166,6 +166,9 @@ function publicState() {
   return {
     docker: Boolean(docker),
     busy: show.busy,
+    // Whether the TX-EDC runtimes run with EDC_TUNED=true (their state
+    // machines wait 10 ms instead of 1000 ms), so the page can say which.
+    edcTuned: process.env.EDC_TUNED === 'true',
     connectors: Object.fromEntries(names.map((n) => {
       const { name, label, role, bpn, kind } = connectors[n];
       return [n, { name, label, role, bpn, kind, kindName: kindName[kind], ...state.status[n] }];

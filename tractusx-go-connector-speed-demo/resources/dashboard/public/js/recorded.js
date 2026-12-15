@@ -26,17 +26,37 @@
 // server answers, so the page reads a run that record.mjs saved from a
 // live dashboard, out of recorded/ next to the page, and plays it back.
 
-export const recordedDir = 'recorded/';
+// There can be two recordings: TX-EDC on its default settings in recorded/,
+// and TX-EDC tuned (EDC_TUNED=true) in recorded/tuned/. ?edc=tuned in the
+// address picks the second.
+const recordings = { default: 'recorded/', tuned: 'recorded/tuned/' };
+export const wantedRecording = new URLSearchParams(location.search).get('edc') === 'tuned' ? 'tuned' : 'default';
+export let recordedDir = recordings[wantedRecording];
 
 // The recording's meta.json, or null while a server answers.
 let recording = null;
+let shown = wantedRecording;
+const available = new Set();
 
 export const isRecorded = () => recording !== null;
 export const recordingMeta = () => recording;
+// shownRecording is 'default' or 'tuned'; recordingsAvailable lists both
+// when both were recorded.
+export const shownRecording = () => shown;
+export const recordingsAvailable = () => [...available];
+
+const readMeta = async (dir) => {
+  const res = await fetch(`${dir}meta.json`, { cache: 'no-store' }).catch(() => null);
+  return res?.ok ? res.json().catch(() => null) : null;
+};
 
 export async function findRecording() {
-  const res = await fetch(`${recordedDir}meta.json`, { cache: 'no-store' }).catch(() => null);
-  recording = res?.ok ? await res.json().catch(() => null) : null;
+  const metas = Object.fromEntries(await Promise.all(Object.entries(recordings).map(async ([name, dir]) => [name, await readMeta(dir)])));
+  for (const [name, meta] of Object.entries(metas)) if (meta) available.add(name);
+  // Asked for the tuned run and there is none: show the default one.
+  shown = metas[wantedRecording] ? wantedRecording : 'default';
+  recordedDir = recordings[shown];
+  recording = metas[shown];
   return recording;
 }
 

@@ -292,7 +292,9 @@ main { display: flex; flex-direction: column; gap: 72px; padding-bottom: 72px; }
 .toggle__option { padding: 9px 16px; background: transparent; color: var(--tx-text-muted); border: 0; font: 600 14px/1 var(--tx-font); cursor: pointer; }
 .toggle__option + .toggle__option { border-left: 1px solid var(--tx-border); }
 .toggle__option:hover { color: var(--tx-text); }
-.toggle__option[aria-pressed="true"] { background: var(--tx-orange); color: #000; }
+.toggle__option[aria-pressed="true"], .toggle__option[aria-current="true"] { background: var(--tx-orange); color: #000; }
+a.toggle__option { display: inline-block; text-decoration: none; }
+.recording-switch { margin: 0 0 20px; }
 .toggle__option:focus-visible { outline: 2px solid var(--tx-text); outline-offset: -4px; }
 .toggle__option:disabled { opacity: .45; cursor: not-allowed; }
 

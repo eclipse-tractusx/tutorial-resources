@@ -30,7 +30,7 @@
 
 // What this demo's set-up means for a program's calls, said where the page
 // shows the program: so that a missing line is not taken for a missing call.
-const secretsInMemory = 'In this demo it keeps its secrets in memory, inside its own process (EDC\'s InMemoryVault), so it makes no calls to the Vault. The dashboard hands it its wallet\'s secret once after each start, through the management API.';
+const secretsInMemory = 'In this demo it keeps its secrets in memory, inside its own process (TX-EDC\'s InMemoryVault), so it makes no calls to the Vault. The dashboard hands it its wallet\'s secret once after each start, through the management API.';
 
 const range = (first, count) => Array.from({ length: count }, (_, i) => first + i);
 

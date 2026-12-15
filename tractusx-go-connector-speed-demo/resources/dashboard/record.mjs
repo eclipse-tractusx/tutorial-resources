@@ -29,6 +29,9 @@
 //
 //   node record.mjs --out public/recorded --machine "Apple M3, 8 cores, 24 GB; Docker Desktop with 8 CPUs and 8 GB"
 //
+// Record a run with EDC_TUNED=true into public/recorded/tuned: the page
+// then offers both, TX-EDC on its default settings and tuned.
+//
 // Run a race, a cold start and the walkthrough on the dashboard first.
 
 import { mkdir, writeFile } from 'node:fs/promises';
@@ -87,11 +90,13 @@ for (const call of kept) {
 
 const recordedAt = new Date(race.at);
 const pairingTimes = race.lanes.map((lane) => `${lane.pairing} ${Math.round(lane.total)} ms`).join(', ');
+const setting = state.edcTuned ? 'TX-EDC tuned (EDC_TUNED=true: its state machines wait 10 ms)' : 'TX-EDC on its default settings (its state machines wait 1000 ms)';
 await save('meta', {
   recordedAt: recordedAt.toISOString(),
+  tuned: Boolean(state.edcTuned),
   date: recordedAt.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }),
   machine: options.machine,
-  conditions: `Recorded on ${recordedAt.toISOString().slice(0, 10)} on ${options.machine}, over localhost, with real DCP through one IdentityHub: `
+  conditions: `Recorded on ${recordedAt.toISOString().slice(0, 10)} on ${options.machine}, over localhost, with real DCP through one IdentityHub and ${setting}: `
     + `${race.flows} flows per pairing, ${race.sequential ? 'one pairing at a time' : 'all pairings at once'}. `
     + 'Compare the ratios, not the absolute times.',
   race: pairingTimes,

@@ -9,42 +9,45 @@ with TX-EDC on its **default settings** and once **tuned** with
 [`EDC_TUNED=true`](reference/options.md), which lowers the wait of its state machines from
 1000 ms to 10 ms:
 
-![How many times faster than TX-EDC → TX-EDC. Default settings: TX-EDC → Go 1.0×, Go → TX-EDC 2.5×, Go → Go 90.5×. Tuned: TX-EDC → Go 1.1×, Go → TX-EDC 10.9×, Go → Go 52.7×](assets/charts/times-faster.svg)
+![How many times faster than TX-EDC → TX-EDC. Default settings: TX-EDC → Go 1.2×, Go → TX-EDC 3.0×, Go → Go 72.8×. Tuned: TX-EDC → Go 1.1×, Go → TX-EDC 10.7×, Go → Go 36.6×](assets/charts/times-faster.svg)
 
 | Pairing | TX-EDC default | Compared with TX-EDC → TX-EDC | TX-EDC tuned | Compared with TX-EDC → TX-EDC |
 |---|---|---|---|---|
-| TX-EDC → TX-EDC | 5.02 s | | 2.29 s | |
-| TX-EDC → Go | 5.04 s | 1.0× (0 % less time) | 2.18 s | 1.1× (5 % less time) |
-| Go → TX-EDC | 2.04 s | 2.5× (59 % less time) | 210 ms | 10.9× (91 % less time) |
-| **Go → Go** | **56 ms** | **90.5× (98.9 % less time)** | **44 ms** | **52.7× (98.1 % less time)** |
+| TX-EDC → TX-EDC | 6.04 s | | 2.34 s | |
+| TX-EDC → Go | 5.03 s | 1.2× (17 % less time) | 2.20 s | 1.1× (6 % less time) |
+| Go → TX-EDC | 2.03 s | 3.0× (66 % less time) | 219 ms | 10.7× (91 % less time) |
+| **Go → Go** | **83 ms** | **72.8× (98.6 % less time)** | **64 ms** | **36.6× (97.3 % less time)** |
 
-Measured on 2026-12-14 on one laptop (Apple M3, 8 cores, 24 GB; Docker Desktop with 8 CPUs
+Recorded on 2026-12-15 on one laptop (Apple M3, 8 cores, 24 GB; Docker Desktop with 8 CPUs
 and 8 GB), on this demo's stack: Tractus-X EDC 0.13.0, real DCP through one IdentityHub,
-5 flows per pairing, one pairing at a time, each after a warm-up race.
+5 flows per pairing, one pairing at a time, each after a warm-up race. These are the two runs of
+the [recorded demo](https://eclipse-tractusx.github.io/tutorial-resources/tractusx-go-connector-speed-demo/demo/),
+which switches between them.
 
 > [!IMPORTANT]
-> **Against a tuned TX-EDC, Go → Go is about 50× faster** (98 % less time to data). The
-> 95× of the [recorded run](explore/02-race.md) is against TX-EDC with its default
-> settings. Both numbers measure the time until the data arrives, not how fast each
+> **Against a tuned TX-EDC, Go → Go was 37× faster in this recording** (97 % less time to
+> data), and 53× in a run on the same laptop the day before. Earlier figures of 95× were
+> against TX-EDC with its default settings. Both numbers measure the time until the data arrives, not how fast each
 > connector processes a request.
 
 ## TX-EDC tuned compared with its defaults
 
-![Time to data with TX-EDC on its default settings and tuned. Go → Go 56 ms and 44 ms, Go → TX-EDC 2.04 s and 210 ms, TX-EDC → Go 5.04 s and 2.18 s, TX-EDC → TX-EDC 5.02 s and 2.29 s](assets/charts/tx-edc-tuned.svg)
+![Time to data with TX-EDC on its default settings and tuned. Go → Go 83 ms and 64 ms, Go → TX-EDC 2.03 s and 219 ms, TX-EDC → Go 5.03 s and 2.20 s, TX-EDC → TX-EDC 6.04 s and 2.34 s](assets/charts/tx-edc-tuned.svg)
 
 | Pairing | TX-EDC default | TX-EDC tuned | Tuned compared with default |
 |---|---|---|---|
-| TX-EDC → TX-EDC | 5.02 s | 2.29 s | 2.2× faster (54 % less time) |
-| TX-EDC → Go | 5.04 s | 2.18 s | 2.3× faster (57 % less time) |
-| Go → TX-EDC | 2.04 s | 210 ms | 9.7× faster (90 % less time) |
-| Go → Go | 56 ms | 44 ms | no change: run-to-run noise, the Go connector has no such setting |
+| TX-EDC → TX-EDC | 6.04 s | 2.34 s | 2.6× faster (61 % less time) |
+| TX-EDC → Go | 5.03 s | 2.20 s | 2.3× faster (56 % less time) |
+| Go → TX-EDC | 2.03 s | 219 ms | 9.3× faster (89 % less time) |
+| Go → Go | 83 ms | 64 ms | no change: run-to-run noise, the Go connector has no such setting |
 
 What this tells you:
 
-- **About half of TX-EDC → TX-EDC's time is the default wait.** Tuning takes it from
-  5.0 s to 2.3 s.
-- **Against a tuned TX-EDC, Go → Go is about 50× faster**, not 95×. Go → Go itself moved
-  between 44 ms and 56 ms from run to run, so read it as "about", not as an exact figure.
+- **More than half of TX-EDC → TX-EDC's time is the default wait.** Tuning takes it from
+  6.0 s to 2.3 s.
+- **Against a tuned TX-EDC, Go → Go was 37× to 53× faster** in our runs, not 95×. Go → Go
+  itself moved between 44 ms and 83 ms from run to run, and the ratio moves with it: read
+  the ratio as a rough size, not as a property of either connector.
 - **A tuned TX-EDC consumer still spends about 2 seconds** in the negotiation, while a
   tuned TX-EDC provider with a Go consumer needs about 200 ms. We have not found the cause
   yet. If it is another default wait that `EDC_TUNED` does not cover, a fully tuned

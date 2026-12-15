@@ -108,6 +108,10 @@
         <p class="tx-muted" id="race-note"></p>
       </div>
       <p class="verdict" id="verdict" aria-live="polite"></p>
+      <div class="toggle recording-switch" role="group" aria-label="Which recorded run" id="recording-switch" hidden>
+        <a class="toggle__option" data-recording="default" href="?">TX-EDC on its default settings</a>
+        <a class="toggle__option" data-recording="tuned" href="?edc=tuned">TX-EDC tuned (EDC_TUNED=true)</a>
+      </div>
       <div class="lanes__switch">
         <div class="toggle" role="group" aria-label="What the lanes count" id="lanes-view">
           <button class="toggle__option" type="button" data-view="consumption" aria-pressed="true">Data consumption</button>

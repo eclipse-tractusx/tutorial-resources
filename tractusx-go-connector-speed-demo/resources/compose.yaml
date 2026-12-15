@@ -222,6 +222,7 @@ services:
       DASHBOARD_HOST: 0.0.0.0   # inside the shared namespace; published on 127.0.0.1 only
       IMAGES_DIR: /assets/images
       COMPOSE_PROJECT: speed-demo
+      EDC_TUNED: ${EDC_TUNED:-false}   # only to say so on the page; the seed job applies it
     depends_on: [alice, bob, edc-provider, edc-consumer]
 
 volumes:
