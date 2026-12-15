@@ -1481,7 +1481,7 @@ it is slower. The second shows the real speed.</p>
 </div>
 <h2 id="what-youll-see">What you'll see<a class="headerlink" href="#what-youll-see" title="Permanent link">&para;</a></h2>
 <p>On the machine this tutorial was written on, the medians looked like this:</p>
-<p><img alt="Time to data per pairing: Go → Go 63 ms, Go → TX-EDC 2.02 s, TX-EDC → Go 5.04 s, TX-EDC → TX-EDC 6.04 s" src="../../assets/charts/time-to-data.svg" /></p>
+<p><img alt="Time to data per pairing: Go → Go 83 ms, Go → TX-EDC 2.03 s, TX-EDC → Go 5.03 s, TX-EDC → TX-EDC 6.04 s" src="../../assets/charts/time-to-data.svg" /></p>
 <table>
 <thead>
 <tr>
@@ -1492,15 +1492,15 @@ it is slower. The second shows the real speed.</p>
 <tbody>
 <tr>
 <td><strong>Go → Go</strong></td>
-<td><strong>63 ms</strong></td>
+<td><strong>83 ms</strong></td>
 </tr>
 <tr>
 <td>Go → TX-EDC</td>
-<td>2.02 s</td>
+<td>2.03 s</td>
 </tr>
 <tr>
 <td>TX-EDC → Go</td>
-<td>5.04 s</td>
+<td>5.03 s</td>
 </tr>
 <tr>
 <td>TX-EDC → TX-EDC</td>
@@ -1515,8 +1515,9 @@ the absolute times.</strong></p>
 <p class="admonition-title">Note</p>
 <p>These numbers use Tractus-X EDC's <strong>default settings</strong>, where its state machines wait
 1000 ms between two runs. About half of the time in TX-EDC → TX-EDC is that wait. With
-<a href="../../reference/options/"><code>EDC_TUNED=true</code></a>, TX-EDC → TX-EDC took 2.29 s and Go → Go 44 ms on
-the same laptop: about 50× instead of 95×. See the
+<a href="../../reference/options/"><code>EDC_TUNED=true</code></a>, TX-EDC → TX-EDC took 2.34 s and Go → Go 64 ms on
+the same laptop: 37× instead of 73×. The recorded demo has both runs: switch between them
+above the lanes. See the
 <a href="../../conclusion/#tx-edc-tuned-compared-with-its-defaults">conclusion</a> for all pairings.</p>
 </div>
 <p>Look at the two mixed pairings. A Go connector on <strong>one</strong> side helps a little. The big jump
