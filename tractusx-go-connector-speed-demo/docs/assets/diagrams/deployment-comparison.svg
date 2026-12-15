@@ -24,7 +24,7 @@
   Assisted-By: Claude Code (claude-opus-5-5)
 -->
 
-<!-- Taken from https://github.com/matbmoser/tractusx-go-connector/blob/main/docs/diagrams/; it follows the light or dark colour scheme by itself. -->
+<!-- Taken from the Tractus-X Go connector's documentation, which is not published yet; it follows the light or dark colour scheme by itself. -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 312" role="img" aria-label="Deployment comparison: Tractus-X EDC runs a control plane and a data plane as separate JVM processes that signal each other, with PostgreSQL, a Vault for secrets and a wallet; the Go connector runs one process with an optional split, a store that keeps only references, a vault (HashiCorp, Azure Key Vault or AWS Secrets Manager) and a built-in or external wallet">
 <style>
   .lab{font:700 9.5px system-ui,sans-serif;letter-spacing:.1em;fill:#6b6b6b}

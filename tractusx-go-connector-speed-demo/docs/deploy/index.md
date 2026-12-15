@@ -1,5 +1,12 @@
 # 2 · Deploy
 
+> [!WARNING]
+> **These steps do not work at the moment.** The Tractus-X Go connector is not published
+> yet. A pre-release image was provided for the Tractus-X Community Days only, and the
+> Compose file no longer names it, so `docker compose up` stops with an error. The steps
+> work again once the connector has a published image. Until then, go on to
+> [3 · Explore](../explore/index.md) with the [recorded demo](https://eclipse-tractusx.github.io/tutorial-resources/tractusx-go-connector-speed-demo/demo/).
+
 Now you put the whole dataspace on your laptop. It takes three steps and one command.
 
 ```mermaid

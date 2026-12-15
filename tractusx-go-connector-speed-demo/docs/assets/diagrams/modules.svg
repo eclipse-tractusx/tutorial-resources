@@ -24,7 +24,7 @@
   Assisted-By: Claude Code (claude-opus-5-5)
 -->
 
-<!-- Taken from https://github.com/matbmoser/tractusx-go-connector/blob/main/docs/diagrams/; it follows the light or dark colour scheme by itself. -->
+<!-- Taken from the Tractus-X Go connector's documentation, which is not published yet; it follows the light or dark colour scheme by itself. -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 530" role="img" aria-label="Module map: callers reach three management entry points and the protocol entry points; these call the services, which use the policy engine, dataspace profiles and identity, and keep state in the store through the outbox; outgoing DSP messages leave through dspclient">
 <style>
   .lab{font:700 9.5px system-ui,sans-serif;letter-spacing:.1em;fill:#6b6b6b}

@@ -69,9 +69,11 @@ x-demo-keys:
   bdrs: &bdrs-key speed-demo-bdrs-key
 
 x-connector: &connector
-  # The Go connector's published image. GO_CONNECTOR_IMAGE picks another
-  # one, such as an image you built from the connector's own repository.
-  image: ${GO_CONNECTOR_IMAGE:-docker.io/matbmoser/tractusx-go-connector-catenax:v0.1.0}
+  # The Tractus-X Go connector is not published yet, so this file names no
+  # image for it: the pre-release image was provided for the Tractus-X
+  # Community Days only. Set GO_CONNECTOR_IMAGE once the connector has a
+  # published image.
+  image: "${GO_CONNECTOR_IMAGE:?The Tractus-X Go connector is not published yet, so there is no image to run. Open the recorded demo instead, or set GO_CONNECTOR_IMAGE once the connector is published}"
   network_mode: service:network
   depends_on: {seed: {condition: service_completed_successfully}}
   environment: &connector-env
