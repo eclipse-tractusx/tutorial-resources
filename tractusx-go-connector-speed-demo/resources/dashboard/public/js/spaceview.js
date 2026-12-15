@@ -36,7 +36,7 @@ import { CallList } from './calllist.js';
 import { el, formatMs, prefersLessMotion } from './dom.js';
 import { dataURL, isRecorded } from './recorded.js';
 
-const shortKind = { go: 'Go', edc: 'EDC' };
+const shortKind = { go: 'Go', edc: 'TX-EDC' };
 // How often the connections are drawn anew while calls come in, and how
 // often the totals since the start are asked for.
 const drawEvery = 400;

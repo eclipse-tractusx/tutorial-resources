@@ -47,7 +47,7 @@ function emptyAnswer(call) {
   if (call.status === null) return 'No answer has come back yet.';
   if (call.method === 'HEAD' || call.status === 204 || call.status === 304) return `The answer was ${call.status}, which never carries a body.`;
   if (call.api === 'DSP' && call.status < 300) {
-    return `The receiver answered ${call.status} with an empty body: it took the message and acknowledged it with the status alone. DSP allows that; the EDC does it, the Go connector sends the process's state back instead.`;
+    return `The receiver answered ${call.status} with an empty body: it took the message and acknowledged it with the status alone. DSP allows that; TX-EDC does it, the Go connector sends the process's state back instead.`;
   }
   return `The receiver answered ${call.status} with an empty body.`;
 }

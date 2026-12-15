@@ -39,7 +39,7 @@ import { el, formatMiB, formatMs, formatRatio } from './js/dom.js';
 import { Lanes } from './js/lanes.js';
 import { FullView } from './js/fullview.js';
 import { DataspaceMap } from './js/map.js';
-import { dataURL, findRecording, isRecorded, recordingMeta, runOf } from './js/recorded.js';
+import { dataURL, findRecording, isRecorded, recordingMeta, recordingsAvailable, runOf, shownRecording } from './js/recorded.js';
 import { footprint, footprintKindName, playBoot, playRace, races, replayKindName } from './js/replay.js';
 import { Resources } from './js/resources.js';
 import { SpaceView } from './js/spaceview.js';
@@ -290,7 +290,14 @@ function verdict() {
   return target.replaceChildren(
     page.mode === 'replay' ? 'Measured: ' : 'This run: ',
     `Go → Go ${did} in ${formatMs(fast)}, ${edc} → ${edc} in ${formatMs(slow)}. `,
-    el('strong', { text: `${formatRatio(slow / fast)} sooner` }), '.');
+    el('strong', { text: `${formatRatio(slow / fast)} sooner` }), `, ${edcSetting()}.`);
+}
+
+// edcSetting says which TX-EDC settings the numbers come from: the ratio
+// depends on them (its state machines wait 1000 ms by default, 10 ms tuned).
+function edcSetting() {
+  const tuned = page.mode === 'replay' ? false : page.server?.edcTuned;
+  return tuned ? 'with TX-EDC tuned (EDC_TUNED=true)' : 'with TX-EDC on its default settings';
 }
 
 // What the race's lanes can count, in the page's words. Providing data and
@@ -616,6 +623,18 @@ async function readState() {
   return recorded?.ok ? recorded.json() : null;
 }
 
+// showRecordingSwitch offers the other recording, when both were recorded:
+// TX-EDC on its default settings and TX-EDC tuned.
+function showRecordingSwitch() {
+  if (recordingsAvailable().length < 2) return;
+  for (const link of document.querySelectorAll('#recording-switch [data-recording]')) {
+    const name = link.dataset.recording;
+    link.href = `${name === 'tuned' ? '?edc=tuned' : '?'}${location.hash}`;
+    if (name === shownRecording()) link.setAttribute('aria-current', 'true');
+  }
+  $('recording-switch').hidden = false;
+}
+
 async function main() {
   wire();
   page.server = await readState();
@@ -623,7 +642,10 @@ async function main() {
     say('The dashboard\'s server does not answer: start it with node server.mjs.');
     return;
   }
-  if (isRecorded()) say(`A recorded run, not a live one. ${recordingMeta().conditions}`);
+  if (isRecorded()) {
+    say(`A recorded run, not a live one. ${recordingMeta().conditions}`);
+    showRecordingSwitch();
+  }
   page.busy = page.server.busy;
   view.map.configure(setupFor('live'));
   for (const { name, ms } of Object.values(page.server.lastBoot ?? {})) view.map.setUpTime(name, ms);
