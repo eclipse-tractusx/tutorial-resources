@@ -29,13 +29,13 @@ uses a new dataset, so no contract is reused. The big number on the right is the
 
 On the machine this tutorial was written on, the medians looked like this:
 
-![Time to data per pairing: Go → Go 63 ms, Go → TX-EDC 2.02 s, TX-EDC → Go 5.04 s, TX-EDC → TX-EDC 6.04 s](../assets/charts/time-to-data.svg)
+![Time to data per pairing: Go → Go 83 ms, Go → TX-EDC 2.03 s, TX-EDC → Go 5.03 s, TX-EDC → TX-EDC 6.04 s](../assets/charts/time-to-data.svg)
 
 | Pairing | Time to data |
 |---|---|
-| **Go → Go** | **63 ms** |
-| Go → TX-EDC | 2.02 s |
-| TX-EDC → Go | 5.04 s |
+| **Go → Go** | **83 ms** |
+| Go → TX-EDC | 2.03 s |
+| TX-EDC → Go | 5.03 s |
 | TX-EDC → TX-EDC | 6.04 s |
 
 You can also browse this exact run online: the [recorded demo](https://eclipse-tractusx.github.io/tutorial-resources/tractusx-go-connector-speed-demo/demo/).
@@ -46,8 +46,9 @@ the absolute times.**
 > [!NOTE]
 > These numbers use Tractus-X EDC's **default settings**, where its state machines wait
 > 1000 ms between two runs. About half of the time in TX-EDC → TX-EDC is that wait. With
-> [`EDC_TUNED=true`](../reference/options.md), TX-EDC → TX-EDC took 2.29 s and Go → Go 44 ms on
-> the same laptop: about 50× instead of 95×. See the
+> [`EDC_TUNED=true`](../reference/options.md), TX-EDC → TX-EDC took 2.34 s and Go → Go 64 ms on
+> the same laptop: 37× instead of 73×. The recorded demo has both runs: switch between them
+> above the lanes. See the
 > [conclusion](../conclusion.md#tx-edc-tuned-compared-with-its-defaults) for all pairings.
 
 Look at the two mixed pairings. A Go connector on **one** side helps a little. The big jump

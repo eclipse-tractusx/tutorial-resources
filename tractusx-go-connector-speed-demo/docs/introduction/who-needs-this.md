@@ -62,8 +62,9 @@ static page:
 
 **[Open the recorded demo](https://eclipse-tractusx.github.io/tutorial-resources/tractusx-go-connector-speed-demo/demo/)**
 
-It shows a real race, recorded on 2026-12-01 on one laptop (Apple M3, 8 cores, 24 GB;
-Docker Desktop with 8 CPUs and 8 GB). You can browse every tab and every call, but you can't
+It shows two real races, recorded on 2026-12-15 on one laptop (Apple M3, 8 cores, 24 GB;
+Docker Desktop with 8 CPUs and 8 GB): one with TX-EDC on its default settings and one with
+TX-EDC tuned (`EDC_TUNED=true`). Switch between them above the lanes. You can browse every tab and every call, but you can't
 start a new race there: for that, [deploy it yourself](../deploy/index.md) in about ten
 minutes.
 
