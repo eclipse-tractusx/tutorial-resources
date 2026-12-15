@@ -1,7 +1,14 @@
 # 3 · Explore
 
-The dataspace runs. Now you use the dashboard to find out how the two connectors compare.
-Each page here is one thing to try, in this order:
+Now you use the dashboard to find out how the two connectors compare. Each page here is one
+thing to try, in this order.
+
+> [!NOTE]
+> Until the Tractus-X Go connector is published, use the
+> [recorded demo](https://eclipse-tractusx.github.io/tutorial-resources/tractusx-go-connector-speed-demo/demo/) as your dashboard. It plays back two measured runs: its
+> chip says "Recorded run" instead of "Live", and its buttons replay the measurements
+> instead of starting new ones.
+
 
 | # | Try this | You learn |
 |---|---|---|

@@ -2,6 +2,7 @@
 
 | What you see | What to do |
 |---|---|
+| `required variable GO_CONNECTOR_IMAGE is missing a value` | The Tractus-X Go connector is not published yet, so the Compose file names no image for it. Use the [recorded demo](https://eclipse-tractusx.github.io/tutorial-resources/tractusx-go-connector-speed-demo/demo/) until it is, or set `GO_CONNECTOR_IMAGE` to an image you have. |
 | The chip stays below "4 of 4 ready" | A Tractus-X EDC runtime sometimes starts without its DSP version endpoint. Restart it: `docker compose restart edc-provider` (or `edc-consumer`). |
 | `bind: address already in use` | Another program uses one of the ports 8800, 8080, 9080, 11193, 12193 or 18180. Stop it. Another copy of this demo counts too: only one can run at a time. |
 | `service "seed" didn't complete successfully` | Start clean: `docker compose down -v`, then `docker compose up --build`. |

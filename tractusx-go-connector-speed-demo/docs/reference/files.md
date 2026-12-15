@@ -17,7 +17,7 @@ Where the programs come from:
 
 | Program | Source |
 |---|---|
-| Tractus-X Go connector | a pre-release image on Docker Hub, `matbmoser/tractusx-go-connector-catenax`; the code is not published yet (it is being prepared for its initial contribution) |
+| Tractus-X Go connector | the image you name in `GO_CONNECTOR_IMAGE`. There is none yet: the connector is being prepared for its initial contribution. The recorded demo was measured with the pre-release image `v0.1.0`, which was provided for the Tractus-X Community Days only |
 | Tractus-X EDC | built from Maven Central |
 | IssuerService, IdentityHub, BDRS | the `tractusx/*` images on Docker Hub |
 

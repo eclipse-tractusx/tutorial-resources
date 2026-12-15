@@ -6,15 +6,20 @@
 > **The Tractus-X Go connector is not published yet.** It is being prepared for its initial
 > contribution to Eclipse Tractus-X: follow the
 > [request for its repository](https://github.com/eclipse-tractusx/.eclipsefdn/pull/163). Until now it was developed in a private repository,
-> where we experimented with it. This tutorial runs a pre-release container image; its code,
-> features and results may change before and during the contribution.
+> where we experimented with it. Its code, features and results may change before and during
+> the contribution.
+>
+> **You cannot run the dataspace yourself at the moment.** A pre-release container image of
+> the Go connector was provided for the Tractus-X Community Days only, and the tutorial no
+> longer uses it. Until the connector is published, follow the tutorial with the
+> [recorded demo](https://eclipse-tractusx.github.io/tutorial-resources/tractusx-go-connector-speed-demo/demo/).
 >
 > **The race compares against Tractus-X EDC only.** It does not measure the upstream
 > Eclipse Dataspace Components (EDC), which may already include optimizations that
 > improve performance and are not yet part of Tractus-X EDC.
 
-Run a whole Tractus-X dataspace on your laptop and race the **Tractus-X Go connector**
-against **Tractus-X EDC**, live, in every pairing.
+A whole Tractus-X dataspace on one laptop, where the **Tractus-X Go connector** races
+**Tractus-X EDC** in every pairing.
 
 ![The dashboard of the speed demo](docs/assets/screenshots/01-dashboard.png)
 
@@ -29,13 +34,11 @@ or start here on GitHub: [docs/index.md](docs/index.md).
 | 3 · Explore | [The four companies](docs/explore/01-who.md) · [The race](docs/explore/02-race.md) · [Behind the scenes](docs/explore/03-behind-the-scenes.md) · [Step by step](docs/explore/04-step-by-step.md) · [Footprint](docs/explore/05-footprint.md) |
 | 4 · Conclusion | [One code base for all of us](docs/conclusion.md) |
 
-In a hurry? From this folder:
+In a hurry? Open the [recorded demo](https://eclipse-tractusx.github.io/tutorial-resources/tractusx-go-connector-speed-demo/demo/): it plays back two measured runs in the
+dashboard, with no installation.
 
-```bash
-cd resources && docker compose up --build
-```
-
-Then open <http://localhost:8800>.
+Starting the dataspace yourself (`cd resources && docker compose up --build`) needs a Go
+connector image in `GO_CONNECTOR_IMAGE`. There is none until the connector is published.
 
 | Folder | What it holds |
 |---|---|

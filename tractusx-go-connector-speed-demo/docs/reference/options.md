@@ -4,13 +4,13 @@ Set these in front of `docker compose up`:
 
 | Setting | What it does |
 |---|---|
-| `GO_CONNECTOR_IMAGE=<image>` | uses another Tractus-X Go connector image. The default is `docker.io/matbmoser/tractusx-go-connector-catenax:v0.1.0`. |
+| `GO_CONNECTOR_IMAGE=<image>` | the Tractus-X Go connector image to run. Required, with no default: the connector is not published yet, and the pre-release image was provided for the Tractus-X Community Days only. |
 | `EDC_TUNED=true` | lowers Tractus-X EDC's state machine wait from 1000 ms to 10 ms, its fastest setting. The seed job writes it once, so run `docker compose down -v` before you change it. |
 
 For example:
 
 ```bash
-EDC_TUNED=true docker compose up --build
+GO_CONNECTOR_IMAGE=<image> EDC_TUNED=true docker compose up --build
 ```
 
 With `EDC_TUNED=true`, Tractus-X EDC is faster than with its defaults, and still well
