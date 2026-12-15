@@ -60,18 +60,9 @@ step "EDC Policy Playground, at ${base}policy-playground/"
 cp -R "${root}/edc-policy-playground/dist/policy-playground" "${site}/policy-playground"
 done_step
 
-step "Tractus-X Go Connector Speed Demo, a recorded run at ${base}tractusx-go-connector-speed-demo/demo/"
-demo="${site}/tractusx-go-connector-speed-demo/demo"
-cp -R "${root}/tractusx-go-connector-speed-demo/resources/dashboard/public" "${demo}"
-mkdir -p "${demo}/images"
-cp "${root}/tractusx-go-connector-speed-demo/resources/images/logo_tractus-x.svg" "${demo}/images/"
-done_step
-
 step "Every page the home page links to is there"
 for path in e2e-testing/index.html policy-playground/index.html edc-policy-playground/index.html mxd/index.html \
-            dpp-tutorial/index.html icc-irs-challenges/index.html migration-guides/index.html \
-            tractusx-go-connector-speed-demo/index.html tractusx-go-connector-speed-demo/demo/recorded/meta.json \
-            tractusx-go-connector-speed-demo/demo/recorded/tuned/meta.json; do
+            dpp-tutorial/index.html icc-irs-challenges/index.html migration-guides/index.html; do
   test -f "${site}/${path}" || { echo "::error::${path} is missing"; exit 1; }
 done
 done_step
