@@ -79,7 +79,8 @@ improvements that reaches every company at once.
   race as soon as the page opens.
 - **Follow the contribution.** The Tractus-X Go connector is not published yet: it is
   being prepared for its initial contribution to Eclipse Tractus-X, and its code is
-  still in a private repository.
+  still in a private repository. Follow the
+  [request for its repository](https://github.com/eclipse-tractusx/.eclipsefdn/pull/163).
 - **Give feedback.** This tutorial is a draft. Open an issue in
   [tutorial-resources](https://github.com/eclipse-tractusx/tutorial-resources/issues).
 

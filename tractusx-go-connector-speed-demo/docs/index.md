@@ -5,7 +5,8 @@
 > break or be missing. Feedback is welcome.
 >
 > **The Tractus-X Go connector is not published yet.** It is being prepared for its initial
-> contribution to Eclipse Tractus-X. Until now it was developed in a private repository,
+> contribution to Eclipse Tractus-X: follow the
+> [request for its repository](https://github.com/eclipse-tractusx/.eclipsefdn/pull/163). Until now it was developed in a private repository,
 > where we experimented with it. This tutorial runs a pre-release container image; its code,
 > features and results may change before and during the contribution.
 >
