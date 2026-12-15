@@ -20,7 +20,7 @@ In this tutorial you run a whole Tractus-X dataspace on your laptop. Two connect
 same job side by side, the **Tractus-X Go connector** and **Tractus-X EDC**, and you watch
 them race.
 
-![The dashboard of the speed demo, live with four connectors](assets/screenshots/01-dashboard.png)
+![The dashboard of the speed demo with four connectors, from its recorded run](assets/screenshots/01-dashboard.png)
 
 > [!TIP]
 > No time to install? Open the [recorded demo online](https://eclipse-tractusx.github.io/tutorial-resources/tractusx-go-connector-speed-demo/demo/),
