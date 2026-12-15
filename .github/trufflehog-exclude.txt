@@ -12,7 +12,6 @@
 ^mxd/README\.md$
 ^mxd/docs/Trudy Connector Tutorial\.md$
 ^mxd/backend-service/dataspaceconnector-configuration\.properties$
-^tractusx-go-connector-speed-demo/resources/identityhub/issuer\.properties$
 
 # A self-signed example key of a removed performance-test ingress.
 ^mxd/performance-tests/prometheus/prometheus-ingress\.yaml$
