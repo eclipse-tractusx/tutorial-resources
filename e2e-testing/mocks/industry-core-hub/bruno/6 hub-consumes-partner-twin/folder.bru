@@ -1,3 +1,29 @@
 meta {
   name: 6 hub-consumes-partner-twin
+  seq: 7
+}
+
+vars:pre-request {
+  partnerPartId: E2E-PARTNER-PART
+  partnerTwinId: urn:uuid:5e1a0c6e-0000-4000-8000-00000000e2e2
+}
+
+docs {
+  Test 6 of the spec, `tests/hub_consumes_partner_twin.yaml`: The hub finds and reads a twin TestLab offers as a mocked partner.
+  TestLab does these through the connectors, no request here: util/generate_uuid,
+  digital-twin-registry/provider/create_shell_descriptor, digital-twin-registry/provider/create_submodel_descriptor,
+  and in teardown digital-twin-registry/provider/delete_shell_descriptor.
+
+  The mock cannot read TestLab's registry: it answers /discover/shells with one twin only for the part
+  id partnerPartId, and with nothing for any other id. Against the mock, your TCK's setup uses
+  partnerPartId as the part id and partnerTwinId as the twin id instead of minting them, and offers
+  this submodel body as the known JSON:
+
+  {
+    "partInstanceId": "E2E-PARTNER-INSTANCE",
+    "manufacturingInformation": {
+      "date": "2026-11-30T00:00:00Z",
+      "country": "DEU"
+    }
+  }
 }

@@ -1,0 +1,35 @@
+meta {
+  name: GET the connectors
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/administration/Connectors?page=0&size=10
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("every connector's host BPN is company_bpnl", function () {
+    for (const c of res.body.content) {
+      expect(c.hostId, c.name).to.equal(bru.getEnvVar("companyBpnl"));
+    }
+  });
+}
+
+docs {
+  Step `http/http_request`: GET {{baseUrl}}/administration/Connectors?page=0&size=10 with the token as Bearer.
+
+  Must be true:
+  - The answer is 200.
+  - Every connector's host BPN (hostId) is company_bpnl ({{companyBpnl}}).
+}

@@ -1,0 +1,14 @@
+meta {
+  name: 3 execution-status
+  seq: 4
+}
+
+vars:pre-request {
+  serviceId: e2e-service
+  customerBpn: BPNL00000000E2E1
+  knownStates: IN_PROGRESS,SUCCESS,FAILED,DELETED
+}
+
+docs {
+  Test 3 of the spec, `tests/execution_status.yaml`: the status of a provisioning request can be read.
+}

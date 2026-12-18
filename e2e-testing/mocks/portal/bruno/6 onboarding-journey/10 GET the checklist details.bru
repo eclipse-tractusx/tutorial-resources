@@ -1,0 +1,36 @@
+meta {
+  name: GET the checklist details
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{baseUrl}}/administration/registration/applications/{{applicationId}}/checklistDetails
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{operatorToken}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  const step = (type) => (res.body.find((e) => e.typeId === type) || {}).statusId;
+
+  test("the registration verification step is TO_DO", function () {
+    expect(step("REGISTRATION_VERIFICATION")).to.equal("TO_DO");
+  });
+}
+
+docs {
+  Step `http/http_request`: GET {{baseUrl}}/administration/registration/applications/{{applicationId}}/checklistDetails
+  with the operator's token.
+
+  Must be true:
+  - The answer is 200.
+  - The registration verification step is TO_DO.
+}

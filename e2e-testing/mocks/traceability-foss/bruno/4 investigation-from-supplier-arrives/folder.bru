@@ -1,3 +1,19 @@
 meta {
   name: 4 investigation-from-supplier-arrives
+  seq: 5
+}
+
+vars:pre-request {
+  description: E2E investigation from the supplier
+  supplierBpnl: BPNL000000000002
+}
+
+docs {
+  Test 4 of the spec, `tests/investigation_from_supplier_arrives.yaml`: An investigation the supplier sends arrives in the product.
+  The supplier's Trace-X (supplier_tracex_url) answers these, not this mock, no request here: http/http_request (create an
+  investigation with a known description, and approve it): "As the supplier: send the investigation"
+  stands in for it.
+
+  The mock knows one received investigation: its description is description and its sender
+  supplierBpnl. Use them as the known description and the supplier's BPN in your TCK.
 }

@@ -1,0 +1,22 @@
+meta {
+  name: GET the as-built parts without a token
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/assets/as-built
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 401
+}
+
+docs {
+  Step `http/http_request`: GET {{baseUrl}}/assets/as-built, without an Authorization header.
+
+  Must be true:
+  - The answer is 401.
+}

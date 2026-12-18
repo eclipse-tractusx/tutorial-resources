@@ -1,0 +1,25 @@
+meta {
+  name: As the application: fetch the stock from TestLab
+  type: http
+  seq: 3
+}
+
+put {
+  url: {{mockAdmin}}/scenarios/stock/state
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "state": "Fetched"
+  }
+}
+
+assert {
+  res.status: lt 300
+}
+
+docs {
+  Stands in for PURIS pulling the ItemStock through TestLab's connector. Make it the same quantity your TestLab mock answers with: 20 pieces.
+}

@@ -1,0 +1,14 @@
+meta {
+  name: 5 changed-partner-reaches-output
+  seq: 6
+}
+
+vars:pre-request {
+  legalName: E2E Supplier GmbH
+  newLegalName: E2E Supplier Renamed GmbH
+}
+
+docs {
+  Test 5 of the spec, `tests/changed_partner_reaches_output.yaml`: a change to an uploaded partner reaches the output.
+  TestLab does these through the connectors, no request here: the flow/retry wrapper (the read it repeats is a request here; its script repeats it).
+}

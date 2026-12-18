@@ -1,0 +1,55 @@
+meta {
+  name: Create the serialized part
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/part-management/serialized-part
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "manufacturerId": "{{ownerBpnl}}",
+    "manufacturerPartId": "{{manufacturerPartId}}",
+    "partInstanceId": "{{partInstanceId}}",
+    "businessPartnerNumber": "{{partnerBpnl}}",
+    "customerPartId": "{{customerPartId}}"
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:pre-request {
+  function uuid() {
+    return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) {
+      const r = Math.floor(Math.random() * 16);
+      return (c === "x" ? r : (r & 0x3) | 0x8).toString(16);
+    });
+  }
+  const id = uuid();
+  bru.setVar("partInstanceId", id);
+  bru.setVar("partId", id);
+}
+
+tests {
+  test("partInstanceId is the minted id and businessPartner names engine_bpnl", function () {
+    expect(res.body.partInstanceId).to.equal(bru.getVar("partInstanceId"));
+    expect(res.body.businessPartner.bpnl).to.equal(bru.getEnvVar("partnerBpnl"));
+  });
+}
+
+docs {
+  Step `http/http_request`: mint a part instance id and POST {{baseUrl}}/part-management/serialized-part for it.
+  The pre-request script mints it (`util/generate_uuid`) and keeps it as {{partInstanceId}} and
+  {{partId}}: the registry requests below read {{partId}}.
+
+  Must be true:
+  - The answer is 200.
+  - The body matches SerializedPartRead from the hub's OpenAPI, with all its required fields.
+  - partInstanceId is the minted id and businessPartner names engine_bpnl.
+}

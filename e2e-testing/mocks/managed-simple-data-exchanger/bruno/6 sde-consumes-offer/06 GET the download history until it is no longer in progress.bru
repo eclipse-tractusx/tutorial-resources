@@ -1,0 +1,49 @@
+meta {
+  name: GET the download history until it is no longer in progress
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/view-download-history/{{downloadProcessId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:post-response {
+  // flow/retry: read again until it is done, as your test's retry does.
+  let body = res.body;
+  for (let i = 0; i < 20 && (body.status === "IN_PROGRESS"); i++) {
+    await bru.sleep(500);
+    const again = await bru.sendRequest({
+      method: "GET",
+      url: req.getUrl(),
+      headers: { Authorization: "Bearer " + bru.getVar("accessToken") },
+    });
+    body = again.data;
+  }
+  bru.setVar("lastDownload", JSON.stringify(body));
+}
+
+tests {
+  const last = JSON.parse(bru.getVar("lastDownload"));
+  test("the download is no longer in progress", function () {
+    expect(last.status).to.not.equal("IN_PROGRESS");
+  });
+}
+
+docs {
+  Step `flow/retry` around `http/http_request`: GET {{baseUrl}}/view-download-history/{processId}
+  until the download is no longer in progress, at most 2 minutes. On the mock, run the request
+  before first: it stands in for the SDE downloading from TestLab.
+
+  The spec has no check here: the retry ends when the download is no longer in progress.
+}

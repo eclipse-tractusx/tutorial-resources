@@ -1,0 +1,46 @@
+meta {
+  name: Create the twin
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/twin-management/serialized-part-twin
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "manufacturerId": "{{ownerBpnl}}",
+    "manufacturerPartId": "{{manufacturerPartId}}",
+    "partInstanceId": "{{partInstanceId}}"
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:post-response {
+  bru.setVar("globalId", res.body.globalId);
+  bru.setVar("dtrAasId", res.body.dtrAasId);
+}
+
+tests {
+  test("globalId and dtrAasId are set", function () {
+    expect(res.body.globalId).to.be.a("string").and.not.empty;
+    expect(res.body.dtrAasId).to.be.a("string").and.not.empty;
+  });
+}
+
+docs {
+  Step `http/http_request`: POST {{baseUrl}}/twin-management/serialized-part-twin for the part.
+
+  Must be true:
+  - The answer is 200.
+  - The body matches TwinRead from the hub's OpenAPI, with all its required fields.
+  - globalId and dtrAasId are set.
+
+  The partner's lookup later finds a twin with this dtrAasId.
+}

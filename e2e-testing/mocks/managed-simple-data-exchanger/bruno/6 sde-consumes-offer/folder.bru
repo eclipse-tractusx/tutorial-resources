@@ -1,3 +1,18 @@
 meta {
   name: 6 sde-consumes-offer
+  seq: 7
+}
+
+vars:pre-request {
+  testlabBpn: BPNL000000000LQV
+  assetId: e2e-partner-serialpart
+}
+
+docs {
+  Test 6 of the spec, `tests/sde_consumes_offer.yaml`: the SDE finds and downloads data TestLab offers as a mocked partner.
+  TestLab does these through the connectors, no request here: setup connector/provider/create_policy,
+  create_asset, create_contract_definition and digital-twin-registry/provider/create_shell_descriptor;
+  the flow/retry wrapper (the read it repeats is a request here; its script repeats it); teardown
+  digital-twin-registry/provider/delete_shell_descriptor, connector/provider/delete_contract_definition,
+  delete_asset and delete_policy.
 }

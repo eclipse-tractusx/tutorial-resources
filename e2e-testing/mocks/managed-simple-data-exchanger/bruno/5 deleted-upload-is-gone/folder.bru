@@ -1,0 +1,16 @@
+meta {
+  name: 5 deleted-upload-is-gone
+  seq: 6
+}
+
+vars:pre-request {
+  submodel: serialpart
+  manufacturerPartId: E2E-MPN-1
+  manufacturingDate: 2026-01-01T00:00:00
+}
+
+docs {
+  Test 5 of the spec, `tests/deleted_upload_is_gone.yaml`: a deleted upload is no longer found by the partner.
+  TestLab does these through the connectors, no request here: digital-twin-registry/consumer/dataplane/lookup_shell
+  (the partner looks the part instance id up; the list must be empty).
+}

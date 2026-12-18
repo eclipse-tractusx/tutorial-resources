@@ -1,0 +1,67 @@
+meta {
+  name: POST a good row and a row without part instance id
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/{{submodel}}/manualentry
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "rowData": [
+      {
+        "part_instance_id": "{{partInstanceId}}",
+        "manufacturer_part_id": "{{manufacturerPartId}}",
+        "manufacturing_date": "{{manufacturingDate}}",
+        "manufacturing_country": "DEU",
+        "name_at_manufacturer": "E2E part",
+        "classification": "product"
+      },
+      {
+        "manufacturer_part_id": "{{manufacturerPartId}}",
+        "manufacturing_date": "{{manufacturingDate}}",
+        "manufacturing_country": "DEU",
+        "name_at_manufacturer": "E2E part without id",
+        "classification": "product"
+      }
+    ],
+    "bpn_numbers": [],
+    "type_of_access": "unrestricted",
+    "usage_policies": []
+  }
+}
+
+assert {
+  res.status: gte 200
+  res.status: lt 300
+  res.body: isString
+}
+
+script:pre-request {
+  const uuid = "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) {
+    const r = (Math.random() * 16) | 0;
+    return (c === "x" ? r : (r & 0x3) | 0x8).toString(16);
+  });
+  // A fresh part instance id in every run.
+  bru.setVar("partInstanceId", "E2E-PART-" + uuid);
+}
+
+script:post-response {
+  bru.setVar("failedProcessId", res.body);
+}
+
+docs {
+  Step `http/http_request`: POST {{baseUrl}}/{{submodel}}/manualentry with the token as Bearer: one
+  good serial part row (fresh part instance id) and one row without part_instance_id.
+
+  Must be true:
+  - The answer is 2XX with a processId.
+}

@@ -7,7 +7,7 @@ same tests: only the address changes.
 | Folder | What it is |
 | --- | --- |
 | `<product>/wiremock/mappings/` | How the mock answers, built from the product's OpenAPI. Stateful: a part you create can be read, changed and deleted, and is then gone (404). |
-| `<product>/bruno/` | A [Bruno](https://www.usebruno.com/) collection that plays the application: it puts the mock into the state a test starts from, shows what your TCK called, and makes the calls the application would make on its own (as a consumer, or when it publishes a twin). It does not test anything: TestLab does. |
+| `<product>/bruno/` | A [Bruno](https://www.usebruno.com/) collection that plays the application: it puts the mock into the state a test starts from, shows what your TCK called, and makes the calls the application would make on its own (as a consumer, or when it publishes a twin). One folder per test of the product's spec, `<n> <test-id>` with the test's number there, holds the calls that test makes in order; each request's docs name the TestLab step and the spec's checks. It does not test your product: TestLab does. |
 | `<product>/mock.json` | The mock's base path, the address a team's TCK calls. For a product that asks for an API key, also `apiKey`: the TCK's `variable`, the `bruno` variable, the `header` it is sent in and the workshop `value`. The handout prints it in box M and fills it into the team's Bruno environment. |
 
 ## Run it on your machine
@@ -47,8 +47,8 @@ Some requests do not talk to the mock but to a Tractus-X EDC, through its Manage
 
 | Collection | Folder | What it does |
 | --- | --- | --- |
-| Industry Core Hub | *0 Connector setup* | Offers the registry on the owner's connector, as the hub does: client secret, access and usage policy, asset of type `DigitalTwinRegistry`, contract definition. And removes them again. Run it once before scenarios 1 and 5. |
-| Industry Core Hub | *8 application-fetches-from-testlab* | The hub as a consumer: dataset request, negotiation through `/v3/edrs`, agreement, EDR, data address, and the call through the data plane. |
+| Industry Core Hub | *0 Connector setup* | Offers the registry on the owner's connector, as the hub does: client secret, access and usage policy, asset of type `DigitalTwinRegistry`, contract definition. And removes them again. Run it once before tests *1 register-and-share* and *5 serialized-part-share-and-unshare*. |
+| Industry Core Hub | *8 application-fetches-from-testlab* | Not a test of the spec but a helper after its last test (7): the hub as a consumer, by hand: dataset request, negotiation through `/v3/edrs`, agreement, EDR, data address, and the call through the data plane. |
 | Tractus-X EDC | *0 Connector control*, *1 partner-pulls-data* | Shows what is on your connector, and puts the offer of `partner_pulls_data.yaml` on it or takes it away, to try it by hand or to clean up after a failed run. |
 
 The connectors speak DSP 2025-1 (`dataspace-protocol-http:2025-1`), where a connector is named by
@@ -61,12 +61,30 @@ and the EDR, never only the first answer.
 
 We provide the running mock and the Bruno collection that configures it. The TCK is the team's own work: they write it in the Test Suite, from their spec.
 
-1. **Prepare** the mock with the folder of your test in Bruno.
+1. **Prepare** the mock: *0 Mock control / Reset every scenario*. Click through the folder of
+   your test once to see the calls it makes, then reset again.
 2. **Run** your TCK in the Test Suite against the mock's address on your handout.
 3. When a check fails, **look** at *0 Mock control / What did my test call* and *Calls nothing
    answered*: an unmatched call is a path or body the real product would not accept either.
 4. For a step the application takes on its own (*As the application: …*), run that Bruno
    request at the point your test waits for it.
+
+## Check the collections
+
+Every test folder must pass against the mock, with the `mock` environment and with the
+`workshop` one pointed at a local WireMock. CI runs:
+
+```bash
+npm install --global @usebruno/cli
+mocks/deploy/check_bruno.sh            # or: mocks/deploy/check_bruno.sh portal puris
+```
+
+It starts one WireMock with the cluster set (`mocks/deploy/mappings`, so run
+`deploy/build_mappings.py` first) and runs each folder from fresh scenarios. A request that calls a
+real connector or registry, not the mock, carries the tag `connector` and is skipped. Keep the
+requests to the variables of the committed `workshop` environment: teams import their environment
+once. A constant a test needs goes into its folder's `vars:pre-request`. Scripts run in Bruno's
+safe mode: no `URL`, no `require`.
 
 ## Done
 

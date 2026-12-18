@@ -1,0 +1,30 @@
+meta {
+  name: Read the business partner
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/partner-management/business-partner/{{partnerBpnl}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("bpnl is engine_bpnl", function () {
+    expect(res.body.bpnl).to.equal(bru.getEnvVar("partnerBpnl"));
+  });
+}
+
+docs {
+  Step `http/http_request`: GET {{baseUrl}}/partner-management/business-partner/{engine_bpnl}.
+
+  Must be true:
+  - The answer is 200.
+  - The body matches BusinessPartnerRead from the hub's OpenAPI, with all its required fields.
+  - bpnl is engine_bpnl.
+}

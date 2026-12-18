@@ -1,0 +1,14 @@
+meta {
+  name: 2 missing-bpn-is-refused
+  seq: 3
+}
+
+vars:pre-request {
+  registrationNumberType: vatID
+  registrationNumber: DE123456789
+  countrySubdivisionCode: DE-BW
+}
+
+docs {
+  Test 2 of the spec, `tests/missing_bpn_is_refused.yaml`: a request without a BPN is refused.
+}

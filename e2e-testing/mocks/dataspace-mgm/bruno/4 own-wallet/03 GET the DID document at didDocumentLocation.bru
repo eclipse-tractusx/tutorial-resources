@@ -1,0 +1,30 @@
+meta {
+  name: GET the DID document at didDocumentLocation
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{didDocumentLocation}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("the DID document is the wallet's DID, with a verification method and a CredentialService", function () {
+    expect(res.body.id).to.equal(bru.getVar("did"));
+    expect(res.body.verificationMethod).to.be.an("array").that.is.not.empty;
+    expect(res.body.service.some((s) => s.type === "CredentialService")).to.equal(true);
+  });
+}
+
+docs {
+  Step `http/http_request`: GET the didDocumentLocation from the answer before.
+
+  Must be true:
+  - The DID document at didDocumentLocation validates against the `did_document` schema.
+}

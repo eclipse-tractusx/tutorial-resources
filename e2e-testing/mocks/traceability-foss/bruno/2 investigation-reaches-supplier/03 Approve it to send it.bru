@@ -1,0 +1,22 @@
+meta {
+  name: Approve it to send it
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/notifications/{{notificationId}}/approve
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+docs {
+  Step `http/http_request`: POST {{baseUrl}}/notifications/{id}/approve to send it, with the id from
+  the answer before.
+
+  The spec checks nothing here.
+}

@@ -1,0 +1,29 @@
+meta {
+  name: POST submitRegistration without consents
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/registration/application/{{applicationId}}/submitRegistration
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{applicantToken}}
+}
+
+tests {
+  test("the answer is 4XX", function () {
+    expect(res.status).to.be.within(400, 499);
+  });
+}
+
+docs {
+  Step `http/http_request`: POST {{baseUrl}}/registration/application/{{applicationId}}/submitRegistration
+  with the applicant's token, before any consent was given.
+
+  Must be true:
+  - The answer is 4XX.
+}

@@ -1,0 +1,15 @@
+meta {
+  name: 5 missing-address-is-refused
+  seq: 6
+}
+
+vars:pre-request {
+  registrationNumberType: vatID
+  registrationNumber: DE123456789
+  countrySubdivisionCode: DE-BW
+}
+
+docs {
+  Test 5 of the spec, `tests/missing_address_is_refused.yaml`: a legal person without its address
+  subdivision codes is refused.
+}

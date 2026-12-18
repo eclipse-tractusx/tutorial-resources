@@ -1,3 +1,14 @@
 meta {
   name: 1 register-and-find
+  seq: 2
+}
+
+vars:pre-request {
+  ownerBpnl: BPNL000000000MQ6
+}
+
+docs {
+  Test 1 of the spec, `tests/register_and_find.yaml`: a registered part id resolves to the owner's BPN.
+  Reset the mock first (0 Mock control / Reset every scenario), then run the requests in order.
+  The pre-request script of the registration mints the part id (util/generate_uuid).
 }

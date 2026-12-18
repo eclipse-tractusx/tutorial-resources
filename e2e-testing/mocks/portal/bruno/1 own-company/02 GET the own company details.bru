@@ -1,0 +1,36 @@
+meta {
+  name: GET the own company details
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/administration/companydata/ownCompanyDetails
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.bpn: eq {{companyBpnl}}
+}
+
+tests {
+  test("companyId and name are set", function () {
+    expect(res.body.companyId).to.be.a("string").that.is.not.empty;
+    expect(res.body.name).to.be.a("string").that.is.not.empty;
+  });
+}
+
+docs {
+  Step `http/http_request`: GET {{baseUrl}}/administration/companydata/ownCompanyDetails with the token as Bearer.
+
+  Must be true:
+  - The answer is 200.
+  - bpn is company_bpnl ({{companyBpnl}}).
+  - companyId and name are set.
+}

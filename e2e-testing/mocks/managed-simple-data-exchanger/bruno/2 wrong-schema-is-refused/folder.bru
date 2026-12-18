@@ -1,0 +1,14 @@
+meta {
+  name: 2 wrong-schema-is-refused
+  seq: 3
+}
+
+vars:pre-request {
+  submodel: serialpart
+}
+
+docs {
+  Test 2 of the spec, `tests/wrong_schema_is_refused.yaml`: an upload in the wrong shape is refused.
+  TestLab does these through the connectors, no request here: the partner's registry lookup of the
+  row's part instance id (the spec's third check).
+}

@@ -1,0 +1,34 @@
+meta {
+  name: Sweep: GET companyCertificates
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/administration/companydata/companyCertificates
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("the content type is JSON", function () {
+    expect(res.headers["content-type"]).to.include("application/json");
+  });
+}
+
+docs {
+  Step `labs/http/api_sweep`, one of its calls: GET {{baseUrl}}/administration/companydata/companyCertificates with the token as Bearer.
+
+  Must be true:
+  - The answer has a documented status (200 for this read) and content type (application/json).
+  - The body validates against its documented schema in the Portal's OpenAPI. TestLab checks that;
+    this request does not.
+}

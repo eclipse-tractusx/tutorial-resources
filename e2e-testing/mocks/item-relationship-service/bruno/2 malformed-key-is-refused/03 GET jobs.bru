@@ -1,0 +1,32 @@
+meta {
+  name: GET jobs
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/jobs
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("no job with the malformed globalAssetId is listed", function () {
+    expect(JSON.stringify(res.body)).not.to.include(bru.getFolderVar("malformedGlobalAssetId"));
+  });
+}
+
+docs {
+  Step `http/http_request`: GET {{baseUrl}}/jobs with the token as Bearer.
+
+  Must be true:
+  - No job with the malformed globalAssetId is listed: nothing was registered.
+}

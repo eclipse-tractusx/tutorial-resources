@@ -1,0 +1,55 @@
+meta {
+  name: GET the agent with the query in the URL
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}?query={{encodedQuery}}
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/sparql-results+json
+  X-Api-Key: {{agentApiKey}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:pre-request {
+  const query = 'PREFIX cx-core: <https://w3id.org/catenax/ontology/core#> '
+    + 'SELECT ?part ?name WHERE { ?part cx-core:id "' + bru.getEnvVar("partId") + '" ; cx-core:name ?name . }';
+
+  bru.setVar("encodedQuery", encodeURIComponent(query));
+  // To compare, the bindings of 1 federated-query: the same query as a POST body.
+  const answer = await bru.sendRequest({
+    method: "POST",
+    url: bru.getEnvVar("baseUrl"),
+    headers: {
+      "Content-Type": "application/sparql-query",
+      "Accept": "application/sparql-results+json",
+      "X-Api-Key": bru.getEnvVar("agentApiKey"),
+    },
+    data: query,
+  });
+  bru.setVar("postedBindings", JSON.stringify(answer.data.results.bindings));
+}
+
+tests {
+  test("the bindings are exactly the same as in 1 federated-query", function () {
+    expect(res.body.results.bindings).to.deep.equal(JSON.parse(bru.getVar("postedBindings")));
+  });
+}
+
+docs {
+  Step `http/http_request`: GET {{baseUrl}}?query=… with the query of 1 federated-query, URL-encoded,
+  as the query URL parameter, and the API key in X-Api-Key. To compare, the pre-request script sends
+  that query as a POST body first, like 1 federated-query.
+
+  Must be true:
+  - The answer is 200.
+  - The bindings are exactly the same as in federated_query.yaml.
+}

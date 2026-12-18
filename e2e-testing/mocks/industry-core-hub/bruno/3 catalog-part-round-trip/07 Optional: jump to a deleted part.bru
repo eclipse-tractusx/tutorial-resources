@@ -1,0 +1,25 @@
+meta {
+  name: Optional: jump to a deleted part
+  type: http
+  seq: 7
+}
+
+put {
+  url: {{mockAdmin}}/scenarios/catalog-part/state
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "state": "Deleted"
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  To build the check that a deleted part answers 404 on its own.
+}

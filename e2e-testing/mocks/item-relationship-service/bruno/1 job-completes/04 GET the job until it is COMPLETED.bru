@@ -1,0 +1,27 @@
+meta {
+  name: GET the job until it is COMPLETED
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/jobs/{{jobId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+tests {
+  test("the job is COMPLETED or ERROR, else your test asks again", function () {
+    expect(["COMPLETED", "ERROR"]).to.include(res.body.job.state);
+  });
+}
+
+docs {
+  Step `flow/retry` around an `http/http_request`: GET {{baseUrl}}/jobs/{id}, the id of the answer
+  before, until its state is COMPLETED or ERROR, at most 5 minutes. Run it again while the job is
+  RUNNING; the mock's job is COMPLETED at once.
+}

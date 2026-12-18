@@ -1,0 +1,29 @@
+meta {
+  name: POST approve
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{baseUrl}}/administration/registration/applications/{{applicationId}}/approve
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{operatorToken}}
+}
+
+tests {
+  test("the answer is 2XX", function () {
+    expect(res.status).to.be.within(200, 299);
+  });
+}
+
+docs {
+  Step `http/http_request`: POST {{baseUrl}}/administration/registration/applications/{{applicationId}}/approve
+  with the operator's token.
+
+  Must be true:
+  - The answer is 2XX.
+}

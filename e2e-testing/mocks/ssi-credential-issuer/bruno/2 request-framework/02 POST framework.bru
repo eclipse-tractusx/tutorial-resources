@@ -1,0 +1,47 @@
+meta {
+  name: POST framework
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/framework
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "useCaseFrameworkId": "{{useCaseFramework}}",
+    "useCaseFrameworkVersionId": "{{useCaseFrameworkVersionId}}"
+  }
+}
+
+script:post-response {
+  if (typeof res.body === "string") {
+    bru.setVar("credentialId", res.body);
+  }
+}
+
+tests {
+  test("the answer is 2XX", function () {
+    expect(res.status).to.be.within(200, 299);
+  });
+
+  test("an id is returned", function () {
+    expect(res.body).to.be.a("string").that.is.not.empty;
+  });
+}
+
+docs {
+  Step `http/http_request`: POST {{baseUrl}}/framework with the token as Bearer and a use case
+  framework and its version: {{useCaseFramework}} with the version id {{useCaseFrameworkVersionId}}
+  (version {{useCaseFrameworkVersion}} of that framework in GET /useCaseParticipation).
+
+  Must be true:
+  - The answer is 2XX and returns an id.
+}

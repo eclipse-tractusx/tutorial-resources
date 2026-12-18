@@ -1,0 +1,35 @@
+meta {
+  name: GET the own company profile without a token
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/company-profile/companies/{{companyId}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 401
+  res.body.type: eq urn:c3-m1:problem:unauthorized
+}
+
+tests {
+  test("the answer is application/problem+json", function () {
+    expect(res.headers["content-type"]).to.include("application/problem+json");
+  });
+  test("no company data is in the body", function () {
+    expect(JSON.stringify(res.body)).not.to.include("BPNL");
+    expect(res.body).not.to.have.property("name");
+  });
+}
+
+docs {
+  Step `http/http_request`: GET {{baseUrl}}/api/company-profile/companies/{{companyId}} with no
+  Authorization header.
+
+  Must be true:
+  - The answer is 401, as application/problem+json with type urn:c3-m1:problem:unauthorized.
+  - No company data is in the body.
+}

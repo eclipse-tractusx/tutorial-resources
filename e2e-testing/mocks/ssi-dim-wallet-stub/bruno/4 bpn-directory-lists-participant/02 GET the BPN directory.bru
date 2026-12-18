@@ -1,0 +1,39 @@
+meta {
+  name: GET the BPN directory
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/v1/directory/bpn-directory
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:post-response {
+  if (res.body && typeof res.body === "object") {
+    bru.setVar("directoryDid", res.body[bru.getEnvVar("participantBpnl")]);
+  }
+}
+
+tests {
+  test("participant_bpnl maps to a did:web", function () {
+    expect(res.body[bru.getEnvVar("participantBpnl")]).to.match(/^did:web:/);
+  });
+}
+
+docs {
+  Step `http/http_request`: GET {{baseUrl}}/api/v1/directory/bpn-directory with the token as Bearer.
+
+  Must be true:
+  - The answer is 200.
+  - participant_bpnl ({{participantBpnl}}) maps to a did:web.
+}

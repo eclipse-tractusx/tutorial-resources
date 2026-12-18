@@ -1,0 +1,63 @@
+meta {
+  name: POST api presentations query
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/presentations/query
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{stsJwt}}
+}
+
+body:json {
+  {
+    "@context": [
+      "https://w3id.org/tractusx-trust/v0.8",
+      "https://identity.foundation/presentation-exchange/submission/v1"
+    ],
+    "@type": "PresentationQueryMessage",
+    "scope": ["{{membershipScope}}"]
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  const presentations = res.body.presentation || [];
+  const credentials = presentations.flatMap((p) => p.verifiableCredential || []);
+  const membership = credentials.find((c) => (c.type || []).includes("MembershipCredential"));
+  test("the presentation holds a MembershipCredential whose subject is participant_bpnl", function () {
+    expect(membership, "a MembershipCredential").to.be.an("object");
+    expect(membership.credentialSubject.holderIdentifier).to.equal(bru.getEnvVar("participantBpnl"));
+  });
+  test("it is signed by the DID of the stub's issuer", function () {
+    expect(membership.issuer).to.match(/^did:web:/);
+    expect(membership.proof.verificationMethod.startsWith(membership.issuer + "#")).to.equal(true);
+  });
+  test("the presentation is a VerifiablePresentation with at least one credential", function () {
+    expect(presentations).to.not.be.empty;
+    for (const p of presentations) {
+      expect(p.type).to.include("VerifiablePresentation");
+      expect(p.verifiableCredential).to.be.an("array").that.is.not.empty;
+    }
+  });
+}
+
+docs {
+  Step `http/http_request`: POST {{baseUrl}}/api/presentations/query with the jwt from the STS as
+  Bearer, asking for MembershipCredential (scope {{membershipScope}}).
+
+  Must be true:
+  - The answer is 200.
+  - The presentation holds a MembershipCredential whose subject is participant_bpnl ({{participantBpnl}}).
+  - It is signed by the DID of the stub's issuer.
+  - The presentation validates against the verifiable_presentation schema, and its membership
+    credential against membership_credential.
+}

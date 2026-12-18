@@ -1,0 +1,54 @@
+meta {
+  name: POST a fresh part id
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/administration/connectors/bpnDiscovery
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "type": "manufacturerPartId",
+    "key": "{{partId}}"
+  }
+}
+
+assert {
+  res.status: eq 201
+  res.body.resourceId: isString
+}
+
+script:pre-request {
+  // util/generate_uuid
+  function uuid() {
+    return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) {
+      const r = (Math.random() * 16) | 0;
+      return (c === "x" ? r : (r & 0x3) | 0x8).toString(16);
+    });
+  }
+  bru.setVar("partId", "E2E-" + uuid());
+}
+
+script:post-response {
+  if (res.body && res.body.resourceId) {
+    bru.setVar("resourceId", res.body.resourceId);
+  }
+}
+
+docs {
+  Steps `util/generate_uuid` (the pre-request script mints the part id) and `http/http_request`:
+  POST {{baseUrl}}/administration/connectors/bpnDiscovery with type manufacturerPartId and the part
+  id as key, the token as Bearer.
+
+  Must be true:
+  - The answer is 201.
+  - A resourceId is returned.
+}

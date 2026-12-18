@@ -1,0 +1,35 @@
+meta {
+  name: GET policies again
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/policies
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("the policy id is not listed under any BPN", function () {
+    for (const policies of Object.values(res.body || {})) {
+      expect(policies.map((p) => p.policyId)).not.to.include(bru.getVar("policyId"));
+    }
+  });
+}
+
+docs {
+  Step `http/http_request`: GET {{baseUrl}}/policies again.
+
+  Must be true:
+  - The answer is 200.
+  - The policy id is not listed under any BPN.
+}

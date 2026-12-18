@@ -1,0 +1,22 @@
+meta {
+  name: GET the materials without the API key
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/stockView/materials
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: in 401,403
+}
+
+docs {
+  Step `http/http_request`: GET {{baseUrl}}/stockView/materials without the X-API-KEY header.
+
+  Must be true:
+  - The answer is 401 or 403.
+}

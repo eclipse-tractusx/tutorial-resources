@@ -1,0 +1,42 @@
+meta {
+  name: Read it from the output
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrlV7}}/output/business-partners/search
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  [
+    "{{externalId}}"
+  ]
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("the answer holds the partner with a BPNL", function () {
+    const bp = res.body.content.find((p) => p.externalId === bru.getEnvVar("externalId"));
+    expect(bp, "the partner").to.be.an("object");
+    expect(bp.legalEntity.legalEntityBpn).to.match(/^BPNL/);
+  });
+}
+
+docs {
+  Step `labs/http/api_request`: operation getBusinessPartnersOutput, POST
+  {{baseUrlV7}}/output/business-partners/search with the token as Bearer and the external id
+  {{externalId}} in the body.
+
+  Must be true:
+  - The answer holds the partner with a BPNL.
+}

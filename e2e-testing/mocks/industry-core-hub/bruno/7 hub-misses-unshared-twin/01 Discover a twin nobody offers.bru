@@ -1,0 +1,54 @@
+meta {
+  name: Discover a twin nobody offers
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/discover/shells
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "counterPartyId": "{{partnerBpnl}}",
+    "querySpec": [
+      {
+        "name": "manufacturerPartId",
+        "value": "{{freshPartId}}"
+      }
+    ]
+  }
+}
+
+assert {
+  res.status: in 200,404
+}
+
+script:pre-request {
+  function uuid() {
+    return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) {
+      const r = Math.floor(Math.random() * 16);
+      return (c === "x" ? r : (r & 0x3) | 0x8).toString(16);
+    });
+  }
+  const id = uuid();
+  bru.setVar("freshPartId", id);
+}
+
+tests {
+  test("no shell is returned", function () {
+    const shells = (res.body && res.body.shellDescriptors) || [];
+    expect(shells).to.be.empty;
+  });
+}
+
+docs {
+  Step `http/http_request`: POST {{baseUrl}}/discover/shells with engine_bpnl ({{partnerBpnl}}) and a
+  fresh, random part id. The pre-request script mints it (`util/generate_uuid`).
+
+  Must be true:
+  - The answer is 200, or 404 as the hub reports an empty search.
+  - No shell is returned.
+}

@@ -1,0 +1,48 @@
+meta {
+  name: POST company details
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/registration/application/{{applicationId}}/companyDetailsWithAddress
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{applicantToken}}
+}
+
+body:json {
+  {
+    "name": "{{applicantCompanyName}}",
+    "shortName": "{{applicantCompanyName}}",
+    "streetName": "{{applicantStreet}}",
+    "streetNumber": "1",
+    "zipCode": "{{applicantZipCode}}",
+    "city": "{{applicantCity}}",
+    "countryAlpha2Code": "{{applicantCountry}}",
+    "uniqueIds": [
+      {
+        "type": "VAT_ID",
+        "value": "{{applicantVatId}}"
+      }
+    ]
+  }
+}
+
+tests {
+  test("the answer is 2XX", function () {
+    expect(res.status).to.be.within(200, 299);
+  });
+}
+
+docs {
+  Step `http/http_request` (as in the onboarding test, but no consents follow): POST {{baseUrl}}/registration/application/{{applicationId}}/companyDetailsWithAddress
+  with the applicant's token, a name, an address and a unique identifier (a VAT id). The values are
+  the folder's variables.
+
+  Must be true:
+  - The answer is 2XX.
+}

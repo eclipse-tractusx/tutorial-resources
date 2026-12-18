@@ -1,0 +1,22 @@
+meta {
+  name: 4 puris-pulls-partner-stock
+  seq: 5
+}
+
+vars:pre-request {
+  partnerBpnl: BPNL000000000LQV
+  quantity: 20
+  measurementUnit: unit:piece
+}
+
+docs {
+  Test 4 of the spec, `tests/puris_pulls_partner_stock.yaml`: PURIS fetches a partner's item stock from TestLab and shows exactly it.
+  TestLab does these through the connectors, no request here: mock/dtr, mock/api,
+  connector/provider/create_mock_asset, connector/provider/create_policy (twice),
+  connector/provider/create_contract_definition, mock/wait/dataplane/http_request, and in teardown
+  connector/provider/delete_contract_definition, delete_asset and delete_policy.
+
+  The mock cannot call out: "As the application: fetch the stock from TestLab" stands in for PURIS
+  pulling the ItemStock, at the point your TCK waits in mock/wait. It reports the stock under
+  partnerBpnl, 20 pieces (unit:piece): make your TestLab mock answer the same.
+}

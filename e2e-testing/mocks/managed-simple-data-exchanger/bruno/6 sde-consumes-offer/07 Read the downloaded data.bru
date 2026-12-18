@@ -1,0 +1,31 @@
+meta {
+  name: Read the downloaded data
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/view-download-history/{{downloadProcessId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq COMPLETED
+}
+
+docs {
+  Step `http/http_request`: read the downloaded data, with the token as Bearer. The mock answers
+  only the download history, GET {{baseUrl}}/view-download-history/{processId}, so this request
+  checks the first point; the data itself has no address on the mock. Against the real SDE, read
+  it from the address of the release you test.
+
+  Must be true:
+  - The download is COMPLETED.
+  - The data is exactly the known body TestLab offered: every field and value matches.
+}

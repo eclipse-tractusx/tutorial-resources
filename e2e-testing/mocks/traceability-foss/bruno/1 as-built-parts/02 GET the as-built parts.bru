@@ -1,0 +1,40 @@
+meta {
+  name: GET the as-built parts
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/assets/as-built?page=0&size=10
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("content is not empty", function () {
+    expect(res.body.content).to.be.an("array").that.is.not.empty;
+  });
+  test("every part has an id and a manufacturerId", function () {
+    for (const part of res.body.content) {
+      expect(part.id, "id").to.be.a("string");
+      expect(part.manufacturerId, "manufacturerId").to.be.a("string");
+    }
+  });
+}
+
+docs {
+  Step `http/http_request`: GET {{baseUrl}}/assets/as-built?page=0&size=10 with the token as Bearer.
+
+  Must be true:
+  - The answer is 200.
+  - content is not empty.
+  - Every part has an id and a manufacturerId.
+}

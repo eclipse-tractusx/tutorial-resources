@@ -1,0 +1,37 @@
+meta {
+  name: GET the checklist details again
+  type: http
+  seq: 13
+}
+
+get {
+  url: {{baseUrl}}/administration/registration/applications/{{applicationId}}/checklistDetails
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{operatorToken}}
+}
+
+tests {
+  const step = (type) => (res.body.find((e) => e.typeId === type) || {}).statusId;
+
+  test("the BPN, identity wallet and membership steps are DONE", function () {
+    expect(step("BUSINESS_PARTNER_NUMBER"), "BPN").to.equal("DONE");
+    expect(step("IDENTITY_WALLET"), "wallet").to.equal("DONE");
+    expect(step("MEMBERSHIP_CREDENTIAL"), "membership").to.equal("DONE");
+  });
+  test("the company's BPN is set", function () {
+    expect(bru.getVar("applicationBpn")).to.match(/^BPNL/);
+  });
+}
+
+docs {
+  Step `http/http_request`: GET {{baseUrl}}/administration/registration/applications/{{applicationId}}/checklistDetails
+  with the operator's token.
+
+  Must be true:
+  - The BPN, identity wallet and membership steps are DONE.
+  - The company's BPN is set. The checklist answer names no BPN: this request checks the bpn of the application in the answer before.
+}

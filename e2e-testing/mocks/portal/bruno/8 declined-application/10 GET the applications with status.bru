@@ -1,0 +1,30 @@
+meta {
+  name: GET the applications with status
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{baseUrl}}/administration/registration/applicationsWithStatus
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{operatorToken}}
+}
+
+tests {
+  test("the application is DECLINED", function () {
+    const app = res.body.content.find((a) => a.applicationId === bru.getEnvVar("applicationId"));
+    expect(app.applicationStatus).to.equal("DECLINED");
+  });
+}
+
+docs {
+  Step `http/http_request`: GET {{baseUrl}}/administration/registration/applicationsWithStatus with the
+  operator's token.
+
+  Must be true:
+  - The application is DECLINED.
+}

@@ -1,0 +1,41 @@
+meta {
+  name: Get a token as the new technical user
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{tokenUrl}}
+  body: formUrlEncoded
+  auth: none
+}
+
+body:form-urlencoded {
+  grant_type: client_credentials
+  client_id: {{newClientId}}
+  client_secret: {{newClientSecret}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.access_token: isString
+}
+
+tests {
+  test("the token answer validates against the jwt_access_token schema", function () {
+    expect(res.body.access_token).to.match(/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]*$/);
+    expect(res.body.token_type).to.match(/^bearer$/i);
+    if (res.body.expires_in !== undefined) {
+      expect(res.body.expires_in).to.be.a("number").that.is.at.least(1);
+    }
+  });
+}
+
+docs {
+  Step `security/oauth2/client_credentials`, with token_url = {{tokenUrl}} and the clientId and
+  secret from the answer before.
+
+  Must be true:
+  - An access token is returned.
+  - The token answer validates against the jwt_access_token schema.
+}

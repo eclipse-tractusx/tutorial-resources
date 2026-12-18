@@ -1,0 +1,32 @@
+meta {
+  name: GET the job
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/jobs/{{jobId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+tests {
+  test("job.state is CANCELED", function () {
+    expect(res.body.job.state).to.equal("CANCELED");
+  });
+  test("job.completedOn is set", function () {
+    expect(res.body.job.completedOn).to.be.a("string").that.is.not.empty;
+  });
+}
+
+docs {
+  Step `http/http_request`: GET {{baseUrl}}/jobs/{id} with the token as Bearer.
+
+  Must be true:
+  - job.state is CANCELED.
+  - job.completedOn is set.
+}

@@ -1,0 +1,35 @@
+meta {
+  name: Teardown: DELETE each entry
+  type: http
+  seq: 5
+}
+
+delete {
+  url: {{baseUrl}}/administration/connectors/bpnDiscovery/{{resourceId1}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+script:post-response {
+  // The same DELETE for the second and the third entry.
+  const first = req.getUrl();
+  for (const i of [2, 3]) {
+    await bru.sendRequest({
+      method: "DELETE",
+      url: first.replace(/[^/]+$/, bru.getVar("resourceId" + i)),
+      headers: { Authorization: "Bearer " + bru.getVar("accessToken") },
+    });
+  }
+}
+
+docs {
+  Step `http/http_request` (teardown): DELETE {{baseUrl}}/administration/connectors/bpnDiscovery/{resourceId}
+  for each entry. This request deletes the first; its post-response script sends the same DELETE for
+  the second and the third.
+
+  Must be true: the spec checks nothing here.
+}

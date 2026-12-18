@@ -1,0 +1,30 @@
+meta {
+  name: Read the unshared twin
+  type: http
+  seq: 13
+}
+
+get {
+  url: {{baseUrl}}/twin-management/serialized-part-twin/{{globalId}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("shares no longer lists engine_bpnl", function () {
+    const bpns = (res.body.shares || []).map((share) => share.businessPartner.bpnl);
+    expect(bpns).not.to.include(bru.getEnvVar("partnerBpnl"));
+  });
+}
+
+docs {
+  Step `http/http_request`: GET {{baseUrl}}/twin-management/serialized-part-twin/{global_id} again.
+
+  Must be true:
+  - The answer is 200: the twin still exists for the owner.
+  - shares no longer lists engine_bpnl.
+}

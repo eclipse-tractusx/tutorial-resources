@@ -1,0 +1,10 @@
+meta {
+  name: 4 gate-reads-match-the-api
+  seq: 5
+}
+
+docs {
+  Test 4 of the spec, `tests/gate_reads_match_the_api.yaml`: every read operation of the Gate answers as its OpenAPI says.
+  Requests 02 and on are the one sweep step: TestLab takes the read operations (GET and the POST
+  searches) from the Gate's OpenAPI file and calls each once, without writes.
+}

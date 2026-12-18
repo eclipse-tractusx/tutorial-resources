@@ -1,0 +1,41 @@
+meta {
+  name: Map the part to the partner
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/part-management/catalog-part/create-partner-mapping
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "manufacturerId": "{{ownerBpnl}}",
+    "manufacturerPartId": "{{manufacturerPartId}}",
+    "businessPartnerNumber": "{{partnerBpnl}}",
+    "customerPartId": "{{customerPartId}}"
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("it names engine_bpnl and the customer part id sent", function () {
+    expect(res.body.businessPartner.bpnl).to.equal(bru.getEnvVar("partnerBpnl"));
+    expect(res.body.customerPartId).to.equal(bru.getFolderVar("customerPartId"));
+  });
+}
+
+docs {
+  Step `http/http_request`: POST {{baseUrl}}/part-management/catalog-part/create-partner-mapping with
+  engine_bpnl ({{partnerBpnl}}) and a customer part id ({{customerPartId}}).
+
+  Must be true:
+  - The answer is 200.
+  - The body matches PartnerCatalogPartRead from the hub's OpenAPI, with all its required fields.
+  - It names engine_bpnl and the customer part id sent.
+}

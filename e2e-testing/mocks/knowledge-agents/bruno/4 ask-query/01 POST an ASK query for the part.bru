@@ -1,0 +1,39 @@
+meta {
+  name: POST an ASK query for the part
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}
+  body: text
+  auth: none
+}
+
+headers {
+  Content-Type: application/sparql-query
+  Accept: application/sparql-results+json
+  X-Api-Key: {{agentApiKey}}
+}
+
+body:text {
+  PREFIX cx-core: <https://w3id.org/catenax/ontology/core#>
+  ASK WHERE {
+    ?part cx-core:id "{{partId}}" .
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.boolean: eq true
+}
+
+docs {
+  Step `http/http_request`: POST {{baseUrl}} with an ASK query for the part of 1 federated-query
+  ({{partId}}), and the API key in X-Api-Key.
+
+  Must be true:
+  - The answer is 200.
+  - boolean is true.
+  - The body validates against the sparql_results schema.
+}

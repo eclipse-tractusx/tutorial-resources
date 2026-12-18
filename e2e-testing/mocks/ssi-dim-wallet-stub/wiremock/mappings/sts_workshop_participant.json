@@ -1,0 +1,25 @@
+{
+  "name": "sts for the workshop participant",
+  "priority": 4,
+  "request": {
+    "method": "POST",
+    "urlPath": "/mock/ssi-dim-wallet-stub/api/sts",
+    "bodyPatterns": [
+      {
+        "matchesJsonPath": "$.grantAccess[?(@.consumerDid == 'did:web:wallet-stub.local:BPNL000000000MQ6')]"
+      }
+    ]
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "jwt": "eyJhbGciOiJub25lIn0.eyJpc3MiOiJkaWQ6d2ViOndhbGxldC1zdHViLmxvY2FsOkJQTkwwMDAwMDAwMDBNUTYifQ."
+    },
+    "transformers": [
+      "response-template"
+    ]
+  }
+}

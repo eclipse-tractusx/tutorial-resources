@@ -1,0 +1,46 @@
+meta {
+  name: POST api sts
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/sts
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "grantAccess": {
+      "scope": "read",
+      "credentialTypes": ["MembershipCredential"],
+      "consumerDid": "{{participantDid}}",
+      "providerDid": "{{participantDid}}"
+    }
+  }
+}
+
+script:post-response {
+  if (res.body && res.body.jwt) {
+    bru.setVar("stsJwt", res.body.jwt);
+  }
+}
+
+tests {
+  test("a jwt is returned", function () {
+    expect(res.body.jwt).to.be.a("string").that.is.not.empty;
+  });
+}
+
+docs {
+  Step `http/http_request`: POST {{baseUrl}}/api/sts with the token as Bearer, for the participant
+  ({{participantDid}}), with the scope for MembershipCredential.
+
+  Must be true:
+  - A jwt is returned.
+}

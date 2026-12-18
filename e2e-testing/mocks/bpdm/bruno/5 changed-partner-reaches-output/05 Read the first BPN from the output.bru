@@ -1,0 +1,36 @@
+meta {
+  name: Read the first BPN from the output
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrlV7}}/output/business-partners/search
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  [
+    "{{externalId}}"
+  ]
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:post-response {
+  const bp = res.body.content.find((p) => p.externalId === bru.getEnvVar("externalId"));
+  bru.setVar("firstBpn", bp && bp.legalEntity.legalEntityBpn);
+}
+
+docs {
+  Step `labs/http/api_request`: operation getBusinessPartnersOutput, POST
+  {{baseUrlV7}}/output/business-partners/search with the token as Bearer and the external id
+  {{externalId}} in the body.
+}

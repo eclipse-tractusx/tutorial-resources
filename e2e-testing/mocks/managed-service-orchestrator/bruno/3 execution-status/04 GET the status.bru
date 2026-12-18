@@ -1,0 +1,39 @@
+meta {
+  name: GET the status
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/autosetup/{{executionId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("the execution id is the one from the POST", function () {
+    expect(res.body.executionId).to.equal(bru.getVar("executionId"));
+  });
+  test("the status is one of the orchestrator's known states", function () {
+    expect(bru.getFolderVar("knownStates").split(",")).to.include(res.body.status);
+  });
+}
+
+docs {
+  Step `http/http_request`: GET {{baseUrl}}/autosetup/{executionId}, with the execution id from
+  the POST, the token as Bearer.
+
+  Must be true:
+  - The answer is 200.
+  - The execution id is the one from the POST.
+  - The status is one of the orchestrator's known states ({{knownStates}}, a constant of this
+    folder: check it against the OpenAPI of the release you test).
+}

@@ -1,0 +1,29 @@
+meta {
+  name: POST the search without a token
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/administration/connectors/discovery/search
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "types": ["bpn"]
+  }
+}
+
+assert {
+  res.status: eq 401
+}
+
+docs {
+  Step `http/http_request`: the search of test 1 — POST
+  {{baseUrl}}/administration/connectors/discovery/search with types ["bpn"] — with no Authorization header.
+
+  Must be true:
+  - The answer is 401.
+}

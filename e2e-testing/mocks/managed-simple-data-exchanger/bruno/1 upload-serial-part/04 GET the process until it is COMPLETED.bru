@@ -1,0 +1,57 @@
+meta {
+  name: GET the process until it is COMPLETED
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/processing-report/{{uploadProcessId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:post-response {
+  // flow/retry: read again until it is done, as your test's retry does.
+  let body = res.body;
+  for (let i = 0; i < 20 && (body.status === "IN_PROGRESS"); i++) {
+    await bru.sleep(500);
+    const again = await bru.sendRequest({
+      method: "GET",
+      url: req.getUrl(),
+      headers: { Authorization: "Bearer " + bru.getVar("accessToken") },
+    });
+    body = again.data;
+  }
+  bru.setVar("lastReport", JSON.stringify(body));
+}
+
+tests {
+  const last = JSON.parse(bru.getVar("lastReport"));
+
+  test("status is COMPLETED", function () {
+    expect(last.status).to.equal("COMPLETED");
+  });
+
+  test("numberOfItems is 1, numberOfSucceededItems is 1 and numberOfFailedItems is 0", function () {
+    expect(last.numberOfItems).to.equal(1);
+    expect(last.numberOfSucceededItems).to.equal(1);
+    expect(last.numberOfFailedItems).to.equal(0);
+  });
+}
+
+docs {
+  Step `flow/retry` around `http/http_request`: GET {{baseUrl}}/processing-report/{processId}, with
+  the process id from the upload, until its status is COMPLETED.
+
+  Must be true:
+  - status is COMPLETED.
+  - numberOfItems is 1, numberOfSucceededItems is 1 and numberOfFailedItems is 0.
+}

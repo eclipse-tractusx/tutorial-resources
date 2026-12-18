@@ -1,0 +1,48 @@
+meta {
+  name: Look all three ids up
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/administration/connectors/bpnDiscovery/search
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "searchFilter": [
+      {
+        "type": "manufacturerPartId",
+        "keys": ["{{partId1}}", "{{partId2}}", "{{partId3}}"]
+      }
+    ]
+  }
+}
+
+tests {
+  test("each id resolves to owner_bpnl, and only to it", function () {
+    const owner = bru.getFolderVar("ownerBpnl");
+    const entries = res.body.bpns || [];
+    for (const i of [1, 2, 3]) {
+      const key = bru.getVar("partId" + i);
+      const bpns = entries.filter((e) => e.key === key).map((e) => e.value);
+      expect(bpns, key).to.deep.equal([owner]);
+    }
+  });
+}
+
+docs {
+  Step `discovery/bpns_by_identifier` with keys = the three part ids: the step asks the Discovery Finder which BPN Discovery serves `manufacturerPartId`, then
+  POSTs {{baseUrl}}/administration/connectors/bpnDiscovery/search with
+  `searchFilter: [{type: manufacturerPartId, keys: [...]}]` and the token as Bearer. This request is
+  that second call; the BPNs are the `value` of each entry in `bpns`.
+
+  Must be true:
+  - Each id resolves to owner_bpnl ({{ownerBpnl}}), and only to it.
+}

@@ -1,0 +1,35 @@
+meta {
+  name: Read the part
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/part-management/catalog-part/{{ownerBpnl}}/{{manufacturerPartId}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("manufacturerPartId is the minted id", function () {
+    expect(res.body.manufacturerPartId).to.equal(bru.getVar("manufacturerPartId"));
+  });
+  test("name is the one sent", function () {
+    expect(res.body.name).to.equal(bru.getFolderVar("partName"));
+  });
+}
+
+docs {
+  Step `http/http_request`: GET {{baseUrl}}/part-management/catalog-part/{manufacturer_id}/{manufacturer_part_id},
+  with {{ownerBpnl}} and the minted part id.
+
+  Must be true:
+  - The answer is 200.
+  - The body matches CatalogPartDetailsReadWithStatus from the hub's OpenAPI, with all its required fields.
+  - manufacturerPartId is the minted id.
+  - name is the one sent.
+}

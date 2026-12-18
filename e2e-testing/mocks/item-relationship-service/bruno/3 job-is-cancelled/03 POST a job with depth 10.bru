@@ -1,0 +1,47 @@
+meta {
+  name: POST a job with depth 10
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/jobs
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "key": {
+      "globalAssetId": "{{globalAssetId}}",
+      "bpn": "{{ownerBpnl}}"
+    },
+    "aspects": [
+      "SingleLevelBomAsBuilt"
+    ],
+    "depth": 10
+  }
+}
+
+assert {
+  res.status: eq 201
+}
+
+script:post-response {
+  if (res.body && res.body.id) {
+    bru.setVar("jobId", res.body.id);
+  }
+}
+
+docs {
+  Step `http/http_request`: POST {{baseUrl}}/jobs with the token as Bearer, for {{globalAssetId}}
+  and {{ownerBpnl}} with depth 10, so that the job runs for a while.
+
+  Must be true:
+  - The answer is 201.
+  - The body matches JobHandle from the IRS OpenAPI.
+}

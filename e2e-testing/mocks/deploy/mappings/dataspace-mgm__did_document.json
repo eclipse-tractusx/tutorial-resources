@@ -1,0 +1,43 @@
+{
+  "name": "did_document",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/mock/dataspace-mgm/wallet/BPNL000000000001/did.json"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "@context": [
+        "https://www.w3.org/ns/did/v1",
+        "https://w3id.org/security/suites/jws-2020/v1"
+      ],
+      "id": "did:web:{{request.host}}:mock:dataspace-mgm:wallet:BPNL000000000001",
+      "verificationMethod": [
+        {
+          "id": "did:web:{{request.host}}:mock:dataspace-mgm:wallet:BPNL000000000001#key-1",
+          "type": "JsonWebKey2020",
+          "controller": "did:web:{{request.host}}:mock:dataspace-mgm:wallet:BPNL000000000001",
+          "publicKeyJwk": {
+            "kty": "OKP",
+            "crv": "Ed25519",
+            "x": "11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo"
+          }
+        }
+      ],
+      "service": [
+        {
+          "id": "did:web:{{request.host}}:mock:dataspace-mgm:wallet:BPNL000000000001#credential-service",
+          "type": "CredentialService",
+          "serviceEndpoint": "https://{{request.host}}/mock/dataspace-mgm/wallet/api/credentials"
+        }
+      ]
+    },
+    "transformers": [
+      "response-template"
+    ]
+  }
+}

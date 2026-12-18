@@ -1,0 +1,22 @@
+meta {
+  name: DELETE the entry again
+  type: http
+  seq: 3
+}
+
+delete {
+  url: {{baseUrl}}/administration/connectors/bpnDiscovery/{{resourceId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+docs {
+  Step `http/http_request`, second call: delete it again — DELETE
+  {{baseUrl}}/administration/connectors/bpnDiscovery/{resourceId}, the resourceId of the registration.
+
+  Must be true: the spec checks nothing here.
+}

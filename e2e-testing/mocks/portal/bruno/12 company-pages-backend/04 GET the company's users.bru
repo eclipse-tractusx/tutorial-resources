@@ -1,0 +1,37 @@
+meta {
+  name: GET the company's users
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/administration/user/owncompany/users?page=0&size=10
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("at least one user is listed, and every user has an email and a status", function () {
+    expect(res.body.content).to.be.an("array").that.is.not.empty;
+    for (const u of res.body.content) {
+      expect(u.email, "email").to.be.a("string").that.is.not.empty;
+      expect(u.status, "status").to.be.a("string").that.is.not.empty;
+    }
+  });
+}
+
+docs {
+  Step `http/http_request`: GET {{baseUrl}}/administration/user/owncompany/users?page=0&size=10 with the token as Bearer.
+
+  Must be true:
+  - The answer is 200.
+  - At least one user is listed, and every user has an email and a status.
+}

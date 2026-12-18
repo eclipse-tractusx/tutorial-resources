@@ -1,0 +1,78 @@
+meta {
+  name: POST the policy
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/policies
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "businessPartnerNumber": "{{ownerBpnl}}",
+    "validUntil": "{{validUntil}}",
+    "payload": {
+      "@context": {
+        "odrl": "http://www.w3.org/ns/odrl/2/",
+        "cx-policy": "https://w3id.org/catenax/policy/"
+      },
+      "@id": "{{policyId}}",
+      "policy": {
+        "odrl:permission": [
+          {
+            "odrl:action": "use",
+            "odrl:constraint": {
+              "odrl:and": [
+                {
+                  "odrl:leftOperand": "cx-policy:FrameworkAgreement",
+                  "odrl:operator": { "@id": "odrl:eq" },
+                  "odrl:rightOperand": "{{frameworkAgreement}}"
+                },
+                {
+                  "odrl:leftOperand": "cx-policy:UsagePurpose",
+                  "odrl:operator": { "@id": "odrl:eq" },
+                  "odrl:rightOperand": "{{usagePurpose}}"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}
+
+assert {
+  res.status: eq 201
+}
+
+script:pre-request {
+  // util/generate_uuid: your test mints a fresh policy id here. The mock lists only the policy
+  // id e2e-policy (folder variable mockPolicyId) after a POST, so this request sends that one.
+  bru.setVar("policyId", bru.getFolderVar("mockPolicyId"));
+}
+
+tests {
+  test("policyId is the minted id", function () {
+    expect(res.body.policyId).to.equal(bru.getVar("policyId"));
+  });
+}
+
+docs {
+  Steps `util/generate_uuid` (mint a policy id: the pre-request script) and `http/http_request`:
+  POST {{baseUrl}}/policies with the token as Bearer, the policy id, {{ownerBpnl}} as business
+  partner number, a validUntil date in the future ({{validUntil}}) and the framework agreement
+  ({{frameworkAgreement}}) and usage purpose ({{usagePurpose}}) of the test twin's offer.
+
+  Must be true:
+  - The answer is 201.
+  - The body matches CreatePoliciesResponse from the IRS OpenAPI.
+  - policyId is the minted id.
+}

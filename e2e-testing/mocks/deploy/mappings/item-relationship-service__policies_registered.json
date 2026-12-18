@@ -16,6 +16,12 @@
           "policyId": "e2e-policy",
           "validUntil": "2030-01-01T00:00:00Z"
         }
+      ],
+      "BPNL000000000MQ6": [
+        {
+          "policyId": "e2e-policy",
+          "validUntil": "2030-01-01T00:00:00Z"
+        }
       ]
     },
     "transformers": [

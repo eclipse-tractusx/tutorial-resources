@@ -1,0 +1,62 @@
+meta {
+  name: POST a row without the required fields
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/{{submodel}}/manualentry
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "rowData": [
+      {
+        "part_instance_id": "{{partInstanceId}}",
+        "name_at_manufacturer": "E2E part without required fields",
+        "classification": "product"
+      }
+    ],
+    "bpn_numbers": [],
+    "type_of_access": "unrestricted",
+    "usage_policies": []
+  }
+}
+
+assert {
+  res.status: eq 400
+}
+
+script:pre-request {
+  const uuid = "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) {
+    const r = (Math.random() * 16) | 0;
+    return (c === "x" ? r : (r & 0x3) | 0x8).toString(16);
+  });
+  // A fresh part instance id in every run.
+  bru.setVar("partInstanceId", "E2E-PART-" + uuid);
+}
+
+tests {
+  test("the message names the missing required fields", function () {
+    const text = JSON.stringify(res.body);
+    expect(text).to.include("manufacturer_part_id");
+    expect(text).to.include("manufacturing_date");
+  });
+}
+
+docs {
+  Step `http/http_request`: POST {{baseUrl}}/{{submodel}}/manualentry with the token as Bearer and
+  one row with a fresh part instance id (the pre-request script mints it) but without the required
+  manufacturer_part_id and manufacturing_date.
+
+  Must be true:
+  - The answer is 400.
+  - The message names the missing required fields.
+  - No twin is created: the partner's lookup of the row's part instance id is empty.
+}

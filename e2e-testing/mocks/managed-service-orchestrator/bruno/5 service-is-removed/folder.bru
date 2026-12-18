@@ -1,0 +1,14 @@
+meta {
+  name: 5 service-is-removed
+  seq: 6
+}
+
+vars:pre-request {
+  serviceId: e2e-service
+  customerBpn: BPNL00000000E2E1
+}
+
+docs {
+  Test 5 of the spec, `tests/service_is_removed.yaml`: a provisioned service can be removed.
+  TestLab does these through the connectors, no request here: the flow/retry wrapper (the read it repeats is a request here; its script repeats it).
+}

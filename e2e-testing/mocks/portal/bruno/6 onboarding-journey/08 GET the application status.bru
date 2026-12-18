@@ -1,0 +1,28 @@
+meta {
+  name: GET the application status
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/registration/application/{{applicationId}}/status
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{applicantToken}}
+}
+
+tests {
+  test("the status is SUBMITTED", function () {
+    expect(res.body).to.equal("SUBMITTED");
+  });
+}
+
+docs {
+  Step `http/http_request`: GET {{baseUrl}}/registration/application/{{applicationId}}/status with the applicant's token.
+
+  Must be true:
+  - The status is SUBMITTED.
+}

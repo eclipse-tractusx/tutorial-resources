@@ -1,0 +1,32 @@
+meta {
+  name: Close the investigation
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/notifications/{{notificationId}}/close
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "reason": "{{closeReason}}"
+  }
+}
+
+assert {
+  res.status: between 200, 299
+}
+
+docs {
+  Step `http/http_request`: POST {{baseUrl}}/notifications/{id}/close with a reason ({{closeReason}}).
+
+  Must be true:
+  - The answer is 2XX.
+}

@@ -1,0 +1,13 @@
+meta {
+  name: 5 unknown-material-has-no-stock
+  seq: 6
+}
+
+docs {
+  Test 5 of the spec, `tests/unknown_material_has_no_stock.yaml`: A material number the supplier never registered has no twin.
+  TestLab does these through the connectors, no request here: connector/discover/digital-twin-registry/auth,
+  digital-twin-registry/consumer/dataplane/lookup_shell (twice).
+
+  The test does not call the PURIS backend. It needs the real PURIS: only PURIS registers the twin of
+  the known material.
+}

@@ -1,3 +1,18 @@
 meta {
   name: 4 policy-round-trip
+  seq: 5
+}
+
+vars:pre-request {
+  mockPolicyId: e2e-policy
+  validUntil: 2030-01-01T00:00:00Z
+  frameworkAgreement: DataExchangeGovernance:1.0
+  usagePurpose: cx.core.industrycore:1
+}
+
+docs {
+  Test 4 of the spec, `tests/policy_round_trip.yaml`: a policy the IRS accepts in negotiations is
+  registered, listed and removed.
+  Run the requests in order: they are the calls your test makes. The first one puts the mock's policy
+  store back to its start.
 }

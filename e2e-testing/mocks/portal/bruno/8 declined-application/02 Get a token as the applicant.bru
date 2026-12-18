@@ -1,0 +1,34 @@
+meta {
+  name: Get a token as the applicant
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{tokenUrl}}
+  body: formUrlEncoded
+  auth: none
+}
+
+body:form-urlencoded {
+  grant_type: password
+  client_id: {{clientId}}
+  username: {{applicantUsername}}
+  password: {{applicantPassword}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.access_token: isString
+}
+
+script:post-response {
+  bru.setVar("applicantToken", res.body.access_token);
+}
+
+docs {
+  Step `security/oauth2/password`: the invited applicant logs in, with token_url = {{tokenUrl}},
+  username = {{applicantUsername}} and password = {{applicantPassword}}.
+
+  Must be true: an access token is returned.
+}

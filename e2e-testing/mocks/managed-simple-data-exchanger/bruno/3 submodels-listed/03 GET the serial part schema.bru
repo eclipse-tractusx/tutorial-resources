@@ -1,0 +1,38 @@
+meta {
+  name: GET the serial part schema
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/submodels/{{submodelName}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("the schema marks the part instance id and manufacturer part id as required", function () {
+    expect(res.body.items.required).to.include.members(["part_instance_id", "manufacturer_part_id"]);
+  });
+  test("the schema matches the serial part aspect model version the SDE names", function () {
+    expect(res.body.version).to.equal(bru.getVar("submodelVersion"));
+  });
+}
+
+docs {
+  Step `http/http_request`: GET {{baseUrl}}/submodels/{submodelName}, with the serial part's name
+  (id) from the list, and the token as Bearer.
+
+  Must be true:
+  - The answer is 200.
+  - The schema marks the part instance id and manufacturer part id as required.
+  - The schema matches the serial part aspect model version the SDE names.
+}

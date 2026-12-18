@@ -1,0 +1,34 @@
+meta {
+  name: GET the report
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/processing-report/{{failedProcessId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("numberOfItems is 2, numberOfSucceededItems is 1 and numberOfFailedItems is 1", function () {
+    expect(res.body.numberOfItems).to.equal(2);
+    expect(res.body.numberOfSucceededItems).to.equal(1);
+    expect(res.body.numberOfFailedItems).to.equal(1);
+  });
+}
+
+docs {
+  Step `http/http_request`: GET {{baseUrl}}/processing-report/{id} with the token as Bearer.
+
+  Must be true:
+  - numberOfItems is 2, numberOfSucceededItems is 1 and numberOfFailedItems is 1.
+}

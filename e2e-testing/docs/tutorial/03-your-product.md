@@ -72,8 +72,11 @@ state a test starts from, and shows you every call. It tests nothing: your TCK d
    `<your-team>.bruno-workshop.bru`, which you get from the Desk. Select it at the top right.
    It holds keys: never commit it.
 5. Run **0 Mock control / Reset every scenario**. The mock starts from a clean state.
-6. Click through the other requests once. They are the calls your test will make, in the
-   order your spec tells them. Read what each one answers, including the refusals.
+6. Click through the numbered folders once. Each folder is one test of your spec, with the
+   number it has there, and its requests are the calls that test makes, in order. Each
+   request's **Docs** tab names the TestLab step and what must be true. Read what each one
+   answers, including the refusals. A step that goes through the connectors has no request:
+   TestLab does it, and the folder's **Docs** tab names it.
 
 Keep Bruno open: before every run in chapter 6, reset the mock again.
 

@@ -1,0 +1,43 @@
+meta {
+  name: GET aspect models
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/aspectmodels
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("models holds an entry named SingleLevelBomAsBuilt with a urn and a version", function () {
+    const bom = res.body.models.find((m) => m.name === "SingleLevelBomAsBuilt");
+    expect(bom, "SingleLevelBomAsBuilt").to.exist;
+    expect(bom.urn).to.be.a("string");
+    expect(bom.version).to.be.a("string");
+  });
+  test("every model has a urn", function () {
+    for (const m of res.body.models) {
+      expect(m.urn).to.be.a("string");
+    }
+  });
+}
+
+docs {
+  Step `http/http_request`: GET {{baseUrl}}/aspectmodels with the token as Bearer.
+
+  Must be true:
+  - The answer is 200.
+  - The body matches AspectModels from the IRS OpenAPI.
+  - models holds an entry named SingleLevelBomAsBuilt with a urn and a version.
+  - Every model has a urn.
+}

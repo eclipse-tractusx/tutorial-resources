@@ -1,0 +1,51 @@
+meta {
+  name: GET the decentral identity URLs
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/administration/companydata/decentralidentity/urls
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.did: isString
+}
+
+script:post-response {
+  // did:web:<host>:<path> is resolved at https://<host>/<path>/did.json.
+  const did = res.body.did;
+  bru.setVar("did", did);
+  const [host, ...path] = did.slice("did:web:".length).split(":").map(decodeURIComponent);
+  let origin = "https://" + host;
+  // The mock on your own machine has no TLS and a port of its own: ask it where it runs.
+  const base = bru.getEnvVar("baseUrl");
+  if (base.startsWith("http://")) {
+    origin = base.split("/").slice(0, 3).join("/");
+  }
+  bru.setVar("didDocumentUrl", origin + "/" + path.join("/") + "/did.json");
+}
+
+tests {
+  test("the wallet's URLs are named", function () {
+    expect(res.body.decentralIdentityManagementAuthUrl).to.be.a("string").that.is.not.empty;
+    expect(res.body.decentralIdentityManagementServiceUrl).to.be.a("string").that.is.not.empty;
+  });
+}
+
+docs {
+  Step `http/http_request`: GET {{baseUrl}}/administration/companydata/decentralidentity/urls with the
+  token as Bearer.
+
+  Must be true:
+  - The answer is 200.
+  - A DID and the wallet's URLs are named.
+  - The body validates against the documented schema (step `labs/validate/api_response`, TestLab checks it).
+}

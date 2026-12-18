@@ -1,3 +1,17 @@
 meta {
   name: 1 upload-serial-part
+  seq: 2
+}
+
+vars:pre-request {
+  submodel: serialpart
+  manufacturerPartId: E2E-MPN-1
+  manufacturingDate: 2026-01-01T00:00:00
+}
+
+docs {
+  Test 1 of the spec, `tests/upload_serial_part.yaml`: an uploaded serial part becomes a twin a partner finds.
+  TestLab does these through the connectors, no request here: the flow/retry wrapper (the read it repeats is a request here; its script repeats it); digital-twin-registry/consumer/dataplane/lookup_shell
+  (the partner looks the part instance id up) and connector/consumer/pull_data_filtered (reads the submodel
+  through the SDE's connector).
 }

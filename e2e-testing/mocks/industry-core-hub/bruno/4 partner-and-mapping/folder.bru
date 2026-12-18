@@ -1,0 +1,18 @@
+meta {
+  name: 4 partner-and-mapping
+  seq: 5
+}
+
+vars:pre-request {
+  customerPartId: CUST-E2E-1
+  partName: E2E part
+}
+
+docs {
+  Test 4 of the spec, `tests/partner_and_mapping.yaml`: A business partner is registered and gets its own number for a catalog part.
+
+  engine_bpnl is the partner's BPN, {{partnerBpnl}}: box D in the workshop. The mock names
+  it in what it answers after the mapping or the share.
+
+  The mock also knows one customer part id, customerPartId: use it as the one your TCK sends.
+}

@@ -1,0 +1,37 @@
+meta {
+  name: GET the technical users
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/administration/serviceaccount/owncompany/serviceaccounts?page=0&size=10
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("every technical user has a clientId and a status", function () {
+    for (const u of res.body.content) {
+      expect(u.clientId, "clientId").to.be.a("string").that.is.not.empty;
+      expect(u.status, "status").to.be.a("string").that.is.not.empty;
+    }
+  });
+}
+
+docs {
+  Step `http/http_request`: GET {{baseUrl}}/administration/serviceaccount/owncompany/serviceaccounts?page=0&size=10
+  with the token as Bearer.
+
+  Must be true:
+  - The answer is 200.
+  - Every technical user has a clientId and a status.
+}

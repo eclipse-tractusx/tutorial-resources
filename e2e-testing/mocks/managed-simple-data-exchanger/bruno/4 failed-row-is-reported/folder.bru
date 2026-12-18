@@ -1,3 +1,15 @@
 meta {
   name: 4 failed-row-is-reported
+  seq: 5
+}
+
+vars:pre-request {
+  submodel: serialpart
+  manufacturerPartId: E2E-MPN-1
+  manufacturingDate: 2026-01-01T00:00:00
+}
+
+docs {
+  Test 4 of the spec, `tests/failed_row_is_reported.yaml`: a row that fails is named in the processing report.
+  TestLab does these through the connectors, no request here: the flow/retry wrapper (the read it repeats is a request here; its script repeats it).
 }

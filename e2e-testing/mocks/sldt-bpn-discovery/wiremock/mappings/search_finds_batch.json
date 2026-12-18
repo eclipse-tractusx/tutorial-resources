@@ -13,19 +13,19 @@
     "jsonBody": {
       "bpns": [
         {
-          "type": "manufacturerPartId",
-          "key": "E2E-1",
-          "value": "BPNL000000000001"
+          "type": "{{jsonPath request.body '$.searchFilter[0].type'}}",
+          "key": "{{jsonPath request.body '$.searchFilter[0].keys[0]'}}",
+          "value": "BPNL000000000MQ6"
         },
         {
-          "type": "manufacturerPartId",
-          "key": "E2E-2",
-          "value": "BPNL000000000001"
+          "type": "{{jsonPath request.body '$.searchFilter[0].type'}}",
+          "key": "{{jsonPath request.body '$.searchFilter[0].keys[1]'}}",
+          "value": "BPNL000000000MQ6"
         },
         {
-          "type": "manufacturerPartId",
-          "key": "E2E-3",
-          "value": "BPNL000000000001"
+          "type": "{{jsonPath request.body '$.searchFilter[0].type'}}",
+          "key": "{{jsonPath request.body '$.searchFilter[0].keys[2]'}}",
+          "value": "BPNL000000000MQ6"
         }
       ]
     },

@@ -1,0 +1,38 @@
+meta {
+  name: Rename the part
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{baseUrl}}/part-management/catalog-part/{{ownerBpnl}}/{{manufacturerPartId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "manufacturerId": "{{ownerBpnl}}",
+    "manufacturerPartId": "{{manufacturerPartId}}",
+    "name": "{{newPartName}}"
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("name in the answer is the new one", function () {
+    expect(res.body.name).to.equal(bru.getFolderVar("newPartName"));
+  });
+}
+
+docs {
+  Step `http/http_request`: PUT {{baseUrl}}/part-management/catalog-part/{manufacturer_id}/{manufacturer_part_id}
+  with a new name, {{newPartName}}.
+
+  Must be true:
+  - The answer is 200.
+  - name in the answer is the new one.
+}

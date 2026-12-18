@@ -1,0 +1,38 @@
+meta {
+  name: GET the applications with status
+  type: http
+  seq: 12
+}
+
+get {
+  url: {{baseUrl}}/administration/registration/applicationsWithStatus
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{operatorToken}}
+}
+
+script:post-response {
+  const id = bru.getVar("applicationId") || bru.getEnvVar("applicationId");
+  const app = (res.body.content || []).find((a) => a.applicationId === id);
+  bru.setVar("applicationBpn", app ? app.bpn : null);
+}
+
+tests {
+  test("the status is CONFIRMED", function () {
+    const id = bru.getVar("applicationId") || bru.getEnvVar("applicationId");
+    const app = res.body.content.find((a) => a.applicationId === id);
+    expect(app.applicationStatus).to.equal("CONFIRMED");
+  });
+}
+
+docs {
+  Step `flow/retry` around `http/http_request`: GET {{baseUrl}}/administration/registration/applicationsWithStatus
+  with the operator's token, repeated until the application is CONFIRMED, at most 10 minutes. The
+  mock confirms at once.
+
+  Must be true:
+  - The status is CONFIRMED.
+}

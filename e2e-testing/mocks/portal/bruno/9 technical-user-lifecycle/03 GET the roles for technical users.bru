@@ -1,0 +1,40 @@
+meta {
+  name: GET the roles for technical users
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/administration/serviceaccount/user/roles
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body: isArray
+}
+
+script:post-response {
+  if (Array.isArray(res.body) && res.body.length) {
+    bru.setVar("roleId", res.body[0].roleId);
+  }
+}
+
+tests {
+  test("at least one role is listed", function () {
+    expect(res.body).to.be.an("array").that.is.not.empty;
+  });
+}
+
+docs {
+  Step `http/http_request`: GET {{baseUrl}}/administration/serviceaccount/user/roles with the token as Bearer.
+
+  Must be true:
+  - The answer is 200.
+  - At least one role is listed. Your test takes the first role's id for the next request.
+}

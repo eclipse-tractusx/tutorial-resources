@@ -1,3 +1,14 @@
 meta {
   name: 9 technical-user-lifecycle
+  seq: 10
+}
+
+docs {
+  Test 9 of the spec, `tests/technical_user_lifecycle.yaml`: a technical user is created, gets a
+  token, and loses access once deleted.
+  The mock remembers the technical user: request 01 puts it back to the start; run it again before
+  you run the folder a second time.
+  TestLab does these through the connectors, no request here: labs/validate/api_response (checks the
+  answer of request 04 against the Portal's OpenAPI), flow/retry, the wrapper that repeats request 08
+  until the token is refused.
 }

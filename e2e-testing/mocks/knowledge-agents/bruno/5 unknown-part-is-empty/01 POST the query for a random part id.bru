@@ -1,0 +1,50 @@
+meta {
+  name: POST the query for a random part id
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}
+  body: text
+  auth: none
+}
+
+headers {
+  Content-Type: application/sparql-query
+  Accept: application/sparql-results+json
+  X-Api-Key: {{agentApiKey}}
+}
+
+body:text {
+  PREFIX cx-core: <https://w3id.org/catenax/ontology/core#>
+  SELECT ?part ?name WHERE {
+    ?part cx-core:id "{{unknownPartId}}" ;
+          cx-core:name ?name .
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:pre-request {
+  // A fresh, random part id, so that no graph holds it.
+  const hex = () => Math.floor(Math.random() * 0x10000).toString(16).padStart(4, "0");
+  bru.setVar("unknownPartId", "UNKNOWN-PART-" + hex() + hex() + "-" + hex() + "-" + hex());
+}
+
+tests {
+  test("bindings is an empty list, not an error", function () {
+    expect(res.body.results.bindings).to.be.an("array").that.is.empty;
+  });
+}
+
+docs {
+  Step `http/http_request`: POST {{baseUrl}} with the query of 1 federated-query for a fresh, random
+  part id (the pre-request script makes one), and the API key in X-Api-Key.
+
+  Must be true:
+  - The answer is 200.
+  - bindings is an empty list, not an error.
+}

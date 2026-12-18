@@ -1,0 +1,44 @@
+meta {
+  name: POST a query with a syntax error
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}
+  body: text
+  auth: none
+}
+
+headers {
+  Content-Type: application/sparql-query
+  Accept: application/sparql-results+json
+  X-Api-Key: {{agentApiKey}}
+}
+
+body:text {
+  PREFIX cx-core: <https://w3id.org/catenax/ontology/core#>
+  SELEKT ?part ?name WHERE {
+    ?part cx-core:id "{{partId}}" ;
+          cx-core:name ?name .
+  }
+}
+
+assert {
+  res.status: eq 400
+}
+
+tests {
+  test("no result bindings are in the body", function () {
+    expect(JSON.stringify(res.body || "")).not.to.include("bindings");
+  });
+}
+
+docs {
+  Step `http/http_request`: POST {{baseUrl}} with a query that has a syntax error (SELEKT instead of
+  SELECT), and the API key in X-Api-Key.
+
+  Must be true:
+  - The answer is 400.
+  - No result bindings are in the body.
+}

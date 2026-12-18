@@ -1,0 +1,52 @@
+meta {
+  name: POST a self-description without the subdivision codes
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/selfdescription
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "type": "LegalParticipant",
+    "holder": "{{holderBpnl}}",
+    "registrationNumber": [
+      {
+        "type": "{{registrationNumberType}}",
+        "value": "{{registrationNumber}}"
+      }
+    ]
+  }
+}
+
+assert {
+  res.status: eq 400
+}
+
+tests {
+  test("the message names the missing countrySubdivisionCode fields", function () {
+    const message = JSON.stringify(res.body);
+    expect(message).to.include("headquarterAddress.countrySubdivisionCode");
+    expect(message).to.include("legalAddress.countrySubdivisionCode");
+  });
+}
+
+docs {
+  Step `http/http_request`: POST {{baseUrl}}/selfdescription, the request of *1 legal-person* without the two countrySubdivisionCode fields
+  (headquarterAddress.countrySubdivisionCode and legalAddress.countrySubdivisionCode), with the token as Bearer.
+
+  Must be true:
+  - The answer is 400.
+  - The message names the missing countrySubdivisionCode fields.
+  - No credential is delivered for the request. The mock delivers nothing for a refused request:
+    GET {{baseUrl}}/delivered/credential keeps answering 404 (see *1 legal-person / As the
+    application: show the delivered credential*).
+}

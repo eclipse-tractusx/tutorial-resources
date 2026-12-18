@@ -1,0 +1,64 @@
+meta {
+  name: POST api sts
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/sts
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "grantAccess": {
+      "scope": "read",
+      "credentialTypes": ["MembershipCredential"],
+      "consumerDid": "{{participantDid}}",
+      "providerDid": "{{participantDid}}"
+    }
+  }
+}
+
+script:post-response {
+  if (res.body && res.body.jwt) {
+    bru.setVar("stsJwt", res.body.jwt);
+  }
+}
+
+tests {
+  function jwtPayload(jwt) {
+    const parts = String(jwt).split(".");
+    expect(parts.length, "parts of the JWT").to.equal(3);
+    const decode = (p) => JSON.parse(Buffer.from(p.replace(/-/g, "+").replace(/_/g, "/"), "base64").toString());
+    decode(parts[0]);
+    return decode(parts[1]);
+  }
+
+  test("the answer is 2XX", function () {
+    expect(res.status).to.be.within(200, 299);
+  });
+  test("a jwt is returned", function () {
+    expect(res.body.jwt).to.be.a("string").that.is.not.empty;
+  });
+  test("the jwt is well-formed and names the participant's DID as issuer", function () {
+    const payload = jwtPayload(res.body.jwt);
+    expect(payload.iss).to.match(/^did:web:/);
+    expect(payload.iss.endsWith(":" + bru.getEnvVar("participantBpnl")), "iss " + payload.iss).to.equal(true);
+  });
+}
+
+docs {
+  Step `http/http_request`: POST {{baseUrl}}/api/sts with the token as Bearer, with the
+  participant's audience: the participant's DID {{participantDid}} as consumer and provider.
+
+  Must be true:
+  - The answer is 2XX.
+  - A jwt is returned.
+  - The jwt is a well-formed JWT whose payload names the participant's DID as issuer.
+}

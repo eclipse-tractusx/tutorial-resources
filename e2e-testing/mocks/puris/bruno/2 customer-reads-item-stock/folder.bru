@@ -1,0 +1,14 @@
+meta {
+  name: 2 customer-reads-item-stock
+  seq: 3
+}
+
+docs {
+  Test 2 of the spec, `tests/customer_reads_item_stock.yaml`: The customer reads the supplier's item stock.
+  TestLab does these through the connectors, no request here: connector/discover/digital-twin-registry/auth,
+  digital-twin-registry/consumer/dataplane/lookup_shell, digital-twin-registry/consumer/dataplane/get_shell_descriptor,
+  connector/dataplane/http_request.
+
+  The test does not call the PURIS backend. It needs the real PURIS: only PURIS registers the material
+  twin in its own registry.
+}

@@ -1,0 +1,51 @@
+meta {
+  name: POST autosetup for an unknown service
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/autosetup
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "requestId": "{{requestId}}",
+    "customer": {
+      "organizationName": "E2E Test Company",
+      "email": "e2e@example.org"
+    },
+    "properties": {
+      "bpnNumber": "{{customerBpn}}",
+      "serviceId": "{{serviceId}}",
+      "role": "Provider"
+    }
+  }
+}
+
+assert {
+  res.status: gte 400
+  res.status: lt 500
+}
+
+script:pre-request {
+  const uuid = "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) {
+    const r = (Math.random() * 16) | 0;
+    return (c === "x" ? r : (r & 0x3) | 0x8).toString(16);
+  });
+  bru.setVar("requestId", uuid);
+}
+
+docs {
+  Step `http/http_request`: POST {{baseUrl}}/autosetup with the token as Bearer, for the service
+  id {{serviceId}}, which no offer has (constant of this folder).
+
+  Must be true:
+  - The answer is 4XX.
+}

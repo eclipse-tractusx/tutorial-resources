@@ -1,0 +1,71 @@
+meta {
+  name: POST a technical user
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/administration/serviceaccount/owncompany/serviceaccounts
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "name": "{{technicalUserName}}",
+    "description": "E2E test technical user",
+    "authenticationType": "SECRET",
+    "roleIds": ["{{roleId}}"]
+  }
+}
+
+script:pre-request {
+  // util/generate_uuid: mint the technical user's name.
+  function uuid() {
+    return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (c) => {
+      const r = (Math.random() * 16) | 0;
+      return (c === "x" ? r : (r & 0x3) | 0x8).toString(16);
+    });
+  }
+  bru.setVar("technicalUserName", "e2e-" + uuid());
+}
+
+script:post-response {
+  const created = Array.isArray(res.body) ? res.body[0] : res.body;
+  if (created) {
+    bru.setVar("serviceAccountId", created.serviceAccountId);
+    bru.setVar("newClientId", created.clientId);
+    bru.setVar("newClientSecret", created.secret);
+  }
+}
+
+tests {
+  test("the answer is 2XX", function () {
+    expect(res.status).to.be.within(200, 299);
+  });
+  test("a clientId and a secret are returned", function () {
+    const created = Array.isArray(res.body) ? res.body[0] : res.body;
+    expect(created.clientId).to.be.a("string").that.is.not.empty;
+    expect(created.secret).to.be.a("string").that.is.not.empty;
+  });
+  test("the roles are the one sent", function () {
+    const created = Array.isArray(res.body) ? res.body[0] : res.body;
+    expect(created.roles.map((r) => r.roleId)).to.deep.equal([bru.getVar("roleId")]);
+  });
+}
+
+docs {
+  Steps `util/generate_uuid` (the pre-request script mints the name) and `http/http_request`: POST
+  {{baseUrl}}/administration/serviceaccount/owncompany/serviceaccounts with the token as Bearer, the
+  name, a description, authenticationType SECRET and the role id from the answer before.
+
+  Must be true:
+  - The answer is 2XX.
+  - A clientId and a secret are returned.
+  - The roles are the one sent.
+  - The body validates against the documented schema (step `labs/validate/api_response`, TestLab checks it).
+}

@@ -1,0 +1,27 @@
+meta {
+  name: POST submitRegistration
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/registration/application/{{applicationId}}/submitRegistration
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{applicantToken}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Step `http/http_request`: POST {{baseUrl}}/registration/application/{{applicationId}}/submitRegistration
+  with the applicant's token.
+
+  Must be true:
+  - The answer is 200.
+}

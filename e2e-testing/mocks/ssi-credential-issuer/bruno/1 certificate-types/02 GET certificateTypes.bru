@@ -1,0 +1,34 @@
+meta {
+  name: GET certificateTypes
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/certificateTypes
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body: isArray
+}
+
+tests {
+  test("the list is not empty", function () {
+    expect(res.body).to.be.an("array").that.is.not.empty;
+  });
+}
+
+docs {
+  Step `http/http_request`: GET {{baseUrl}}/certificateTypes with the token as Bearer.
+
+  Must be true:
+  - The answer is 200.
+  - The list is not empty.
+}

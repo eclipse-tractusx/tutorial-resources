@@ -1,3 +1,20 @@
 meta {
   name: 7 submit-without-consents-is-refused
+  seq: 8
+}
+
+vars:pre-request {
+  applicantCompanyName: E2E Applicant GmbH
+  applicantStreet: Teststrasse
+  applicantZipCode: 70569
+  applicantCity: Stuttgart
+  applicantCountry: DE
+  applicantVatId: DE123456789
+}
+
+docs {
+  Test 7 of the spec, `tests/submit_without_consents_is_refused.yaml`: an application without the
+  required consents cannot be submitted.
+  The mock remembers the application: request 01 puts it back to the start; run it again before you
+  run the folder a second time.
 }

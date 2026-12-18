@@ -1,0 +1,35 @@
+meta {
+  name: GET query-data-offers without a filter
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/query-data-offers
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 400
+}
+
+tests {
+  test("no offer is returned", function () {
+    expect(Array.isArray(res.body) && res.body.length > 0).to.equal(false);
+    expect(JSON.stringify(res.body)).to.not.include("assetId");
+  });
+}
+
+docs {
+  Step `http/http_request`: GET {{baseUrl}}/query-data-offers with no manufacturerPartId and no
+  bpnNumber, with the token as Bearer.
+
+  Must be true:
+  - The answer is 400.
+  - No offer is returned.
+}

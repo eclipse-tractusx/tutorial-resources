@@ -1,0 +1,12 @@
+meta {
+  name: 4 reads-match-the-api
+  seq: 5
+}
+
+docs {
+  Test 4 of the spec, `tests/reads_match_the_api.yaml`: the administration reads answer as the
+  Portal's OpenAPI says.
+  The step `labs/http/api_sweep` calls every GET operation under /administration/companydata and
+  /administration/Connectors that the Portal's OpenAPI file lists. Requests 02 to 06 are the ones
+  the mock answers; a sweep against the real Portal makes more calls.
+}

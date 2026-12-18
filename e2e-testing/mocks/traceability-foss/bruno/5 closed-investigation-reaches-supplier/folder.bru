@@ -1,0 +1,19 @@
+meta {
+  name: 5 closed-investigation-reaches-supplier
+  seq: 6
+}
+
+vars:pre-request {
+  partId: urn:uuid:5e1a0c6e-0000-4000-8000-0000000a55e1
+  supplierBpnl: BPNL000000000002
+  description: E2E investigation
+  closeReason: E2E: closed by the test
+}
+
+docs {
+  Test 5 of the spec, `tests/closed_investigation_reaches_supplier.yaml`: Closing an investigation updates it on the supplier's side.
+  The supplier's Trace-X (supplier_tracex_url) answers these, not this mock, no request here: the wait until the supplier received
+  it, and flow/retry (read the notification there until its status is CLOSED, with the reason sent).
+
+  Run 0 Mock control / Reset every scenario first: the mock creates one investigation (id 7) per run.
+}

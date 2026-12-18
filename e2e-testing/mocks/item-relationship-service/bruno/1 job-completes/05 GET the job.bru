@@ -1,0 +1,52 @@
+meta {
+  name: GET the job
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/jobs/{{jobId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+tests {
+  const gaid = bru.getEnvVar("globalAssetId");
+  test("job.state is COMPLETED and job.exception is empty", function () {
+    expect(res.body.job.state).to.equal("COMPLETED");
+    expect(res.body.job.exception || null).to.equal(null);
+  });
+  test("job.globalAssetId is global_asset_id", function () {
+    expect(res.body.job.globalAssetId).to.equal(gaid);
+  });
+  test("relationships is not empty, and every relationship's catenaXId is global_asset_id", function () {
+    expect(res.body.relationships).to.be.an("array").that.is.not.empty;
+    for (const r of res.body.relationships) {
+      expect(r.catenaXId).to.equal(gaid);
+    }
+  });
+  test("every relationship has a linkedItem with a childCatenaXId", function () {
+    for (const r of res.body.relationships) {
+      expect(r.linkedItem.childCatenaXId).to.be.a("string");
+    }
+  });
+  test("tombstones is empty", function () {
+    expect(res.body.tombstones || []).to.be.empty;
+  });
+}
+
+docs {
+  Step `http/http_request`: read the job, GET {{baseUrl}}/jobs/{id} with the token as Bearer.
+
+  Must be true:
+  - The body matches Jobs from the IRS OpenAPI.
+  - job.state is COMPLETED and job.exception is empty.
+  - job.globalAssetId is global_asset_id ({{globalAssetId}}).
+  - relationships is not empty, and every relationship's catenaXId is global_asset_id.
+  - Every relationship has a linkedItem with a childCatenaXId.
+  - tombstones is empty: no part of the tree failed.
+}

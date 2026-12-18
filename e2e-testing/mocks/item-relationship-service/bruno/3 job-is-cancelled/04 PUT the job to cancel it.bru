@@ -1,0 +1,34 @@
+meta {
+  name: PUT the job to cancel it
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{baseUrl}}/jobs/{{jobId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("id is the job's id", function () {
+    expect(res.body.id).to.equal(bru.getVar("jobId"));
+  });
+}
+
+docs {
+  Step `http/http_request`: PUT {{baseUrl}}/jobs/{id}, the id of the answer before, to cancel it.
+
+  Must be true:
+  - The answer is 200.
+  - The body matches Job from the IRS OpenAPI.
+  - id is the job's id.
+}

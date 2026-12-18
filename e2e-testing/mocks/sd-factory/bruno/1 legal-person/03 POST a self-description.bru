@@ -1,0 +1,51 @@
+meta {
+  name: POST a self-description
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/selfdescription
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "type": "LegalParticipant",
+    "holder": "{{holderBpnl}}",
+    "registrationNumber": [
+      {
+        "type": "{{registrationNumberType}}",
+        "value": "{{registrationNumber}}"
+      }
+    ],
+    "headquarterAddress.countrySubdivisionCode": "{{countrySubdivisionCode}}",
+    "legalAddress.countrySubdivisionCode": "{{countrySubdivisionCode}}"
+  }
+}
+
+assert {
+  res.status: eq 202
+}
+
+tests {
+  test("no credential is in the answer", function () {
+    expect(JSON.stringify(res.body || "")).not.to.include("credentialSubject");
+  });
+}
+
+docs {
+  Step `http/http_request`: POST {{baseUrl}}/selfdescription with the token as Bearer: type
+  LegalParticipant, holder_bpnl ({{holderBpnl}}) as holder and a registration number
+  ({{registrationNumberType}} {{registrationNumber}}), plus the address subdivision codes the API requires.
+
+  Must be true:
+  - The answer is 202, as the OpenAPI says: the request is accepted for processing.
+  - No credential is in the answer; the signed credential is delivered later, where the factory is
+    configured to send it.
+}

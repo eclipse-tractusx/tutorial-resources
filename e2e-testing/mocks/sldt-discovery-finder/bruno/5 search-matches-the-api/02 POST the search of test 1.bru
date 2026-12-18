@@ -1,0 +1,35 @@
+meta {
+  name: POST the search of test 1
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/administration/connectors/discovery/search
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "types": ["bpn"]
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Step `http/http_request`: the search of test 1 — POST
+  {{baseUrl}}/administration/connectors/discovery/search with types ["bpn"], the token as Bearer.
+  Then `labs/validate/api_response` checks this answer against the finder's OpenAPI.
+
+  Must be true:
+  - The status 200 is documented.
+  - The body validates against the documented schema.
+}

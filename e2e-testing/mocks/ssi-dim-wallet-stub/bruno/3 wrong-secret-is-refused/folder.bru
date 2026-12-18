@@ -1,0 +1,12 @@
+meta {
+  name: 3 wrong-secret-is-refused
+  seq: 4
+}
+
+vars:pre-request {
+  wrongSecret: wrong-secret
+}
+
+docs {
+  Test 3 of the spec, `tests/wrong_secret_is_refused.yaml`: a wrong secret is refused.
+}

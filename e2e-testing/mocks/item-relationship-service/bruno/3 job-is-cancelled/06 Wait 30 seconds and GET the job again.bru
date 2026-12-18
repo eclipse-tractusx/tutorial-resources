@@ -1,0 +1,33 @@
+meta {
+  name: Wait 30 seconds and GET the job again
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/jobs/{{jobId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+script:pre-request {
+  await bru.sleep(Number(bru.getFolderVar("waitSeconds")) * 1000);
+}
+
+tests {
+  test("job.state is still CANCELED", function () {
+    expect(res.body.job.state).to.equal("CANCELED");
+  });
+}
+
+docs {
+  Step `http/http_request`: wait {{waitSeconds}} seconds (the pre-request script does), then GET
+  {{baseUrl}}/jobs/{id} again.
+
+  Must be true:
+  - job.state is still CANCELED: the job did not resume.
+}

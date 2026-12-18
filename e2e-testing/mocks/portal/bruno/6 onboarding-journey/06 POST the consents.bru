@@ -1,0 +1,36 @@
+meta {
+  name: POST the consents
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/registration/application/{{applicationId}}/companyRoleAgreementConsents
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{applicantToken}}
+}
+
+body:json {
+  {
+    "companyRoles": ["ACTIVE_PARTICIPANT"],
+    "agreements": {{agreementConsents}}
+  }
+}
+
+tests {
+  test("the answer is 2XX", function () {
+    expect(res.status).to.be.within(200, 299);
+  });
+}
+
+docs {
+  Step `http/http_request`, second call: POST {{baseUrl}}/registration/application/{{applicationId}}/companyRoleAgreementConsents
+  with the role ACTIVE_PARTICIPANT and every agreement it requires, all ACTIVE (taken from the answer before).
+
+  Must be true:
+  - The answer is 2XX.
+}

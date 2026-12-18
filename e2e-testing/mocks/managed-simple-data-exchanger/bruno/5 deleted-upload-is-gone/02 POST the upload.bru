@@ -1,0 +1,61 @@
+meta {
+  name: POST the upload
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/{{submodel}}/manualentry
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "rowData": [
+      {
+        "part_instance_id": "{{partInstanceId}}",
+        "manufacturer_part_id": "{{manufacturerPartId}}",
+        "manufacturing_date": "{{manufacturingDate}}",
+        "manufacturing_country": "DEU",
+        "name_at_manufacturer": "E2E part",
+        "classification": "product"
+      }
+    ],
+    "bpn_numbers": [],
+    "type_of_access": "unrestricted",
+    "usage_policies": []
+  }
+}
+
+assert {
+  res.status: gte 200
+  res.status: lt 300
+  res.body: isString
+}
+
+script:pre-request {
+  const uuid = "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) {
+    const r = (Math.random() * 16) | 0;
+    return (c === "x" ? r : (r & 0x3) | 0x8).toString(16);
+  });
+  // A fresh part instance id in every run.
+  bru.setVar("partInstanceId", "E2E-PART-" + uuid);
+}
+
+script:post-response {
+  bru.setVar("uploadProcessId", res.body);
+}
+
+docs {
+  Step `http/http_request`: POST {{baseUrl}}/{{submodel}}/manualentry with the token as Bearer:
+  one serial part row with a fresh part instance id (the pre-request script mints it), the
+  manufacturer part id {{manufacturerPartId}} and the manufacturing date {{manufacturingDate}}
+  (constants of this folder). The answer is the process id.
+
+  This and the next request are one step: upload as in upload_serial_part.yaml and keep the process id.
+}

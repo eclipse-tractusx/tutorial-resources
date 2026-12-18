@@ -12,7 +12,8 @@
     },
     "jsonBody": {
       "BPNL000000000001": "did:web:wallet-stub.local:BPNL000000000001",
-      "BPNL000000000002": "did:web:wallet-stub.local:BPNL000000000002"
+      "BPNL000000000002": "did:web:wallet-stub.local:BPNL000000000002",
+      "BPNL000000000MQ6": "did:web:wallet-stub.local:BPNL000000000MQ6"
     },
     "transformers": [
       "response-template"

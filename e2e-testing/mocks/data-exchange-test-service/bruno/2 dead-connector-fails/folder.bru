@@ -1,0 +1,16 @@
+meta {
+  name: 2 dead-connector-fails
+  seq: 3
+}
+
+vars:pre-request {
+  sutConnectorHost: https://edc-ai-test-dev-2.test.tractus-x.com
+  sutConnectorBpn: BPNL000000000MQ6
+  apiKeyHeader: X-Api-Key
+  sutConnectorApiKey: your-connector-api-key
+  deadConnectorHost: https://does-not-exist.invalid
+}
+
+docs {
+  Test 2 of the spec, `tests/dead_connector_fails.yaml`: an address that does not answer fails the check.
+}
